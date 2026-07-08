@@ -1,0 +1,17 @@
+:root {
+  --text-display-xl: clamp(4rem, 8vw, 7rem);
+  --text-display-lg: clamp(3rem, 6vw, 5rem);
+
+  --text-heading-xl: 3rem;
+  --text-heading-lg: 2.25rem;
+  --text-heading-md: 1.75rem;
+
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-caption: 0.75rem;
+
+  --leading-display: 1;
+  --leading-heading: 1.1;
+  --leading-body: 1.7;
+}
