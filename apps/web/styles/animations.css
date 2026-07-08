@@ -1,12 +1,15 @@
-:root {
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
 
-  --transition-fast:
-    all var(--duration-fast) var(--ease-standard);
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-  --transition-normal:
-    all var(--duration-normal) var(--ease-standard);
-
-  --transition-slow:
-    all var(--duration-slow) var(--ease-standard);
+.animate-fade-up {
+  animation: fade-up 0.7s ease;
 }

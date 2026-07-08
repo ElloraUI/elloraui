@@ -1,17 +1,35 @@
-:root {
-  --text-display-xl: clamp(4rem, 8vw, 7rem);
-  --text-display-lg: clamp(3rem, 6vw, 5rem);
+.display-xl {
+  @apply text-6xl md:text-7xl lg:text-8xl font-semibold tracking-tight;
+}
 
-  --text-heading-xl: 3rem;
-  --text-heading-lg: 2.25rem;
-  --text-heading-md: 1.75rem;
+.display-lg {
+  @apply text-5xl md:text-6xl font-semibold tracking-tight;
+}
 
-  --text-body-lg: 1.125rem;
-  --text-body: 1rem;
-  --text-small: 0.875rem;
-  --text-caption: 0.75rem;
+.display-md {
+  @apply text-4xl md:text-5xl font-semibold tracking-tight;
+}
 
-  --leading-display: 1;
-  --leading-heading: 1.1;
-  --leading-body: 1.7;
+.heading-xl {
+  @apply text-4xl font-semibold tracking-tight;
+}
+
+.heading-lg {
+  @apply text-3xl font-semibold tracking-tight;
+}
+
+.heading-md {
+  @apply text-2xl font-semibold tracking-tight;
+}
+
+.body-lg {
+  @apply text-lg leading-8 text-neutral-600;
+}
+
+.body-md {
+  @apply text-base leading-7 text-neutral-600;
+}
+
+.label {
+  @apply text-sm font-medium;
 }
