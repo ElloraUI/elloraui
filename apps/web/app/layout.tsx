@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
+import { siteMetadata } from "@/config/metadata";
+
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,74 +15,17 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://elloraui.com"),
-
-  title: {
-    default: "ElloraUI",
-    template: "%s | ElloraUI",
-  },
-
-  description:
-    "Beautiful, production-ready React components for modern applications.",
-
-  applicationName: "ElloraUI",
-
-  keywords: [
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Tailwind CSS",
-    "UI Library",
-    "Components",
-    "Open Source",
-  ],
-
-  authors: [
-    {
-      name: "Shivam Jha",
-    },
-  ],
-
-  creator: "Shivam Jha",
-
-  openGraph: {
-    title: "ElloraUI",
-    description:
-      "Beautiful, production-ready React components for modern applications.",
-    url: "https://elloraui.com",
-    siteName: "ElloraUI",
-    locale: "en_US",
-    type: "website",
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    title: "ElloraUI",
-    description:
-      "Beautiful, production-ready React components for modern applications.",
-  },
-
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
-
-interface RootLayoutProps {
-  children: React.ReactNode;
-}
+export const metadata: Metadata = siteMetadata;
 
 export default function RootLayout({
   children,
-}: RootLayoutProps) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable}`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
       </body>
