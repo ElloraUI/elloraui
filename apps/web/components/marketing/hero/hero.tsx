@@ -10,9 +10,7 @@ export function Hero() {
       <Container>
         <Stack gap="xl">
           <HeroContent />
-
           <HeroPreview />
-
           <HeroStats />
         </Stack>
       </Container>
