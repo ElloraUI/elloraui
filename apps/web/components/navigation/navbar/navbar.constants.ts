@@ -1,4 +1,5 @@
-import {Github} from "lucide-react";
+// import {Github} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import {navigation} from "@/config/navigation";
 import {siteConfig} from "@/config/site";
@@ -11,7 +12,7 @@ export const navbarActions: NavbarAction[] = [
     {
         label: "Github",
         href: siteConfig.links.github,
-        icon: Github,
+        icon: ArrowUpRight,
         external: true,
     }
 ]
