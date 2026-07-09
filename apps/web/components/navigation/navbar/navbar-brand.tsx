@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { siteConfig } from "@/config/site";
@@ -6,11 +7,16 @@ export function NavbarBrand() {
   return (
     <Link
       href="/"
-      className="flex items-center gap-3 transition-opacity hover:opacity-75"
+      className="flex items-center gap-3 transition-opacity hover:opacity-80"
     >
-      <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-black bg-black text-sm font-semibold text-white">
-        E
-      </div>
+      <Image
+        src="/logos/elloraui-logo.png"
+        alt="ElloraUI Logo"
+        width={36}
+        height={36}
+        priority
+        className="h-9 w-9 object-contain"
+      />
 
       <span className="text-lg font-semibold tracking-tight">
         {siteConfig.name}
