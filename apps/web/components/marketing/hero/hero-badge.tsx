@@ -1,5 +1,3 @@
-// hero-badge.tsx
-
 import Link from "next/link";
 
 import { heroContent } from "./hero.constants";

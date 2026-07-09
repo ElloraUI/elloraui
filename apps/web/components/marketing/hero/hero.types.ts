@@ -1,5 +1,3 @@
-// components/marketing/hero/hero.types.ts
-
 export interface HeroAction {
   label: string;
   href: string;

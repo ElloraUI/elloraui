@@ -1,5 +1,3 @@
-// components/marketing/hero/hero.constants.ts
-
 import type { HeroContent } from "./hero.types";
 
 export const heroContent: HeroContent = {

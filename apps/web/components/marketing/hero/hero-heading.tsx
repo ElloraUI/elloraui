@@ -1,5 +1,3 @@
-// hero-heading.tsx
-
 import { heroContent } from "./hero.constants";
 
 export function HeroHeading() {
