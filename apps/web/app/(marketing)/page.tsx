@@ -1,11 +1,16 @@
-import { Hero } from "@/components/marketing/hero";
+import { Hero, Installation } from "@/components/marketing";
 import { Footer, Navbar } from "@/components/navigation";
 
 export default function MarketingPage() {
-  return (
+ return (
     <>
       <Navbar />
-      <Hero />
+
+      <main>
+        <Hero />
+        <Installation />
+      </main>
+
       <Footer />
     </>
   );
