@@ -12,7 +12,7 @@ export const docsNavigation: DocsNavigationGroup[] = [
   {
     title: "Getting Started",
     items: [
-      {
+      { 
         title: "Introduction",
         href: "/docs",
       },
