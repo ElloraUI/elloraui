@@ -1,6 +1,20 @@
+import type { LucideIcon } from "lucide-react";
+
 export interface DocsNavigationItem {
   title: string;
+
   href: string;
+
+  icon?: LucideIcon;
+  badge?: string;
+
+  disabled?: boolean;
+
+  external?: boolean;
+
+  comingSoon?: boolean;
+
+  children?: DocsNavigationItem[];
 }
 
 export interface DocsNavigationGroup {
