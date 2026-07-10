@@ -1,6 +1,4 @@
-import type { DocsNavGroup } from "@/components/docs";
-
-export const docsNavigation: DocsNavGroup[] = [
+export const docsNavigation = [
   {
     title: "Getting Started",
     items: [
@@ -18,7 +16,6 @@ export const docsNavigation: DocsNavGroup[] = [
       },
     ],
   },
-
   {
     title: "Components",
     items: [
@@ -27,22 +24,12 @@ export const docsNavigation: DocsNavGroup[] = [
         href: "/docs/components/button",
       },
       {
-        title: "Input",
-        href: "/docs/components/input",
-      },
-      {
         title: "Card",
         href: "/docs/components/card",
       },
-    ],
-  },
-
-  {
-    title: "Templates",
-    items: [
       {
-        title: "Dashboard",
-        href: "/docs/templates/dashboard",
+        title: "Input",
+        href: "/docs/components/input",
       },
     ],
   },
