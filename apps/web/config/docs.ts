@@ -1,4 +1,14 @@
-export const docsNavigation = [
+export interface DocsNavigationItem {
+  title: string;
+  href: string;
+}
+
+export interface DocsNavigationGroup {
+  title: string;
+  items: DocsNavigationItem[];
+}
+
+export const docsNavigation: DocsNavigationGroup[] = [
   {
     title: "Getting Started",
     items: [
