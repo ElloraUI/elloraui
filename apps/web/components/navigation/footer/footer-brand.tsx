@@ -9,7 +9,7 @@ export function FooterBrand() {
         className="inline-flex items-center gap-2"
       >
         <Image
-          src="public/logos/elloraui-logo.png"
+          src="/logos/elloraui-logo.png"
           alt="ElloraUI"
           width={42}
           height={42}
