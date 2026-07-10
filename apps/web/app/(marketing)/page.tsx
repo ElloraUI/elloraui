@@ -1,4 +1,5 @@
 import {
+  FAQ,
   Features,
   Hero,
   Installation,
@@ -20,6 +21,7 @@ export default function MarketingPage() {
         <Installation />
 
         <Features />
+        <FAQ />
       </main>
 
       <Footer />
