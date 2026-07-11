@@ -1,8 +1,4 @@
 import { notFound } from "next/navigation";
-import { MDXRemote } from "next-mdx-remote/rsc";
-
-import { getDocBySlug } from "@/lib/docs";
-import { useMDXComponents } from "@/components/docs/mdx";
 
 interface PageProps {
   params: Promise<{
@@ -16,18 +12,19 @@ export default async function DocsPage({
   const { slug = ["getting-started", "introduction"] } =
     await params;
 
-  const doc = getDocBySlug(slug);
-
-  if (!doc) {
+  if (!slug) {
     notFound();
   }
 
   return (
-    <article className="prose prose-neutral max-w-none">
-      <MDXRemote
-        source={doc.content}
-        components={useMDXComponents({})}
-      />
+    <article className="mx-auto max-w-4xl py-12">
+      <h1 className="text-5xl font-bold">
+        {slug.join(" / ")}
+      </h1>
+
+      <p className="mt-6 text-neutral-600">
+        Documentation content will be rendered here.
+      </p>
     </article>
   );
 }
