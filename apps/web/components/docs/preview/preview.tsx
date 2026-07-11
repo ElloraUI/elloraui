@@ -1,3 +1,4 @@
+import { PreviewActions } from "./preview-actions";
 import { PreviewCanvas } from "./preview-canvas";
 import { PreviewHeader } from "./preview-header";
 import { PreviewToolbar } from "./preview-toolbar";
@@ -9,22 +10,15 @@ export function Preview({
   children,
 }: PreviewProps) {
   return (
-    <section
-      className="
-        overflow-hidden
-        rounded-3xl
-        border
-        border-neutral-200
-        bg-white
-        shadow-sm
-      "
-    >
+    <section className="overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm">
       <PreviewHeader
         title={title}
         description={description}
       />
 
-      <PreviewToolbar />
+      <PreviewToolbar>
+        <PreviewActions />
+      </PreviewToolbar>
 
       <PreviewCanvas>
         {children}
