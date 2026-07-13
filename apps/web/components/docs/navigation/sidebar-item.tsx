@@ -1,31 +1,24 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 import { cn } from "@/lib/cn";
-
-import type { DocsNavigationItem } from "@/config/docs";
+import type { SidebarNode } from "@/lib/sidebar";
 
 interface SidebarItemProps {
-  item: DocsNavigationItem;
+  item: SidebarNode;
 }
 
 export function SidebarItem({
   item,
 }: SidebarItemProps) {
-  const pathname = usePathname();
-
-  const active = pathname === item.href;
-
   return (
     <Link
-      href={item.href}
+      href={item.url ?? "#"}
       className={cn(
-        "block rounded-xl px-3 py-2 text-sm transition-all duration-200",
-        active
-          ? "bg-black text-white"
-          : "text-neutral-600 hover:bg-neutral-100 hover:text-black"
+        "block rounded-md px-3 py-2",
+        "text-sm text-neutral-600",
+        "transition-colors",
+        "hover:bg-neutral-100",
+        "hover:text-black"
       )}
     >
       {item.title}
