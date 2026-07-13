@@ -1,28 +1,32 @@
-import type { DocsNavigationGroup } from "@/config/docs";
-
 import { SidebarItem } from "./sidebar-item";
+import type { SidebarNode } from "@/lib/sidebar";
 
 interface SidebarGroupProps {
-  group: DocsNavigationGroup;
+  items: SidebarNode[];
 }
 
 export function SidebarGroup({
-  group,
+  items,
 }: SidebarGroupProps) {
   return (
-    <section className="space-y-3">
-      <h2 className="px-3 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">
-        {group.title}
-      </h2>
+    <div className="space-y-5">
+      {items.map((item) => (
+        <div key={item.title}>
+          {item.url ? (
+            <SidebarItem item={item} />
+          ) : (
+            <>
+              <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+                {item.title}
+              </h4>
 
-      <div className="space-y-1">
-        {group.items.map((item) => (
-          <SidebarItem
-            key={item.href}
-            item={item}
-          />
-        ))}
-      </div>
-    </section>
+              {item.children && (
+                <SidebarGroup items={item.children} />
+              )}
+            </>
+          )}
+        </div>
+      ))}
+    </div>
   );
 }
