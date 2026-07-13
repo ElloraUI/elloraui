@@ -17,7 +17,7 @@ export const mdxComponents: MDXComponents = {
   ComponentPreview,
 };
 
-export function useMDXComponents(
+export function getMDXComponents(
   components: MDXComponents = {}
 ): MDXComponents {
   return {

@@ -1,8 +1,12 @@
-import { docs } from "../source.config";
+import { docs } from "collections/server";
+import { loader } from "fumadocs-core/source";
 
-export const source = docs.toSource();
+export const source = loader({
+  baseUrl: "/docs",
+  source: docs.toFumadocsSource(),
+});
 
-export function getPage(slug: string[]) {
+export function getPage(slug?: string[]) {
   return source.getPage(slug);
 }
 
