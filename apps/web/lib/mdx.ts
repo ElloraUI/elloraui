@@ -22,7 +22,7 @@ export const mdxComponents: MDXComponents = {
 };
 
 export function useMDXComponents(
-  components: MDXComponents
+  components: MDXComponents = {}
 ): MDXComponents {
   return {
     ...mdxComponents,
