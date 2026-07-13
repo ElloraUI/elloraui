@@ -1,13 +1,11 @@
-import { getSidebarTree } from "@/lib/sidebar";
+import { docsNavigation } from "@/config/docs";
 
 import { SidebarGroup } from "../navigation";
 
 export function DocsSidebar() {
-  const groups = getSidebarTree();
-
   return (
     <nav className="space-y-8">
-      {groups.map((group) => (
+      {docsNavigation.map((group) => (
         <SidebarGroup
           key={group.title}
           group={group}
