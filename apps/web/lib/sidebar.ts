@@ -1,4 +1,3 @@
-import { getTree } from "@/lib/source";
 export interface SidebarItem {
   title: string;
   href: string;
