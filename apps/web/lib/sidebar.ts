@@ -1,21 +1,9 @@
 import { getTree } from "@/lib/source";
-
-export interface SidebarNode {
+export interface SidebarItem {
   title: string;
-  url?: string;
-  children?: SidebarNode[];
+  href: string;
 }
-
-function transform(node: any): SidebarNode[] {
-  if (!node?.children) return [];
-
-  return node.children.map((child: any) => ({
-    title: child.name,
-    url: child.url,
-    children: transform(child),
-  }));
-}
-
-export function getSidebarTree(): SidebarNode[] {
-  return transform(getTree());
+export interface SidebarGroup {
+  title: string;
+  items: SidebarItem[];
 }
