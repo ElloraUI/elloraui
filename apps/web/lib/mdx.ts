@@ -11,13 +11,9 @@ import { CodeBlock } from "@/components/docs/code";
 
 export const mdxComponents: MDXComponents = {
   pre: CodeBlock,
-
   Callout,
-
   Tabs,
-
   Steps,
-
   ComponentPreview,
 };
 
