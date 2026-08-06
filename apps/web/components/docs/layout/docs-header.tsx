@@ -1,7 +1,5 @@
 import Link from "next/link";
 
-import { siteConfig } from "@/config/site";
-
 export function DocsHeader() {
   return (
     <header className="sticky top-0 z-50 h-[72px] bg-white/80 backdrop-blur-xl">

@@ -1,10 +1,13 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { DocsLayout } from "@/components/docs/layout";
+import { DocsPagination } from "@/components/docs/layout/docs-pagiantion";
 import { getMDXComponents } from "@/lib/mdx";
 import {
   getNeighbors,
   getPage,
+  getPages,
 } from "@/lib/source";
 
 interface DocsPageProps {
@@ -13,73 +16,68 @@ interface DocsPageProps {
   }>;
 }
 
+const defaultSlug = ["getting-started", "introduction"];
+
+export const dynamicParams = true;
+
+export function generateStaticParams() {
+  return getPages().map((page) => ({
+    slug: page.slug,
+  }));
+}
+
+export async function generateMetadata({
+  params,
+}: DocsPageProps): Promise<Metadata> {
+  const { slug = defaultSlug } = await params;
+
+  const page = getPage(slug);
+
+  if (!page) {
+    return {};
+  }
+
+  return {
+    title: page.data.title,
+    description: page.data.description || undefined,
+  };
+}
+
 export default async function DocsPage({
   params,
 }: DocsPageProps) {
-  const { slug = ["getting-started", "introduction"] } =
-    await params;
+  const { slug } = await params;
 
-  const page = getPage(slug);
+  const resolvedSlug = slug?.length ? slug : defaultSlug;
+
+  const page = getPage(resolvedSlug);
 
   if (!page) {
     notFound();
   }
 
-  const neighbors = getNeighbors(slug);
+  const neighbors = getNeighbors(page.slug);
 
   return (
-    <DocsLayout currentPath={page.url}>
-      <article className="mx-auto max-w-4xl">
-        <header className="mb-10 space-y-3">
-          <h1 className="text-4xl font-bold tracking-tight">
-            {page.data.title}
-          </h1>
+    <DocsLayout>
+      <header className="mb-10 space-y-3">
+        <h1 className="text-4xl font-bold tracking-tight">
+          {page.data.title}
+        </h1>
 
+        {page.data.description && (
           <p className="text-lg text-neutral-600">
             {page.data.description}
           </p>
-        </header>
+        )}
+      </header>
 
-        <page.data.body
-          components={getMDXComponents()}
-        />
+      <page.body components={getMDXComponents()} />
 
-        <div className="mt-20 flex justify-between border-t border-neutral-200 pt-8">
-          <div>
-            {neighbors.previous && (
-              <>
-                <p className="text-xs uppercase tracking-wide text-neutral-500">
-                  Previous
-                </p>
-
-                <a
-                  href={neighbors.previous.url}
-                  className="mt-2 block font-medium hover:underline"
-                >
-                  {neighbors.previous.data.title}
-                </a>
-              </>
-            )}
-          </div>
-
-          <div className="text-right">
-            {neighbors.next && (
-              <>
-                <p className="text-xs uppercase tracking-wide text-neutral-500">
-                  Next
-                </p>
-
-                <a
-                  href={neighbors.next.url}
-                  className="mt-2 block font-medium hover:underline"
-                >
-                  {neighbors.next.data.title}
-                </a>
-              </>
-            )}
-          </div>
-        </div>
-      </article>
+      <DocsPagination
+        previous={neighbors.previous}
+        next={neighbors.next}
+      />
     </DocsLayout>
   );
-} 
+}

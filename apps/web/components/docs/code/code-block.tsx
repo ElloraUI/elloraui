@@ -7,11 +7,6 @@ export function CodeBlock({
   filename,
   language = "tsx",
 }: CodeBlockProps) {
-  const raw =
-    typeof children === "string"
-      ? children
-      : "";
-
   return (
     <div className="my-8 overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-950 text-neutral-100">
       <CodeHeader

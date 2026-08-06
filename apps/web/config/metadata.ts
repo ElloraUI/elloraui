@@ -16,7 +16,7 @@ export const siteMetadata: Metadata = {
 
   applicationName: siteConfig.name,
 
-  keywords: siteConfig.keywords,
+  keywords: [...siteConfig.keywords],
 
   authors: [
     {

@@ -2,8 +2,7 @@ import * as React from "react";
 
 import { cn } from "@/lib/cn";
 
-export interface PageProps
-  extends React.HTMLAttributes<HTMLDivElement> {}
+export type PageProps = React.HTMLAttributes<HTMLDivElement>;
 
 export function Page({
   className,

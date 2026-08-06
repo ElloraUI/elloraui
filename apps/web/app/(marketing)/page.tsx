@@ -15,19 +15,13 @@ export default function MarketingPage() {
   return (
     <>
       <Navbar />
-
       <main>
         <Hero />
-
         <Installation />
-
         <Features />
-
         <FAQ />
-
         <CTA />
       </main>
-
       <Footer />
     </>
   );

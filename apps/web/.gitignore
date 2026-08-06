@@ -36,6 +36,10 @@ yarn-error.log*
 # vercel
 .vercel
 
+# generated content (docs engine output)
+/content.generated/
+/.source/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
