@@ -1,14 +1,12 @@
-import type { LucideIcon } from "lucide-react";
-
 export interface NavbarItem {
-    title: string;
-    href: string;
-    external?: boolean;
+  label: string;
+  href: string;
+  external?: boolean;
 }
 
-export interface NavbarAction {
-    label: string;
-    href: string;
-    icon: LucideIcon;
-    external?: boolean;
+export interface SearchItem {
+  title: string;
+  href: string;
+  group: string;
+  keywords?: string;
 }

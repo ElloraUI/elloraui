@@ -1,7 +1,9 @@
-export {};
-
+export * from "./announcement";
 export * from "./hero";
+export * from "./catalog";
+export * from "./showcase";
+export * from "./templates";
 export * from "./installation";
-export * from "./features";
-export * from "./faq";
+export * from "./docs";
+export * from "./craft";
 export * from "./cta";

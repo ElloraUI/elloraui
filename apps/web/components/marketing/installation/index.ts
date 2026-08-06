@@ -1,1 +1,1 @@
-export * from "./installation";
+export { Installation } from "./installation";

@@ -1,1 +1,1 @@
-export * from "./cta";
+export { CTA } from "./cta";

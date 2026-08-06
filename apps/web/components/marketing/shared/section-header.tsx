@@ -4,21 +4,33 @@ import { Reveal } from "./reveal";
 import { SectionBadge } from "./section-badge";
 import { SectionDescription } from "./section-description";
 
+type SectionHeaderAlign = "center" | "left";
+type SectionHeaderSize = "md" | "lg";
+
 interface SectionHeaderProps {
-  badge: string;
+  badge?: string;
   title: React.ReactNode;
   description?: React.ReactNode;
-  align?: "center" | "left";
+  align?: SectionHeaderAlign;
+  size?: SectionHeaderSize;
   className?: string;
+  titleClassName?: string;
 }
 
 export function SectionHeader({
   badge,
   title,
   description,
-  align = "center",
+  align = "left",
+  size = "lg",
   className,
+  titleClassName,
 }: SectionHeaderProps) {
+  const titleStyles =
+    size === "lg"
+      ? "text-4xl md:text-5xl lg:text-[3.25rem]"
+      : "text-3xl md:text-4xl";
+
   return (
     <Reveal
       className={cn(
@@ -27,9 +39,15 @@ export function SectionHeader({
         className
       )}
     >
-      <SectionBadge>{badge}</SectionBadge>
+      {badge && <SectionBadge>{badge}</SectionBadge>}
 
-      <h2 className="mt-6 text-balance text-4xl font-semibold tracking-[-0.02em] md:text-5xl">
+      <h2
+        className={cn(
+          "mt-6 text-balance font-semibold leading-[1.05] tracking-[-0.03em]",
+          titleStyles,
+          titleClassName
+        )}
+      >
         {title}
       </h2>
 

@@ -1,9 +1,7 @@
 // apps/web/config/social.ts
 
 export const socialLinks = {
-  github: "https://github.com/shivamx64/ElloraUI",
-
-  twitter: "",
+  twitter: "https://x.com/shivamx64",
 
   discord: "",
 

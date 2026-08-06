@@ -1,27 +1,35 @@
 import {
+  Announcement,
+  Catalog,
+  Craft,
   CTA,
-  FAQ,
-  Features,
+  Docs,
   Hero,
   Installation,
+  Showcase,
+  Templates,
 } from "@/components/marketing";
 
-import {
-  Footer,
-  Navbar,
-} from "@/components/navigation";
+import { Footer, Navbar } from "@/components/navigation";
 
 export default function MarketingPage() {
   return (
     <>
+      <Announcement />
+
       <Navbar />
+
       <main>
         <Hero />
+        <Catalog />
+        <Showcase />
+        <Templates />
         <Installation />
-        <Features />
-        <FAQ />
+        <Docs />
+        <Craft />
         <CTA />
       </main>
+
       <Footer />
     </>
   );

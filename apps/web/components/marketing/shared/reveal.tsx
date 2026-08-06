@@ -2,13 +2,14 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 
-const ease = [0.21, 0.47, 0.32, 0.98] as const;
+import { MOTION } from "@/lib/motion";
 
 interface RevealProps {
   children: React.ReactNode;
   className?: string;
   delay?: number;
   y?: number;
+  once?: boolean;
 }
 
 export function Reveal({
@@ -16,6 +17,7 @@ export function Reveal({
   className,
   delay = 0,
   y = 24,
+  once = true,
 }: RevealProps) {
   const reduceMotion = useReducedMotion();
 
@@ -30,13 +32,13 @@ export function Reveal({
         y: 0,
       }}
       viewport={{
-        once: true,
+        once,
         margin: "-80px",
       }}
       transition={{
-        duration: 0.7,
+        duration: MOTION.duration.base,
         delay,
-        ease,
+        ease: MOTION.ease,
       }}
       className={className}
     >

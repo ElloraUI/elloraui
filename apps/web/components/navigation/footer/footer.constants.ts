@@ -6,19 +6,41 @@ export const footerSections: FooterSection[] = [
     links: [
       {
         title: "Components",
-        href: "/docs/components",
+        href: "/#components",
       },
       {
         title: "Templates",
-        href: "/docs/templates",
+        href: "/#templates",
       },
       {
         title: "Showcase",
-        href: "/showcase",
+        href: "/#showcase",
       },
       {
-        title: "Docs",
+        title: "CLI",
+        href: "/docs/getting-started/cli",
+      },
+    ],
+  },
+
+  {
+    title: "Documentation",
+    links: [
+      {
+        title: "Introduction",
+        href: "/docs/getting-started/introduction",
+      },
+      {
+        title: "Installation",
+        href: "/docs/getting-started/installation",
+      },
+      {
+        title: "Components",
         href: "/docs",
+      },
+      {
+        title: "Guides",
+        href: "/docs/guides/theming",
       },
     ],
   },
@@ -36,7 +58,7 @@ export const footerSections: FooterSection[] = [
       },
       {
         title: "Roadmap",
-        href: "#",
+        href: "/roadmap",
       },
     ],
   },
@@ -45,14 +67,30 @@ export const footerSections: FooterSection[] = [
     title: "Community",
     links: [
       {
-        title: "GitHub",
-        href: "https://github.com/shivamx64/ElloraUI",
-        external: true,
-      },
-      {
         title: "X",
         href: "https://x.com/shivamx64",
         external: true,
+      },
+      {
+        title: "Discord",
+        href: "#",
+        soon: true,
+      },
+    ],
+  },
+
+  {
+    title: "Legal",
+    links: [
+      {
+        title: "Privacy",
+        href: "#",
+        soon: true,
+      },
+      {
+        title: "Terms",
+        href: "#",
+        soon: true,
       },
     ],
   },

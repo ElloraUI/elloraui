@@ -9,20 +9,20 @@ export interface NavigationItem {
 export const navigation = {
   main: [
     {
-      title: "Docs",
-      href: "/docs",
-    },
-    {
       title: "Components",
-      href: "/components",
+      href: "/#components",
     },
     {
       title: "Templates",
-      href: "/templates",
+      href: "/#templates",
     },
     {
       title: "Showcase",
-      href: "/showcase",
+      href: "/#showcase",
+    },
+    {
+      title: "Docs",
+      href: "/docs",
     },
     {
       title: "Blog",
@@ -30,13 +30,7 @@ export const navigation = {
     },
   ],
 
-  footer: [
-    {
-      title: "GitHub",
-      href: "https://github.com/shivamx64/ElloraUI",
-      external: true,
-    },
-  ],
+  footer: [],
 } satisfies {
   main: NavigationItem[];
   footer: NavigationItem[];

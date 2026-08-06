@@ -20,18 +20,18 @@ export const siteConfig = {
     "TypeScript",
     "Tailwind CSS",
     "UI Library",
-    "Open Source",
     "Components",
     "Templates",
+    "CLI",
+    "Registry",
   ],
 
   links: {
-    github: "https://github.com/shivamx64/ElloraUI",
     discord: "",
-    twitter: "",
+    twitter: "https://x.com/shivamx64",
     npm: "",
     docs: "/docs",
-    showcase: "/showcase",
+    showcase: "/#showcase",
   },
 } as const;
 
