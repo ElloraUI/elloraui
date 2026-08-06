@@ -1,24 +1,19 @@
-import Link from "next/link";
-
+import { Button } from "../shared";
 import { heroContent } from "./hero.constants";
-import { cn } from "@/lib/cn";
 
 export function HeroActions() {
   return (
-    <div className="flex flex-wrap items-center gap-4">
+    <div className="flex flex-wrap items-center justify-center gap-4">
       {heroContent.actions.map((action) => (
-        <Link
+        <Button
           key={action.label}
           href={action.href}
-          className={cn(
-            "rounded-xl px-6 py-3 text-sm font-medium transition-all",
-            action.variant === "primary"
-              ? "bg-black text-white hover:opacity-90"
-              : "border border-black/10 hover:border-black"
-          )}
+          variant={action.variant}
+          size="lg"
+          arrow={action.variant === "primary"}
         >
           {action.label}
-        </Link>
+        </Button>
       ))}
     </div>
   );

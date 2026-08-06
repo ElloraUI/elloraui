@@ -2,6 +2,10 @@
   @apply text-6xl md:text-7xl lg:text-8xl font-semibold tracking-tight;
 }
 
+.display-hero {
+  @apply text-[2.75rem] md:text-6xl lg:text-[4.5rem] font-semibold tracking-[-0.035em];
+}
+
 .display-lg {
   @apply text-5xl md:text-6xl font-semibold tracking-tight;
 }

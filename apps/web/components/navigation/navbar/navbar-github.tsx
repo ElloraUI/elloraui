@@ -10,7 +10,7 @@ export function NavbarGithub() {
       className="flex h-10 items-center gap-2 rounded-xl border border-neutral-200 px-4 text-sm font-medium transition hover:bg-neutral-100"
     >
       <SiGithub size={16} />
-      <span>Star</span>
+      <span>GitHub</span>
     </Link>
   );
 }

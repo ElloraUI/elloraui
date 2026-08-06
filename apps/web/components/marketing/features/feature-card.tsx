@@ -1,7 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
 
-import { cn } from "@/lib/cn";
-
 import type { FeatureCategory } from "./features.types";
 
 interface FeatureCardProps {
@@ -14,40 +12,28 @@ export function FeatureCard({
   const Icon = feature.icon;
 
   return (
-    <div
-      className={cn(
-        "group relative overflow-hidden rounded-3xl border border-neutral-200 bg-white p-8",
-        "transition-all duration-300",
-        "hover:-translate-y-1 hover:border-black"
-      )}
-    >
-      <div className="flex items-center justify-between">
-        <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-3 transition-transform duration-300 group-hover:rotate-6">
-          <Icon className="h-6 w-6" />
-        </div>
-
-        <span className="rounded-full border border-neutral-200 px-3 py-1 text-xs font-medium text-neutral-500">
-          {feature.count}
-        </span>
+    <div className="group relative flex h-full items-start gap-5 bg-white p-6 transition-colors duration-300 hover:bg-neutral-50 sm:p-8">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-neutral-200 text-neutral-700 transition-colors duration-300 group-hover:border-black">
+        <Icon className="h-5 w-5" />
       </div>
 
-      <div className="mt-10">
-        <h3 className="text-xl font-semibold tracking-tight">
-          {feature.title}
-        </h3>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 className="font-medium tracking-tight text-neutral-950">
+            {feature.title}
+          </h3>
 
-        <p className="mt-3 text-sm leading-7 text-neutral-600">
+          <span className="shrink-0 font-mono text-xs tabular-nums text-neutral-400">
+            {feature.count}
+          </span>
+        </div>
+
+        <p className="mt-1.5 text-sm leading-6 text-neutral-600">
           {feature.description}
         </p>
       </div>
 
-      <ArrowUpRight
-        className={cn(
-          "absolute bottom-8 right-8 h-5 w-5 text-neutral-300",
-          "transition-all duration-300",
-          "group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-black"
-        )}
-      />
+      <ArrowUpRight className="absolute right-6 top-1/2 h-4 w-4 -translate-y-1/2 translate-x-1 text-neutral-400 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
     </div>
   );
 }

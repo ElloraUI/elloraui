@@ -1,5 +1,6 @@
 import { Stack } from "@/components/layout";
 
+import { Reveal } from "../shared";
 import { HeroActions } from "./hero-actions";
 import { HeroBadge } from "./hero-badge";
 import { HeroDescription } from "./hero-description";
@@ -11,13 +12,21 @@ export function HeroContent() {
       gap="lg"
       className="mx-auto max-w-5xl items-center text-center"
     >
-      <HeroBadge />
+      <Reveal delay={0}>
+        <HeroBadge />
+      </Reveal>
 
-      <HeroHeading />
+      <Reveal delay={0.08}>
+        <HeroHeading />
+      </Reveal>
 
-      <HeroDescription />
+      <Reveal delay={0.16}>
+        <HeroDescription />
+      </Reveal>
 
-      <HeroActions />
+      <Reveal delay={0.24} className="mt-2">
+        <HeroActions />
+      </Reveal>
     </Stack>
   );
 }

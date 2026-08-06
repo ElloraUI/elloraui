@@ -16,7 +16,7 @@ export function FooterBrand() {
         />
 
         <span className="text-xl font-semibold tracking-[-0.06em]">
-          llora<span className="font-bold">UI</span>
+          Ellora<span className="font-bold">UI</span>
         </span>
       </Link>
 

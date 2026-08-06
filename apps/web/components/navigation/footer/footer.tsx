@@ -7,10 +7,10 @@ import { FooterSocial } from "./footer-social";
 
 export function Footer() {
   return (
-    <footer className="mt-40 border-t border-neutral-200">
+    <footer className="border-t border-neutral-200">
       <Container>
-        <div className="py-24">
-          <div className="grid gap-16 lg:grid-cols-[1.2fr_1fr]">
+        <div className="py-20 md:py-24">
+          <div className="grid gap-16 lg:grid-cols-[1fr_1.6fr]">
             <div>
               <FooterBrand />
 

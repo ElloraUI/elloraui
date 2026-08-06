@@ -1,9 +1,13 @@
+import type { ReactNode } from "react";
+
+import { MotionProvider } from "@/components/providers";
+
 interface MarketingLayoutProps {
-    children: React.ReactNode;
+  children: ReactNode;
 }
 
-export default function MarketingLayout ({
-    children,
+export default function MarketingLayout({
+  children,
 }: MarketingLayoutProps) {
-    return <>{children}</>
+  return <MotionProvider>{children}</MotionProvider>;
 }

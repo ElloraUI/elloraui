@@ -1,56 +1,50 @@
-import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
-
+import { Reveal } from "../shared";
+import { Button } from "../shared/button";
 import { installationFeatures } from "./installation.constants";
 
 export function InstallationContent() {
   return (
-    <div className="max-w-xl">
-      <p className="text-sm font-semibold uppercase tracking-[0.28em] text-neutral-500">
-        Installation
+    <Reveal>
+      <h3 className="text-2xl font-semibold tracking-[-0.02em]">
+        Everything, right in your codebase.
+      </h3>
+
+      <p className="mt-4 max-w-lg leading-7 text-neutral-600">
+        Components are added one at a time, straight from the registry. The
+        source lands in your project, so you own every line and can change
+        anything without fighting a dependency.
       </p>
 
-      <h2 className="mt-5 text-4xl font-semibold tracking-tight md:text-5xl">
-        Install components in seconds.
-      </h2>
-
-      <p className="mt-6 text-lg leading-8 text-neutral-600">
-        ElloraUI installs beautiful React components directly into your
-        project. No runtime dependencies. No unnecessary abstractions.
-        Just clean, production-ready code you own.
-      </p>
-
-      <div className="mt-10 space-y-5">
-        {installationFeatures.map((feature) => (
-          <div
+      <ul className="mt-12 divide-y divide-neutral-200">
+        {installationFeatures.map((feature, index) => (
+          <li
             key={feature.title}
-            className="flex items-start gap-4"
+            className="flex items-start gap-6 py-6"
           >
-            <div className="mt-1 rounded-full border border-neutral-200 p-1">
-              <Check className="h-3.5 w-3.5" />
-            </div>
+            <span className="pt-0.5 font-mono text-sm tabular-nums text-neutral-400">
+              {String(index + 1).padStart(2, "0")}
+            </span>
 
             <div>
-              <h3 className="font-medium">
+              <h4 className="font-medium tracking-tight">
                 {feature.title}
-              </h3>
+              </h4>
 
-              <p className="mt-1 text-sm leading-6 text-neutral-600">
+              <p className="mt-1.5 text-sm leading-6 text-neutral-600">
                 {feature.description}
               </p>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      <Link
-        href="/docs/installation"
-        className="mt-10 inline-flex items-center gap-2 rounded-xl border border-black bg-black px-6 py-3 text-sm font-medium text-white transition hover:opacity-90"
+      <Button
+        href="/docs/getting-started/installation"
+        arrow
+        className="mt-10"
       >
-        Read Installation Guide
-
-        <ArrowRight className="h-4 w-4" />
-      </Link>
-    </div>
+        Read the installation guide
+      </Button>
+    </Reveal>
   );
 }

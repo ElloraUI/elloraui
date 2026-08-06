@@ -5,7 +5,7 @@ export function HeroHeading() {
 
   if (!highlighted) {
     return (
-      <h1 className="display-xl max-w-5xl font-semibold tracking-tight">
+      <h1 className="display-hero text-balance max-w-5xl">
         {title}
       </h1>
     );
@@ -14,10 +14,10 @@ export function HeroHeading() {
   const normal = title.replace(highlighted, "");
 
   return (
-    <h1 className="display-xl max-w-5xl font-semibold tracking-tight">
+    <h1 className="display-hero text-balance max-w-5xl">
       {normal}
 
-      <span className="text-neutral-400">
+      <span className="font-serif font-medium italic tracking-normal text-neutral-500">
         {highlighted}
       </span>
     </h1>

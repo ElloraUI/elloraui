@@ -4,11 +4,11 @@ export const ctaActions: CTAAction[] = [
   {
     label: "Browse Components",
     href: "/docs/components",
-    variant: "primary",
+    variant: "accent",
   },
   {
     label: "Read Documentation",
     href: "/docs",
-    variant: "secondary",
+    variant: "inverse",
   },
 ];

@@ -1,35 +1,32 @@
 import { Container, Section } from "@/components/layout";
 
-import { faqs } from "./faq.constants";
+import { Reveal, SectionHeader } from "../shared";
 import { FAQItem } from "./faq-item";
+import { faqs } from "./faq.constants";
 
 export function FAQ() {
   return (
-    <Section className="py-36">
+    <Section spacing="lg">
       <Container>
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.28em] text-neutral-500">
-            FAQ
-          </p>
+        <SectionHeader
+          badge="FAQ"
+          title="Frequently asked questions."
+          description="Everything you need to know before integrating ElloraUI into your next project."
+        />
 
-          <h2 className="mt-5 text-4xl font-semibold tracking-tight md:text-5xl">
-            Frequently asked questions.
-          </h2>
-
-          <p className="mt-6 text-lg leading-8 text-neutral-600">
-            Everything you need to know before integrating ElloraUI
-            into your next project.
-          </p>
-        </div>
-
-        <div className="mx-auto mt-20 max-w-4xl space-y-5">
-          {faqs.map((faq) => (
-            <FAQItem
-              key={faq.question}
-              faq={faq}
-            />
-          ))}
-        </div>
+        <Reveal
+          delay={0.1}
+          className="mx-auto mt-14 max-w-3xl"
+        >
+          <ul className="divide-y divide-neutral-200">
+            {faqs.map((faq) => (
+              <FAQItem
+                key={faq.question}
+                faq={faq}
+              />
+            ))}
+          </ul>
+        </Reveal>
       </Container>
     </Section>
   );

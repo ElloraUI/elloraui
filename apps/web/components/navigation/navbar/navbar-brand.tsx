@@ -17,7 +17,7 @@ export function NavbarBrand() {
       />
 
       <span className="select-none text-[22px] font-semibold tracking-[-0.07em] text-black">
-        llora<span className="font-bold">UI</span>
+        Ellora<span className="font-bold">UI</span>
       </span>
     </Link>
   );

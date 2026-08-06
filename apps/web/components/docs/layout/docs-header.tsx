@@ -21,7 +21,7 @@ export function DocsHeader() {
                 "ui-serif, Georgia, Cambria, 'Times New Roman', serif",
             }}
           >
-            llora UI
+            ElloraUI
           </span>
         </Link>
 

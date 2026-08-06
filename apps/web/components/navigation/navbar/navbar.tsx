@@ -1,3 +1,7 @@
+"use client";
+
+import { motion } from "framer-motion";
+
 import { Container } from "@/components/layout";
 
 import { NavbarActions } from "./navbar-actions";
@@ -7,7 +11,15 @@ import { NavbarMobile } from "./navbar-mobile";
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-50 border-b border-black/5 bg-white/80 backdrop-blur-xl">
+    <motion.header
+      initial={{ opacity: 0, y: -16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{
+        duration: 0.6,
+        ease: [0.21, 0.47, 0.32, 0.98],
+      }}
+      className="sticky top-0 z-50 border-b border-black/5 bg-white/80 backdrop-blur-xl"
+    >
       <Container>
         <div className="flex h-[72px] items-center justify-between">
           <NavbarBrand />
@@ -20,6 +32,6 @@ export function Navbar() {
           </div>
         </div>
       </Container>
-    </header>
+    </motion.header>
   );
 }
