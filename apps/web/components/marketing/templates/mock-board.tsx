@@ -3,46 +3,46 @@ export function MockBoard() {
     {
       title: "Backlog",
       count: 4,
-      accent: "text-neutral-400",
+      accent: "bg-faint",
       cards: [
-        { title: "Redesign empty states", tag: "Design", tagColor: "bg-violet-100 text-violet-700" },
-        { title: "Add billing exports", tag: "API", tagColor: "bg-sky-100 text-sky-700" },
+        { title: "Redesign empty states", tag: "Design" },
+        { title: "Add billing exports", tag: "API" },
       ],
     },
     {
       title: "In progress",
       count: 3,
-      accent: "text-orange-500",
+      accent: "bg-foreground",
       cards: [
-        { title: "Ship keyboard shortcuts", tag: "DX", tagColor: "bg-orange-100 text-orange-700" },
-        { title: "Unify focus rings", tag: "A11y", tagColor: "bg-emerald-100 text-emerald-700" },
+        { title: "Ship keyboard shortcuts", tag: "DX" },
+        { title: "Unify focus rings", tag: "A11y" },
       ],
     },
     {
       title: "Done",
       count: 8,
-      accent: "text-emerald-500",
+      accent: "bg-success",
       cards: [
-        { title: "Dark mode tokens", tag: "Design", tagColor: "bg-neutral-100 text-neutral-700" },
-        { title: "Component registry", tag: "Core", tagColor: "bg-violet-100 text-violet-700" },
+        { title: "Dark mode tokens", tag: "Design" },
+        { title: "Component registry", tag: "Core" },
       ],
     },
   ];
 
   return (
-    <div className="grid h-full grid-cols-1 gap-3 bg-neutral-950 p-5 sm:grid-cols-3 sm:p-6">
+    <div className="grid h-full grid-cols-1 gap-3 bg-surface p-5 sm:grid-cols-3 sm:p-6">
       {columns.map((column) => (
         <div
           key={column.title}
-          className="flex min-h-[220px] flex-col rounded-xl bg-white/[0.04] p-2.5"
+          className="flex min-h-[220px] flex-col rounded-xl bg-soft p-2.5"
         >
           <div className="mb-2.5 flex items-center justify-between px-1">
-            <span className="flex items-center gap-2 text-xs font-medium text-neutral-300">
+            <span className="flex items-center gap-2 text-xs font-medium text-foreground">
               <span className={`h-1.5 w-1.5 rounded-full ${column.accent}`} />
               {column.title}
             </span>
 
-            <span className="rounded-md bg-white/5 px-1.5 py-0.5 font-mono text-[11px] text-neutral-500">
+            <span className="rounded-md bg-surface px-1.5 py-0.5 font-mono text-[11px] text-faint">
               {column.count}
             </span>
           </div>
@@ -51,20 +51,22 @@ export function MockBoard() {
             {column.cards.map((card, index) => (
               <div
                 key={card.title}
-                className="rounded-lg border border-white/10 bg-neutral-900 p-3 transition-colors hover:border-white/20"
+                className="rounded-lg border border-line bg-surface p-3 transition-colors hover:border-line-strong"
               >
-                <p className="text-[13px] font-medium leading-5 text-neutral-100">
+                <p className="text-[13px] font-medium leading-5 text-foreground">
                   {card.title}
                 </p>
 
                 <div className="mt-2.5 flex items-center justify-between">
                   <span
-                    className={`rounded-md px-1.5 py-0.5 text-[10px] font-medium ${card.tagColor}`}
+                    className={`rounded-md bg-foreground/5 px-1.5 py-0.5 text-[10px] font-medium text-muted ${
+                      index % 2 === 0 ? "" : "bg-foreground/10"
+                    }`}
                   >
                     {card.tag}
                   </span>
 
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-neutral-600 to-neutral-800 text-[9px] font-semibold text-white ring-2 ring-neutral-900">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-foreground/10 text-[9px] font-medium text-foreground ring-2 ring-surface">
                     {["JM", "AR", "KL", "SN"][index % 4]}
                   </span>
                 </div>
@@ -73,7 +75,7 @@ export function MockBoard() {
 
             <button
               type="button"
-              className="rounded-lg border border-dashed border-white/15 px-3 py-2 text-xs text-neutral-500 transition-colors hover:border-white/30 hover:text-neutral-300"
+              className="rounded-lg border border-dashed border-line-strong px-3 py-2 text-xs text-faint transition-colors hover:border-foreground hover:text-foreground"
             >
               + Add card
             </button>

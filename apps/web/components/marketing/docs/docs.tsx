@@ -31,17 +31,17 @@ export function Docs() {
       <Container size="xl">
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
           <Reveal className="order-2 lg:order-1 lg:col-span-5">
-            <p className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-neutral-500">
-              <span className="h-px w-8 bg-neutral-300" />
+            <p className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-faint">
+              <span className="h-px w-8 bg-line-strong" />
               Documentation
             </p>
 
-            <h2 className="mt-6 text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-neutral-950 md:text-4xl">
+            <h2 className="mt-6 text-balance text-display-md font-medium leading-[1.05] text-foreground">
               Documentation that feels{" "}
-              <span className="font-serif italic">built in.</span>
+              <span className="italic">built in.</span>
             </h2>
 
-            <p className="mt-5 max-w-md text-base leading-7 text-neutral-600">
+            <p className="mt-5 max-w-md text-[17px] leading-[1.75] text-muted">
               The docs are part of the product — searchable, typed, and full of
               live examples. A reference you can read like a conversation.
             </p>
@@ -49,12 +49,12 @@ export function Docs() {
             <ul className="mt-8 space-y-4">
               {points.map((point) => (
                 <li key={point.title} className="flex items-start gap-3">
-                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-orange-500" />
+                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-foreground" />
                   <div>
-                    <span className="block text-sm font-semibold tracking-tight text-neutral-950">
+                    <span className="block text-sm font-medium tracking-tight text-foreground">
                       {point.title}
                     </span>
-                    <span className="mt-0.5 block text-sm leading-6 text-neutral-500">
+                    <span className="mt-0.5 block text-sm leading-6 text-muted">
                       {point.description}
                     </span>
                   </div>
@@ -65,7 +65,7 @@ export function Docs() {
             <div className="mt-9">
               <Link
                 href="/docs"
-                className="group inline-flex items-center gap-2 text-sm font-medium text-neutral-950"
+                className="group inline-flex items-center gap-2 text-sm font-medium text-foreground"
               >
                 Explore the documentation
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />

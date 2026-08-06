@@ -38,7 +38,7 @@ export function Installation() {
               title={
                 <>
                   One command. It&apos;s{" "}
-                  <span className="font-serif italic text-neutral-950">
+                  <span className="italic text-foreground">
                     yours
                   </span>{" "}
                   forever.
@@ -51,15 +51,15 @@ export function Installation() {
               {points.map((point, index) => (
                 <Reveal key={point.title} delay={index * 0.06}>
                   <div className="flex items-start gap-4">
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white font-mono text-[11px] text-neutral-500">
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line bg-surface font-mono text-[11px] text-faint">
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
                     <div>
-                      <h3 className="text-sm font-semibold tracking-tight text-neutral-950">
+                      <h3 className="text-sm font-medium tracking-tight text-foreground">
                         {point.title}
                       </h3>
-                      <p className="mt-1.5 max-w-md text-sm leading-6 text-neutral-500">
+                      <p className="mt-1.5 max-w-md text-sm leading-6 text-muted">
                         {point.description}
                       </p>
                     </div>

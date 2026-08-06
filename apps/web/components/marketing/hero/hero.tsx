@@ -1,77 +1,104 @@
-import { Container, Section } from "@/components/layout";
+"use client";
 
-import { Button, Reveal } from "../shared";
-import { ComponentLab } from "./component-lab";
+import { motion } from "framer-motion";
+
+import { Container } from "@/components/layout";
+import { RegistryWorkbench } from "@/components/marketing/hero/registry-workbench";
+import { Button } from "@/components/ui/button";
+
+import { MOTION } from "@/lib/motion";
+
+const fadeUp = (delay: number) => ({
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.7, delay, ease: MOTION.ease },
+});
+
+const facts = [
+  "v0.1 · early access",
+  "TypeScript",
+  "Tailwind v4",
+  "zero runtime deps",
+];
 
 export function Hero() {
   return (
-    <Section
-      spacing="lg"
-      className="overflow-hidden pb-24 pt-16 sm:pb-28 lg:pb-36"
-    >
+    <section className="relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_-10%,black,transparent)]"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle, var(--color-line) 1px, transparent 1px)",
+          backgroundSize: "32px 32px",
+        }}
+      />
+
       <Container size="xl">
-        <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-7">
-            <Reveal>
-              <p className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-neutral-500">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                The copy-and-own React toolkit
-              </p>
-            </Reveal>
+        <div className="relative grid items-center gap-16 py-24 lg:grid-cols-12 lg:gap-12 lg:py-32">
+          <div className="lg:col-span-5 xl:col-span-6">
+            <motion.div {...fadeUp(0)}>
+              <p className="kicker">The copy-and-own React toolkit</p>
+            </motion.div>
 
-            <Reveal delay={0.08}>
-              <h1 className="mt-7 text-balance font-semibold leading-[1.02] tracking-[-0.04em] text-neutral-950 [font-size:clamp(2.75rem,6vw,4.5rem)]">
-                Copy. Own.{" "}
-                <span className="font-serif italic text-orange-500">
-                  Ship.
+            <motion.h1
+              {...fadeUp(0.06)}
+              className="mt-7 text-display-hero font-medium text-foreground"
+            >
+              Copy.
+              <br />
+              Own.
+              <br />
+              <span className="italic">Ship.</span>
+            </motion.h1>
+
+            <motion.p
+              {...fadeUp(0.12)}
+              className="mt-8 max-w-md text-lg leading-[1.7] text-muted"
+            >
+              ElloraUI is a registry of React components, blocks and templates —
+              typed, accessible, and delivered straight into your codebase as
+              code you own.
+            </motion.p>
+
+            <motion.div
+              {...fadeUp(0.18)}
+              className="mt-10 flex flex-wrap items-center gap-3"
+            >
+              <Button href="/docs/getting-started/installation" size="lg">
+                Install ElloraUI
+              </Button>
+
+              <Button href="#components" variant="secondary" size="lg">
+                Browse the catalog
+              </Button>
+            </motion.div>
+
+            <motion.div
+              {...fadeUp(0.24)}
+              className="mt-12 inline-flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-line bg-surface px-6 py-3.5 font-mono text-xs text-faint"
+            >
+              {facts.map((fact, index) => (
+                <span key={fact} className="flex items-center">
+                  {index > 0 && (
+                    <span className="mr-6 h-1 w-1 rounded-full bg-line-strong" />
+                  )}
+                  {fact}
                 </span>
-              </h1>
-            </Reveal>
-
-            <Reveal delay={0.16}>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-neutral-600">
-                ElloraUI is a curated kit of React components, blocks and
-                templates — typed, accessible and built on Tailwind CSS v4.
-                Every piece installs directly into your codebase, where it
-                becomes yours.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.24}>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <Button
-                  href="/docs/getting-started/installation"
-                  size="lg"
-                  arrow
-                >
-                  Start building
-                </Button>
-
-                <Button href="/#components" variant="secondary" size="lg">
-                  Browse components
-                </Button>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.3}>
-              <p className="mt-10 flex items-center gap-2.5 font-mono text-[13px] text-neutral-500">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                </span>
-
-                pnpm dlx ellora add button — free during early access
-              </p>
-            </Reveal>
+              ))}
+            </motion.div>
           </div>
 
-          <div className="relative lg:col-span-5">
-            <Reveal delay={0.2} className="lg:-mr-10 xl:-mr-16">
-              <ComponentLab />
-            </Reveal>
-          </div>
+          <motion.div
+            {...fadeUp(0.1)}
+            className="lg:col-span-7 xl:col-span-6"
+          >
+            <div className="transition-transform duration-500 ease-out lg:rotate-[1.5deg] lg:scale-[1.02] hover:rotate-0 hover:scale-100">
+              <RegistryWorkbench />
+            </div>
+          </motion.div>
         </div>
       </Container>
-    </Section>
+    </section>
   );
 }

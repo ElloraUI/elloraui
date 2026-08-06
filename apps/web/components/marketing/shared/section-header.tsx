@@ -26,11 +26,6 @@ export function SectionHeader({
   className,
   titleClassName,
 }: SectionHeaderProps) {
-  const titleStyles =
-    size === "lg"
-      ? "text-4xl md:text-5xl lg:text-[3.25rem]"
-      : "text-3xl md:text-4xl";
-
   return (
     <Reveal
       className={cn(
@@ -39,12 +34,16 @@ export function SectionHeader({
         className
       )}
     >
-      {badge && <SectionBadge>{badge}</SectionBadge>}
+      {badge && (
+        <div className={cn(align === "center" && "flex justify-center")}>
+          <SectionBadge>{badge}</SectionBadge>
+        </div>
+      )}
 
       <h2
         className={cn(
-          "mt-6 text-balance font-semibold leading-[1.05] tracking-[-0.03em]",
-          titleStyles,
+          "mt-6 text-balance font-medium tracking-[-0.03em] text-foreground",
+          size === "lg" ? "display-lg" : "display-md",
           titleClassName
         )}
       >

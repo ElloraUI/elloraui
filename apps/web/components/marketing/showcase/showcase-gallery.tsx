@@ -34,7 +34,7 @@ export function ShowcaseGallery() {
   return (
     <div>
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-        <p className="font-mono text-xs text-neutral-400">
+        <p className="font-mono text-xs text-faint">
           {items.length.toString().padStart(2, "0")} component
           {items.length === 1 ? "" : "s"} · rendered live
         </p>
@@ -42,7 +42,7 @@ export function ShowcaseGallery() {
         <div
           role="tablist"
           aria-label="Filter components by category"
-          className="flex flex-wrap gap-1 rounded-xl border border-neutral-200 bg-white p-1"
+          className="flex flex-wrap gap-1 rounded-xl border border-line bg-surface p-1"
         >
           {(["All", ...showcaseCategories] as Filter[]).map((category) => (
             <button
@@ -54,8 +54,8 @@ export function ShowcaseGallery() {
               className={cn(
                 "rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors duration-200",
                 filter === category
-                  ? "bg-neutral-950 text-white"
-                  : "text-neutral-500 hover:text-neutral-900"
+                  ? "bg-foreground text-background"
+                  : "text-muted hover:text-foreground"
               )}
             >
               {category}
@@ -82,17 +82,17 @@ export function ShowcaseGallery() {
               }}
               className="group"
             >
-              <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-[border-color,box-shadow] duration-300 group-hover:border-neutral-300 group-hover:shadow-[0_16px_40px_-24px_rgba(0,0,0,0.18)]">
-                <div className="flex h-44 items-center justify-center border-b border-neutral-100 bg-neutral-50 p-6 sm:h-48">
+              <div className="flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition-[border-color,box-shadow] duration-300 group-hover:border-line-strong group-hover:shadow-[0_16px_40px_-24px_rgba(0,0,0,0.18)]">
+                <div className="flex h-44 items-center justify-center border-b border-line bg-soft p-6 sm:h-48">
                   {item.render()}
                 </div>
 
                 <div className="flex items-center justify-between px-5 py-4">
-                  <span className="text-sm font-medium tracking-tight text-neutral-900">
+                  <span className="text-sm font-medium tracking-tight text-foreground">
                     {item.title}
                   </span>
 
-                  <span className="font-mono text-xs text-neutral-400">
+                  <span className="font-mono text-xs text-faint">
                     {item.category}
                   </span>
                 </div>

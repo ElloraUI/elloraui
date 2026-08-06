@@ -35,22 +35,22 @@ function TemplateFeature({
       <Reveal
         className={cn("lg:col-span-5", reversed && "lg:order-2")}
       >
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-neutral-400">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-faint">
           {eyebrow}
         </p>
 
-        <h3 className="mt-5 text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-neutral-950 md:text-4xl">
+        <h3 className="mt-5 text-balance text-display-md font-medium leading-[1.05] text-foreground">
           {title}
         </h3>
 
-        <p className="mt-5 max-w-md text-base leading-7 text-neutral-600">
+        <p className="mt-5 max-w-md text-[17px] leading-[1.75] text-muted">
           {description}
         </p>
 
         <ul className="mt-7 space-y-3">
           {bullets.map((bullet) => (
-            <li key={bullet} className="flex items-start gap-3 text-sm leading-6 text-neutral-600">
-              <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-orange-500" />
+            <li key={bullet} className="flex items-start gap-3 text-sm leading-6 text-muted">
+              <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-foreground" />
               {bullet}
             </li>
           ))}
@@ -59,13 +59,13 @@ function TemplateFeature({
         <div className="mt-8 flex flex-wrap items-center gap-5">
           <Link
             href={href}
-            className="group inline-flex items-center gap-2 text-sm font-medium text-neutral-950"
+            className="group inline-flex items-center gap-2 text-sm font-medium text-foreground"
           >
             View the template
-            <ArrowUpRight className="h-4 w-4 text-neutral-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neutral-600" />
+            <ArrowUpRight className="h-4 w-4 text-faint transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-muted" />
           </Link>
 
-          <span className="font-mono text-xs text-neutral-400">{command}</span>
+          <span className="font-mono text-xs text-faint">{command}</span>
         </div>
       </Reveal>
 
@@ -76,7 +76,7 @@ function TemplateFeature({
           reversed ? "lg:order-1" : "lg:-mr-8 xl:-mr-12"
         )}
       >
-        <div className="overflow-hidden rounded-2xl border border-neutral-200 shadow-[0_32px_80px_-40px_rgba(0,0,0,0.25)] transition-shadow duration-300 hover:shadow-[0_40px_90px_-40px_rgba(0,0,0,0.3)]">
+        <div className="overflow-hidden rounded-xl border border-line shadow-[0_32px_80px_-40px_rgba(0,0,0,0.25)] transition-shadow duration-300 hover:shadow-[0_40px_90px_-40px_rgba(0,0,0,0.3)]">
           {mock}
         </div>
       </Reveal>
@@ -86,16 +86,16 @@ function TemplateFeature({
 
 export function Templates() {
   return (
-    <Section spacing="lg" id="templates" className="scroll-mt-24">
-      <Container size="xl">
+    <Section spacing="lg" id="showcase" className="scroll-mt-24">
+      <Container size="xl" id="templates" className="scroll-mt-24">
         <SectionHeader
           badge="Templates"
-          title={
-            <>
-              Start from something that{" "}
-              <span className="font-serif italic">already works.</span>
-            </>
-          }
+            title={
+              <>
+                Start from something that{" "}
+                <span className="italic">already works.</span>
+              </>
+            }
           description="Every template is a real, thought-through interface — not a box of rectangles. Copy it in, adapt it, and make it yours."
         />
 

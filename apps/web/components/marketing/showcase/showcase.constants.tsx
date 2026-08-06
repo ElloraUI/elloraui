@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import { cn } from "@/lib/cn";
 
@@ -13,7 +13,7 @@ export interface ShowcaseItem {
   id: string;
   title: string;
   category: ShowcaseCategory;
-  render: () => React.ReactNode;
+  render: () => ReactNode;
 }
 
 export const showcaseCategories: ShowcaseCategory[] = [
@@ -36,10 +36,10 @@ function SwitchPreview() {
       className="flex items-center gap-3"
     >
       <span className="text-left">
-        <span className="block text-sm font-medium text-neutral-900">
+        <span className="block text-sm font-medium text-foreground">
           Auto-save
         </span>
-        <span className="block text-xs text-neutral-500">
+        <span className="block text-xs text-muted">
           Persist changes instantly
         </span>
       </span>
@@ -47,12 +47,12 @@ function SwitchPreview() {
       <span
         className={cn(
           "relative ml-auto h-6 w-11 rounded-full transition-colors duration-300",
-          enabled ? "bg-orange-500" : "bg-neutral-200"
+          enabled ? "bg-foreground" : "bg-line-strong"
         )}
       >
         <span
           className={cn(
-            "absolute left-0.5 top-0.5 block h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-300",
+            "absolute left-0.5 top-0.5 block h-5 w-5 rounded-full bg-background shadow-sm transition-transform duration-300",
             enabled && "translate-x-5"
           )}
         />
@@ -66,23 +66,23 @@ function ButtonPreview() {
     <div className="flex flex-wrap items-center justify-center gap-3">
       <button
         type="button"
-        className="inline-flex h-10 items-center rounded-xl bg-neutral-950 px-5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
+        className="inline-flex h-10 items-center rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-85"
       >
         Primary
       </button>
 
       <button
         type="button"
-        className="inline-flex h-10 items-center rounded-xl border border-neutral-300 bg-white px-5 text-sm font-medium text-neutral-950 transition-colors hover:border-neutral-950"
+        className="inline-flex h-10 items-center rounded-lg border border-line-strong bg-surface px-5 text-sm font-medium text-foreground transition-colors hover:border-foreground"
       >
         Secondary
       </button>
 
       <button
         type="button"
-        className="inline-flex h-10 items-center rounded-xl bg-orange-500 px-5 text-sm font-medium text-neutral-950 transition-colors hover:bg-orange-400"
+        className="inline-flex h-10 items-center rounded-lg border border-line px-5 text-sm font-medium text-muted transition-colors hover:text-foreground"
       >
-        Accent
+        Ghost
       </button>
     </div>
   );
@@ -91,14 +91,14 @@ function ButtonPreview() {
 function InputPreview() {
   return (
     <div className="w-full max-w-[260px]">
-      <label className="mb-1.5 block text-sm font-medium text-neutral-900">
+      <label className="mb-1.5 block text-sm font-medium text-foreground">
         Project name
       </label>
 
       <input
         type="text"
         placeholder="e.g. atlas-web"
-        className="h-11 w-full rounded-xl border border-neutral-200 bg-white px-4 text-sm text-neutral-950 outline-none transition-colors placeholder:text-neutral-400 focus:border-neutral-950"
+        className="h-11 w-full rounded-lg border border-line bg-surface px-4 text-sm text-foreground outline-none transition-colors placeholder:text-faint focus:border-foreground"
       />
     </div>
   );
@@ -119,8 +119,8 @@ function CheckboxPreview() {
         className={cn(
           "flex h-5 w-5 items-center justify-center rounded-md border transition-colors duration-200",
           checked
-            ? "border-orange-500 bg-orange-500 text-white"
-            : "border-neutral-300 bg-white"
+            ? "border-foreground bg-foreground text-background"
+            : "border-line-strong bg-surface"
         )}
       >
         {checked && (
@@ -141,7 +141,7 @@ function CheckboxPreview() {
         )}
       </span>
 
-      <span className="text-sm text-neutral-700">Enabled everywhere</span>
+      <span className="text-sm text-muted">Enabled everywhere</span>
     </button>
   );
 }
@@ -153,17 +153,17 @@ function TabsPreview() {
 
   return (
     <div className="w-full max-w-[260px]">
-      <div className="flex gap-1 rounded-xl border border-neutral-200 bg-neutral-50 p-1">
+      <div className="flex gap-1 rounded-lg border border-line bg-soft p-1">
         {tabs.map((tab) => (
           <button
             key={tab}
             type="button"
             onClick={() => setActive(tab)}
             className={cn(
-              "flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
+              "flex-1 rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
               active === tab
-                ? "bg-white text-neutral-950 shadow-sm"
-                : "text-neutral-500 hover:text-neutral-800"
+                ? "bg-surface text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
+                : "text-muted hover:text-foreground"
             )}
           >
             {tab}
@@ -177,16 +177,16 @@ function TabsPreview() {
 function BadgePreview() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-2">
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
-        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-3 py-1 text-xs font-medium text-success">
+        <span className="h-1.5 w-1.5 rounded-full bg-success" />
         Production
       </span>
 
-      <span className="inline-flex rounded-full bg-orange-50 px-3 py-1 text-xs font-medium text-orange-600">
+      <span className="inline-flex rounded-full border border-line-strong px-3 py-1 text-xs font-medium text-muted">
         Preview
       </span>
 
-      <span className="inline-flex rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-600">
+      <span className="inline-flex rounded-full border border-line px-3 py-1 font-mono text-xs text-faint">
         v1.0.3
       </span>
     </div>
@@ -198,13 +198,13 @@ function TooltipPreview() {
     <div className="group relative">
       <button
         type="button"
-        className="h-10 w-10 rounded-xl border border-neutral-200 bg-white text-sm font-medium text-neutral-700 transition-colors hover:border-neutral-950"
+        className="h-10 w-10 rounded-lg border border-line-strong bg-surface text-sm font-medium text-muted transition-colors hover:border-foreground hover:text-foreground"
         aria-label="Component with tooltip"
       >
         ?
       </button>
 
-      <span className="pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-neutral-950 px-3 py-1.5 text-xs text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100">
+      <span className="pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-foreground px-3 py-1.5 text-xs text-background opacity-0 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.4)] transition-opacity duration-200 group-hover:opacity-100">
         Copy to clipboard
       </span>
     </div>
@@ -213,18 +213,16 @@ function TooltipPreview() {
 
 function StatPreview() {
   return (
-    <div className="w-full max-w-[240px] rounded-2xl border border-neutral-200 bg-white p-5">
+    <div className="w-full max-w-[240px] rounded-xl border border-line bg-surface p-5">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-neutral-500">
-          Weekly visits
-        </span>
+        <span className="text-xs font-medium text-muted">Weekly visits</span>
 
-        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+        <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 text-xs font-medium text-success">
           +12.4%
         </span>
       </div>
 
-      <p className="mt-3 text-3xl font-semibold tracking-tight text-neutral-950">
+      <p className="mt-3 text-3xl font-medium tracking-tight text-foreground">
         84,210
       </p>
 
@@ -236,9 +234,7 @@ function StatPreview() {
               style={{ height: `${height}%` }}
               className={cn(
                 "flex-1 rounded-sm",
-                index % 3 === 0
-                  ? "bg-orange-500/70"
-                  : "bg-neutral-200"
+                index % 3 === 0 ? "bg-foreground/80" : "bg-line-strong"
               )}
             />
           )
@@ -253,15 +249,15 @@ function AvatarPreview() {
     <div className="flex flex-col items-center gap-3">
       <div className="flex -space-x-2.5">
         {[
-          { initials: "AR", color: "bg-orange-100 text-orange-700" },
-          { initials: "JM", color: "bg-sky-100 text-sky-700" },
-          { initials: "KL", color: "bg-violet-100 text-violet-700" },
-          { initials: "+9", color: "bg-neutral-950 text-white" },
+          { initials: "AR", color: "bg-foreground/10 text-foreground" },
+          { initials: "JM", color: "bg-foreground/15 text-foreground" },
+          { initials: "KL", color: "bg-foreground/20 text-foreground" },
+          { initials: "+9", color: "bg-foreground text-background" },
         ].map((avatar) => (
           <span
             key={avatar.initials}
             className={cn(
-              "flex h-9 w-9 items-center justify-center rounded-full border-2 border-white text-[11px] font-semibold",
+              "flex h-9 w-9 items-center justify-center rounded-full border-2 border-soft text-[11px] font-medium",
               avatar.color
             )}
           >
@@ -270,7 +266,7 @@ function AvatarPreview() {
         ))}
       </div>
 
-      <span className="text-xs text-neutral-500">
+      <span className="text-xs text-muted">
         12 people working on this project
       </span>
     </div>
@@ -281,25 +277,25 @@ function SelectPreview() {
   const [value, setValue] = useState("production");
 
   return (
-    <div className="flex w-full max-w-[240px] items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white px-4 py-3">
+    <div className="flex w-full max-w-[240px] items-center justify-between gap-3 rounded-lg border border-line bg-surface px-4 py-3">
       <div>
-        <span className="block text-xs text-neutral-500">Environment</span>
-        <span className="block text-sm font-medium text-neutral-950">
+        <span className="block text-xs text-faint">Environment</span>
+        <span className="block text-sm font-medium text-foreground">
           {value === "production" ? "Production" : "Staging"}
         </span>
       </div>
 
-      <div className="flex gap-1 rounded-lg bg-neutral-100 p-0.5">
+      <div className="flex gap-1 rounded-md bg-soft p-0.5">
         {["production", "staging"].map((env) => (
           <button
             key={env}
             type="button"
             onClick={() => setValue(env)}
             className={cn(
-              "rounded-md px-2 py-1 text-[11px] font-medium transition-colors",
+              "rounded px-2 py-1 text-[11px] font-medium transition-colors",
               value === env
-                ? "bg-white text-neutral-950 shadow-sm"
-                : "text-neutral-500"
+                ? "bg-foreground text-background"
+                : "text-muted"
             )}
           >
             {env}
@@ -314,15 +310,15 @@ function ProgressPreview() {
   return (
     <div className="w-full max-w-[240px]">
       <div className="mb-2 flex items-center justify-between text-xs">
-        <span className="font-medium text-neutral-700">Deployment</span>
-        <span className="font-mono text-neutral-400">72%</span>
+        <span className="font-medium text-muted">Deployment</span>
+        <span className="font-mono text-faint">72%</span>
       </div>
 
-      <div className="h-2 w-full overflow-hidden rounded-full bg-neutral-100">
-        <div className="h-full w-[72%] rounded-full bg-orange-500" />
+      <div className="h-2 w-full overflow-hidden rounded-full bg-line">
+        <div className="h-full w-[72%] rounded-full bg-foreground" />
       </div>
 
-      <p className="mt-2.5 text-xs text-neutral-500">
+      <p className="mt-2.5 text-xs text-faint">
         Building · 12 of 14 steps complete
       </p>
     </div>

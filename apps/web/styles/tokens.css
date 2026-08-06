@@ -1,35 +1,53 @@
 :root {
-  /* Background */
+  color-scheme: light;
 
-  --background: 40 33% 99%;
+  /* Surfaces */
 
-  --foreground: 240 10% 4%;
+  --background: #ffffff;
+  --foreground: #0f0f11;
+  --surface: #ffffff;
+  --soft: #f6f6f7;
+  --code: #0d0d0f;
+  --code-foreground: #e4e4e7;
 
-  /* Surface */
+  /* Lines */
 
-  --card: 0 0% 100%;
+  --line: #ebebed;
+  --line-strong: #d4d4d8;
 
-  --card-foreground: 240 10% 4%;
+  /* Text */
 
-  /* Borders */
+  --muted: #5c5c63;
+  --faint: #8f8f96;
 
-  --border: 0 0% 88%;
+  /* Meaningful accent — monochrome, driven by foreground */
 
-  --input: 0 0% 88%;
+  --accent: #0f0f11;
 
-  /* Accent */
+  /* Semantic status, used only where it means something */
 
-  --primary: 0 0% 0%;
+  --success: #16a34a;
 
-  --primary-foreground: 0 0% 100%;
+  --radius: 0.625rem;
+}
 
-  --secondary: 0 0% 96%;
+.dark {
+  color-scheme: dark;
 
-  --secondary-foreground: 0 0% 8%;
+  --background: #09090b;
+  --foreground: #f4f4f5;
+  --surface: #101013;
+  --soft: #16161a;
+  --code: #000000;
+  --code-foreground: #e4e4e7;
 
-  --muted: 0 0% 96%;
+  --line: #212124;
+  --line-strong: #2e2e33;
 
-  --muted-foreground: 0 0% 44%;
+  --muted: #a0a0a8;
+  --faint: #71717a;
 
-  --radius: 1rem;
+  --accent: #f4f4f5;
+
+  --success: #22c55e;
 }

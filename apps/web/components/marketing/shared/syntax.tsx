@@ -24,11 +24,11 @@ export type TokenKind =
   | "ident";
 
 const STYLES: Record<TokenKind, string> = {
-  comment: "text-neutral-500",
+  comment: "text-neutral-600",
   string: "text-emerald-300",
-  keyword: "text-zinc-500",
-  tag: "text-orange-300",
-  fn: "text-sky-300",
+  keyword: "text-neutral-500",
+  tag: "text-neutral-100",
+  fn: "text-neutral-300",
   ident: "text-zinc-200",
 };
 

@@ -12,20 +12,20 @@ export function FooterBrand() {
           height={42}
         />
 
-        <span className="text-xl font-semibold tracking-[-0.06em]">
-          Ellora<span className="font-bold">UI</span>
+        <span className="text-xl font-medium tracking-[-0.06em] text-foreground">
+          ElloraUI
         </span>
       </Link>
 
-      <p className="mt-5 text-sm leading-7 text-neutral-600">
+      <p className="mt-5 text-sm leading-7 text-muted">
         Beautiful React components, blocks and templates — copied into your
         codebase, owned by you.
       </p>
 
-      <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs text-neutral-500">
+      <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-muted">
         <span className="relative flex h-1.5 w-1.5">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
+          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-success" />
         </span>
         Early access — everything free
       </p>

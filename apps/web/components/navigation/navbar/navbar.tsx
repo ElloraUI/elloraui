@@ -26,13 +26,13 @@ export function Navbar() {
 
   return (
     <motion.header
-      initial={{ opacity: 0, y: -14 }}
+      initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: MOTION.ease }}
+      transition={{ duration: 0.5, ease: MOTION.ease }}
       className={cn(
         "sticky top-0 z-50 border-b transition-[border-color,background-color,box-shadow] duration-300",
         scrolled
-          ? "border-neutral-200/80 bg-white/80 shadow-[0_1px_16px_rgba(0,0,0,0.05)] backdrop-blur-xl"
+          ? "border-line bg-background/85 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl"
           : "border-transparent bg-transparent"
       )}
     >

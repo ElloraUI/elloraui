@@ -5,14 +5,28 @@
 
 @import "tailwindcss";
 
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-soft: var(--soft);
+  --color-code: var(--code);
+  --color-code-foreground: var(--code-foreground);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+
+  --font-sans: var(--font-instrument);
+  --font-mono: var(--font-geist-mono);
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-}
-
-* {
-  border-color: hsl(var(--border));
 }
 
 html {
@@ -20,24 +34,14 @@ html {
 }
 
 body {
-  background: hsl(var(--background));
-  color: hsl(var(--foreground));
-  text-rendering: optimizeLegibility;
-  font-feature-settings: "rlig" 1, "calt" 1;
-}
-
-/* theme toggle  */
-@theme inline {
-  --background: #ffffff;
-  --foreground: #09090b;
-}
-
-.dark {
-  --background: #09090b;
-  --foreground: #fafafa;
-}
-
-body {
   background: var(--background);
   color: var(--foreground);
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "rlig" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--foreground);
+  color: var(--background);
 }

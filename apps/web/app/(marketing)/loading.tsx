@@ -11,7 +11,7 @@ export default function Loading() {
         className="h-10 w-10 animate-pulse"
       />
 
-      <span className="text-sm text-neutral-400">
+      <span className="text-sm text-faint">
         Loading ElloraUI…
       </span>
     </main>

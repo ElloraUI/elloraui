@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import { cn } from "@/lib/cn";
 
@@ -11,7 +11,7 @@ export interface DocEntry {
   blurb: string;
   code: string;
   filename: string;
-  preview: () => React.ReactNode;
+  preview: () => ReactNode;
   props: { name: string; type: string; description: string }[];
 }
 
@@ -30,18 +30,18 @@ export const docGroups: { label: string; entries: DocEntry[] }[] = [
         code: `import { Button } from "@/components/ui/button";
 
 export default function Page() {
-  return <Button variant="accent">Styled</Button>;
+  return <Button variant="secondary">Styled</Button>;
 }`,
         filename: "app/page.tsx",
         preview: () => (
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-10 items-center rounded-xl bg-neutral-950 px-5 text-sm font-medium text-white">
+            <span className="inline-flex h-10 items-center rounded-lg bg-foreground px-5 text-sm font-medium text-background">
               Copy
             </span>
-            <span className="inline-flex h-10 items-center rounded-xl bg-orange-500 px-5 text-sm font-medium text-neutral-950">
+            <span className="inline-flex h-10 items-center rounded-lg border border-line-strong bg-surface px-5 text-sm font-medium text-foreground">
               Own
             </span>
-            <span className="inline-flex h-10 items-center rounded-xl border border-neutral-300 bg-white px-5 text-sm font-medium text-neutral-950">
+            <span className="inline-flex h-10 items-center rounded-lg border border-line px-5 text-sm font-medium text-muted">
               Ship
             </span>
           </div>
@@ -60,12 +60,12 @@ ellora init
 ellora add button dialog toast`,
         filename: "terminal",
         preview: () => (
-          <div className="w-full max-w-[240px] rounded-lg border border-neutral-100 bg-white p-4">
-            <p className="text-xs text-neutral-400">ellora add</p>
-            <p className="mt-2 font-mono text-sm text-neutral-950">
+          <div className="w-full max-w-[240px] rounded-lg border border-line bg-surface p-4">
+            <p className="text-xs text-faint">ellora add</p>
+            <p className="mt-2 font-mono text-sm text-foreground">
               button · dialog · toast
             </p>
-            <p className="mt-3 text-xs font-medium text-emerald-600">
+            <p className="mt-3 text-xs font-medium text-success">
               ✓ 3 components added
             </p>
           </div>
@@ -87,17 +87,17 @@ ellora info --json`,
         filename: "terminal",
         preview: () => (
           <div className="w-full max-w-[260px]">
-            <div className="flex items-center justify-between border-b border-neutral-100 py-2 text-xs">
-              <span className="text-neutral-400">card</span>
-              <span className="font-mono text-neutral-600">added</span>
+            <div className="flex items-center justify-between border-b border-line py-2 text-xs">
+              <span className="text-faint">card</span>
+              <span className="font-mono text-muted">added</span>
             </div>
-            <div className="flex items-center justify-between border-b border-neutral-100 py-2 text-xs">
-              <span className="text-neutral-400">button</span>
-              <span className="font-mono text-neutral-600">updated</span>
+            <div className="flex items-center justify-between border-b border-line py-2 text-xs">
+              <span className="text-faint">button</span>
+              <span className="font-mono text-muted">updated</span>
             </div>
             <div className="flex items-center justify-between py-2 text-xs">
-              <span className="text-neutral-400">old-table</span>
-              <span className="font-mono text-neutral-600">removed</span>
+              <span className="text-faint">old-table</span>
+              <span className="font-mono text-muted">removed</span>
             </div>
           </div>
         ),
@@ -120,22 +120,22 @@ ellora info --json`,
   Continue
 </Button>
 
-<Button variant="accent" size="sm" arrow>
+<Button variant="ghost" size="sm" arrow>
   Try it free
 </Button>`,
         filename: "components/button.tsx",
         preview: () => (
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <span className="inline-flex h-11 items-center rounded-xl bg-neutral-950 px-6 text-sm font-medium text-white">
+            <span className="inline-flex h-11 items-center rounded-lg bg-foreground px-6 text-sm font-medium text-background">
               Continue
             </span>
-            <span className="inline-flex h-9 items-center rounded-lg bg-orange-500 px-4 text-sm font-medium text-neutral-950">
+            <span className="inline-flex h-9 items-center rounded-md border border-line px-4 text-sm font-medium text-muted">
               Try it free
             </span>
           </div>
         ),
         props: [
-          { name: "variant", type: '"primary" | "secondary" | "accent" | "inverse" | "ghost"', description: "Visual style of the button." },
+          { name: "variant", type: '"primary" | "secondary" | "inverse" | "ghost"', description: "Visual style of the button." },
           { name: "size", type: '"sm" | "md" | "lg"', description: "Height and padding scale." },
           { name: "icon", type: "ReactNode", description: "Leading or trailing icon." },
           { name: "loading", type: "boolean", description: "Shows a spinner and disables input." },
@@ -158,11 +158,11 @@ ellora info --json`,
         filename: "input.tsx",
         preview: () => (
           <div className="flex w-full max-w-[240px] flex-col gap-2">
-            <span className="text-sm font-medium text-neutral-900">Email</span>
+            <span className="text-sm font-medium text-foreground">Email</span>
             <input
               type="email"
               placeholder="you@company.com"
-              className="h-11 w-full rounded-xl border border-neutral-200 bg-white px-4 text-sm text-neutral-950 outline-none transition-colors focus:border-neutral-950"
+              className="h-11 w-full rounded-lg border border-line bg-surface px-4 text-sm text-foreground outline-none transition-colors placeholder:text-faint focus:border-foreground"
               aria-label="Email"
             />
           </div>
@@ -190,12 +190,12 @@ ellora info --json`,
   </CardBody>
 </Card>`,
         preview: () => (
-          <div className="w-full max-w-[220px] rounded-2xl border border-neutral-200 bg-white p-5">
+          <div className="w-full max-w-[220px] rounded-xl border border-line bg-surface p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-neutral-500">
+              <span className="text-xs font-medium text-muted">
                 Analytics
               </span>
-              <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+              <span className="rounded-full bg-success/10 px-2 py-0.5 text-xs font-medium text-success">
                 +12.4%
               </span>
             </div>
@@ -206,7 +206,7 @@ ellora info --json`,
                   style={{ height: `${height}%` }}
                   className={cn(
                     "flex-1 rounded-sm",
-                    index === 5 ? "bg-orange-500" : "bg-neutral-200"
+                    index === 5 ? "bg-foreground" : "bg-line-strong"
                   )}
                 />
               ))}
@@ -232,24 +232,24 @@ ellora info --json`,
         blurb:
           "Every color, radius and shadow is a token. Swap the palette once and the whole system follows.",
         filename: "tokens.css",
-        code: `--background: 40 33% 99%;
---foreground: 240 10% 4%;
---accent: 27 96% 52%;
---radius: 1rem;`,
+        code: `--background: 0 0% 100%;
+--foreground: 240 6% 6%;
+--line: 240 6% 94%;
+--radius: 0.625rem;`,
         preview: () => (
           <div className="w-full max-w-[240px]">
             <div className="flex gap-2">
-              {["#fcfcfb", "#09090b", "#f97316", "#0a0a0a", "#fafaf9"].map(
+              {["#ffffff", "#0f0f11", "#ebebed", "#f6f6f7", "#5c5c63"].map(
                 (swatch, index) => (
                   <span
                     key={index}
-                    className="h-8 flex-1 rounded-lg border border-neutral-200"
+                    className="h-8 flex-1 rounded-md border border-line"
                     style={{ background: swatch }}
                   />
                 )
               )}
             </div>
-            <p className="mt-3 text-xs text-neutral-500">
+            <p className="mt-3 text-xs text-muted">
               Tokens →
             </p>
           </div>

@@ -1,6 +1,6 @@
 interface DocsPageHeaderProps {
   title: string;
-  description: string;
+  description?: string;
 }
 
 export function DocsPageHeader({
@@ -8,14 +8,16 @@ export function DocsPageHeader({
   description,
 }: DocsPageHeaderProps) {
   return (
-    <header className="mb-10 space-y-4">
-      <h1 className="text-4xl font-bold tracking-tight">
+    <header className="mb-10 space-y-3">
+      <h1 className="text-display-md font-medium tracking-tight text-foreground">
         {title}
       </h1>
 
-      <p className="max-w-3xl text-lg text-neutral-600">
-        {description}
-      </p>
+      {description && (
+        <p className="max-w-3xl text-[17px] leading-[1.7] text-muted">
+          {description}
+        </p>
+      )}
     </header>
   );
 }

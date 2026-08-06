@@ -27,35 +27,35 @@ const principles = [
 
 export function Craft() {
   return (
-    <Section spacing="lg" className="border-t border-neutral-200">
+    <Section spacing="lg" className="border-t border-line">
       <Container size="xl">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-4">
-            <p className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-neutral-500">
-              <span className="h-px w-8 bg-neutral-300" />
+            <p className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-faint">
+              <span className="h-px w-8 bg-line-strong" />
               Craft
             </p>
 
-            <h2 className="mt-6 text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.025em] text-neutral-950 md:text-4xl">
+            <h2 className="mt-6 text-balance text-display-md font-medium leading-[1.05] text-foreground">
               Built for the{" "}
-              <span className="font-serif italic">long term.</span>
+              <span className="italic">long term.</span>
             </h2>
 
-            <p className="mt-5 max-w-sm text-base leading-7 text-neutral-600">
+            <p className="mt-5 max-w-sm text-[17px] leading-[1.75] text-muted">
               The difference is not in the aesthetics — it is in the decisions
               underneath. Everything here is chosen so the code ages well.
             </p>
 
-            <div className="mt-10 rounded-2xl border border-neutral-200 bg-neutral-50 p-6">
-              <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-neutral-500">
+            <div className="mt-10 rounded-xl border border-line bg-soft p-6">
+              <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-muted">
                 <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-50" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
                 </span>
                 Early access
               </p>
 
-              <p className="mt-3 text-sm leading-6 text-neutral-600">
+              <p className="mt-3 text-sm leading-6 text-muted">
                 The entire catalog is free while ElloraUI is in early access.
                 The price is decided, and it is zero.
               </p>
@@ -63,19 +63,19 @@ export function Craft() {
           </Reveal>
 
           <div className="lg:col-span-8">
-            <div className="grid gap-px overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-200 sm:grid-cols-2">
+            <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
               {principles.map((principle, index) => (
                 <Reveal key={principle.title} delay={index * 0.06}>
-                  <div className="group flex h-full flex-col bg-white p-7 transition-colors duration-300 hover:bg-neutral-50 sm:p-9">
-                    <span className="font-mono text-xs text-neutral-400">
+                  <div className="group flex h-full flex-col bg-surface p-7 transition-colors duration-300 hover:bg-soft sm:p-9">
+                    <span className="font-mono text-xs text-faint">
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
-                    <h3 className="mt-6 text-lg font-semibold tracking-tight text-neutral-950">
+                    <h3 className="mt-6 text-lg font-medium tracking-tight text-foreground">
                       {principle.title}
                     </h3>
 
-                    <p className="mt-3 max-w-sm text-sm leading-6 text-neutral-500">
+                    <p className="mt-3 max-w-sm text-sm leading-6 text-muted">
                       {principle.description}
                     </p>
                   </div>
@@ -84,7 +84,7 @@ export function Craft() {
             </div>
 
             <Reveal delay={0.15}>
-              <p className="mt-6 font-mono text-xs text-neutral-400">
+              <p className="mt-6 font-mono text-xs text-faint">
                 ✓ TypeScript strictly enforced · ✓ accessibility audited per
                 component · ✓ zero runtime dependencies
               </p>

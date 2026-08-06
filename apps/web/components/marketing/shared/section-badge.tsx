@@ -12,11 +12,11 @@ export function SectionBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.28em] text-neutral-500",
+        "inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.22em] text-faint",
         className
       )}
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
+      <span className="h-px w-6 bg-line-strong" />
       {children}
     </span>
   );

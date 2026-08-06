@@ -23,15 +23,15 @@ export function DocsBrowser() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-[0_32px_80px_-40px_rgba(0,0,0,0.22)]">
-      <div className="flex items-center justify-between border-b border-neutral-100 px-5 py-3">
-        <span className="font-mono text-xs text-neutral-400">
+    <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-[0_32px_80px_-40px_rgba(0,0,0,0.18)]">
+      <div className="flex items-center justify-between border-b border-line px-5 py-3">
+        <span className="font-mono text-xs text-faint">
           ellora — documentation
         </span>
 
         <Link
           href="/docs"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-600 transition-colors hover:text-neutral-950"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
         >
           Open docs
           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -39,21 +39,21 @@ export function DocsBrowser() {
       </div>
 
       <div className="grid md:grid-cols-[220px_1fr]">
-        <aside className="hidden border-r border-neutral-100 bg-neutral-50/60 p-4 md:block">
-          <div className="mb-4 flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3 py-2">
-            <Search className="h-3.5 w-3.5 text-neutral-400" />
+        <aside className="hidden border-r border-line bg-soft/60 p-4 md:block">
+          <div className="mb-4 flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2">
+            <Search className="h-3.5 w-3.5 text-faint" />
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Filter docs…"
+              placeholder="Filter docs"
               aria-label="Filter documentation"
-              className="w-full bg-transparent text-xs text-neutral-900 outline-none placeholder:text-neutral-400"
+              className="w-full bg-transparent text-xs text-foreground outline-none placeholder:text-faint"
             />
           </div>
 
           {groups.map((group) => (
             <div key={group.label} className="mb-4">
-              <p className="mb-1.5 px-2 text-[11px] font-medium uppercase tracking-wider text-neutral-400">
+              <p className="mb-1.5 px-2 text-[11px] font-medium uppercase tracking-wider text-faint">
                 {group.label}
               </p>
 
@@ -66,8 +66,8 @@ export function DocsBrowser() {
                     className={cn(
                       "rounded-lg px-2.5 py-1.5 text-left text-[13px] transition-colors",
                       entry.id === active.id
-                        ? "bg-neutral-950 font-medium text-white"
-                        : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900"
+                        ? "bg-foreground font-medium text-background"
+                        : "text-muted hover:bg-soft hover:text-foreground"
                     )}
                   >
                     {entry.label}
@@ -87,46 +87,46 @@ export function DocsBrowser() {
               exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
               transition={{ duration: MOTION.duration.fast, ease: MOTION.ease }}
             >
-              <div className="flex items-center gap-2 font-mono text-[11px] text-neutral-400">
+              <div className="flex items-center gap-2 font-mono text-[11px] text-faint">
                 <span>{active.kind === "component" ? "component" : "docs"}</span>
                 <span>/</span>
-                <span className="text-neutral-600">{active.label}</span>
+                <span className="text-muted">{active.label}</span>
               </div>
 
-              <h3 className="mt-3 text-xl font-semibold tracking-tight text-neutral-950 sm:text-2xl">
+              <h3 className="mt-3 text-display-sm font-medium tracking-tight text-foreground sm:text-2xl">
                 {active.title}
               </h3>
 
-              <p className="mt-2 max-w-md text-sm leading-6 text-neutral-500">
+              <p className="mt-2 max-w-md text-sm leading-6 text-muted">
                 {active.blurb}
               </p>
 
               <div className="mt-5 grid gap-4 lg:grid-cols-[1fr_220px]">
                 <CodePane title={active.filename} code={active.code} />
 
-                <div className="flex min-h-[150px] items-center justify-center rounded-2xl border border-neutral-100 bg-neutral-50 p-5">
+                <div className="flex min-h-[150px] items-center justify-center rounded-lg border border-line bg-soft p-5">
                   {active.preview()}
                 </div>
               </div>
 
               {active.props.length > 0 && (
-                <div className="mt-4 overflow-hidden rounded-xl border border-neutral-100">
+                <div className="mt-4 overflow-hidden rounded-lg border border-line">
                   {active.props.map((prop, index) => (
                     <div
                       key={prop.name}
                       className={cn(
                         "grid grid-cols-[90px_1fr] gap-3 px-4 py-2.5 text-xs sm:grid-cols-[120px_1fr]",
-                        index % 2 === 0 && "bg-neutral-50/60"
+                        index % 2 === 0 && "bg-soft/60"
                       )}
                     >
-                      <code className="font-mono text-orange-600">
+                      <code className="font-mono text-foreground">
                         {prop.name}
                       </code>
                       <span className="min-w-0">
-                        <span className="font-mono text-neutral-500">
+                        <span className="font-mono text-muted">
                           {prop.type}
                         </span>
-                        <span className="ml-2 hidden text-neutral-400 sm:inline">
+                        <span className="ml-2 hidden text-faint sm:inline">
                           — {prop.description}
                         </span>
                       </span>
@@ -138,10 +138,10 @@ export function DocsBrowser() {
               {!hasQuery && (
                 <Link
                   href={active.href}
-                  className="group mt-5 inline-flex items-center gap-2 text-sm font-medium text-neutral-950"
+                  className="group mt-5 inline-flex items-center gap-2 text-sm font-medium text-foreground"
                 >
                   Read the full page
-                  <ArrowUpRight className="h-4 w-4 text-neutral-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neutral-600" />
+                  <ArrowUpRight className="h-4 w-4 text-faint transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-muted" />
                 </Link>
               )}
             </motion.div>

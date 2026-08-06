@@ -6,7 +6,7 @@ import { FooterLinks } from "./footer-links";
 
 export function Footer() {
   return (
-    <footer className="border-t border-neutral-200 bg-neutral-50/60">
+    <footer className="border-t border-line bg-soft/60">
       <Container size="xl">
         <div className="grid gap-16 py-20 md:py-24 lg:grid-cols-[1.2fr_2fr]">
           <FooterBrand />

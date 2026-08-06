@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 
-import { DocsHeader } from "./docs-header";
 import { DocsSidebar } from "./docs-sidebar";
 import { DocsTOC } from "./docs-toc";
 
@@ -12,24 +11,20 @@ export function DocsLayout({
   children,
 }: DocsLayoutProps) {
   return (
-    <div className="min-h-screen bg-white">
-      <DocsHeader />
+    <div className="mx-auto flex w-full max-w-[1440px] px-6 lg:px-8">
+      <aside className="sticky top-20 hidden h-[calc(100vh-5rem)] w-[260px] shrink-0 overflow-y-auto border-r border-line py-12 pr-8 lg:block">
+        <DocsSidebar />
+      </aside>
 
-      <div className="mx-auto flex max-w-[1700px]">
-        <aside className="sticky top-[72px] hidden h-[calc(100vh-72px)] w-72 shrink-0 overflow-y-auto bg-neutral-50/70 px-6 py-10 lg:block">
-          <DocsSidebar />
-        </aside>
+      <main className="min-w-0 flex-1">
+        <article className="mx-auto w-full max-w-[820px] py-12 md:px-8 lg:px-12">
+          {children}
+        </article>
+      </main>
 
-        <main className="min-h-[calc(100vh-72px)] flex-1 px-8 py-12 xl:px-16">
-          <article className="mx-auto max-w-4xl">
-            {children}
-          </article>
-        </main>
-
-        <aside className="sticky top-[72px] hidden h-[calc(100vh-72px)] w-64 shrink-0 overflow-y-auto bg-neutral-50/40 px-6 py-12 2xl:block">
-          <DocsTOC />
-        </aside>
-      </div>
+      <aside className="sticky top-20 hidden h-[calc(100vh-5rem)] w-[220px] shrink-0 overflow-y-auto border-l border-line py-12 pl-8 xl:block">
+        <DocsTOC />
+      </aside>
     </div>
   );
 }

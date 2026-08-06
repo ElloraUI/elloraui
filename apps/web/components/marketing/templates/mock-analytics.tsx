@@ -1,17 +1,17 @@
 export function MockAnalytics() {
   return (
-    <div className="grid h-full grid-cols-[190px_1fr] overflow-hidden bg-white">
-      <aside className="hidden flex-col border-r border-neutral-100 bg-neutral-50 p-4 sm:flex">
+    <div className="grid h-full grid-cols-[190px_1fr] overflow-hidden bg-background">
+      <aside className="hidden flex-col border-r border-line bg-soft p-4 sm:flex">
         <div className="mb-6 flex items-center gap-2 px-1">
-          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-neutral-950 text-[10px] font-bold text-white">
+          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-foreground text-[10px] font-bold text-background">
             A
           </span>
-          <span className="text-sm font-semibold tracking-tight text-neutral-900">
+          <span className="text-sm font-medium tracking-tight text-foreground">
             Atlas
           </span>
         </div>
 
-        <nav className="flex flex-col gap-1 text-[13px] text-neutral-500">
+        <nav className="flex flex-col gap-1 text-[13px] text-muted">
           {[
             { label: "Overview", active: true },
             { label: "Analytics" },
@@ -24,7 +24,7 @@ export function MockAnalytics() {
               key={item.label}
               className={
                 item.active
-                  ? "rounded-lg bg-white px-3 py-2 font-medium text-neutral-950 shadow-sm"
+                  ? "rounded-lg bg-surface px-3 py-2 font-medium text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
                   : "rounded-lg px-3 py-2"
               }
             >
@@ -33,11 +33,11 @@ export function MockAnalytics() {
           ))}
         </nav>
 
-        <div className="mt-auto rounded-xl bg-neutral-950 p-3">
-          <span className="block text-xs font-medium text-white">
+        <div className="mt-auto rounded-xl bg-foreground p-3">
+          <span className="block text-xs font-medium text-background">
             Upgrade to Pro
           </span>
-          <span className="mt-0.5 block text-[11px] text-neutral-400">
+          <span className="mt-0.5 block text-[11px] text-background/70">
             Unlock your full history.
           </span>
         </div>
@@ -46,19 +46,19 @@ export function MockAnalytics() {
       <div className="min-w-0 p-4 sm:p-6">
         <div className="mb-5 flex items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-semibold tracking-tight text-neutral-950">
+            <p className="text-sm font-medium tracking-tight text-foreground">
               Overview
             </p>
-            <p className="mt-0.5 text-xs text-neutral-500">
+            <p className="mt-0.5 text-xs text-muted">
               Last 30 days · Updated a moment ago
             </p>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="hidden rounded-lg border border-neutral-200 px-2.5 py-1.5 text-xs text-neutral-600 sm:block">
+            <span className="hidden rounded-lg border border-line px-2.5 py-1.5 text-xs text-muted sm:block">
               Last 30 days
             </span>
-            <span className="rounded-lg bg-neutral-950 px-2.5 py-1.5 text-xs font-medium text-white">
+            <span className="rounded-lg bg-foreground px-2.5 py-1.5 text-xs font-medium text-background">
               Export
             </span>
           </div>
@@ -72,20 +72,20 @@ export function MockAnalytics() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-xl border border-neutral-100 bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+              className="rounded-xl border border-line bg-surface p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
             >
-              <p className="text-[11px] text-neutral-500">{stat.label}</p>
-              <p className="mt-1 text-sm font-semibold tracking-tight text-neutral-950 sm:text-base">
+              <p className="text-[11px] text-faint">{stat.label}</p>
+              <p className="mt-1 text-sm font-medium tracking-tight text-foreground sm:text-base">
                 {stat.value}
               </p>
-              <p className="mt-0.5 text-[11px] font-medium text-emerald-600">
+              <p className="mt-0.5 text-[11px] font-medium text-success">
                 {stat.delta}
               </p>
             </div>
           ))}
         </div>
 
-        <div className="mt-3 rounded-xl border border-neutral-100">
+        <div className="mt-3 rounded-xl border border-line">
           <svg
             viewBox="0 0 640 150"
             className="h-36 w-full"
@@ -93,15 +93,21 @@ export function MockAnalytics() {
             aria-label="Revenue chart trending upward"
           >
             <defs>
-              <linearGradient
-                id="mock-area"
-                x1="0"
-                y1="0"
-                x2="0"
-                y2="1"
-              >
-                <stop offset="0%" stopColor="#f97316" stopOpacity="0.22" />
-                <stop offset="100%" stopColor="#f97316" stopOpacity="0" />
+              <linearGradient id="mock-area" x1="0" y1="0" x2="0" y2="1">
+                <stop
+                  offset="0%"
+                  style={{
+                    stopColor: "var(--color-foreground)",
+                    stopOpacity: 0.22,
+                  }}
+                />
+                <stop
+                  offset="100%"
+                  style={{
+                    stopColor: "var(--color-foreground)",
+                    stopOpacity: 0,
+                  }}
+                />
               </linearGradient>
             </defs>
 
@@ -112,7 +118,7 @@ export function MockAnalytics() {
                 y1={y}
                 x2="640"
                 y2={y}
-                stroke="#f5f5f4"
+                style={{ stroke: "var(--color-line)" }}
                 strokeWidth="1"
               />
             ))}
@@ -125,7 +131,7 @@ export function MockAnalytics() {
             <path
               d="M0 118 C40 112 55 94 95 98 C135 100 150 68 190 74 C230 76 250 88 285 74 C320 62 335 38 375 44 C415 48 430 56 465 42 C500 26 520 32 560 22 C585 18 610 13 640 14"
               fill="none"
-              stroke="#f97316"
+              style={{ stroke: "var(--color-foreground)" }}
               strokeWidth="2"
               strokeLinecap="round"
             />

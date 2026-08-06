@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { DocsLayout } from "@/components/docs/layout";
-import { DocsPagination } from "@/components/docs/layout/docs-pagiantion";
+import { DocsBreadcrumb } from "@/components/docs/layout/docs-breadcrumb";
+import { DocsPageHeader } from "@/components/docs/layout/docs-page-header";
+import { DocsPagination } from "@/components/docs/layout/docs-pagination";
+import { resetHeadingSlugger } from "@/components/docs/mdx";
 import { getMDXComponents } from "@/lib/mdx";
 import {
   getNeighbors,
@@ -58,26 +60,25 @@ export default async function DocsPage({
 
   const neighbors = getNeighbors(page.slug);
 
+  resetHeadingSlugger();
+
   return (
-    <DocsLayout>
-      <header className="mb-10 space-y-3">
-        <h1 className="text-4xl font-bold tracking-tight">
-          {page.data.title}
-        </h1>
+    <>
+      <DocsBreadcrumb />
 
-        {page.data.description && (
-          <p className="text-lg text-neutral-600">
-            {page.data.description}
-          </p>
-        )}
-      </header>
+      <div className="mt-8">
+        <DocsPageHeader
+          title={page.data.title}
+          description={page.data.description || undefined}
+        />
 
-      <page.body components={getMDXComponents()} />
+        <page.body components={getMDXComponents()} />
 
-      <DocsPagination
-        previous={neighbors.previous}
-        next={neighbors.next}
-      />
-    </DocsLayout>
+        <DocsPagination
+          previous={neighbors.previous}
+          next={neighbors.next}
+        />
+      </div>
+    </>
   );
 }

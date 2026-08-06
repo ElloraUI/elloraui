@@ -17,7 +17,7 @@ export function NavbarThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="h-10 w-10 rounded-xl border border-neutral-200" />
+      <div className="h-10 w-10 rounded-lg border border-line bg-surface" />
     );
   }
 
@@ -28,7 +28,7 @@ export function NavbarThemeToggle() {
       type="button"
       aria-label="Toggle theme"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="flex h-10 w-10 items-center justify-center rounded-xl border border-neutral-200 transition hover:bg-neutral-100"
+      className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-foreground"
     >
       {isDark ? (
         <Sun className="h-4 w-4" />

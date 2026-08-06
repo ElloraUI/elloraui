@@ -17,7 +17,7 @@ export function Showcase() {
             title={
               <>
                 It matters how a{" "}
-                <span className="font-serif italic">button</span> feels.
+                <span className="italic">button</span> feels.
               </>
             }
             description="Timing, contrast, focus states, weight. The small decisions decide whether software feels considered. These are real ElloraUI components — rendered live, in your browser."
@@ -25,7 +25,7 @@ export function Showcase() {
 
           <Link
             href="/docs"
-            className="group inline-flex shrink-0 items-center gap-2 pb-1 text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-950"
+            className="group inline-flex shrink-0 items-center gap-2 pb-1 text-sm font-medium text-muted transition-colors hover:text-foreground"
           >
             Browse the full catalog
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />

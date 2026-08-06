@@ -28,7 +28,7 @@ export function DocsBreadcrumb() {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="flex items-center gap-2 text-sm text-neutral-500"
+      className="flex items-center gap-2 text-sm text-faint"
     >
       {breadcrumbs.map((item, index) => (
         <div
@@ -36,17 +36,17 @@ export function DocsBreadcrumb() {
           className="flex items-center gap-2"
         >
           {index > 0 && (
-            <ChevronRight className="h-3.5 w-3.5 text-neutral-300" />
+            <ChevronRight className="h-3.5 w-3.5 text-line-strong" />
           )}
 
           {index === breadcrumbs.length - 1 ? (
-            <span className="font-medium text-neutral-900">
+            <span className="font-medium text-foreground">
               {item.title}
             </span>
           ) : (
             <Link
               href={item.href}
-              className="transition-colors hover:text-black"
+              className="transition-colors hover:text-foreground"
             >
               {item.title}
             </Link>

@@ -1,13 +1,23 @@
-import type {ReactNode} from "react";
+import type { ReactNode } from "react";
 
-import {DocsLayout} from "@/components/docs/layout/docs-layout";
+import { Footer, Navbar } from "@/components/navigation";
 
-interface DocsLayoutProps {
-    children: ReactNode;
+import { DocsLayout } from "@/components/docs/layout/docs-layout";
+
+interface DocsRouteLayoutProps {
+  children: ReactNode;
 }
 
-export default function layout({
-    children,
-}: DocsLayoutProps) {
-    return <DocsLayout>{children}</DocsLayout>;
+export default function DocsRouteLayout({
+  children,
+}: DocsRouteLayoutProps) {
+  return (
+    <>
+      <Navbar />
+
+      <DocsLayout>{children}</DocsLayout>
+
+      <Footer />
+    </>
+  );
 }
