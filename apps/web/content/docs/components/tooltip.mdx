@@ -1,0 +1,81 @@
+---
+title: Tooltip
+description: In-context clarification on hover and keyboard focus.
+category: Components
+---
+
+# Tooltip
+
+A tooltip clarifies a control or a truncated value without taking up space.
+It opens on hover and on keyboard focus, and stays out of the way on touch
+devices.
+
+<ComponentPreview label="Tooltip example">
+
+<div className="relative inline-flex rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium text-foreground">
+  Save
+
+  <span className="absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 rounded-md bg-accent px-2.5 py-1 text-xs font-medium text-accent-foreground shadow-lg">
+    ⌘S
+  </span>
+</div>
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add tooltip
+```
+
+## Basic usage
+
+Wrap the trigger in the tooltip. The label renders only when needed —
+on hover, on focus, and with a small delay so passing the cursor over doesn't
+create noise.
+
+```tsx
+import { Tooltip } from "@/components/ui/tooltip";
+
+export function SaveTooltip() {
+  return (
+    <Tooltip label="Save changes">
+      <button aria-label="Save">💾</button>
+    </Tooltip>
+  );
+}
+```
+
+## Keyboard and touch
+
+- Hover opens the tooltip after a short delay.
+- Focus opens it immediately for keyboard users — the `aria-describedby`
+  link stays intact.
+- On touch devices the tooltip is not the primary affordance; keep the
+  trigger self-explanatory.
+
+<Callout type="note">
+
+Tooltips are not a substitute for visible labels. If a button's meaning
+depends on its tooltip, add an `aria-label` so screen readers get it too.
+
+</Callout>
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "label",
+      type: "string",
+      required: true,
+      description: "The tooltip content.",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      required: true,
+      description: "The trigger element.",
+    },
+  ]}
+/>

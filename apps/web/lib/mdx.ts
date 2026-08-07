@@ -3,37 +3,49 @@ import type { MDXComponents } from "mdx/types";
 import {
   Callout,
   ComponentPreview,
-  DocsHeading1,
-  DocsHeading2,
-  DocsHeading3,
+  DocsH1,
+  DocsH2,
+  DocsH3,
+  DocsH4,
+  DocsLink,
   DocsListItem,
   DocsParagraph,
+  DocsStrong,
+  DocsTable,
+  DocsTd,
+  DocsTh,
+  DocsThead,
   DocsUnorderedList,
+  PropsTable,
   Steps,
   Tabs,
 } from "@/components/docs/mdx";
 
 import { CodeBlock as CodeBlockComponent } from "@/components/docs/code";
 
-export const mdxComponents: MDXComponents = {
-  pre: CodeBlockComponent,
-  Callout,
-  Tabs,
-  Steps,
-  ComponentPreview,
-  h1: DocsHeading1,
-  h2: DocsHeading2,
-  h3: DocsHeading3,
-  p: DocsParagraph,
-  ul: DocsUnorderedList,
-  li: DocsListItem,
-};
-
 export function getMDXComponents(
   components: MDXComponents = {}
 ): MDXComponents {
   return {
-    ...mdxComponents,
+    pre: CodeBlockComponent,
+    Callout,
+    Tabs,
+    Steps,
+    ComponentPreview,
+    PropsTable,
+    h1: DocsH1,
+    h2: DocsH2,
+    h3: DocsH3,
+    h4: DocsH4,
+    p: DocsParagraph,
+    a: DocsLink,
+    strong: DocsStrong,
+    ul: DocsUnorderedList,
+    li: DocsListItem,
+    table: DocsTable,
+    thead: DocsThead,
+    th: DocsTh,
+    td: DocsTd,
     ...components,
   };
 }

@@ -3,6 +3,7 @@
 import GithubSlugger from "github-slugger";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
 
 import { cn } from "@/lib/cn";
 
@@ -27,7 +28,7 @@ function collectHeadings(pathname: string): TOCItem[] {
   const article = document.querySelector("main article");
   const headings = article
     ? Array.from(
-        article.querySelectorAll<HTMLHeadingElement>("h2, h3")
+        article.querySelectorAll<HTMLHeadingElement>("h2, h3, h4")
       )
     : [];
 
@@ -64,9 +65,9 @@ export function DocsTOC() {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       <div>
-        <h3 className="text-[11px] font-medium uppercase tracking-[0.18em] text-faint">
+        <h3 className="text-[11px] font-medium uppercase tracking-[0.16em] text-faint">
           On this page
         </h3>
 
@@ -79,6 +80,7 @@ export function DocsTOC() {
                   className={cn(
                     "-ml-px block border-l py-1.5 pr-3 text-[13px] leading-5 transition-colors",
                     item.level === 3 && "pl-4",
+                    item.level === 4 && "pl-8",
                     activeId === item.id
                       ? "border-foreground font-medium text-foreground"
                       : "border-transparent text-faint hover:border-line-strong hover:text-muted"
@@ -92,14 +94,24 @@ export function DocsTOC() {
         </nav>
       </div>
 
-      <div className="rounded-lg border border-line bg-soft p-5">
+      <div className="rounded-xl border border-line bg-soft p-5">
         <p className="text-sm font-medium text-foreground">
           Found an issue?
         </p>
 
-        <p className="mt-2 text-sm leading-6 text-muted">
+        <p className="mt-1.5 text-sm leading-6 text-muted">
           Help improve this page by contributing on GitHub.
         </p>
+
+        <a
+          href="https://github.com/shivamx64/elloraui"
+          target="_blank"
+          rel="noreferrer"
+          className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-foreground transition-opacity hover:opacity-70"
+        >
+          Contribute
+          <ArrowUpRight className="h-3.5 w-3.5" />
+        </a>
       </div>
     </div>
   );

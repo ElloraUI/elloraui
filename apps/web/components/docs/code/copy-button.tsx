@@ -1,35 +1,53 @@
 "use client";
 
-import { useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { useState } from "react";
 
-import type { CopyButtonProps } from "./code.types";
+import { cn } from "@/lib/cn";
 
-export function CopyButton({
+interface CodeCopyButtonProps {
+  value: string;
+  className?: string;
+  label?: string;
+}
+
+export function CodeCopyButton({
   value,
-}: CopyButtonProps) {
+  className,
+  label = "Copy",
+}: CodeCopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
-    await navigator.clipboard.writeText(value);
-
-    setCopied(true);
-
-    setTimeout(() => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
       setCopied(false);
-    }, 1500);
+    }
   }
 
   return (
     <button
+      type="button"
       onClick={handleCopy}
-      className="rounded-lg p-2 transition hover:bg-neutral-800"
-      aria-label="Copy code"
+      aria-label={label}
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-md px-2 py-1 font-mono text-xs text-code-foreground/60 transition-colors hover:bg-white/10 hover:text-code-foreground",
+        className
+      )}
     >
       {copied ? (
-        <Check className="h-4 w-4 text-green-400" />
+        <>
+          <Check className="h-3.5 w-3.5" />
+          {label && <span>Copied</span>}
+        </>
       ) : (
-        <Copy className="h-4 w-4" />
+        <>
+          <Copy className="h-3.5 w-3.5" />
+          {label && <span>{label}</span>}
+        </>
       )}
     </button>
   );

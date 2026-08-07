@@ -1,0 +1,115 @@
+---
+title: Checkbox
+description: A selectable control with indeterminate support and checked icons.
+category: Components
+---
+
+# Checkbox
+
+A checkbox captures a true/false choice — and with indeterminate support, an
+in-between state that clears the ambiguity of partially selected groups.
+
+<ComponentPreview label="Checkbox example">
+
+<div className="flex flex-col gap-3">
+  <span className="inline-flex h-5 w-5 select-none items-center justify-center rounded-md border border-accent bg-accent text-accent-foreground transition-colors duration-150">
+    <svg
+      className="h-3 w-3"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  </span>
+
+  <span className="inline-flex h-5 w-5 select-none items-center justify-center rounded-md border border-line-strong bg-surface transition-colors duration-150" />
+
+  <span className="inline-flex h-5 w-5 select-none items-center justify-center rounded-md border border-accent bg-soft transition-colors duration-150">
+    <span className="h-0.5 w-2.5 rounded-full bg-accent-foreground" />
+  </span>
+</div>
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add checkbox
+```
+
+## Basic usage
+
+```tsx
+import { useState } from "react";
+import { Checkbox } from "@/components/ui/checkbox";
+
+export function FeatureCheckbox() {
+  const [enabled, setEnabled] = useState(false);
+
+  return (
+    <label className="inline-flex items-center gap-3 text-sm font-medium">
+      <Checkbox checked={enabled} onCheckedChange={setEnabled} />
+      Enable two-factor authentication
+    </label>
+  );
+}
+```
+
+## Indeterminate state
+
+A group of nested checkboxes can surface a `mixed` state with the
+`indeterminate` prop. Announcements correct for you via `aria-checked`.
+
+```tsx
+import { useState } from "react";
+import { Checkbox } from "@/components/ui/checkbox";
+
+export function SelectAll() {
+  const [checked, setChecked] = useState(true);
+  const [indeterminate] = useState(false);
+
+  return (
+    <Checkbox
+      checked={checked}
+      indeterminate={indeterminate}
+      onCheckedChange={setChecked}
+      aria-label="Select all rows"
+    />
+  );
+}
+```
+
+## Accessibility
+
+- Uses `role="checkbox"` with `aria-checked="true" | false | mixed"`.
+- The check icon marks the state; we never rely on color alone.
+- Disabled checkboxes are visually dimmed and skipped by AT.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "checked",
+      type: "boolean",
+      default: "false",
+      description: "Whether the box is checked.",
+    },
+    {
+      name: "indeterminate",
+      type: "boolean",
+      default: "false",
+      description: "Shows the third, mixed state.",
+    },
+    {
+      name: "onCheckedChange",
+      type: "(checked: boolean) => void",
+      description: "Called when the user toggles.",
+    },
+  ]}
+/>

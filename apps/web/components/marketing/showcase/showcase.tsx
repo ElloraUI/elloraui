@@ -24,7 +24,7 @@ export function Showcase() {
           />
 
           <Link
-            href="/docs"
+            href="/components"
             className="group inline-flex shrink-0 items-center gap-2 pb-1 text-sm font-medium text-muted transition-colors hover:text-foreground"
           >
             Browse the full catalog

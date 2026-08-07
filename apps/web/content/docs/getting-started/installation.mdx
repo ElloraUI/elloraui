@@ -1,0 +1,71 @@
+---
+title: Installation
+description: Get ElloraUI components into your project in under a minute.
+category: Getting Started
+---
+
+# Installation
+
+ElloraUI components are copied into your codebase, never installed as a
+runtime package. This is the whole idea: what you add is readable code you
+already own.
+
+## Prerequisites
+
+- React 18 or newer
+- Tailwind CSS v4 (the components use theme tokens)
+
+## Add a component
+
+```bash
+npx ellora add button
+```
+
+The CLI resolves the registry, writes the component (and anything it needs)
+into `components/ui`, and prints exactly what changed.
+
+## Add everything
+
+```bash
+npx ellora add -a
+```
+
+## Update
+
+```bash
+npx ellora update
+```
+
+<Callout type="info">
+
+No package is added to `package.json`. No runtime, no lockfile churn. The
+files that appear in your repo are final — you can edit them freely after
+install.
+
+</Callout>
+
+## What gets added
+
+```tsx
+// components/ui/button.tsx
+import * as React from "react";
+
+export function Button() {
+  // your component, yours to edit
+}
+```
+
+Tailwind v4 discovers the file automatically. Just use it.
+
+## Manual install
+
+Prefer not to use the CLI? Open the component page, copy the source, and
+place it in your `src/components` (or wherever you keep UI). Remember the
+peer dependencies it lists.
+
+<Callout type="warning">
+
+Remember to add a `"use client"` directive if the component uses client-side
+state or effects.
+
+</Callout>

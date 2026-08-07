@@ -1,0 +1,75 @@
+---
+title: Skeleton
+description: Low-fidelity placeholders that pace loading content gracefully.
+category: Components
+---
+
+# Skeleton
+
+Skeletons communicate that content is on its way without faking a spinner.
+They map to the eventual layout, so the jump to real content is small.
+
+<ComponentPreview label="Skeleton example">
+
+<div className="w-full max-w-sm space-y-3">
+  <div className="h-32 w-full animate-pulse rounded-xl bg-soft" />
+  <div className="h-4 w-3/4 animate-pulse rounded-md bg-soft" />
+  <div className="h-4 w-1/2 animate-pulse rounded-md bg-soft" />
+  <div className="h-4 w-2/3 animate-pulse rounded-md bg-soft" />
+</div>
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add skeleton
+```
+
+## Basic usage
+
+Match the shape of what is loading — avatar circle, text lines, image block —
+with identical dimensions.
+
+```tsx
+import { Skeleton } from "@/components/ui/skeleton";
+
+export function ProfileSkeleton() {
+  return (
+    <div className="flex items-center gap-4">
+      <Skeleton className="h-12 w-12 rounded-full" />
+      <div className="space-y-2">
+        <Skeleton className="h-4 w-40" />
+        <Skeleton className="h-3 w-24" />
+      </div>
+    </div>
+  );
+}
+```
+
+## Reduce motion
+
+The pulse animation respects `prefers-reduced-motion` through Tailwind's
+motion-safe utilities — use `motion-safe:animate-pulse` when you ship it into
+sensitive contexts.
+
+<Callout type="tip">
+
+Only show skeletons for content that actually arrives. For instant,
+client-side state, render the real content directly — a skeleton adds a fake
+pause for nothing.
+
+</Callout>
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "className",
+      type: "string",
+      required: true,
+      description: "Width, height and shape of the placeholder.",
+    },
+  ]}
+/>

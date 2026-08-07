@@ -1,0 +1,90 @@
+---
+title: Progress
+description: A lightweight linear progress indicator with an accessible label.
+category: Components
+---
+
+<ComponentPreview label="Progress example">
+
+<div className="w-full max-w-sm">
+  <div
+    role="progressbar"
+    aria-valuenow="62"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-label="Upload progress"
+    className="h-2 w-full overflow-hidden rounded-full bg-soft"
+  >
+    <div className="h-full w-full rounded-full bg-accent" style={{ width: "62%" }} />
+  </div>
+</div>
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add progress
+```
+
+## Basic usage
+
+Progress is a thin, accessible bar that reports its value to screen readers
+via the `progressbar` role.
+
+```tsx
+import { Progress } from "@/components/ui/progress";
+
+export function UploadProgress() {
+  return <Progress value={62} aria-label="Uploading" />;
+}
+```
+
+## Indeterminate
+
+For actions where duration is unknown, an indeterminate bar communicates
+activity without a fixed value.
+
+```tsx
+import { Progress } from "@/components/ui/progress";
+
+export function Indeterminate() {
+  return (
+    <Progress value={-1} aria-label="Loading" className="[&>div]:animate-pulse" />
+  );
+}
+```
+
+<Callout type="note">
+
+Progress is linear by design. If your task is a spinner-style "working…"
+state, pause the `value` and rely on the ARIA live region / pulse instead of
+a spinning circle.
+
+</Callout>
+
+## Accessibility
+
+- Uses `role="progressbar"` with `aria-valuenow`, `aria-valuemin` and
+  `aria-valuemax`.
+- Pass an `aria-label` to describe what is loading.
+- The bar is decorative; the label carries the meaning.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "value",
+      type: "number",
+      default: "0",
+      description: "Progress in 0–100. Below 0 renders indeterminate.",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      default: "Progress",
+      description: "Accessible name for the bar.",
+    },
+  ]}
+/>

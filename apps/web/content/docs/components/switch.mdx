@@ -1,0 +1,111 @@
+---
+title: Switch
+description: A binary toggle. Screen-reader friendly with a smooth thumb motion.
+category: Components
+---
+
+# Switch
+
+A switch expresses a binary choice. It is a friendly checkbox — visually
+clearly yes/no while remaining keyboard and screen-reader friendly underneath.
+
+<ComponentPreview label="Switch example">
+
+<div className="flex items-center gap-4">
+  <span className="text-sm font-medium text-foreground">Airplane mode</span>
+  <button
+    type="button"
+    role="switch"
+    aria-checked="true"
+    className="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-accent bg-accent transition-colors duration-200"
+  >
+    <span className="pointer-events-none block h-5 w-5 transform rounded-full bg-background shadow-sm transition-transform duration-200 translate-x-[22px]" />
+  </button>
+
+  <button
+    type="button"
+    role="switch"
+    aria-checked="false"
+    className="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-line-strong bg-soft transition-colors duration-200"
+  >
+    <span className="pointer-events-none block h-5 w-5 transform rounded-full bg-background shadow-sm transition-transform duration-200 translate-x-0.5" />
+  </button>
+</div>
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add switch
+```
+
+## Controlled usage
+
+The switch is controlled — supply `checked` and read changes from
+`onCheckedChange`.
+
+```tsx
+import { useState } from "react";
+import { Switch } from "@/components/ui/switch";
+
+export function SettingsToggle() {
+  const [enabled, setEnabled] = useState(true);
+
+  return (
+    <Switch
+      checked={enabled}
+      onCheckedChange={setEnabled}
+      aria-label="Notifications"
+    />
+  );
+}
+```
+
+## The thumb motion
+
+The thumb slides with a `transition-transform` timed to feel quick but not
+snappy. Because the motion is a transform, it is off the main thread and
+won't jank on low-end devices.
+
+<Callout type="tip">
+
+Always provide an `aria-label` when a switch is not visibly paired with a
+label — screen readers rely on it to announce the control.
+
+</Callout>
+
+## Accessibility
+
+- Uses `role="switch"` and `aria-checked` for correct announcements.
+- Fully keyboard-operable via `Tab` and `Space`.
+- The `disabled` state is communicated to assistive tech.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "checked",
+      type: "boolean",
+      default: "false",
+      description: "Current toggle state.",
+    },
+    {
+      name: "onCheckedChange",
+      type: "(checked: boolean) => void",
+      description: "Called when the user toggles.",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      default: "false",
+      description: "Disables the switch.",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      description: "Accessible name when no visible label exists.",
+    },
+  ]}
+/>

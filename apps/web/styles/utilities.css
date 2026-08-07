@@ -3,13 +3,42 @@
 }
 
 .section-padding {
-  @apply py-24 md:py-32;
+  @apply py-20 md:py-28;
+}
+
+/* Monochrome dot grid backdrop */
+
+.dot-grid {
+  background-image: radial-gradient(circle, var(--color-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Soft edge mask used behind hero surfaces */
+
+.radial-fade-top {
+  -webkit-mask-image: radial-gradient(
+    ellipse 72% 58% at 50% -8%,
+    black 30%,
+    transparent 72%
+  );
+  mask-image: radial-gradient(
+    ellipse 72% 58% at 50% -8%,
+    black 30%,
+    transparent 72%
+  );
 }
 
 .glass {
-  backdrop-filter: blur(20px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
-.border-grid {
-  border-color: rgb(0 0 0 / 0.06);
+/* Scrim used over focusable surfaces */
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

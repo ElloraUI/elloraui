@@ -1,0 +1,66 @@
+---
+title: CLI
+description: The command-line interface that adds, updates and removes components.
+category: Getting Started
+---
+
+## Install the CLI
+
+The CLI rides on `npx`, so there is nothing to install. Run it in your
+project root.
+
+```bash
+npx ellora add button
+```
+
+## Commands
+
+| Command            | What it does                          |
+| ------------------ | ------------------------------------- |
+| `ellora add <name>`| Adds a component into your project.   |
+| `ellora add -a`    | Adds the full catalog.                |
+| `ellora update`    | Updates installed components.         |
+| `ellora remove`    | Removes a component and its deps.     |
+| `ellora list`      | Lists what is installed.              |
+
+## Flags
+
+```bash
+npx ellora add button --overwrite   # force replace
+npx ellora add --cwd apps/web       # target a workspace
+npx ellora add -y                   # skip prompts
+```
+
+<Callout type="tip">
+
+Run the CLI from the directory that contains your `package.json`. Use
+`--cwd` when working in a monorepo.
+
+</Callout>
+
+## What the CLI does
+
+1. Resolves the component in the registry — dependencies are pinned.
+2. Resolves a theme and any peer deps from your project.
+3. Writes real source into `components/ui`, scoped to your setup.
+4. Prints a diff of every added file.
+
+```bash
+$ npx ellora add button
+✓ Resolved @elloraui/ui/button
+✓ Found Tailwind v4 setup
+✓ Wrote components/ui/button.tsx
+  +1 file · 0 deps added
+```
+
+## Overrides
+
+Because component files are just files, the CLI never owns your code after
+installation.
+
+<Callout type="warning">
+
+Avoid re-adding with `--overwrite` after you ship edits — you will lose your
+local changes. Edit the source, not a roundtrip.
+
+</Callout>

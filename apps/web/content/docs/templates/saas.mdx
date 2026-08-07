@@ -1,0 +1,45 @@
+---
+title: SaaS Landing
+description: A marketing template with pricing hero, features and a CTA.
+category: Templates
+---
+
+# SaaS Landing
+
+A landing page composed of the marketing primitives — a hero, feature grid,
+pricing, and a closing call to action — all from ElloraUI pieces.
+
+## Structure
+
+```txt
+app/
+├── layout.tsx     ← Navbar + Footer
+└── page.tsx       ← Hero, features, pricing, CTA
+```
+
+## Hero
+
+The hero uses `Container`, a `kicker`, a large `display` heading and two
+buttons at `lg` size.
+
+## Pricing
+
+The pricing table reads with `Card` surfaces. Highlight the recommended plan
+with the `solid` badge and a foreground border.
+
+| Plan | Price  | Highlight          |
+| ---- | ------ | ------------------ |
+| Free | $0     | 3 projects         |
+| Pro  | $19    | Unlimited (tagged) |
+
+## Closing
+
+Final CTA is a single button inside a full-width `foreground` panel.
+Keep scrolling default — do not push an intro-only hero.
+
+<Callout type="tip">
+
+Reuse the subdued palette: `--success` for the "live" dots, neutral greys for
+borders. Color is used to convey meaning, not decoration.
+
+</Callout>

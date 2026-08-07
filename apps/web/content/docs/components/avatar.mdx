@@ -1,0 +1,102 @@
+---
+title: Avatar
+description: User faces — images, initials and stacked groups with proper fallbacks.
+category: Components
+---
+
+# Avatar
+
+Avatars render a person's face from an image, falling back to initials when
+the image is missing or still loading. The stack form shows a crowd compactly,
+with an overflow count.
+
+<ComponentPreview label="Avatar example">
+
+<div className="flex items-center -space-x-2.5">
+  <span className="inline-flex h-9 w-9 select-none items-center justify-center overflow-hidden rounded-full border border-line bg-accent text-[11px] font-medium text-accent-foreground">
+    JR
+  </span>
+  <span className="inline-flex h-9 w-9 select-none items-center justify-center overflow-hidden rounded-full border border-line bg-soft text-[11px] font-medium text-foreground">
+    AK
+  </span>
+  <span className="inline-flex h-9 w-9 select-none items-center justify-center overflow-hidden rounded-full border border-line bg-soft-strong text-[11px] font-medium text-foreground">
+    +4
+  </span>
+</div>
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add avatar
+```
+
+## Single avatar
+
+```tsx
+import { Avatar } from "@/components/ui/avatar";
+
+export function ProfileAvatar() {
+  return (
+    <Avatar
+      src="https://avatars.githubusercontent.com/you"
+      alt="Your profile"
+      fallback="JW"
+    />
+  );
+}
+```
+
+## Stacked avatars
+
+```tsx
+import { AvatarStack } from "@/components/ui/avatar";
+
+const team = [
+  { src: "/team/ada.png", fallback: "AL" },
+  { src: "/team/grace.png", fallback: "GH" },
+  { fallback: "DK" },
+];
+
+export function TeamAvatars() {
+  return <AvatarStack avatars={team} max={2} />;
+}
+```
+
+## Fallback behavior
+
+- When `src` is missing or fails, the initials render instead.
+- Fallback tone is chosen deterministically from the fallback text, so the
+  same person always gets the same surface — no layout shift.
+
+<Callout type="note">
+
+Keep `alt` for the accessibility tree; the visual avatar should not rely on
+`alt=""` to hide — the initials fallback is the meaningful name.
+
+</Callout>
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "src",
+      type: "string",
+      description: "Image URL. When omitted or broken, fallback shows.",
+    },
+    {
+      name: "fallback",
+      type: "string",
+      required: true,
+      description: "Initials shown when no image.",
+    },
+    {
+      name: "alt",
+      type: "string",
+      default: '""',
+      description: "Alt text for the image.",
+    },
+  ]}
+/>

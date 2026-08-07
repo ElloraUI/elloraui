@@ -1,0 +1,106 @@
+---
+title: Tabs
+description: Switch between grouped panels with full keyboard landmarks.
+category: Components
+---
+
+# Tabs
+
+Tabs group related panels and let users switch between them without leaving
+the page. Each tab is a real button wired into ARIA, so keyboard users can
+move through them with the arrow keys.
+
+<ComponentPreview label="Tabs example">
+
+<div className="inline-flex gap-1 rounded-lg border border-line bg-soft p-1">
+  <button className="rounded-md bg-surface px-3.5 py-1.5 text-sm font-medium text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.08)]">
+    Preview
+  </button>
+  <button className="rounded-md px-3.5 py-1.5 text-sm font-medium text-muted">
+    Code
+  </button>
+</div>
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add tabs
+```
+
+## Basic usage
+
+The component takes a `tabs` array and renders a keyboard navigable tablist.
+Wire panels in with the active value.
+
+```tsx
+import { Tabs } from "@/components/ui/tabs";
+
+export function PlanTabs() {
+  return (
+    <Tabs tabs={[
+      { value: "monthly", label: "Monthly" },
+      { value: "yearly", label: "Yearly" },
+    ]} />
+  );
+}
+```
+
+## Panels
+
+Pair the tablist with labelled panels, and keep them associated with
+`aria-labelledby` to announce the change.
+
+```tsx
+import { Tabs } from "@/components/ui/tabs";
+
+export function BillingTabs() {
+  return (
+    <>
+      <Tabs defaultValue="monthly" tabs={[
+        { value: "monthly", label: "Monthly" },
+        { value: "yearly", label: "Yearly" },
+      ]} />
+
+      <div role="tabpanel">Your billing summary goes here.</div>
+    </>
+  );
+}
+```
+
+<Callout type="tip">
+
+Keep tab labels short — two or three words. Long labels wrap awkwardly in a
+horizontal row.
+
+</Callout>
+
+## Accessibility
+
+- Buttons use `role="tab"` and `aria-selected`.
+- Arrow keys move between tabs (roving tabindex).
+- The active tab keeps a visible foreground underline.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "tabs",
+      type: "{ value: string; label: string }[]",
+      required: true,
+      description: "Tab definitions.",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      description: "Initially-selected tab value.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Layout overrides.",
+    },
+  ]}
+/>

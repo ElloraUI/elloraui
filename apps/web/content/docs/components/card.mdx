@@ -1,0 +1,105 @@
+---
+title: Card
+description: A surface group for a distinct unit of content.
+category: Components
+---
+
+# Card
+
+A card groups related content into a single unit — a unit with its own
+surface, padding, and a quiet hierarchy. It is a layout primitive, not a
+container for everything.
+
+<ComponentPreview label="Card example">
+
+<div className="w-full max-w-sm rounded-2xl border border-line bg-surface text-foreground">
+  <div className="flex flex-col gap-1.5 p-6 pb-0">
+    <h3 className="text-base font-medium tracking-tight">Usage this month</h3>
+    <p className="text-sm leading-6 text-muted">Transfers, GB and minutes.</p>
+  </div>
+
+  <div className="p-6">
+    <p className="text-3xl font-medium tracking-tight">18.2 GB</p>
+    <p className="mt-1 text-sm text-muted">of 25 GB included</p>
+  </div>
+
+  <div className="flex items-center gap-3 border-t border-line p-6 pt-4">
+    <button className="inline-flex h-10 items-center justify-center rounded-lg border border-line-strong bg-surface px-5 text-sm font-medium text-foreground">
+      Manage plan
+    </button>
+  </div>
+</div>
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add card
+```
+
+## Structure
+
+The card is composed of `Card`, `CardHeader`, `CardTitle`, `CardDescription`,
+`CardContent` and `CardFooter` — exported together, importable as one unit.
+
+```tsx
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+export function FeatureCard() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Analytics</CardTitle>
+        <CardDescription>Realtime usage graphs.</CardDescription>
+      </CardHeader>
+
+      <CardContent>
+        <p className="text-2xl font-medium">18.2 GB</p>
+      </CardContent>
+
+      <CardFooter>
+        <button>Open dashboard</button>
+      </CardFooter>
+    </Card>
+  );
+}
+```
+
+## When not to use a card
+
+Cards create visual islands. If the content is a table, a form or flow text,
+let it breathe on the page instead — a card adds chrome that cheapens flat
+content.
+
+<Callout type="note">
+
+Use one card per idea. A card that mixes settings, graphs and CTAs is a
+layout in denial.
+
+</Callout>
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "className",
+      type: "string",
+      description: "Spacing and rounding overrides.",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      required: true,
+      description: "Card composition.",
+    },
+  ]}
+/>

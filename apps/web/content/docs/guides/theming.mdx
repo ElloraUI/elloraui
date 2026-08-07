@@ -1,0 +1,57 @@
+---
+title: Theming
+description: Tune tokens, radius, density and fonts without touching components.
+category: Guides
+---
+
+Components never hardcode a color or a radius. They reference the design
+token layer, which lives in `@theme` — so theming is a case of editing
+variables, not components.
+
+## Tokens
+
+Tokens are CSS custom properties resolved in `globals.css`:
+
+```css
+@theme inline {
+  --color-foreground: var(--foreground);
+  --color-soft: var(--soft);
+}
+```
+
+Because the components read through these tokens, changing any value restyles
+the entire catalog in one place.
+
+## Radius
+
+```css
+:root {
+  --radius-sm: 6px;
+  --radius-lg: 12px;
+}
+```
+
+Run a review pass: radius values react to density. Small shells get small
+radius; hero cards get larger.
+
+## Density
+
+Control density through the `size` prop per component — `xs`, `sm`, `md`,
+`lg`, `icon`. Space affordances stay consistent within a page.
+
+| Density     | Use for                     |
+| ----------- | --------------------------- |
+| `sm`        | Tables, toolbars, forms     |
+| `md`        | Page-level actions (default)|
+| `lg`        | Marketing surfaces          |
+
+## Dark mode
+
+Dark mode is a second token set under `[data-theme="dark"]`. Every component
+re-renders correctly because it never references a static value.
+
+<Callout type="tip">
+
+When theming, modify tokens — not components.
+
+</Callout>

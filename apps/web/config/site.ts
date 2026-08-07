@@ -1,12 +1,11 @@
-// apps/web/config/site.ts
-
 export const siteConfig = {
+  /** Human-readable product name. */
   name: "ElloraUI",
 
   shortName: "Ellora",
 
   description:
-    "Beautiful, production-ready React components and templates for modern web applications.",
+    "Production-ready React components for modern interfaces. Typed, accessible and copied into your codebase as code you own.",
 
   url: "https://elloraui.com",
 
@@ -21,17 +20,18 @@ export const siteConfig = {
     "Tailwind CSS",
     "UI Library",
     "Components",
-    "Templates",
-    "CLI",
+    "Accessibility",
     "Registry",
+    "CLI",
   ],
 
   links: {
-    discord: "",
+    github: "https://github.com/shivamx64/elloraui",
     twitter: "https://x.com/shivamx64",
     npm: "",
+    discord: "",
     docs: "/docs",
-    showcase: "/#showcase",
+    components: "/components",
   },
 } as const;
 

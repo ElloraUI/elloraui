@@ -1,24 +1,21 @@
-import type { Metadata } from "next";
-import { Geist_Mono, Instrument_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 
 import { siteMetadata } from "@/config/metadata";
 
 import { ThemeProvider } from "@/components/providers/theme-provider";
 
+import { fontMono, fontSans } from "@/lib/fonts";
+
 import "./globals.css";
 
-const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = siteMetadata;
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
+  ],
+};
 
 export default function RootLayout({
   children,
@@ -28,7 +25,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${instrumentSans.variable} ${geistMono.variable} antialiased`}
+        className={`${fontSans.variable} ${fontMono.variable} bg-background font-sans text-foreground antialiased`}
       >
         <ThemeProvider>{children}</ThemeProvider>
       </body>

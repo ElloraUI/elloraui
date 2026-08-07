@@ -6,7 +6,7 @@ export function Steps({
   children,
 }: StepsProps) {
   return (
-    <ol className="my-8 space-y-8">
+    <ol className="relative my-8 space-y-8 border-l border-line pl-6">
       {children}
     </ol>
   );

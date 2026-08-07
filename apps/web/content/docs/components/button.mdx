@@ -1,0 +1,182 @@
+---
+title: Button
+description: A flexible action primitive with variants, sizes and loading states.
+category: Components
+---
+
+# Button
+
+The button is the most-used primitive in any interface — and the one that
+most benefits from getting the details right. Focus rings, motion on press,
+and a consistent scale make actions feel deliberate instead of incidental.
+
+<ComponentPreview label="Button variants">
+
+<div className="flex flex-wrap items-center gap-3">
+  <button className="inline-flex h-10 items-center justify-center rounded-lg bg-accent px-5 text-sm font-medium text-accent-foreground">
+    Primary
+  </button>
+
+  <button className="inline-flex h-10 items-center justify-center rounded-lg border border-line-strong bg-surface px-5 text-sm font-medium text-foreground">
+    Secondary
+  </button>
+
+  <button className="inline-flex h-10 items-center justify-center rounded-lg border border-line px-5 text-sm font-medium text-muted">
+    Outline
+  </button>
+
+  <button className="inline-flex h-10 items-center justify-center rounded-lg px-5 text-sm font-medium text-muted">
+    Ghost
+  </button>
+</div>
+
+</ComponentPreview>
+
+## Installation
+
+Copy the component into your project with a single command.
+
+```bash
+npx ellora add button
+```
+
+The `Button` also renders as a `Link` when you pass an `href`, so you never
+need to wrap it.
+
+## Variants
+
+Corresponds to the `variant` prop.
+
+| Variant     | Usage                              |
+| ----------- | ---------------------------------- |
+| `primary`   | The single most-important action.  |
+| `secondary` | A strong alternative to primary.   |
+| `soft`      | Quiet, filled, still interactive.  |
+| `outline`   | Bordered action, lower emphasis.   |
+| `ghost`     | Inline within toolbar and menubars.|
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function Variants() {
+  return (
+    <div className="flex gap-3">
+      <Button variant="primary">Primary</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="ghost">Ghost</Button>
+    </div>
+  );
+}
+```
+
+## Sizes
+
+The `size` prop scales the hit area while keeping type readable.
+
+| Size   | Height |
+| ------ | ------ |
+| `xs`   | 32px   |
+| `sm`   | 36px   |
+| `md`   | 40px   |
+| `lg`   | 48px   |
+| `icon` | 40px   |
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function Sizes() {
+  return (
+    <div className="flex items-center gap-3">
+      <Button size="sm">Small</Button>
+      <Button size="md">Medium</Button>
+      <Button size="lg">Large</Button>
+    </div>
+  );
+}
+```
+
+## As a link
+
+Pass `href` to render an anchor with identical styling. Set `external` to
+open in a new tab with the correct `rel`.
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function LinkButton() {
+  return (
+    <Button href="/docs/getting-started/introduction" arrow>
+      Read the docs
+    </Button>
+  );
+}
+```
+
+## Loading state
+
+Disable the button while work is pending and swap the label for a spinner so
+the interaction cannot be double-fired.
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+export function LoadingButton() {
+  return (
+    <Button disabled>
+      <Loader2 className="animate-spin" size="sm" />
+      Saving…
+    </Button>
+  );
+}
+```
+
+## Accessibility
+
+- Buttons are natively focusable and operable via the keyboard.
+- A visible focus ring is applied on `:focus-visible` only, using the
+  foreground token for maximum contrast.
+- Disabled buttons are skipped by assistive tech with `disabled:opacity-50`.
+
+<Callout type="tip">
+
+Use the `primary` variant sparingly. When every action is primary, none of
+them feel primary.
+
+</Callout>
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "variant",
+      type: '"default" | "secondary" | "outline" | "ghost"',
+      default: "default",
+      description: "Visual style of the button.",
+    },
+    {
+      name: "size",
+      type: '"xs" | "sm" | "md" | "lg" | "icon"',
+      default: "md",
+      description: "Controls the height of the button.",
+    },
+    {
+      name: "href",
+      type: "string",
+      description: "When set, renders the button as an anchor.",
+    },
+    {
+      name: "external",
+      type: "boolean",
+      default: "false",
+      description: "Adds target=&#95;blank and rel=noreferrer.",
+    },
+    {
+      name: "arrow",
+      type: "boolean",
+      default: "false",
+      description: "Appends an arrow icon that slides on hover.",
+    },
+  ]}
+/>

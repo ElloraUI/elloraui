@@ -1,0 +1,89 @@
+---
+title: Select
+description: A styled native select — keyboard-friendly in every context.
+category: Components
+---
+
+# Select
+
+A styled, keyboard-friendly select. It is a native HTML `<select>` under the
+hood — dialogs, touch behavior, autofill and screen-reader semantics come
+from the platform and you only re-skin the chrome.
+
+<ComponentPreview label="Select example">
+
+<div className="w-full max-w-sm">
+  <select className="h-11 w-full appearance-none rounded-lg border border-line bg-surface pl-4 pr-10 text-[15px] text-foreground outline-none transition-colors focus:border-foreground">
+    <option>Tuesday — reception</option>
+    <option>Wednesday — walkthrough</option>
+    <option>Friday — sprint review</option>
+  </select>
+</div>
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add select
+```
+
+## Basic usage
+
+```tsx
+import { Select } from "@/components/ui/select";
+
+export function PlanSelect() {
+  return (
+    <Select defaultValue="starter" name="plan">
+      <option value="starter">Starter</option>
+      <option value="pro">Pro</option>
+      <option value="enterprise">Enterprise</option>
+    </Select>
+  );
+}
+```
+
+## Native convenience
+
+The whole control is one element. Validation, keyboard interaction, popup
+behavior and platform conventions are inherited rather than re-implemented —
+which is what makes it robust on mobile and in screen readers.
+
+<Callout type="note">
+
+Because the popup comes from the browser, don't try to fully restyle the
+open dropdown. Keep overrides to the closed surface — that is all the skin
+covers.
+
+</Callout>
+
+## Accessibility
+
+- The element has a real `<select>` name, options and labels — no abstraction
+  leaks.
+- Focus is visible through the `focus:border-foreground` transition.
+- All arrow-key navigation works natively, including `Home`/`End`.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "children",
+      type: "ReactNode",
+      required: true,
+      description: "The `<option>` elements.",
+    },
+    {
+      name: "value",
+      type: "string",
+      description: "Controlled value.",
+    },
+    {
+      name: "onChange",
+      type: "(event) => void",
+      description: "Native change handler.",
+    },
+  ]}
+/>

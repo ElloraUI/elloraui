@@ -16,9 +16,7 @@ export default function MarketingPage() {
   return (
     <>
       <Announcement />
-
       <Navbar />
-
       <main>
         <Hero />
         <Catalog />
@@ -29,7 +27,6 @@ export default function MarketingPage() {
         <Craft />
         <CTA />
       </main>
-
       <Footer />
     </>
   );

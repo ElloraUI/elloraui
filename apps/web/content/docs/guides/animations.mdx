@@ -1,0 +1,51 @@
+---
+title: Animations
+description: Motion primitives that stay out of the way.
+category: Guides
+---
+
+# Animations
+
+Motion in ElloraUI is minimal by design: transform and opacity only, tuned to
+feel fast, and always tamed by the user's reduced-motion preference.
+
+## The motion rules
+
+Every animation in the catalog follows three rules:
+
+- Transform and opacity only — the cheap properties.
+- Duration under 300ms — it should feel like a response, not a show.
+- Power-eased — controls relationships, not snowflakes.
+
+## Focus transitions
+
+```tsx
+export function AnimatedFocus() {
+  return <button className="transition-colors duration-200">Save</button>;
+}
+```
+
+## Respect reduced motion
+
+Tailwind's `motion-safe:` and `motion-reduce:` helpers let you scale motion
+down when the OS requests it.
+
+```tsx
+<div className="motion-safe:animate-pulse motion-reduce:animate-none">
+  Loading…
+</div>
+```
+
+<Callout type="tip">
+
+Test reduced motion in your OS: on macOS `System Settings › Accessibility ›
+Motion`, on Windows `Turn off animations`. The UI should still fully convey
+state without movement.
+
+</Callout>
+
+## When to move
+
+Use motion for state changes — open/close, toggle, appear — never for
+decoration that runs on loop. If a user cannot describe why a thing moved,
+remove the motion.

@@ -4,8 +4,8 @@ import type { HTMLAttributes, ReactNode } from "react";
 import type { MDXComponents } from "mdx/types";
 
 import { Callout } from "./callout";
-import { CodeBlock } from "./code-block";
 import { ComponentPreview } from "./component-preview";
+import { PropsTable } from "./props-table";
 import { Steps } from "./steps";
 import { Tabs } from "./tabs";
 
@@ -42,46 +42,72 @@ function slugChildren(children: ReactNode): string {
   return slugger.slug(extractText(children));
 }
 
-export function DocsHeading1(props: HTMLAttributes<HTMLHeadingElement>) {
-  const id = props.id ?? slugChildren(props.children);
+function headingId(props: HTMLAttributes<HTMLHeadingElement>): string {
+  return props.id ?? slugChildren(props.children);
+}
 
+export function DocsH1(props: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h1
-      id={id}
-      className="mt-10 scroll-mt-24 text-display-md font-medium tracking-tight text-foreground"
+      id={headingId(props)}
+      className="scroll-mt-28 text-display-md font-medium tracking-tight text-foreground"
       {...props}
     />
   );
 }
 
-export function DocsHeading2(props: HTMLAttributes<HTMLHeadingElement>) {
-  const id = props.id ?? slugChildren(props.children);
+export function DocsH2(props: HTMLAttributes<HTMLHeadingElement>) {
+  const id = headingId(props);
 
   return (
     <h2
       id={id}
-      className="mt-14 scroll-mt-24 border-b border-line pb-3 text-2xl font-medium tracking-tight text-foreground"
+      className="group mt-14 scroll-mt-28 text-2xl font-medium tracking-[-0.02em] text-foreground"
       {...props}
-    />
+    >
+      <a href={`#${id}`} className="outline-none">
+        {props.children}
+      </a>
+    </h2>
   );
 }
 
-export function DocsHeading3(props: HTMLAttributes<HTMLHeadingElement>) {
-  const id = props.id ?? slugChildren(props.children);
+export function DocsH3(props: HTMLAttributes<HTMLHeadingElement>) {
+  const id = headingId(props);
 
   return (
     <h3
       id={id}
-      className="mt-10 scroll-mt-24 text-xl font-medium tracking-tight text-foreground"
+      className="group mt-10 scroll-mt-28 text-[19px] font-medium tracking-[-0.01em] text-foreground"
       {...props}
-    />
+    >
+      <a href={`#${id}`} className="outline-none">
+        {props.children}
+      </a>
+    </h3>
+  );
+}
+
+export function DocsH4(props: HTMLAttributes<HTMLHeadingElement>) {
+  const id = headingId(props);
+
+  return (
+    <h4
+      id={id}
+      className="mt-8 scroll-mt-28 text-base font-medium tracking-[-0.01em] text-foreground"
+      {...props}
+    >
+      <a href={`#${id}`} className="outline-none">
+        {props.children}
+      </a>
+    </h4>
   );
 }
 
 export function DocsParagraph(props: HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className="my-5 text-[16px] leading-[1.8] text-muted"
+      className="my-5 text-[15.5px] leading-[1.85] text-muted [&_code]:text-[13px]"
       {...props}
     />
   );
@@ -90,18 +116,82 @@ export function DocsParagraph(props: HTMLAttributes<HTMLParagraphElement>) {
 export function DocsUnorderedList(props: HTMLAttributes<HTMLUListElement>) {
   return (
     <ul
-      className="my-6 list-disc space-y-2 pl-6 text-[16px] leading-[1.8] text-muted"
+      className="my-6 list-disc space-y-2.5 pl-6 text-[15.5px] leading-[1.85] text-muted marker:text-line-strong [&_code]:text-[13px]"
+      {...props}
+    />
+  );
+}
+
+export function DocsOrderedList(props: HTMLAttributes<HTMLOListElement>) {
+  return (
+    <ol
+      className="my-6 list-decimal space-y-2.5 pl-6 text-[15.5px] leading-[1.85] text-muted marker:text-faint [&_code]:text-[13px]"
       {...props}
     />
   );
 }
 
 export function DocsListItem(props: HTMLAttributes<HTMLLIElement>) {
+  return <li className="leading-[1.85]" {...props} />;
+}
+
+export function DocsLink(props: HTMLAttributes<HTMLAnchorElement>) {
   return (
-    <li
-      className="leading-[1.8]"
+    <a
+      className="font-medium text-foreground underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-foreground"
       {...props}
     />
+  );
+}
+
+export function DocsStrong(props: HTMLAttributes<HTMLElement>) {
+  return <strong className="font-medium text-foreground" {...props} />;
+}
+
+export function DocsBlockquote(props: HTMLAttributes<HTMLQuoteElement>) {
+  return (
+    <blockquote
+      className="my-6 border-l-2 border-foreground pl-5 text-[15.5px] leading-7 text-muted italic"
+      {...props}
+    />
+  );
+}
+
+export function DocsTable(props: HTMLAttributes<HTMLTableElement>) {
+  return (
+    <div className="my-6 overflow-x-auto rounded-xl border border-line">
+      <table
+        className="w-full min-w-[520px] border-collapse text-left text-sm"
+        {...props}
+      />
+    </div>
+  );
+}
+
+export function DocsThead(props: HTMLAttributes<HTMLTableSectionElement>) {
+  return (
+    <thead className="bg-soft/70 [&_th]:border-b [&_th]:border-line" {...props} />
+  );
+}
+
+export function DocsTh(props: HTMLAttributes<HTMLTableCellElement>) {
+  return (
+    <th
+      className="px-5 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-faint"
+      {...props}
+    />
+  );
+}
+
+export function DocsTd(props: HTMLAttributes<HTMLTableCellElement>) {
+  return (
+    <td className="border-b border-line px-5 py-3.5 text-[14px] leading-6 text-muted last:border-0" {...props} />
+  );
+}
+
+export function DocsTdCode(props: HTMLAttributes<HTMLElement>) {
+  return (
+    <code className="text-[13px] font-medium text-foreground" {...props} />
   );
 }
 
@@ -110,17 +200,26 @@ export function useMDXComponents(
 ): MDXComponents {
   return {
     Callout,
-    CodeBlock,
     ComponentPreview,
+    PropsTable,
     Steps,
     Tabs,
 
-    h1: DocsHeading1,
-    h2: DocsHeading2,
-    h3: DocsHeading3,
+    h1: DocsH1,
+    h2: DocsH2,
+    h3: DocsH3,
+    h4: DocsH4,
     p: DocsParagraph,
     ul: DocsUnorderedList,
+    ol: DocsOrderedList,
     li: DocsListItem,
+    a: DocsLink,
+    strong: DocsStrong,
+    blockquote: DocsBlockquote,
+    table: DocsTable,
+    thead: DocsThead,
+    th: DocsTh,
+    td: DocsTd,
 
     ...components,
   };

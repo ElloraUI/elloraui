@@ -1,0 +1,95 @@
+---
+title: Badge
+description: A compact label for statuses, counts and mini callouts.
+category: Components
+---
+
+# Badge
+
+A badge draws attention to a small piece of state — a count, a status, a
+version — without interrupting the surrounding hierarchy.
+
+<ComponentPreview label="Badge variants">
+
+<div className="flex flex-wrap items-center gap-3">
+  <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-medium text-muted">
+    24
+  </span>
+
+  <span className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-transparent px-2.5 py-0.5 text-xs font-medium text-foreground">
+    Alpha
+  </span>
+
+  <span className="inline-flex items-center gap-1.5 rounded-full border border-transparent bg-accent px-2.5 py-0.5 text-xs font-medium text-accent-foreground">
+    New
+  </span>
+</div>
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add badge
+```
+
+## Variants
+
+| Variant    | Style                |
+| ---------- | -------------------- |
+| `neutral`  | Bordered, muted bg   |
+| `soft`     | Filled, quiet        |
+| `solid`    | Filled, accent color |
+| `outline`  | Bordered, transparent|
+
+```tsx
+import { Badge } from "@/components/ui/badge";
+
+export function BadgeVariants() {
+  return (
+    <div className="flex gap-3">
+      <Badge variant="neutral">Neutral</Badge>
+      <Badge variant="soft">Soft</Badge>
+      <Badge variant="solid">Solid</Badge>
+      <Badge variant="outline">Outline</Badge>
+    </div>
+  );
+}
+```
+
+## With a dot
+
+The most common pattern is a status dot next to the label.
+
+```tsx
+import { Badge } from "@/components/ui/badge";
+
+export function DotBadge() {
+  return (
+    <Badge variant="soft">
+      <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
+      Operational
+    </Badge>
+  );
+}
+```
+
+## Accessibility
+
+- Badges are decorative by default — pair them with visible text.
+- When a badge conveys a status alone, add `aria-label` or an
+  `<span className="sr-only">` to the context.
+- Keep text short; badges are not paragraphs.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "variant",
+      type: '"neutral" | "soft" | "solid" | "outline"',
+      default: "neutral",
+      description: "Changes the visual treatment.",
+    },
+  ]}
+/>

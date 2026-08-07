@@ -1,0 +1,74 @@
+---
+title: Dashboard
+description: A complete admin dashboard built from ElloraUI components.
+category: Templates
+---
+
+# Dashboard
+
+A dashboard template composed entirely from ElloraUI primitives — sidebar
+navigation, stat cards, a table, and an activity feed.
+
+## Structure
+
+```txt
+app/
+├── layout.tsx        ← Navbar + sidebar shell
+├── page.tsx          ← Stats + charts
+└── activity.tsx      ← Feed with avatar stacks
+```
+
+## Getting started
+
+```bash
+npx ellora add -a
+```
+
+## The shell
+
+The shell is a `Card` at the layout level. Navbar is the sticky header,
+`Sidebar` lives beside the `main`, and content renders inside the card
+body.
+
+<ComponentPreview label="Dashboard preview">
+
+<div className="w-full max-w-md space-y-4">
+  <div className="grid grid-cols-3 gap-3">
+    {["12.4k", "1.2k", "98%"].map((value) => (
+      <div key={value} className="rounded-xl border border-line bg-surface p-4">
+        <p className="text-xs text-muted">Metric</p>
+        <p className="mt-1 text-xl font-medium tracking-tight">{value}</p>
+      </div>
+    ))}
+  </div>
+
+  <div className="rounded-xl border border-line bg-surface p-4">
+    <p className="text-sm font-medium text-foreground">Recent activity</p>
+    <div className="mt-3 space-y-3">
+      <div className="flex items-center gap-3">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-soft text-[10px] font-medium">
+          AL
+        </span>
+        <p className="text-sm text-muted">
+          <strong className="font-medium text-foreground">Ada</strong> deployed v2.4
+        </p>
+      </div>
+      <div className="flex items-center gap-3">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-soft-strong text-[10px] font-medium">
+          GK
+        </span>
+        <p className="text-sm text-muted">
+          <strong className="font-medium text-foreground">Grace</strong> updated billing
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</ComponentPreview>
+
+## Next steps
+
+- Replace the placeholder metrics with your data hooks.
+- Add `Tabs` for the chart period switcher.
+- Keep density at `sm` for data-dense rows.

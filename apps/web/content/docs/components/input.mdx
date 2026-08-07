@@ -1,0 +1,139 @@
+---
+title: Input
+description: A text field with labels, hints, errors and focus that is always visible.
+category: Components
+---
+
+# Input
+
+A styled text input that keeps focus states legible and lets the platform
+handle keyboard, autofill and mobile behavior.
+
+<ComponentPreview label="Input example">
+
+<div className="w-full max-w-sm space-y-3">
+  <label className="block">
+    <span className="mb-1.5 block text-sm font-medium text-foreground">
+      Email address
+    </span>
+    <input
+      className="h-11 w-full rounded-lg border border-line bg-surface px-4 text-[15px] text-foreground outline-none transition-colors placeholder:text-faint"
+      placeholder="you@example.com"
+      type="email"
+    />
+  </label>
+
+  <label className="block">
+    <span className="mb-1.5 block text-sm font-medium text-foreground">
+      Project name
+    </span>
+    <input
+      className="h-11 w-full rounded-lg border border-line bg-surface px-4 text-[15px] text-foreground outline-none transition-colors placeholder:text-faint"
+      placeholder="Acme Dashboard"
+      defaultValue="Acme"
+    />
+  </label>
+</div>
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add input
+```
+
+## Basic usage
+
+```tsx
+import { Input } from "@/components/ui/input";
+
+export function BasicInput() {
+  return (
+    <Input
+      type="email"
+      placeholder="you@example.com"
+      name="email"
+      required
+    />
+  );
+}
+```
+
+The component accepts every standard input attribute — pass `name`, `type`,
+`value`, `onChange`, `aria-describedby` and friends straight through.
+
+## With a label
+
+Pair the input with a visible `<label>`; the association works without extra
+state because the input keeps the native `id`.
+
+```tsx
+import { Input } from "@/components/ui/input";
+
+export function LabeledInput() {
+  return (
+    <div className="space-y-2">
+      <label htmlFor="name" className="text-sm font-medium">
+        Full name
+      </label>
+      <Input id="name" name="name" placeholder="Ada Lovelace" />
+    </div>
+  );
+}
+```
+
+## Error state
+
+Errors are communicated with border color, an icon and a text hint. Do not
+rely on color alone.
+
+```tsx
+import { Input } from "@/components/ui/input";
+
+export function ErrorInput() {
+  return (
+    <div className="space-y-2">
+      <label htmlFor="email" className="text-sm font-medium">
+        Email
+      </label>
+      <Input
+        id="email"
+        type="email"
+        aria-invalid="true"
+        aria-describedby="email-error"
+        className="border-success focus:border-success"
+        defaultValue="invalid@"
+      />
+      <p id="email-error" className="text-sm text-muted">
+        Enter a valid email address.
+      </p>
+    </div>
+  );
+}
+```
+
+## Accessibility
+
+- Always pair the input with a real `<label>`.
+- Use `aria-invalid` and `aria-describedby` to bind error text to the input.
+- Contrast of placeholder text is kept low so it never competes with user
+  input.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "type",
+      type: "string",
+      default: "text",
+      description: "Native input type.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Sizing and layout overrides through Tailwind.",
+    },
+  ]}
+/>

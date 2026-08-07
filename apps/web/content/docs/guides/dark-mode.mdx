@@ -1,0 +1,49 @@
+---
+title: Dark Mode
+description: How Ellora handles light and dark — and how you can, too.
+category: Guides
+---
+
+# Dark Mode
+
+Dark mode in ElloraUI is not a special build. It is a token swap: the
+components re-render from a second variable file, and the same code keeps its
+meaning in both themes.
+
+## The default
+
+The ThemeProvider listens to `prefers-color-scheme` by default, so dark mode
+works before a user decides anything.
+
+```tsx
+import { ThemeProvider } from "@/components/providers/theme-provider";
+
+<ThemeProvider>{children}</ThemeProvider>;
+```
+
+## The switch
+
+The navbar ships a theme toggle that flips the document class and persists
+the choice.
+
+## In-app
+
+You can force a theme per route:
+
+```tsx
+<ThemeProvider forcedTheme="dark">…</ThemeProvider>
+```
+
+## Customization rules
+
+- Never import `dark:` Tailwind variants directly into components — theming
+  belongs in tokens.
+- Keep contrast equal in both themes; test with
+  `prefers-contrast: more`.
+
+<Callout type="warning">
+
+Don't disable dark mode in read-only documents — the marketing site and docs
+are two different themes under the same surfaces.
+
+</Callout>
