@@ -63,7 +63,7 @@ export function useControllableState<T>(options: {
   defaultValue?: T;
   onChange?: (value: T) => void;
   name?: string;
-}): [T, (value: T) => void] {
+}): [T, (value: T | ((prev: T) => T)) => void] {
   const { value, defaultValue, onChange, name } = options;
 
   const isControlled = value !== undefined;
@@ -75,14 +75,22 @@ export function useControllableState<T>(options: {
   const currentValue = (isControlled ? value : internalValue) as T;
 
   const setValue = React.useCallback(
-    (next: T) => {
-      if (!isControlled) {
-        setInternalValue(next);
-      }
+    (next: T | ((prev: T) => T)) => {
+      if (typeof next === "function") {
+        const updater = next as (prev: T) => T;
+        if (!isControlled) {
+          setInternalValue((prev) => updater((prev ?? defaultValue) as T));
+        }
+        onChange?.(updater(currentValue));
+      } else {
+        if (!isControlled) {
+          setInternalValue(next);
+        }
 
-      onChange?.(next);
+        onChange?.(next);
+      }
     },
-    [isControlled, onChange]
+    [isControlled, onChange, currentValue, defaultValue]
   );
 
   if (value !== undefined && defaultValue !== undefined && name) {

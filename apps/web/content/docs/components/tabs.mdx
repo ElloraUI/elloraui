@@ -6,20 +6,14 @@ category: Components
 
 # Tabs
 
-Tabs group related panels and let users switch between them without leaving
-the page. Each tab is a real button wired into ARIA, so keyboard users can
-move through them with the arrow keys.
+Tabs flip between grouped views without leaving the page. The whole group is
+wired with the WAI-ARIA tabs pattern — arrow keys, Home/End, and a labelled
+tabpanel — so it behaves like the platform tabs it resembles.
 
-<ComponentPreview label="Tabs example">
+<ComponentPreview label="Tabs — default">
 
-<div className="inline-flex gap-1 rounded-lg border border-line bg-soft p-1">
-  <button className="rounded-md bg-surface px-3.5 py-1.5 text-sm font-medium text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.08)]">
-    Preview
-  </button>
-  <button className="rounded-md px-3.5 py-1.5 text-sm font-medium text-muted">
-    Code
-  </button>
-</div>
+{/* prettier-ignore */}
+<demos.Navigation.TabsDefault />
 
 </ComponentPreview>
 
@@ -29,78 +23,83 @@ move through them with the arrow keys.
 npx ellora add tabs
 ```
 
-## Basic usage
-
-The component takes a `tabs` array and renders a keyboard navigable tablist.
-Wire panels in with the active value.
+## Usage
 
 ```tsx
-import { Tabs } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@elloraui/ui";
 
-export function PlanTabs() {
-  return (
-    <Tabs tabs={[
-      { value: "monthly", label: "Monthly" },
-      { value: "yearly", label: "Yearly" },
-    ]} />
-  );
-}
+<Tabs defaultValue="account">
+  <TabsList aria-label="Account settings">
+    <TabsTrigger value="account">Account</TabsTrigger>
+    <TabsTrigger value="billing">Billing</TabsTrigger>
+  </TabsList>
+  <TabsContent value="account">…</TabsContent>
+  <TabsContent value="billing">…</TabsContent>
+</Tabs>
 ```
 
-## Panels
+`Tabs` owns the active tab (or takes `value` / `onValueChange`). Triggers and
+panels are matched by `value`, and ids are generated so `aria-controls` and
+`aria-labelledby` stay in sync even with multiple tab groups on a page.
 
-Pair the tablist with labelled panels, and keep them associated with
-`aria-labelledby` to announce the change.
+## Variants
 
-```tsx
-import { Tabs } from "@/components/ui/tabs";
+`TabsList` accepts a `variant`:
 
-export function BillingTabs() {
-  return (
-    <>
-      <Tabs defaultValue="monthly" tabs={[
-        { value: "monthly", label: "Monthly" },
-        { value: "yearly", label: "Yearly" },
-      ]} />
+| Variant  | Look                                  |
+| -------- | ------------------------------------- |
+| `tabs`   | Underline style, border-bottom track (default). |
+| `pills`  | Soft pill track, active pill filled.  |
 
-      <div role="tabpanel">Your billing summary goes here.</div>
-    </>
-  );
-}
-```
+<ComponentPreview label="Tabs — pills">
 
-<Callout type="tip">
+{/* prettier-ignore */}
+<demos.Navigation.TabsPills />
 
-Keep tab labels short — two or three words. Long labels wrap awkwardly in a
-horizontal row.
+</ComponentPreview>
 
-</Callout>
+## Keyboard
+
+| Key         | Behavior                              |
+| ----------- | ------------------------------------- |
+| `→` / `↓`   | Next tab, wrapping.                   |
+| `←` / `↑`   | Previous tab, wrapping.               |
+| `Home` / `End` | First / last tab.                  |
+| `Tab`       | Leave the list, focus the active panel. |
+| `Enter` / `Space` | Activates the focused tab.    |
 
 ## Accessibility
 
-- Buttons use `role="tab"` and `aria-selected`.
-- Arrow keys move between tabs (roving tabindex).
-- The active tab keeps a visible foreground underline.
+- The list is `role="tablist"`; triggers are `role="tab"` with
+  `aria-selected`, `aria-controls` and ids.
+- The active panel is `role="tabpanel"` labelled by its trigger.
+- Focus stays on the active tab while arrow keys move it — the classic
+  "roving focus" pattern.
 
 ## Props
 
 <PropsTable
   props={[
     {
-      name: "tabs",
-      type: "{ value: string; label: string }[]",
-      required: true,
-      description: "Tab definitions.",
+      name: "value",
+      type: "string",
+      description: "Controlled active tab.",
     },
     {
       name: "defaultValue",
       type: "string",
-      description: "Initially-selected tab value.",
+      description: "Initially active tab when uncontrolled.",
     },
     {
-      name: "className",
-      type: "string",
-      description: "Layout overrides.",
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "Called when the active tab changes.",
+    },
+    {
+      name: "variant",
+      type: '"tabs" | "pills"',
+      default: '"tabs"',
+      description: "Visual style of the tab list.",
     },
   ]}
 />

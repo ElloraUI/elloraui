@@ -50,6 +50,7 @@
 
   --success: #16a34a;
   --danger: #dc2626;
+  --danger-foreground: #ffffff;
 
   /* --- Typography ------------------------------------------------------- */
 
@@ -200,6 +201,7 @@
 
   --success: #2ec46e;
   --danger: #f87171;
+  --danger-foreground: #0a0a0b;
 
   /* --- Shadows ---------------------------------------------------------- */
 

@@ -1,0 +1,82 @@
+---
+title: Drawer
+description: A bottom sheet for quick actions — a modal without the full screen.
+category: Components
+---
+
+# Drawer
+
+A bottom sheet that keeps context while asking for a decision — the modal
+that feels native on mobile. Same focus trap, scroll lock and escape handling
+as Dialog; the surface just arrives from the bottom edge.
+
+<ComponentPreview label="Bottom drawer">
+
+{/* prettier-ignore */}
+<demos.Overlays.DrawerBasic />
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add drawer
+```
+
+## Usage
+
+`Drawer` is `Dialog` with `variant="drawer"`, so the whole family of parts —
+`DrawerHeader`, `DrawerTitle`, `DrawerDescription`, `DrawerBody`,
+`DrawerFooter`, `DrawerClose` — lines up with the dialog equivalents:
+
+```tsx
+import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from "@elloraui/ui";
+
+<Drawer>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Add a widget</DrawerTitle>
+    </DrawerHeader>
+    {/* … */}
+  </DrawerContent>
+</Drawer>
+```
+
+The panel uses `rounded-t-2xl`, slides up with `animate-slide-up`, and caps
+its width so it reads as a sheet, not a screen. Long content scrolls inside
+the panel.
+
+## With a trigger
+
+Both patterns work — wrap a `Button` in `DrawerTrigger`, or drive open state
+with `open` / `onOpenChange`.
+
+## Accessibility
+
+Everything in the [Dialog](/docs/components/dialog) guide applies: modal
+semantics, trapped focus, scroll lock, Escape and backdrop dismissal. If you
+only reach for `useScrollLock`-style lockboxes in your own overlays, prefer
+`Drawer` so keyboard and screen-reader users get the full behavior free.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "open",
+      type: "boolean",
+      description: "Controlled open state.",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      description: "Called when the drawer opens or closes.",
+    },
+    {
+      name: "asChild",
+      type: "boolean",
+      default: "false",
+      description: "Merge trigger styles into your own element.",
+    },
+  ]}
+/>

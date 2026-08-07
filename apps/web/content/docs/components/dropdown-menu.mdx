@@ -1,0 +1,122 @@
+---
+title: Dropdown Menu
+description: A popover menu of actions — keyboard-first, with danger variants.
+category: Components
+---
+
+# Dropdown Menu
+
+A floating menu anchored to a trigger, for actions that don't deserve their
+own screen. The menu roams with the trigger, flips before it leaves the
+viewport, and closes on Escape or an outside click.
+
+<ComponentPreview label="Account menu">
+
+{/* prettier-ignore */}
+<demos.Navigation.DropdownMenuBasic />
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add dropdown-menu
+```
+
+## Anatomy
+
+```tsx
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@elloraui/ui";
+
+<DropdownMenu>
+  <DropdownMenuTrigger asChild>
+    <Button variant="outline">Actions</Button>
+  </DropdownMenuTrigger>
+  <DropdownMenuContent>
+    <DropdownMenuItem>Edit</DropdownMenuItem>
+    <DropdownMenuItem variant="danger">Delete</DropdownMenuItem>
+  </DropdownMenuContent>
+</DropdownMenu>
+```
+
+- `DropdownMenu` owns open state (or takes `open` / `onOpenChange`).
+- `DropdownMenuTrigger` renders a button; pass `asChild` to style your own
+  trigger, `disabled` to block it, `aria-label` when icon-only.
+- `DropdownMenuContent` positions itself; `align="start|center|end"` shifts
+  it relative to the trigger.
+- `DropdownMenuItem` fires `onSelect` then closes the menu. `variant="danger"`
+  styles destructive actions.
+
+<ComponentPreview label="Icon triggers">
+
+{/* prettier-ignore */}
+<demos.Navigation.DropdownMenuIcons />
+
+</ComponentPreview>
+
+## Content sections
+
+`DropdownMenuLabel` names a group and `DropdownMenuSeparator` divides
+sections. Icons slot in naturally on the leading edge.
+
+## Keyboard
+
+| Key         | Behavior                               |
+| ----------- | -------------------------------------- |
+| `Enter` / `Space` | Opens the menu and focuses the first item. |
+| `↑` / `↓`   | Move focus, wrapping at the ends.      |
+| `Home` / `End` | Jump to first / last item.           |
+| `Escape`    | Close and return focus to the trigger. |
+| `Tab`       | Close the menu.                        |
+
+## Accessibility
+
+- The trigger is `aria-haspopup="menu"`; the content is `role="menu"` with
+  `menuitem` children, so screen readers announce the menu semantics.
+- Roving focus keeps one visible focused item and full arrow-key support.
+- Outside clicks use `pointerdown` (capture), so focus never fights the close.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "open",
+      type: "boolean",
+      description: "Controlled open state.",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      description: "Called when the menu opens or closes.",
+    },
+    {
+      name: "asChild",
+      type: "boolean",
+      default: "false",
+      description: "Render the trigger styles into your own element.",
+    },
+    {
+      name: "align",
+      type: '"start" | "center" | "end"',
+      default: "center",
+      description: "Alignment of the content relative to the trigger.",
+    },
+    {
+      name: "variant",
+      type: '"default" | "danger"',
+      default: "default",
+      description: "Item tone; danger for destructive actions.",
+    },
+    {
+      name: "onSelect",
+      type: "(event) => void",
+      description: "Fired on selection before the menu closes.",
+    },
+  ]}
+/>

@@ -1,0 +1,107 @@
+---
+title: Breadcrumb
+description: Path-based navigation that shows where you are and how you got here.
+category: Components
+---
+
+# Breadcrumb
+
+A trail of links that shows the user's position in a hierarchy and lets them
+jump back to any ancestor page. Compose with the granular subcomponents so
+separators, icons and the current page look the way you want.
+
+<ComponentPreview label="Breadcrumb">
+
+{/* prettier-ignore */}
+<demos.Navigation.BreadcrumbBasic />
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add breadcrumb
+```
+
+## Anatomy
+
+```tsx
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/docs">Docs</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+The list is a real `<ol>` with `<li>` items, so the order and count are
+announced correctly. The final item should use `BreadcrumbPage` — it renders
+an `<span aria-current="page">` so screen readers announce the current
+location.
+
+<ComponentPreview label="With icons">
+
+{/* prettier-ignore */}
+<demos.Navigation.BreadcrumbWithIcons />
+
+</ComponentPreview>
+
+## Ellipsis
+
+Long paths collapse into an ellipsis that expands to the remaining steps —
+handy before the list overflows on small screens.
+
+<ComponentPreview label="Ellipsis">
+
+{/* prettier-ignore */}
+<demos.Navigation.BreadcrumbEllipsisDemo />
+
+</ComponentPreview>
+
+## Links
+
+`BreadcrumbLink` accepts anything that works with `asChild` — usually a
+router `Link`:
+
+```tsx
+<BreadcrumbItem>
+  <BreadcrumbLink asChild>
+    <Link href="/docs/components">Components</Link>
+  </BreadcrumbLink>
+</BreadcrumbItem>
+```
+
+## Overflow
+
+The list scrolls horizontally on narrow viewports while the scrollbar stays
+hidden, so a long hierarchy never breaks the layout.
+
+## Accessibility
+
+- The list is an ordered list (`<ol>`); items are list items.
+- The current page carries `aria-current="page"`.
+- The ellipsis is hidden from the accessibility tree unless you pass an
+  `aria-label`, which turns it into a button.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "asChild",
+      type: "boolean",
+      default: "false",
+      description: "Merge styles into the single child element.",
+    },
+    {
+      name: "data-…",
+      type: "string",
+      description: "Passed through to the rendered DOM node.",
+    },
+  ]}
+/>

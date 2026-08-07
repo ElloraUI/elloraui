@@ -6,43 +6,15 @@ category: Components
 
 # Dialog
 
-A dialog interrupts to ask for input or confirm a decision. It traps focus,
-blocks background scroll, closes on Escape, and returns focus to the trigger
-when dismissed.
+The foundation of the whole modal family. A dialog interrupts to collect an
+input or confirm a choice: focus is trapped inside, background scroll is
+locked, and all three dismissal paths (Escape, backdrop click, a close
+button) are wired from the start.
 
-<ComponentPreview label="Dialog example">
+<ComponentPreview label="Basic dialog">
 
-<div className="relative w-full max-w-sm rounded-2xl border border-line bg-surface p-6">
-  <div className="flex items-center justify-between">
-    <h3 className="text-base font-medium tracking-tight text-foreground">
-      Delete workspace
-    </h3>
-
-    <button
-      type="button"
-      aria-label="Close"
-      className="rounded-md p-1 text-faint transition-colors hover:bg-soft hover:text-foreground"
-    >
-      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-        <path d="M18 6 6 18M6 6l12 12" />
-      </svg>
-    </button>
-  </div>
-
-  <p className="mt-3 text-sm leading-6 text-muted">
-    This action is permanent. The workspace, its members and all data will be
-    removed within 24 hours.
-  </p>
-
-  <div className="mt-6 flex justify-end gap-3">
-    <button className="inline-flex h-10 items-center justify-center rounded-lg border border-line px-5 text-sm font-medium text-muted">
-      Cancel
-    </button>
-    <button className="inline-flex h-10 items-center justify-center rounded-lg bg-accent px-5 text-sm font-medium text-accent-foreground">
-      Delete
-    </button>
-  </div>
-</div>
+{/* prettier-ignore */}
+<demos.Overlays.DialogBasic />
 
 </ComponentPreview>
 
@@ -52,63 +24,82 @@ when dismissed.
 npx ellora add dialog
 ```
 
-## Basic usage
+## Anatomy
 
 ```tsx
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Dialog } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogBody,
+  DialogFooter,
+  DialogClose,
+} from "@elloraui/ui";
 
-export function DeleteDialog() {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <>
-      <Button onClick={() => setOpen(true)} variant="outline">
-        Delete workspace
-      </Button>
-
-      <Dialog open={open} onOpenChange={setOpen}>
-        <div className="max-w-md rounded-2xl border border-line bg-surface p-6 shadow-2xl">
-          <h2 className="text-base font-medium text-foreground">
-            Delete workspace?
-          </h2>
-          <p className="mt-2 text-sm text-muted">
-            This cannot be undone.
-          </p>
-
-          <div className="mt-6 flex justify-end gap-3">
-            <Button variant="outline" onClick={() => setOpen(false)}>
-              Cancel
-            </Button>
-            <Button onClick={() => setOpen(false)}>Delete</Button>
-          </div>
-        </div>
-      </Dialog>
-    </>
-  );
-}
+<Dialog>
+  <DialogTrigger asChild>
+    <Button>Share</Button>
+  </DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Share this project</DialogTitle>
+      <DialogDescription>Anyone with the link can view it.</DialogDescription>
+    </DialogHeader>
+    <DialogBody>{/* your fields and content */}</DialogBody>
+    <DialogFooter>
+      <DialogClose asChild><Button variant="ghost">Cancel</Button></DialogClose>
+      <Button>Send invite</Button>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
 ```
 
-## Behavior
+- `DialogTitle` primes `aria-labelledby`, `DialogDescription` primes
+  `aria-describedby` — title and description are announced on open.
+- `DialogBody` and `DialogFooter` are spacing helpers; `DialogClose`
+  renders a button that closes on click.
+- Without `DialogTrigger`, drive open state with `open` + `onOpenChange`.
 
-- Focus moves into the dialog and is trapped inside while it is open.
-- Background scroll is locked; the backdrop is clickable to dismiss.
-- Escape dismisses without needing a close button.
-- On close, focus returns to the element that opened the dialog.
+<ComponentPreview label="Trigger pattern">
 
-<Callout type="tip">
+{/* prettier-ignore */}
+<demos.Overlays.DialogTriggerDemo />
 
-Make the dialog's title the first focusable element, or give the panel
-`tabIndex={-1}` and focus it on open — then screen readers announce the
-content in context.
+</ComponentPreview>
 
-</Callout>
+## Dismissals
+
+1. `Escape` closes and returns focus to the trigger.
+2. A click on the backdrop (outside the panel) closes.
+3. Any `DialogClose`.
+4. Call `setOpen(false)` yourself in a form submit.
+
+A close button is easy to add — see the demo.
+
+<ComponentPreview label="Form dialog">
+
+{/* prettier-ignore */}
+<demos.Overlays.DialogForm />
+
+</ComponentPreview>
+
+## Just the dialog
+
+`Dialog` is one implementation with three presentations — `Dialog`, `Drawer`
+(bottom sheet) and `Sheet` (side panel). All share the modal machinery:
+scroll lock, focus trap, escape and return-focus. Swap the suffix to change
+the presentation, nothing else in the layout must change.
 
 ## Accessibility
 
-- `role="dialog"` with `aria-modal="true"` communicates the layer.
-- Focus trap, Escape handling and restoration are built in.
+- `role="dialog"` with `aria-modal="true"`; the title and description feed
+  `aria-labelledby` / `aria-describedby`.
+- A focus trap cycles with `Tab`, honoring `disabled` items, and returns
+  focus where the user left it on close.
+- Scroll is locked for the whole page; the panel itself scrolls.
 
 ## Props
 
@@ -117,20 +108,36 @@ content in context.
     {
       name: "open",
       type: "boolean",
+      description: "Controlled open state.",
+    },
+    {
+      name: "defaultOpen",
+      type: "boolean",
       default: "false",
-      description: "Controls visibility.",
+      description: "Initial state when uncontrolled.",
     },
     {
       name: "onOpenChange",
       type: "(open: boolean) => void",
-      required: true,
-      description: "Called on request to open or close.",
+      description: "Called with the next open state.",
     },
     {
-      name: "children",
-      type: "ReactNode",
-      required: true,
-      description: "Dialog content, usually a panel with title and actions.",
+      name: "variant",
+      type: '"dialog" | "drawer" | "sheet"',
+      default: "dialog",
+      description: "Presentation surface for the content.",
+    },
+    {
+      name: "side",
+      type: '"left" | "right"',
+      default: "right",
+      description: "Edge the sheet slides from.",
+    },
+    {
+      name: "asChild",
+      type: "boolean",
+      default: "false",
+      description: "Merge trigger styles into your own element.",
     },
   ]}
 />

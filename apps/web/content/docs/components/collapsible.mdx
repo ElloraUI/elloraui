@@ -1,0 +1,79 @@
+---
+title: Collapsible
+description: A lone expandable region for details, keyboards and read-more.
+category: Components
+---
+
+# Collapsible
+
+A single expandable region — the "read more", the keyboard shortcut
+reference, the advanced options block. Use Accordion when several sections
+relate; use Collapsible for the one-off disclosure that doesn't deserve a
+whole pattern.
+
+<ComponentPreview label="Collapsible">
+
+{/* prettier-ignore */}
+<demos.Layout.CollapsibleBasic />
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add collapsible
+```
+
+## Usage
+
+```tsx
+import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@elloraui/ui";
+
+<Collapsible defaultOpen>
+  <CollapsibleTrigger>Why this plan is right for you</CollapsibleTrigger>
+  <CollapsibleContent>
+    Teammate activity, custom domains and priority support…
+  </CollapsibleContent>
+</Collapsible>
+```
+
+`Collapsible` takes `open` / `onOpenChange` to go fully controlled, and
+`defaultOpen` to start expanded. The trigger is a real `<button>` that
+toggles with click, `Enter` or `Space`.
+
+## Anatomy
+
+- `CollapsibleTrigger` — the disclosure control; add the icon of your choice
+  (the demo swaps a plus for a minus).
+- `CollapsibleContent` — the hidden region. It uses the same grid-rows
+  animation as Accordion.
+
+## Accessibility
+
+- `aria-expanded` mirrors state on the trigger.
+- Content is hidden from the tab order and the accessibility tree while
+  collapsed, so focus never gets lost inside closed content.
+- `data-state="open|closed"` is exposed on the content for styling.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "open",
+      type: "boolean",
+      description: "Controlled open state.",
+    },
+    {
+      name: "defaultOpen",
+      type: "boolean",
+      default: "false",
+      description: "Initial state when uncontrolled.",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      description: "Called when the region opens or closes.",
+    },
+  ]}
+/>

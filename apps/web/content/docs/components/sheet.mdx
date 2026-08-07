@@ -1,0 +1,85 @@
+---
+title: Sheet
+description: A side panel that slides in from the left or right edge.
+category: Components
+---
+
+# Sheet
+
+A panel that slides in from the left or right edge — settings drawers,
+contextual editors, and chat surfacing side rails. It keeps the full modal
+machinery while reading as a view, not a popup.
+
+<ComponentPreview label="Side sheet">
+
+{/* prettier-ignore */}
+<demos.Overlays.SheetBasic />
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add sheet
+```
+
+## Usage
+
+`Sheet` is `Dialog` with `variant="sheet"` and defaults to the right edge.
+Pass `side` to switch:
+
+```tsx
+import { Sheet, SheetContent, SheetTitle } from "@elloraui/ui";
+
+<Sheet>
+  <SheetContent side="left">
+    {/* … */}
+  </SheetContent>
+</Sheet>
+```
+
+The panel is full-height (`h-full`), capped at `max-w-md`, and animates in
+from its edge: `animate-slide-in-left` for the left, `animate-slide-in-right`
+for the right. Content overflows into its own scroll area.
+
+## Composition
+
+The header aliases (`SheetHeader`, `SheetTitle`, `SheetDescription`,
+`SheetBody`, `SheetClose`) mirror the dialog ones, so a settings panel can
+share a single layout component between desktop (dialog) and mobile (sheet)
+with nothing but the suffix swapped.
+
+## Accessibility
+
+Modal semantics, trapped focus, scroll lock, Escape and backdrop dismissal
+all inherited from [Dialog](/docs/components/dialog). The full-height panel
+never scrolls the page underneath.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "side",
+      type: '"left" | "right"',
+      default: "right",
+      description: "Edge the sheet slides from and returns to.",
+    },
+    {
+      name: "open",
+      type: "boolean",
+      description: "Controlled open state.",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      description: "Called when the sheet opens or closes.",
+    },
+    {
+      name: "asChild",
+      type: "boolean",
+      default: "false",
+      description: "Merge trigger styles into your own element.",
+    },
+  ]}
+/>

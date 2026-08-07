@@ -64,6 +64,36 @@
   }
 }
 
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right-full {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
 @keyframes pulse-dot {
   0%,
   100% {
@@ -130,6 +160,19 @@
   animation: slide-in-right var(--duration-slow) var(--ease-out) both;
 }
 
+.animate-slide-up {
+  animation: slide-up var(--duration-slower) var(--ease-standard) both;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left var(--duration-slower) var(--ease-standard) both;
+}
+
+.animate-slide-in-right-full {
+  animation: slide-in-right-full var(--duration-slower) var(--ease-standard)
+    both;
+}
+
 .animate-spin {
   animation: spin 0.8s linear infinite;
 }
@@ -153,6 +196,9 @@
   .animate-scale-in,
   .animate-fade-down,
   .animate-slide-in-right,
+  .animate-slide-up,
+  .animate-slide-in-left,
+  .animate-slide-in-right-full,
   .animate-progress-indeterminate,
   .pulse-dot,
   .caret-blink {

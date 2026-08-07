@@ -28,6 +28,7 @@ const buttonVariants = cva(
         ghost: "text-muted hover:bg-soft hover:text-foreground",
         inverse:
           "bg-background text-foreground hover:opacity-90",
+        danger: "bg-danger text-danger-foreground hover:opacity-90",
       },
       size: {
         xs: "h-8 rounded-md px-3 text-xs",

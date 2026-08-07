@@ -1,0 +1,111 @@
+---
+title: Hover Card
+description: A rich preview that appears on hover and stays open while you interact.
+category: Components
+---
+
+# Hover Card
+
+A rich preview that appears after a moment of hover — bigger payload than a
+Tooltip, with room for links and actions. Unlike a mere hint, it stays open
+while the pointer is over the card itself, so visitors can read and act on
+it.
+
+<ComponentPreview label="Hover card">
+
+{/* prettier-ignore */}
+<demos.Overlays.HoverCardBasic />
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add hover-card
+```
+
+## Usage
+
+```tsx
+import { HoverCard, Badge } from "@elloraui/ui";
+
+<HoverCard
+  placement="top"
+  content={
+    <div>
+      <p className="font-medium">Ellora — Pro plan</p>
+      <a href="/plans">Manage plan →</a>
+    </div>
+  }
+>
+  <Badge variant="soft">@ellora/pro</Badge>
+</HoverCard>
+```
+
+The trigger is any single element. The `content` prop is rendered inside a
+card that floats near it. Tune the behaviour with `placement`, `offset`,
+`openDelay` (default 350 ms) and `closeDelay` (120 ms) — the delays stop the
+card from flickering while the pointer travels to it.
+
+## Pointer choreography
+
+The card opens on hover **or** focus, and closes only when the pointer leaves
+*both* the trigger and the card. Move the cursor onto the card's own content
+and it stays put — that's what makes interactive cards possible. `Escape`
+closes it early.
+
+## Tooltip vs Hover Card
+
+|                  | Tooltip  | Hover Card |
+| ---------------- | -------- | ---------- |
+| Interactive      | No       | Yes        |
+| Default delay    | 450 ms   | 350 ms     |
+| Content persists | Trigger only | Trigger + card |
+| Best for         | labels, hints | previews, profiles |
+
+Use Tooltip for decoration; use Hover Card any time the content deserves
+genuine attention.
+
+## Accessibility
+
+- The card is linked to the trigger with `aria-describedby`.
+- Keyboard focus opens the card exactly like hover, so it is never
+  mouse-only information.
+- Links inside the card are real links and reachable with `Tab`.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "content",
+      type: "ReactNode",
+      required: true,
+      description: "Card content rendered in the floating surface.",
+    },
+    {
+      name: "placement",
+      type: "Placement",
+      default: '"bottom"',
+      description: "Preferred side for the card.",
+    },
+    {
+      name: "openDelay",
+      type: "number",
+      default: "350",
+      description: "Hover time before the card shows (ms).",
+    },
+    {
+      name: "closeDelay",
+      type: "number",
+      default: "120",
+      description: "Grace period before the card hides (ms).",
+    },
+    {
+      name: "offset",
+      type: "number",
+      default: "8",
+      description: "Gap between the trigger and the card.",
+    },
+  ]}
+/>

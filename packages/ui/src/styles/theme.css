@@ -28,6 +28,7 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-success: var(--success);
   --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
 
   /* Fonts — utilities: font-sans font-mono */
 

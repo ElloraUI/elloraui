@@ -6,11 +6,19 @@
 import * as buttonDemos from "./button";
 import * as formDemos from "./forms";
 import * as feedbackDisplayDemos from "./feedback-display";
+import * as navigationDemos from "./navigation";
+import * as overlayDemos from "./overlays";
+import * as layoutDemos from "./layout";
+import * as tableDemos from "./tables";
 
 export const demos = {
   Button: buttonDemos,
   Forms: formDemos,
   FeedbackDisplay: feedbackDisplayDemos,
+  Navigation: navigationDemos,
+  Overlays: overlayDemos,
+  Layout: layoutDemos,
+  Tables: tableDemos,
 };
 
 export type DemoGroup = keyof typeof demos;

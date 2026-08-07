@@ -4,6 +4,7 @@ export type ComponentCategory =
   | "Buttons"
   | "Inputs"
   | "Feedback"
+  | "Navigation"
   | "Overlays"
   | "Layout"
   | "Data";
@@ -29,6 +30,7 @@ export const componentCategories: ComponentCategory[] = [
   "Buttons",
   "Inputs",
   "Feedback",
+  "Navigation",
   "Overlays",
   "Layout",
   "Data",
@@ -160,11 +162,55 @@ export const components: ComponentEntry[] = [
     name: "Tabs",
     description:
       "Switch between grouped panels with full keyboard landmarks.",
-    category: "Overlays",
+    category: "Navigation",
     tier: "free",
     keywords: ["tab", "panel", "nav", "segment"],
     href: "/docs/components/tabs",
     command: "npx ellora add tabs",
+  },
+  {
+    slug: "breadcrumb",
+    name: "Breadcrumb",
+    description:
+      "Path-based navigation that shows where you are and how you got here.",
+    category: "Navigation",
+    tier: "free",
+    keywords: ["trail", "path", "history", "hierarchy", "links"],
+    href: "/docs/components/breadcrumb",
+    command: "npx ellora add breadcrumb",
+  },
+  {
+    slug: "pagination",
+    name: "Pagination",
+    description:
+      "Page traversal over large datasets with auto-ellipsis and edge buttons.",
+    category: "Navigation",
+    tier: "free",
+    keywords: ["pages", "prev", "next", "browse", "ellipsis"],
+    href: "/docs/components/pagination",
+    command: "npx ellora add pagination",
+  },
+  {
+    slug: "dropdown-menu",
+    name: "Dropdown Menu",
+    description:
+      "A popover menu of actions — keyboard-first, with danger variants.",
+    category: "Navigation",
+    tier: "free",
+    keywords: ["menu", "actions", "popover", "context", "items"],
+    href: "/docs/components/dropdown-menu",
+    command: "npx ellora add dropdown-menu",
+  },
+  {
+    slug: "menubar",
+    name: "Menubar",
+    description:
+      "A horizontal bar of menus — full arrow-key navigation between menus.",
+    category: "Navigation",
+    tier: "free",
+    keywords: ["menu", "toolbar", "navigation", "bar", "file-edit-view"],
+    href: "/docs/components/menubar",
+    command: "npx ellora add menubar",
   },
   {
     slug: "tooltip",
@@ -187,6 +233,50 @@ export const components: ComponentEntry[] = [
     keywords: ["modal", "alert", "popover", "focus"],
     href: "/docs/components/dialog",
     command: "npx ellora add dialog",
+  },
+  {
+    slug: "drawer",
+    name: "Drawer",
+    description:
+      "A bottom sheet for quick actions — a modal without the full screen.",
+    category: "Overlays",
+    tier: "free",
+    keywords: ["sheet", "bottom", "modal", "mobile", "actions"],
+    href: "/docs/components/drawer",
+    command: "npx ellora add drawer",
+  },
+  {
+    slug: "sheet",
+    name: "Sheet",
+    description:
+      "A side panel that slides in from the left or right edge.",
+    category: "Overlays",
+    tier: "free",
+    keywords: ["panel", "side", "sidebar", "slide", "modal"],
+    href: "/docs/components/sheet",
+    command: "npx ellora add sheet",
+  },
+  {
+    slug: "popover",
+    name: "Popover",
+    description:
+      "A floating card anchored to a trigger — rich, dismissible content.",
+    category: "Overlays",
+    tier: "free",
+    keywords: ["floating", "anchor", "dropdown", "card", "menu"],
+    href: "/docs/components/popover",
+    command: "npx ellora add popover",
+  },
+  {
+    slug: "hover-card",
+    name: "Hover Card",
+    description:
+      "A rich preview that appears on hover and stays open while you interact.",
+    category: "Overlays",
+    tier: "free",
+    keywords: ["preview", "hover", "card", "rich", "tooltip"],
+    href: "/docs/components/hover-card",
+    command: "npx ellora add hover-card",
   },
   {
     slug: "progress",
@@ -264,6 +354,61 @@ export const components: ComponentEntry[] = [
     keywords: ["surface", "container", "panel", "section"],
     href: "/docs/components/card",
     command: "npx ellora add card",
+  },
+  {
+    slug: "accordion",
+    name: "Accordion",
+    description:
+      "Stacked expanding sections — smooth grid animation, single or multiple.",
+    category: "Layout",
+    tier: "free",
+    keywords: ["expand", "collapse", "faq", "sections", "disclosure"],
+    href: "/docs/components/accordion",
+    command: "npx ellora add accordion",
+  },
+  {
+    slug: "collapsible",
+    name: "Collapsible",
+    description:
+      "A lone expandable region for details, keyboards and read-more.",
+    category: "Layout",
+    tier: "free",
+    keywords: ["expand", "collapse", "details", "disclosure", "read-more"],
+    href: "/docs/components/collapsible",
+    command: "npx ellora add collapsible",
+  },
+  {
+    slug: "scroll-area",
+    name: "Scroll Area",
+    description:
+      "A scrollable region with slim, style-matched custom scrollbars.",
+    category: "Layout",
+    tier: "free",
+    keywords: ["scroll", "viewport", "scrollbar", "overflow", "thumbs"],
+    href: "/docs/components/scroll-area",
+    command: "npx ellora add scroll-area",
+  },
+  {
+    slug: "table",
+    name: "Table",
+    description:
+      "A clean, accessible table set — hover rows, compact density, easy overflow.",
+    category: "Data",
+    tier: "free",
+    keywords: ["rows", "columns", "grid", "thead", "density"],
+    href: "/docs/components/table",
+    command: "npx ellora add table",
+  },
+  {
+    slug: "data-table",
+    name: "Data Table",
+    description:
+      "A config-driven table with search, sorting, selection and pagination.",
+    category: "Data",
+    tier: "free",
+    keywords: ["sort", "search", "select", "pagination", "rows"],
+    href: "/docs/components/data-table",
+    command: "npx ellora add data-table",
   },
   {
     slug: "skeleton",

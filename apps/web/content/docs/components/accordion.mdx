@@ -1,0 +1,105 @@
+---
+title: Accordion
+description: Stacked expanding sections — smooth grid animation, single or multiple.
+category: Components
+---
+
+# Accordion
+
+A set of expanding sections — FAQ, settings tiers, checkout steps. Only the
+height animates, via a CSS grid `grid-template-rows` trick, which means no
+JavaScript measurement and perfectly smooth curves that also respect
+`prefers-reduced-motion`.
+
+<ComponentPreview label="Single, collapsible">
+
+{/* prettier-ignore */}
+<demos.Layout.AccordionSingle />
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add accordion
+```
+
+## Usage
+
+```tsx
+<Accordion type="single" collapsible defaultValue="item-1">
+  <AccordionItem value="item-1">
+    <AccordionTrigger>What is ElloraUI?</AccordionTrigger>
+    <AccordionContent>Answer text goes here.</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+`Accordion` derives its open state from `type`:
+
+- `type="single"` (default) — exactly one section open; `collapsible` permits
+  closing it entirely.
+- `type="multiple"` — several sections open at once.
+
+Open sections are `value` / `onValueChange`-driven for control, or
+`defaultValue` (a string for `single`, an array for `multiple`).
+
+<ComponentPreview label="Multiple open">
+
+{/* prettier-ignore */}
+<demos.Layout.AccordionMultiple />
+
+</ComponentPreview>
+
+## Animation
+
+Height opens with a `grid-template-rows` transition (0fr → 1fr), so content
+slides without any `max-height` guesswork. Under `prefers-reduced-motion`
+the transition is disabled and sections snap open instead.
+
+## Keyboard
+
+`AccordionTrigger` is a native `<button>` that expands / collapses on a
+click, `Enter` or `Space`. Nothing else is required; the disclosure pattern
+is already the accessible one.
+
+## Accessibility
+
+- The trigger is `aria-expanded`-synced and `aria-controls`-linked to the
+  panel; the panel is `role="region"` labelled by its trigger.
+- The panel communicates state with `data-state="open|closed"` for styling.
+- Icons rotate via a transform, not a swap.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "type",
+      type: '"single" | "multiple"',
+      default: '"single"',
+      description: "Selection model.",
+    },
+    {
+      name: "value",
+      type: "string | string[]",
+      description: "Controlled open sections.",
+    },
+    {
+      name: "defaultValue",
+      type: "string | string[]",
+      description: "Initially open sections when uncontrolled.",
+    },
+    {
+      name: "collapsible",
+      type: "boolean",
+      default: "true",
+      description: "Allow closing the last section (single type).",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string | string[]) => void",
+      description: "Called when open sections change.",
+    },
+  ]}
+/>

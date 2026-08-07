@@ -1,0 +1,90 @@
+---
+title: Scroll Area
+description: A scroll area with slim, design-matched scrollbars.
+category: Components
+---
+
+# Scroll Area
+
+A scrollable region whose slim scrollbars match the design system instead of
+the browser chrome. Scrollbars are styled with `scrollbar-width` and
+`::-webkit-scrollbar`, so they stay unobtrusive, hide until hovered, and
+respect the standard reduced-motion preferences.
+
+<ComponentPreview label="Vertical">
+
+{/* prettier-ignore */}
+<demos.Layout.ScrollAreaBasic />
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add scroll-area
+```
+
+## Usage
+
+```tsx
+import { ScrollArea } from "@elloraui/ui";
+
+<ScrollArea className="h-48 w-64">
+  {/* tall content */}
+</ScrollArea>
+```
+
+Give the area a bounded height (or let it grow from a flex/grid parent) and
+overflow does the rest. `orientation` picks which axis scrolls:
+`vertical` (default), `horizontal`, or `both`.
+
+<ComponentPreview label="Horizontal">
+
+{/* prettier-ignore */}
+<demos.Layout.ScrollAreaHorizontal />
+
+</ComponentPreview>
+
+## Why native scrolling
+
+The component never re-implements scrolling — it keeps native wheel, track,
+keyboard, space and touch behavior, and only tames the scrollbar's look. That
+keeps every assistive-technology guarantee for free.
+
+## Custom thumb
+
+For a fully custom rail, import `ScrollBar`. It renders a styled,
+`aria-hidden` gutter with a rounded thumb that matches the tokens:
+
+```tsx
+import { ScrollArea, ScrollBar } from "@elloraui/ui";
+
+<ScrollArea orientation="horizontal">
+  <ScrollBar orientation="horizontal" />
+  {/* …cards… */}
+</ScrollArea>
+```
+
+## Accessibility
+
+- Native scrolling keeps wheel, keyboard and touch behavior intact.
+- The scrollbar is `aria-hidden`; it is a progressive enhancement, never the
+  only way to navigate.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "orientation",
+      type: '"vertical" | "horizontal" | "both"',
+      default: '"vertical"',
+      description: "Which axis the content scrolls on.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Restricts height / width / overflow behavior.",
+    },
+  ]}
+/>

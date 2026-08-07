@@ -75,3 +75,52 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Styled scrollbar used by ScrollArea: slim, low-contrast, tracked. */
+
+.scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+.scroll-area::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-area::-webkit-scrollbar-thumb {
+  background-color: var(--color-line-strong);
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+.scroll-area::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-faint);
+}
+
+/* Custom ScrollBar: gradient rail + rounded thumb aligned to tokens. */
+
+.scroll-area-bar {
+  z-index: 10;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to bottom,
+    var(--color-faint) 0%,
+    var(--color-faint) 100%
+  );
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.scroll-area-bar[data-orientation="horizontal"] {
+  background: linear-gradient(
+    to right,
+    var(--color-faint) 0%,
+    var(--color-faint) 100%
+  );
+}

@@ -1,0 +1,101 @@
+---
+title: Table
+description: A clean, accessible table set — hover rows, compact density, easy overflow.
+category: Components
+---
+
+# Table
+
+The plain semantic `<table>` made presentable: hover emphasis on rows,
+hairline dividers, a density switch and a horizontal-overflow guard. Each
+subcomponent maps 1:1 to a native table element, so the markup stays valid
+and screen-reader friendly without any extra effort.
+
+<ComponentPreview label="Projects table">
+
+{/* prettier-ignore */}
+<demos.Tables.TableBasic />
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add table
+```
+
+## Anatomy
+
+```tsx
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "@elloraui/ui";
+
+<Table>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Project</TableHead>
+      <TableHead align="right">Storage</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>Nova</TableCell>
+      <TableCell align="right">1.9 GB</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
+```
+
+`Table` renders the `<table>`; the parts drop straight to `<thead>`,
+`<tbody>`, `<tr>`, `<th scope="col">` and `<td>`. Pass `align` on `TableHead`
+/ `TableCell` to right-align numbers and callouts.
+
+## Density
+
+| Density  | Padding    | Best for                              |
+| -------- | ---------- | ------------------------------------- |
+| `comfortable` | `px-4 py-3` | Content-first, readable rows (default). |
+| `compact`     | `px-3 py-2` | Dense grids of small values.          |
+
+<ComponentPreview label="Compact density">
+
+{/* prettier-ignore */}
+<demos.Tables.TableDensity />
+
+</ComponentPreview>
+
+## Overflow
+
+The table wrapper scrolls horizontally when the content outgrows its
+container, so wide datasets stay readable on narrow screens instead of
+collapsing. Pair it with `ScrollArea` to restyle the scrollbar to match.
+
+## Accessibility
+
+The components render a genuine `<table>` with a `<thead>` and `<tbody>`; the
+`<th scope="col">` cells link headers to columns for screen-reader
+announcement, and the markup never relies on ARIA to be understood.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "density",
+      type: '"comfortable" | "compact"',
+      default: '"comfortable"',
+      description: "Vertical space inside cells.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Table-level classes (merged onto the `<table>`).",
+    },
+  ]}
+/>

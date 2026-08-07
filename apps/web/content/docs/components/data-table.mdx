@@ -1,0 +1,163 @@
+---
+title: Data Table
+description: A config-driven table with search, sorting, selection and pagination.
+category: Components
+---
+
+# Data Table
+
+The same bits as Table, wired into a working grid: client-side search,
+single-column sorting, row selection and pagination. Define `columns`, hand
+it `data`, flip the feature flags — nothing else to assemble.
+
+<ComponentPreview label="Search, sort, paginate">
+
+{/* prettier-ignore */}
+<demos.Tables.DataTableBasic />
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add data-table
+```
+
+## Usage
+
+```tsx
+import { DataTable, type DataTableColumn } from "@elloraui/ui";
+
+const columns: DataTableColumn<Project>[] = [
+  { id: "name", header: "Project", sortValue: (row) => row.name },
+  { id: "status", header: "Status", sortable: true, sortValue: (row) => row.status },
+  { id: "storage", header: "Storage", align: "right", sortable: true, sortValue: (row) => row.storage },
+];
+
+<DataTable
+  columns={columns}
+  data={projects}
+  searchable
+  sortable
+  pageable
+  pageSize={5}
+/>
+```
+
+Every flag composes:
+
+| Prop        | What it turns on                                  |
+| ----------- | ------------------------------------------------- |
+| `searchable`| A search field filters rows across sortable columns. |
+| `sortable`  | Clickable headers cycle asc → desc → off.          |
+| `selectable`| Checkboxes per row plus a select-all header.       |
+| `pageable`  | Pagination footer driven by `pageSize` / `page`.   |
+
+## Rendering
+
+Use `cell` to render rich cells; use `sortValue` to supply the value used for
+sorting and search when it's not the displayed text. Rows also fall back to
+displaying `row[column.id]` when no `cell` is given.
+
+```tsx
+{
+  id: "status",
+  header: "Status",
+  cell: (row) => <Badge variant={tone[row.status]}>{row.status}</Badge>,
+  sortValue: (row) => row.status,
+}
+```
+
+## Selection
+
+<ComponentPreview label="Selectable">
+
+{/* prettier-ignore */}
+<demos.Tables.DataTableSelection />
+
+</ComponentPreview>
+
+`selectable` adds a checkbox column. `getRowId` supplies stable ids (defaults
+to `row.id`); `defaultSelected` / `selected` + `onSelectionChange` manage the
+checked set. Selecting updates the footer count live.
+
+## Empty state
+
+<ComponentPreview label="Custom empty state">
+
+{/* prettier-ignore */}
+<demos.Tables.DataTableEmpty />
+
+</ComponentPreview>
+
+When a search or dataset is empty, `emptyState` renders (a React node or
+string) in a dedicated row; a `loading` prop shows an inline spinner that
+respects the density.
+
+## Accessibility
+
+- Search has a matching `aria-label`; the header checkbox announces itself;
+  each row checkbox carries the row number.
+- Sorting headers are buttons with `aria-sort` and a visible state change —
+  not just an icon flip.
+- Pagination reuses the accessible [Pagination](/docs/components/pagination)
+  component.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "columns",
+      type: "DataTableColumn<T>[]",
+      required: true,
+      description: "Column definitions (id, header, cell, sortValue).",
+    },
+    {
+      name: "data",
+      type: "T[]",
+      required: true,
+      description: "The rows.",
+    },
+    {
+      name: "searchable",
+      type: "boolean",
+      default: "false",
+      description: "Enable the search box.",
+    },
+    {
+      name: "sortable",
+      type: "boolean",
+      default: "false",
+      description: "Enable click-to-sort headers.",
+    },
+    {
+      name: "selectable",
+      type: "boolean",
+      default: "false",
+      description: "Enable row selection + select-all.",
+    },
+    {
+      name: "pageable",
+      type: "boolean",
+      default: "false",
+      description: "Paginate the rows automatically.",
+    },
+    {
+      name: "getRowId",
+      type: "(row, index) => string",
+      description: "Stable id per row.",
+    },
+    {
+      name: "loading",
+      type: "boolean",
+      default: "false",
+      description: "Shows an inline loading spinner.",
+    },
+    {
+      name: "emptyState",
+      type: "ReactNode",
+      description: "Content shown when there are no rows.",
+    },
+  ]}
+/>
