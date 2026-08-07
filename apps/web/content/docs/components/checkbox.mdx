@@ -7,32 +7,12 @@ category: Components
 # Checkbox
 
 A checkbox captures a true/false choice — and with indeterminate support, an
-in-between state that clears the ambiguity of partially selected groups.
+in-between state for partially selected groups.
 
-<ComponentPreview label="Checkbox example">
+<ComponentPreview label="Checkbox">
 
-<div className="flex flex-col gap-3">
-  <span className="inline-flex h-5 w-5 select-none items-center justify-center rounded-md border border-accent bg-accent text-accent-foreground transition-colors duration-150">
-    <svg
-      className="h-3 w-3"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="3"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
-  </span>
-
-  <span className="inline-flex h-5 w-5 select-none items-center justify-center rounded-md border border-line-strong bg-surface transition-colors duration-150" />
-
-  <span className="inline-flex h-5 w-5 select-none items-center justify-center rounded-md border border-accent bg-soft transition-colors duration-150">
-    <span className="h-0.5 w-2.5 rounded-full bg-accent-foreground" />
-  </span>
-</div>
+{/* prettier-ignore */}
+<demos.Forms.CheckboxBasic />
 
 </ComponentPreview>
 
@@ -42,63 +22,85 @@ in-between state that clears the ambiguity of partially selected groups.
 npx ellora add checkbox
 ```
 
-## Basic usage
+## Indeterminate
+
+A group of nested checkboxes can surface a "mixed" state with the
+`indeterminate` prop:
+
+<ComponentPreview label="Indeterminate">
+
+{/* prettier-ignore */}
+<demos.Forms.CheckboxIndeterminate />
+
+</ComponentPreview>
 
 ```tsx
-import { useState } from "react";
-import { Checkbox } from "@/components/ui/checkbox";
-
-export function FeatureCheckbox() {
-  const [enabled, setEnabled] = useState(false);
-
-  return (
-    <label className="inline-flex items-center gap-3 text-sm font-medium">
-      <Checkbox checked={enabled} onCheckedChange={setEnabled} />
-      Enable two-factor authentication
-    </label>
-  );
-}
-```
-
-## Indeterminate state
-
-A group of nested checkboxes can surface a `mixed` state with the
-`indeterminate` prop. Announcements correct for you via `aria-checked`.
-
-```tsx
-import { useState } from "react";
-import { Checkbox } from "@/components/ui/checkbox";
+import { Checkbox } from "@elloraui/ui";
 
 export function SelectAll() {
-  const [checked, setChecked] = useState(true);
-  const [indeterminate] = useState(false);
+  const [all, setAll] = React.useState(true);
+  const [someChecked] = React.useState(false);
 
   return (
     <Checkbox
-      checked={checked}
-      indeterminate={indeterminate}
-      onCheckedChange={setChecked}
+      checked={all}
+      indeterminate={someChecked}
+      onCheckedChange={setAll}
       aria-label="Select all rows"
     />
   );
 }
 ```
 
+## Sizes
+
+<ComponentPreview label="Sizes">
+
+<demos.Forms.CheckboxSizes />
+
+</ComponentPreview>
+
+`sm` for compact tables, `md` default, `lg` for touch forms.
+
+## Labeled
+
+Pass text as children and the whole row becomes a click target with native
+label semantics:
+
+```tsx
+import { Checkbox } from "@elloraui/ui";
+
+export function FeatureAgreement() {
+  return <Checkbox defaultChecked>Enable two-factor authentication</Checkbox>;
+}
+```
+
 ## Accessibility
 
-- Uses `role="checkbox"` with `aria-checked="true" | false | mixed"`.
+- The native input keeps `aria-checked` in sync — checked, unchecked and
+  mixed states all announce correctly.
 - The check icon marks the state; we never rely on color alone.
-- Disabled checkboxes are visually dimmed and skipped by AT.
+- Disabled checkboxes are dimmed and skipped by assistive tech.
 
 ## Props
 
 <PropsTable
   props={[
     {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      default: "md",
+      description: "Diameter of the checkbox.",
+    },
+    {
       name: "checked",
       type: "boolean",
-      default: "false",
-      description: "Whether the box is checked.",
+      description: "Controlled check state.",
+    },
+    {
+      name: "defaultChecked",
+      type: "boolean",
+      description: "Initial state (uncontrolled).",
     },
     {
       name: "indeterminate",
@@ -107,9 +109,9 @@ export function SelectAll() {
       description: "Shows the third, mixed state.",
     },
     {
-      name: "onCheckedChange",
-      type: "(checked: boolean) => void",
-      description: "Called when the user toggles.",
+      name: "aria-label",
+      type: "string",
+      description: "Accessible name, required when there is no text child.",
     },
   ]}
 />

@@ -1,139 +1,119 @@
 ---
 title: Input
-description: A text field with labels, hints, errors and focus that is always visible.
+description: A text field with labels, hints, errors and a focus always visible.
 category: Components
 ---
 
 # Input
 
-A styled text input that keeps focus states legible and lets the platform
-handle keyboard, autofill and mobile behavior.
+A styled native input. Required with a label for usable forms — pair it with
+`Label` from this library so the two are wired together for free.
 
-<ComponentPreview label="Input example">
+<ComponentPreview label="Input">
 
-<div className="w-full max-w-sm space-y-3">
-  <label className="block">
-    <span className="mb-1.5 block text-sm font-medium text-foreground">
-      Email address
-    </span>
-    <input
-      className="h-11 w-full rounded-lg border border-line bg-surface px-4 text-[15px] text-foreground outline-none transition-colors placeholder:text-faint"
-      placeholder="you@example.com"
-      type="email"
-    />
-  </label>
-
-  <label className="block">
-    <span className="mb-1.5 block text-sm font-medium text-foreground">
-      Project name
-    </span>
-    <input
-      className="h-11 w-full rounded-lg border border-line bg-surface px-4 text-[15px] text-foreground outline-none transition-colors placeholder:text-faint"
-      placeholder="Acme Dashboard"
-      defaultValue="Acme"
-    />
-  </label>
-</div>
+{/* prettier-ignore */}
+<demos.Forms.InputBasic />
 
 </ComponentPreview>
 
 ## Installation
 
 ```bash
-npx ellora add input
+npx ellora add input label
 ```
 
-## Basic usage
+## Sizes
+
+The shared field scale comes from a single variant source, so `<Input>`,
+`<Textarea>` and the native `<Select>` all line up pixel-perfect:
+
+<ComponentPreview label="Input sizes">
+
+<demos.Forms.InputSizes />
+
+</ComponentPreview>
+
+| Size | Height | Use                                      |
+| ---- | ------ | ---------------------------------------- |
+| `sm` | 36px   | Dense forms, settings rows.              |
+| `md` | 44px   | Default — most forms.                    |
+| `lg` | 48px   | Hero sign-up fields.                     |
+
+## Icons
+
+Leading and trailing icons are placed inside the field and inherit focus
+color automatically — one prop each, no wrapper fiddling:
+
+<ComponentPreview label="Input icons">
+
+<demos.Forms.InputIcons />
+
+</ComponentPreview>
 
 ```tsx
-import { Input } from "@/components/ui/input";
+import { Input } from "@elloraui/ui";
+import { Search } from "lucide-react";
 
-export function BasicInput() {
-  return (
-    <Input
-      type="email"
-      placeholder="you@example.com"
-      name="email"
-      required
-    />
-  );
+export function SearchInput() {
+  return <Input leadingIcon={<Search className="size-4" />} placeholder="Search…" />;
 }
 ```
 
-The component accepts every standard input attribute — pass `name`, `type`,
-`value`, `onChange`, `aria-describedby` and friends straight through.
+## Errors
 
-## With a label
+Pass `invalid` to flip the border to the danger token and set
+`aria-invalid`. Announced to screen readers automatically:
 
-Pair the input with a visible `<label>`; the association works without extra
-state because the input keeps the native `id`.
+<ComponentPreview label="Invalid state">
 
-```tsx
-import { Input } from "@/components/ui/input";
+<demos.Forms.InputInvalid />
 
-export function LabeledInput() {
-  return (
-    <div className="space-y-2">
-      <label htmlFor="name" className="text-sm font-medium">
-        Full name
-      </label>
-      <Input id="name" name="name" placeholder="Ada Lovelace" />
-    </div>
-  );
-}
-```
-
-## Error state
-
-Errors are communicated with border color, an icon and a text hint. Do not
-rely on color alone.
+</ComponentPreview>
 
 ```tsx
-import { Input } from "@/components/ui/input";
+import { Input } from "@elloraui/ui";
 
-export function ErrorInput() {
-  return (
-    <div className="space-y-2">
-      <label htmlFor="email" className="text-sm font-medium">
-        Email
-      </label>
-      <Input
-        id="email"
-        type="email"
-        aria-invalid="true"
-        aria-describedby="email-error"
-        className="border-success focus:border-success"
-        defaultValue="invalid@"
-      />
-      <p id="email-error" className="text-sm text-muted">
-        Enter a valid email address.
-      </p>
-    </div>
-  );
+export function NameField() {
+  return <Input name="email" type="email" invalid aria-label="Email" placeholder="you@company.com" />;
 }
 ```
 
 ## Accessibility
 
-- Always pair the input with a real `<label>`.
-- Use `aria-invalid` and `aria-describedby` to bind error text to the input.
-- Contrast of placeholder text is kept low so it never competes with user
-  input.
+- The `invalid` state sets `aria-invalid="true"` (no need to pass it yourself).
+- Use a visible `Label` bound with `htmlFor`, or an `aria-label`.
+- Focus is always visible via the shared focus ring.
 
 ## Props
 
 <PropsTable
   props={[
     {
-      name: "type",
-      type: "string",
-      default: "text",
-      description: "Native input type.",
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      default: "md",
+      description: "Height and padding scale of the field.",
     },
     {
-      name: "className",
-      type: "string",
-      description: "Sizing and layout overrides through Tailwind.",
+      name: "invalid",
+      type: "boolean",
+      default: "false",
+      description: "Applies the danger border and infers `aria-invalid`.",
+    },
+    {
+      name: "leadingIcon",
+      type: "ReactNode",
+      description: "Icon rendered before the text, inside the field.",
+    },
+    {
+      name: "trailingIcon",
+      type: "ReactNode",
+      description: "Icon rendered after the text, inside the field.",
+    },
+    {
+      name: "aria-invalid",
+      type: "boolean",
+      description: "Override the value inferred from `invalid`.",
     },
   ]}
 />

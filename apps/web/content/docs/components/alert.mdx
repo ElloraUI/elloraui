@@ -1,0 +1,99 @@
+---
+title: Alert
+description: Inline status banners — info, warning, danger and success in soft tones.
+category: Components
+---
+
+# Alert
+
+A surface that calls out a condition without blocking the page — inline
+status messages for validation results, plan limits and system notices.
+
+<ComponentPreview label="Alert variants">
+
+{/* prettier-ignore */}
+<demos.FeedbackDisplay.AlertVariants />
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add alert
+```
+
+## Variants
+
+| Variant    | Usage                                     |
+| ---------- | ----------------------------------------- |
+| `default`  | Neutral announcements and tips.           |
+| `info`     | Contextual updates and documentation.     |
+| `warning`  | Something needs attention soon.           |
+| `danger`   | An error occurred — announced assertively.|
+| `success`  | Confirmation that a task finished.        |
+
+```tsx
+import { Alert } from "@elloraui/ui";
+
+export function Warning() {
+  return <Alert variant="warning" title="Plan limits">You are at 90% of your monthly quota.</Alert>;
+}
+```
+
+## Icons
+
+Arrows and status glyphs go in the `icon` slot. Passing a lucide icon keeps
+it aligned with the first text line:
+
+```tsx
+import { Alert } from "@elloraui/ui";
+import { TriangleAlert } from "lucide-react";
+
+export function Danger() {
+  return (
+    <Alert variant="danger" title="Deploy failed" icon={<TriangleAlert />}>
+      The build failed on the static export step.
+    </Alert>
+  );
+}
+```
+
+## Sizes
+
+`sm` is for dense, inline context; `md` (default) is a full banner.
+
+## Accessibility
+
+- `danger` renders with `role="alert"` and `aria-live="assertive"` so
+  screen readers interrupt with the error; other variants keep `role="status"`.
+- The `title` stays a heading; the body is plain text.
+- Color is never the only cue — include the icon and a `title`.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "variant",
+      type: '"default" | "info" | "warning" | "danger" | "success"',
+      default: "default",
+      description: "Tone of the alert.",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md"',
+      default: "md",
+      description: "Spacing and radius scale.",
+    },
+    {
+      name: "title",
+      type: "ReactNode",
+      description: "Short emphasis line above the message.",
+    },
+    {
+      name: "icon",
+      type: "ReactNode",
+      description: "Icon in the leading slot.",
+    },
+  ]}
+/>

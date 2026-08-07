@@ -1,28 +1,18 @@
 ---
 title: Avatar
-description: User faces — images, initials and stacked groups with proper fallbacks.
+description: User faces — images, initials and proper fallbacks.
 category: Components
 ---
 
 # Avatar
 
-Avatars render a person's face from an image, falling back to initials when
-the image is missing or still loading. The stack form shows a crowd compactly,
-with an overflow count.
+Displays a person. Images with graceful fallback to initials — when the
+image is missing or fails to load, the `fallback` appears automatically.
 
-<ComponentPreview label="Avatar example">
+<ComponentPreview label="Avatar sizes">
 
-<div className="flex items-center -space-x-2.5">
-  <span className="inline-flex h-9 w-9 select-none items-center justify-center overflow-hidden rounded-full border border-line bg-accent text-[11px] font-medium text-accent-foreground">
-    JR
-  </span>
-  <span className="inline-flex h-9 w-9 select-none items-center justify-center overflow-hidden rounded-full border border-line bg-soft text-[11px] font-medium text-foreground">
-    AK
-  </span>
-  <span className="inline-flex h-9 w-9 select-none items-center justify-center overflow-hidden rounded-full border border-line bg-soft-strong text-[11px] font-medium text-foreground">
-    +4
-  </span>
-</div>
+{/* prettier-ignore */}
+<demos.FeedbackDisplay.AvatarSizes />
 
 </ComponentPreview>
 
@@ -32,71 +22,78 @@ with an overflow count.
 npx ellora add avatar
 ```
 
-## Single avatar
+## Sizes
+
+`xs` (24px), `sm` (28px), `md` (36px), `lg` (48px) and `xl` (64px). Pick
+`sm` for comments, `md` for lists, `xl` for profile pages.
+
+## Fallback
+
+Initials make identity readable even before images load:
+
+<ComponentPreview label="Fallbacks">
+
+{/* prettier-ignore */}
+<demos.FeedbackDisplay.AvatarFallback />
+
+</ComponentPreview>
 
 ```tsx
-import { Avatar } from "@/components/ui/avatar";
+import { Avatar } from "@elloraui/ui";
 
-export function ProfileAvatar() {
-  return (
-    <Avatar
-      src="https://avatars.githubusercontent.com/you"
-      alt="Your profile"
-      fallback="JW"
-    />
-  );
+export function Member({ name }: { name: string }) {
+  const initials = name
+    .split(" ")
+    .map((word) => word[0])
+    .join("")
+    .slice(0, 2);
+
+  return <Avatar src={undefined} fallback={initials} aria-label={name} />;
 }
 ```
 
-## Stacked avatars
+## Shapes
 
-```tsx
-import { AvatarStack } from "@/components/ui/avatar";
+`circle` (default), `rounded` (squircle) and `square` for product contexts
+or channel avatars.
 
-const team = [
-  { src: "/team/ada.png", fallback: "AL" },
-  { src: "/team/grace.png", fallback: "GH" },
-  { fallback: "DK" },
-];
+## Accessibility
 
-export function TeamAvatars() {
-  return <AvatarStack avatars={team} max={2} />;
-}
-```
-
-## Fallback behavior
-
-- When `src` is missing or fails, the initials render instead.
-- Fallback tone is chosen deterministically from the fallback text, so the
-  same person always gets the same surface — no layout shift.
-
-<Callout type="note">
-
-Keep `alt` for the accessibility tree; the visual avatar should not rely on
-`alt=""` to hide — the initials fallback is the meaningful name.
-
-</Callout>
+- Always pass `aria-label` so the avatar has a name — an image's `alt` alone
+  isn't announced when the image loads late.
+- The `alt` prop defaults to the label; override it only for image-specific
+  text.
 
 ## Props
 
 <PropsTable
   props={[
     {
+      name: "size",
+      type: '"xs" | "sm" | "md" | "lg" | "xl"',
+      default: "md",
+      description: "Diameter of the avatar.",
+    },
+    {
+      name: "shape",
+      type: '"circle" | "rounded" | "square"',
+      default: "circle",
+      description: "Corner treatment.",
+    },
+    {
       name: "src",
       type: "string",
-      description: "Image URL. When omitted or broken, fallback shows.",
+      description: "Image source; renders fallback on error.",
     },
     {
       name: "fallback",
-      type: "string",
-      required: true,
-      description: "Initials shown when no image.",
+      type: "ReactNode",
+      description: "Shown when the image is missing or fails.",
     },
     {
-      name: "alt",
+      name: "aria-label",
       type: "string",
-      default: '""',
-      description: "Alt text for the image.",
+      description: "Accessible name (used as image alt by default).",
     },
   ]}
 />

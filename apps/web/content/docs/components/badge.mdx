@@ -11,19 +11,8 @@ version — without interrupting the surrounding hierarchy.
 
 <ComponentPreview label="Badge variants">
 
-<div className="flex flex-wrap items-center gap-3">
-  <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-medium text-muted">
-    24
-  </span>
-
-  <span className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-transparent px-2.5 py-0.5 text-xs font-medium text-foreground">
-    Alpha
-  </span>
-
-  <span className="inline-flex items-center gap-1.5 rounded-full border border-transparent bg-accent px-2.5 py-0.5 text-xs font-medium text-accent-foreground">
-    New
-  </span>
-</div>
+{/* prettier-ignore */}
+<demos.FeedbackDisplay.BadgeVariants />
 
 </ComponentPreview>
 
@@ -35,51 +24,47 @@ npx ellora add badge
 
 ## Variants
 
-| Variant    | Style                |
-| ---------- | -------------------- |
-| `neutral`  | Bordered, muted bg   |
-| `soft`     | Filled, quiet        |
-| `solid`    | Filled, accent color |
-| `outline`  | Bordered, transparent|
+| Variant    | Usage                             |
+| ---------- | --------------------------------- |
+| `solid`    | Highest emphasis — New, Live.     |
+| `soft`     | Filled, quiet status.             |
+| `outline`  | Bordered label.                   |
+| `neutral`  | Default for counts and versions.  |
 
-```tsx
-import { Badge } from "@/components/ui/badge";
+## Sizes
 
-export function BadgeVariants() {
-  return (
-    <div className="flex gap-3">
-      <Badge variant="neutral">Neutral</Badge>
-      <Badge variant="soft">Soft</Badge>
-      <Badge variant="solid">Solid</Badge>
-      <Badge variant="outline">Outline</Badge>
-    </div>
-  );
-}
-```
+<ComponentPreview label="Sizes">
+
+<demos.FeedbackDisplay.BadgeSizes />
+
+</ComponentPreview>
+
+`sm` for dense tables, `md` for lists/menus, `lg` for section headers like
+"Beta" next to a page title.
 
 ## With a dot
 
-The most common pattern is a status dot next to the label.
+`dot` renders a status indicator with the same elevated look:
+
+<ComponentPreview label="Dot">
+
+<demos.FeedbackDisplay.BadgeDot />
+
+</ComponentPreview>
 
 ```tsx
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@elloraui/ui";
 
-export function DotBadge() {
-  return (
-    <Badge variant="soft">
-      <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
-      Operational
-    </Badge>
-  );
+export function Status() {
+  return <Badge variant="soft" dot>Ready</Badge>;
 }
 ```
 
 ## Accessibility
 
-- Badges are decorative by default — pair them with visible text.
-- When a badge conveys a status alone, add `aria-label` or an
-  `<span className="sr-only">` to the context.
-- Keep text short; badges are not paragraphs.
+- Badges are decorative by default — always pair them with visible text.
+- When a badge conveys a status on its own, add an `aria-label` or wrap the
+  text in a visually hidden span on the parent.
 
 ## Props
 
@@ -87,9 +72,21 @@ export function DotBadge() {
   props={[
     {
       name: "variant",
-      type: '"neutral" | "soft" | "solid" | "outline"',
+      type: '"solid" | "soft" | "outline" | "neutral"',
       default: "neutral",
-      description: "Changes the visual treatment.",
+      description: "Visual treatment of the badge.",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      default: "md",
+      description: "Padding and type scale.",
+    },
+    {
+      name: "dot",
+      type: "boolean",
+      default: "false",
+      description: "Shows a small status dot before the label.",
     },
   ]}
 />

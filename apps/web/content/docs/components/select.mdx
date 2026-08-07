@@ -6,19 +6,13 @@ category: Components
 
 # Select
 
-A styled, keyboard-friendly select. It is a native HTML `<select>` under the
-hood — dialogs, touch behavior, autofill and screen-reader semantics come
-from the platform and you only re-skin the chrome.
+A styled native `<select>`, so keyboard support, form submission and mobile
+pickers behave exactly like the platform expects — no custom dropdown to test.
 
-<ComponentPreview label="Select example">
+<ComponentPreview label="Select">
 
-<div className="w-full max-w-sm">
-  <select className="h-11 w-full appearance-none rounded-lg border border-line bg-surface pl-4 pr-10 text-[15px] text-foreground outline-none transition-colors focus:border-foreground">
-    <option>Tuesday — reception</option>
-    <option>Wednesday — walkthrough</option>
-    <option>Friday — sprint review</option>
-  </select>
-</div>
+{/* prettier-ignore */}
+<demos.Forms.SelectBasic />
 
 </ComponentPreview>
 
@@ -28,62 +22,64 @@ from the platform and you only re-skin the chrome.
 npx ellora add select
 ```
 
-## Basic usage
+## Sizes
+
+Shares the field scale with `Input` — `sm`, `md` (default), `lg`.
+
+<ComponentPreview label="Select sizes">
+
+<demos.Forms.SelectSizes />
+
+</ComponentPreview>
 
 ```tsx
-import { Select } from "@/components/ui/select";
+import { Label, Select } from "@elloraui/ui";
 
-export function PlanSelect() {
+export function Plan() {
   return (
-    <Select defaultValue="starter" name="plan">
-      <option value="starter">Starter</option>
-      <option value="pro">Pro</option>
-      <option value="enterprise">Enterprise</option>
-    </Select>
+    <div className="space-y-2">
+      <Label htmlFor="plan">Plan</Label>
+      <Select id="plan" defaultValue="pro">
+        <option value="free">Free — for side projects</option>
+        <option value="pro">Pro — for teams</option>
+      </Select>
+    </div>
   );
 }
 ```
 
-## Native convenience
+## Validation
 
-The whole control is one element. Validation, keyboard interaction, popup
-behavior and platform conventions are inherited rather than re-implemented —
-which is what makes it robust on mobile and in screen readers.
-
-<Callout type="note">
-
-Because the popup comes from the browser, don't try to fully restyle the
-open dropdown. Keep overrides to the closed surface — that is all the skin
-covers.
-
-</Callout>
+Pass `invalid` to flip to the danger border (infers `aria-invalid`), same as
+`Input`.
 
 ## Accessibility
 
-- The element has a real `<select>` name, options and labels — no abstraction
-  leaks.
-- Focus is visible through the `focus:border-foreground` transition.
-- All arrow-key navigation works natively, including `Home`/`End`.
+- The chevron is decorative (`pointer-events-none`), so clicking the field
+  opens the native picker wherever you press.
+- Options are read by screen readers with their native semantics.
+- Label it with a visible `Label` or `aria-label`.
 
 ## Props
 
 <PropsTable
   props={[
     {
-      name: "children",
-      type: "ReactNode",
-      required: true,
-      description: "The `<option>` elements.",
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      default: "md",
+      description: "Height and padding scale of the field.",
     },
     {
-      name: "value",
+      name: "invalid",
+      type: "boolean",
+      default: "false",
+      description: "Applies the danger border and infers `aria-invalid`.",
+    },
+    {
+      name: "aria-label",
       type: "string",
-      description: "Controlled value.",
-    },
-    {
-      name: "onChange",
-      type: "(event) => void",
-      description: "Native change handler.",
+      description: "Accessible name, required when no visible label.",
     },
   ]}
 />

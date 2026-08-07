@@ -6,18 +6,116 @@ category: Getting Started
 
 # Introduction
 
-Welcome to **ElloraUI**.
+Welcome to **ElloraUI** — a monochrome, copy-and-own component library for
+React and Tailwind CSS v4.
 
 <Callout>
 
-ElloraUI follows a copy-and-own philosophy.
+ElloraUI follows a copy-and-own philosophy. You get readable source files in
+your own repo, never a black-box runtime dependency.
 
 </Callout>
 
 ## Why ElloraUI?
 
-Build beautiful interfaces without sacrificing flexibility.
+Building beautiful interfaces usually means choosing between two poles:
+
+- **Design systems** are consistent but rigid — every change is an upstream
+  migration and a lock-in conversation.
+- **Hand-rolled components** are flexible but drift — no shared tokens, no
+  accessibility baseline, no design language.
+
+ElloraUI sits between them. It gives you a small, strict design language —
+black, white and neutral grays — and components that ship as editable source
+so you can shape them without fighting the library.
+
+### What you get
+
+- **Copy-and-own components** — the CLI writes real, readable files into your
+  project. Nothing is hidden at runtime.
+- **A token-driven base** — colors, type, spacing, radius, shadow, motion,
+  z-index and breakpoints live in one place and scale with your app.
+- **Accessible by default** — keyboard focus rings, ARIA hooks and reduced-
+  motion support are built into every primitive.
+- **Light and dark mode** — every surface and text token has a dark pairing.
+  Swap by adding a `.dark` class.
 
 ## Philosophy
 
 Every component is fully customizable because it lives in your own codebase.
+
+Adding a component does not add a package. There is no `@elloraui/ui` in your
+`package.json`, no version skew, no upgrade treadmill. The files in your repo
+are final — edit, extend and refactor them however you like.
+
+This is what "owning your UI" means:
+
+1. **The source is yours.** The CLI writes components it can read and reason
+   about, scoped to your setup.
+2. **Tokens come first.** Components reference semantic colors (`foreground`,
+   `surface`, `line`) rather than hard-coded hex values, so your theme stays
+   coherent when you change it.
+3. **Composition beats inheritance.** Small primitives (Button, Text, Surface,
+   Stack, Flex) compose into features — features never duplicate styling.
+
+## How it works
+
+The workflow takes about a minute:
+
+```bash
+npx ellora add button
+```
+
+1. The CLI resolves the component in the registry.
+2. It checks your project for Tailwind v4 and required peer dependencies.
+3. It writes the component into `components/ui`.
+4. It prints a diff of everything it added.
+
+From there the component is indistinguishable from hand-written code — edit it,
+rename it, or take it apart. Nothing tracks or updates it for you.
+
+## Design language
+
+ElloraUI is deliberately restrained:
+
+- **Monochrome surfaces** — `background`, `surface`, `raised`, `soft` build a
+  depth hierarchy without hue.
+- **Text scale** — Display, Heading, Title, Body, Caption and Code with a
+  consistent rhythm and tight tracking.
+- **Semantic lines** — `line` and `line-strong` define every hairline, so
+  borders adapt automatically when the theme changes.
+- **Motion with respect** — short durations, standard ease curves and
+  `prefers-reduced-motion` handling for free in every primitive.
+
+The full token map is documented under [Theming](../guides/theming).
+
+## Included in this release
+
+| Area          | Covered                                                     |
+| ------------- | ----------------------------------------------------------- |
+| Foundations   | Tokens, typography, primitives (Button, Text, Heading, ...) |
+| Components    | Button, Card, Input, Badge, Tabs, Select, Tooltip, Dialog   |
+| Feedback      | Toast, Progress, Skeleton, Switch, Checkbox                 |
+| Layout        | Container, Stack, Flex, Separator, Surface                  |
+| Guides        | Theming, dark mode, animations                              |
+
+<Callout type="tip">
+
+Not every component page is complete yet — the docs grow alongside the
+catalog. Check the [roadmap](/roadmap) for what lands next.
+</Callout>
+
+## Next steps
+
+- Follow the [installation guide](./installation) to scaffold your project in
+  under a minute, or add your first component
+- Get to know the [CLI](../getting-started/cli) for add, update and remove.
+- Browse the [components](../components/button) catalog to see what shipped.
+- Read the [theming guide](../guides/theming) to tune tokens to your brand.
+
+<Callout type="note">
+
+ElloraUI is **free for all** today. The catalog may grow PRO-tier additions
+later; free components stay free.
+
+</Callout>

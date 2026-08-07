@@ -12,23 +12,7 @@ and a consistent scale make actions feel deliberate instead of incidental.
 
 <ComponentPreview label="Button variants">
 
-<div className="flex flex-wrap items-center gap-3">
-  <button className="inline-flex h-10 items-center justify-center rounded-lg bg-accent px-5 text-sm font-medium text-accent-foreground">
-    Primary
-  </button>
-
-  <button className="inline-flex h-10 items-center justify-center rounded-lg border border-line-strong bg-surface px-5 text-sm font-medium text-foreground">
-    Secondary
-  </button>
-
-  <button className="inline-flex h-10 items-center justify-center rounded-lg border border-line px-5 text-sm font-medium text-muted">
-    Outline
-  </button>
-
-  <button className="inline-flex h-10 items-center justify-center rounded-lg px-5 text-sm font-medium text-muted">
-    Ghost
-  </button>
-</div>
+<demos.Button.ButtonVariants />
 
 </ComponentPreview>
 
@@ -40,12 +24,11 @@ Copy the component into your project with a single command.
 npx ellora add button
 ```
 
-The `Button` also renders as a `Link` when you pass an `href`, so you never
-need to wrap it.
-
 ## Variants
 
-Corresponds to the `variant` prop.
+Corresponds to the `variant` prop. `primary` is the single most-important
+action on a screen; `secondary`, `soft`, `outline` and `ghost` step down in
+emphasis from there.
 
 | Variant     | Usage                              |
 | ----------- | ---------------------------------- |
@@ -53,16 +36,17 @@ Corresponds to the `variant` prop.
 | `secondary` | A strong alternative to primary.   |
 | `soft`      | Quiet, filled, still interactive.  |
 | `outline`   | Bordered action, lower emphasis.   |
-| `ghost`     | Inline within toolbar and menubars.|
+| `ghost`     | Inline within toolbars and menus.  |
 
 ```tsx
-import { Button } from "@/components/ui/button";
+import { Button } from "@elloraui/ui";
 
 export function Variants() {
   return (
     <div className="flex gap-3">
-      <Button variant="primary">Primary</Button>
+      <Button>Primary</Button>
       <Button variant="secondary">Secondary</Button>
+      <Button variant="soft">Soft</Button>
       <Button variant="outline">Outline</Button>
       <Button variant="ghost">Ghost</Button>
     </div>
@@ -74,74 +58,78 @@ export function Variants() {
 
 The `size` prop scales the hit area while keeping type readable.
 
-| Size   | Height |
-| ------ | ------ |
-| `xs`   | 32px   |
-| `sm`   | 36px   |
-| `md`   | 40px   |
-| `lg`   | 48px   |
-| `icon` | 40px   |
+<ComponentPreview label="Sizes">
 
-```tsx
-import { Button } from "@/components/ui/button";
+<demos.Button.ButtonSizes />
 
-export function Sizes() {
-  return (
-    <div className="flex items-center gap-3">
-      <Button size="sm">Small</Button>
-      <Button size="md">Medium</Button>
-      <Button size="lg">Large</Button>
-    </div>
-  );
-}
-```
+</ComponentPreview>
 
-## As a link
+| Size | Height | Use                                   |
+| ---- | ------ | ------------------------------------- |
+| `xs` | 32px   | Dense toolbars, table actions.        |
+| `sm` | 36px   | Secondary actions, compact layouts.   |
+| `md` | 40px   | Default — most primary actions.       |
+| `lg` | 48px   | Hero / first-run CTAs.                |
 
-Pass `href` to render an anchor with identical styling. Set `external` to
-open in a new tab with the correct `rel`.
+## With an icon
 
-```tsx
-import { Button } from "@/components/ui/button";
+Icons slot cleanly into any button. The default export ships the whole design
+system; drop in any icon and it inherits the correct size and spacing.
 
-export function LinkButton() {
-  return (
-    <Button href="/docs/getting-started/introduction" arrow>
-      Read the docs
-    </Button>
-  );
-}
-```
+<ComponentPreview label="With icon">
+
+  <demos.Button.ButtonWithIcon />
+
+</ComponentPreview>
 
 ## Loading state
 
 Disable the button while work is pending and swap the label for a spinner so
-the interaction cannot be double-fired.
+the interaction cannot be double-fired. Pass `loadingLabel` to announce
+something specific to screen readers (defaults to `"Loading"` — the "Saving…"
+text you see in the demo only shows outside the loading state).
+
+<ComponentPreview label="Loading">
+
+  <demos.Button.ButtonLoading />
+
+</ComponentPreview>
 
 ```tsx
-import { Button } from "@/components/ui/button";
+import { Button } from "@elloraui/ui";
 
-export function LoadingButton() {
+export function SaveButton() {
   return (
-    <Button disabled>
-      <Loader2 className="animate-spin" size="sm" />
-      Saving…
+    <Button loading={saving} loadingLabel="Saving changes" onClick={save}>
+      Save changes
     </Button>
   );
 }
 ```
 
+## Disabled
+
+Outlines trigger the `disabled` attribute natively — no JS needed, and
+assistive tech reports the control as disabled.
+
+<ComponentPreview label="Disabled">
+
+<demos.Button.ButtonDisabled />
+
+</ComponentPreview>
+
 ## Accessibility
 
-- Buttons are natively focusable and operable via the keyboard.
-- A visible focus ring is applied on `:focus-visible` only, using the
-  foreground token for maximum contrast.
-- Disabled buttons are skipped by assistive tech with `disabled:opacity-50`.
+- Buttons are natively focusable and operable with the keyboard.
+- A visible focus ring is applied on `:focus-visible` only, targeting contrast
+  against both light and dark backgrounds.
+- Disabled buttons are skipped by assistive tech.
+- While `loading`, the button stays focused and announces its `loadingLabel`.
 
 <Callout type="tip">
 
-Use the `primary` variant sparingly. When every action is primary, none of
-them feel primary.
+Use the `primary` variant sparingly. When every button on a screen is primary,
+none of them feel primary.
 
 </Callout>
 
@@ -151,32 +139,33 @@ them feel primary.
   props={[
     {
       name: "variant",
-      type: '"default" | "secondary" | "outline" | "ghost"',
-      default: "default",
+      type: '"primary" | "secondary" | "soft" | "outline" | "ghost" | "inverse"',
+      default: "primary",
       description: "Visual style of the button.",
     },
     {
       name: "size",
       type: '"xs" | "sm" | "md" | "lg" | "icon"',
       default: "md",
-      description: "Controls the height of the button.",
+      description: "Height and padding scale of the button.",
     },
     {
-      name: "href",
+      name: "loading",
+      type: "boolean",
+      default: "false",
+      description: "Shows a spinner, disables input and announces the label.",
+    },
+    {
+      name: "loadingLabel",
       type: "string",
-      description: "When set, renders the button as an anchor.",
+      default: '"Loading"',
+      description: "Screen-reader label used while `loading` is true.",
     },
     {
-      name: "external",
+      name: "asChild",
       type: "boolean",
       default: "false",
-      description: "Adds target=&#95;blank and rel=noreferrer.",
-    },
-    {
-      name: "arrow",
-      type: "boolean",
-      default: "false",
-      description: "Appends an arrow icon that slides on hover.",
+      description: "Renders children as the element itself so you can wrap a Link or other control.",
     },
   ]}
 />

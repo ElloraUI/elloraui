@@ -1,6 +1,13 @@
 @import "tailwindcss";
 @import "@elloraui/ui/styles.css";
 
+/*
+ * The design system lives in packages/ui and is symlinked into node_modules,
+ * which Tailwind's automatic source detection skips. Scan it explicitly so
+ * utility classes used inside component sources are emitted.
+ */
+@source "../../../packages/ui/src";
+
 *,
 *::before,
 *::after {

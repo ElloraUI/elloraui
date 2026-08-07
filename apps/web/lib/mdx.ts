@@ -23,6 +23,10 @@ import {
 
 import { CodeBlock as CodeBlockComponent } from "@/components/docs/code";
 
+import { demos } from "@/components/docs/demos";
+
+import * as ui from "@elloraui/ui";
+
 export function getMDXComponents(
   components: MDXComponents = {}
 ): MDXComponents {
@@ -33,6 +37,8 @@ export function getMDXComponents(
     Steps,
     ComponentPreview,
     PropsTable,
+    demos,
+    ui,
     h1: DocsH1,
     h2: DocsH2,
     h3: DocsH3,
@@ -47,5 +53,5 @@ export function getMDXComponents(
     th: DocsTh,
     td: DocsTd,
     ...components,
-  };
+  } as unknown as MDXComponents;
 }

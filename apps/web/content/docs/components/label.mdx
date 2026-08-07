@@ -1,0 +1,66 @@
+---
+title: Label
+description: The text that names a field — programmatically tied to its input.
+category: Components
+---
+
+# Label
+
+A styled `<label>` with the same `htmlFor` wiring you already use. Slots a
+`size` scale for compact and large forms, and clicks always focus the bound
+field — the accessible thing to do.
+
+## Installation
+
+```bash
+npx ellora add label
+```
+
+## Usage
+
+```tsx
+import { Input, Label } from "@elloraui/ui";
+
+export function EmailField() {
+  return (
+    <>
+      <Label htmlFor="email">Email</Label>
+      <Input name="email" id="email" type="email" placeholder="you@company.com" />
+    </>
+  );
+}
+```
+
+Pair the two and the association is announced to screen readers for free —
+no ARIA required.
+
+## Sizes
+
+`sm` for dense settings rows, `md` for standard forms, `lg` for larger
+first-run pages. The weight stays `font-medium` so fields read clearly
+without shouting.
+
+## Accessibility
+
+- Always tie the label to its input with `htmlFor` + `id` (or wrap the input
+  inside the label element).
+- A visible label outperforms `placeholder` as the only hint — placeholders
+  disappear once the user types.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      default: "md",
+      description: "Type scale for the label text.",
+    },
+    {
+      name: "htmlFor",
+      type: "string",
+      description: "Id of the field this label belongs to.",
+    },
+  ]}
+/>

@@ -4,20 +4,16 @@ description: A lightweight linear progress indicator with an accessible label.
 category: Components
 ---
 
-<ComponentPreview label="Progress example">
+# Progress
 
-<div className="w-full max-w-sm">
-  <div
-    role="progressbar"
-    aria-valuenow="62"
-    aria-valuemin="0"
-    aria-valuemax="100"
-    aria-label="Upload progress"
-    className="h-2 w-full overflow-hidden rounded-full bg-soft"
-  >
-    <div className="h-full w-full rounded-full bg-accent" style={{ width: "62%" }} />
-  </div>
-</div>
+A thin, accessible progress bar for uploads, quotas and multi-step flows. Use
+the determinate `value` for known percentages and `indeterminate` while you
+wait on unknown durations.
+
+<ComponentPreview label="Determinate">
+
+{/* prettier-ignore */}
+<demos.FeedbackDisplay.ProgressDeterminateStatic />
 
 </ComponentPreview>
 
@@ -27,48 +23,51 @@ category: Components
 npx ellora add progress
 ```
 
-## Basic usage
+## Animated
 
-Progress is a thin, accessible bar that reports its value to screen readers
-via the `progressbar` role.
+Drive it with a bit of state to show live progress:
+
+<ComponentPreview label="Live progress">
+
+{/* prettier-ignore */}
+<demos.FeedbackDisplay.ProgressDeterminate />
+
+</ComponentPreview>
 
 ```tsx
-import { Progress } from "@/components/ui/progress";
+import { Progress } from "@elloraui/ui";
 
-export function UploadProgress() {
-  return <Progress value={62} aria-label="Uploading" />;
+export function Upload() {
+  return <Progress value={percent} aria-label="Upload progress" />;
 }
 ```
 
 ## Indeterminate
 
-For actions where duration is unknown, an indeterminate bar communicates
-activity without a fixed value.
+For syncing or loading where no percentage exists:
+
+<ComponentPreview label="Indeterminate">
+
+{/* prettier-ignore */}
+<demos.FeedbackDisplay.ProgressIndeterminate />
+
+</ComponentPreview>
 
 ```tsx
-import { Progress } from "@/components/ui/progress";
-
-export function Indeterminate() {
-  return (
-    <Progress value={-1} aria-label="Loading" className="[&>div]:animate-pulse" />
-  );
-}
+<Progress indeterminate aria-label="Syncing your files" />
 ```
 
-<Callout type="note">
+## Sizes
 
-Progress is linear by design. If your task is a spinner-style "working…"
-state, pause the `value` and rely on the ARIA live region / pulse instead of
-a spinning circle.
-
-</Callout>
+`sm`, `md` (default), `lg`. Larger bars suit full-page steppers; `sm` is
+right for table rows and cards.
 
 ## Accessibility
 
-- Uses `role="progressbar"` with `aria-valuenow`, `aria-valuemin` and
-  `aria-valuemax`.
-- Pass an `aria-label` to describe what is loading.
-- The bar is decorative; the label carries the meaning.
+- The bar renders `role="progressbar"` with live `aria-valuenow` /
+  `aria-valuemax` while determinate.
+- Always pass an `aria-label` that names what is progressing.
+- `indeterminate` mode omits `aria-valuenow` so AT doesn't announce a value.
 
 ## Props
 
@@ -78,13 +77,30 @@ a spinning circle.
       name: "value",
       type: "number",
       default: "0",
-      description: "Progress in 0–100. Below 0 renders indeterminate.",
+      description: "Completed portion of `max`.",
+    },
+    {
+      name: "max",
+      type: "number",
+      default: "100",
+      description: "Maximum value.",
+    },
+    {
+      name: "indeterminate",
+      type: "boolean",
+      default: "false",
+      description: "Animated unknown-duration bar.",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      default: "md",
+      description: "Bar thickness.",
     },
     {
       name: "aria-label",
       type: "string",
-      default: "Progress",
-      description: "Accessible name for the bar.",
+      description: "Accessible description of the progress.",
     },
   ]}
 />

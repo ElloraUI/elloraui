@@ -1,0 +1,74 @@
+---
+title: Separator
+description: A hairline rule that groups related content — horizontal or vertical.
+category: Components
+---
+
+# Separator
+
+A hairline divider for grouping related content. Horizontal in stacked
+layouts, vertical in toolbars and side-by-side panels.
+
+<ComponentPreview label="Horizontal separator">
+
+{/* prettier-ignore */}
+<demos.FeedbackDisplay.SeparatorHorizontal />
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add separator
+```
+
+## Orientation
+
+Swap `orientation="vertical"` for full-height dividers between columns:
+
+<ComponentPreview label="Vertical separator">
+
+{/* prettier-ignore */}
+
+<demos.FeedbackDisplay.SeparatorVertical />
+
+</ComponentPreview>
+
+```tsx
+import { Separator } from "@elloraui/ui";
+
+export function Toolbar() {
+  return (
+    <div className="flex items-center gap-4">
+      <Button variant="ghost" size="sm">Files</Button>
+      <Separator orientation="vertical" className="h-4" />
+      <Button variant="ghost" size="sm">Activity</Button>
+    </div>
+  );
+}
+```
+
+## Accessibility
+
+By default the separator is `decorative` — hidden from assistive tech, like
+a native `<hr aria-hidden>`. Set `decorative={false}` only when the divider
+carries meaning (rare).
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "orientation",
+      type: '"horizontal" | "vertical"',
+      default: "horizontal",
+      description: "Axis the rule renders along.",
+    },
+    {
+      name: "decorative",
+      type: "boolean",
+      default: "true",
+      description: "Hides the divider from assistive tech.",
+    },
+  ]}
+/>

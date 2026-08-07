@@ -1,0 +1,83 @@
+---
+title: Textarea
+description: Multi-line text input with a consistent hit-area scale.
+category: Components
+---
+
+# Textarea
+
+A multi-line variant of the field system — same scale, borders and focus
+ring, built on the native `<textarea>`. Starts at four rows and grows with
+content.
+
+<ComponentPreview label="Textarea">
+
+{/* prettier-ignore */}
+<demos.Forms.TextareaBasic />
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add textarea
+```
+
+## Sizes
+
+Share the field scale with `Input` — `sm`, `md` (default), `lg`:
+
+<ComponentPreview label="Textarea sizes">
+
+<demos.Forms.TextareaSizes />
+
+</ComponentPreview>
+
+```tsx
+import { Textarea } from "@elloraui/ui";
+
+export function Notes() {
+  return <Textarea placeholder="Add a note…" rows={5} />;
+}
+```
+
+## Rows and growth
+
+`minRows` (default 4) sets the minimum height — the element grows as content
+is added and `resize-y` lets users adjust it further. Pass `rows` explicitly
+to fix the initial height.
+
+## Accessibility
+
+- Same `invalid` + `aria-invalid` contract as `Input`.
+- Group the field with a visible `Label` or an `aria-label`.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      default: "md",
+      description: "Height and padding scale of the field.",
+    },
+    {
+      name: "invalid",
+      type: "boolean",
+      default: "false",
+      description: "Applies the danger border and infers `aria-invalid`.",
+    },
+    {
+      name: "minRows",
+      type: "number",
+      default: "4",
+      description: "Minimum height in rows before the textarea grows.",
+    },
+    {
+      name: "rows",
+      type: "number",
+      description: "Initial height in rows; the textarea can still grow.",
+    },
+  ]}
+/>

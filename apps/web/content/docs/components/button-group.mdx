@@ -1,0 +1,91 @@
+---
+title: Button Group
+description: Segmented actions — joined or spaced, horizontal or vertical.
+category: Components
+---
+
+# Button Group
+
+Groups related actions into a single visual unit. Use `attached` for a
+segmented, joined control (like text alignment) or leave it off for a spaced
+row of related actions.
+
+<ComponentPreview label="Button group">
+
+<demos.Button.ButtonGroupDemo />
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add button-group
+```
+
+## Attached
+
+Joined with shared borders so the group reads as one control — ideal for
+segmented toggles. Drop `attached` to render the buttons as a plain,
+gap-spaced cluster.
+
+```tsx
+import { Button, ButtonGroup } from "@elloraui/ui";
+
+export function Align() {
+  return (
+    <ButtonGroup label="Text alignment" attached>
+      <Button variant="outline" size="sm">Left</Button>
+      <Button variant="outline" size="sm">Center</Button>
+      <Button variant="outline" size="sm">Right</Button>
+    </ButtonGroup>
+  );
+}
+```
+
+## Vertical
+
+<ComponentPreview label="Vertical group">
+
+<demos.Button.ButtonGroupVertical />
+
+</ComponentPreview>
+
+Vertical groups suit stacked menus and overflow actions:
+
+```tsx
+<ButtonGroup orientation="vertical" label="Row actions" attached>
+  <Button variant="outline" size="sm">Duplicate</Button>
+  <Button variant="outline" size="sm">Archive</Button>
+</ButtonGroup>
+```
+
+## Accessibility
+
+- The wrapper renders `role="group"` and takes a `label` that is announced to
+  screen readers, replacing the default sr-only "Actions" label.
+- Every child button keeps its own focus ring, and Tab moves between each
+  member — a segment group is a group, not a tablist.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "orientation",
+      type: '"horizontal" | "vertical"',
+      default: "horizontal",
+      description: "Axis along which the buttons stack.",
+    },
+    {
+      name: "attached",
+      type: "boolean",
+      description: "Joins buttons into a single segmented control.",
+    },
+    {
+      name: "label",
+      type: "string",
+      default: '"Actions"',
+      description: "Accessible name for the group.",
+    },
+  ]}
+/>

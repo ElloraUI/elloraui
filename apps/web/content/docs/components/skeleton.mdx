@@ -6,17 +6,14 @@ category: Components
 
 # Skeleton
 
-Skeletons communicate that content is on its way without faking a spinner.
-They map to the eventual layout, so the jump to real content is small.
+Shapes that stand in for content while it loads. Skeleton fades in and
+pulses gently — everything is `aria-hidden`, so screen readers never read
+the scaffolding.
 
-<ComponentPreview label="Skeleton example">
+<ComponentPreview label="Skeleton card">
 
-<div className="w-full max-w-sm space-y-3">
-  <div className="h-32 w-full animate-pulse rounded-xl bg-soft" />
-  <div className="h-4 w-3/4 animate-pulse rounded-md bg-soft" />
-  <div className="h-4 w-1/2 animate-pulse rounded-md bg-soft" />
-  <div className="h-4 w-2/3 animate-pulse rounded-md bg-soft" />
-</div>
+{/* prettier-ignore */}
+<demos.FeedbackDisplay.SkeletonCard />
 
 </ComponentPreview>
 
@@ -26,50 +23,65 @@ They map to the eventual layout, so the jump to real content is small.
 npx ellora add skeleton
 ```
 
-## Basic usage
+## Shapes
 
-Match the shape of what is loading — avatar circle, text lines, image block —
-with identical dimensions.
+Pick a `shape` and pass `className` for exact sizes. The shapes cover the
+common cases — `text` lines, `circle` avatars, `rect` cards, `rounded`
+columns:
+
+<ComponentPreview label="Shapes">
+
+{/* prettier-ignore */}
+<demos.FeedbackDisplay.SkeletonVariants />
+
+</ComponentPreview>
 
 ```tsx
-import { Skeleton } from "@/components/ui/skeleton";
+import { Skeleton } from "@elloraui/ui";
 
-export function ProfileSkeleton() {
+export function LoadingProfile() {
   return (
-    <div className="flex items-center gap-4">
-      <Skeleton className="h-12 w-12 rounded-full" />
+    <div className="flex items-center gap-3">
+      <Skeleton shape="circle" className="size-10" />
       <div className="space-y-2">
-        <Skeleton className="h-4 w-40" />
-        <Skeleton className="h-3 w-24" />
+        <Skeleton shape="text" className="w-40" />
+        <Skeleton shape="text" className="w-24" />
       </div>
     </div>
   );
 }
 ```
 
-## Reduce motion
+## Custom elements
 
-The pulse animation respects `prefers-reduced-motion` through Tailwind's
-motion-safe utilities — use `motion-safe:animate-pulse` when you ship it into
-sensitive contexts.
+Pass `as` to render any element (e.g. `as="span"` inside inline text).
 
-<Callout type="tip">
+## Accessibility
 
-Only show skeletons for content that actually arrives. For instant,
-client-side state, render the real content directly — a skeleton adds a fake
-pause for nothing.
-
-</Callout>
+- Skeletons are `aria-hidden` and removed from the tab order.
+- Always provide a real content fallback for screen readers — skeletons are
+  purely visual pacing, not a substitute for content.
 
 ## Props
 
 <PropsTable
   props={[
     {
+      name: "shape",
+      type: '"rect" | "rounded" | "circle" | "text"',
+      default: "rect",
+      description: "Base geometry of the placeholder.",
+    },
+    {
+      name: "as",
+      type: "ElementType",
+      default: "div",
+      description: "Element to render.",
+    },
+    {
       name: "className",
       type: "string",
-      required: true,
-      description: "Width, height and shape of the placeholder.",
+      description: "Sizes the placeholder (e.g. size-10, w-40, h-4).",
     },
   ]}
 />

@@ -1,0 +1,81 @@
+---
+title: Radio
+description: Pick one from a set — native radio semantics with custom styling.
+category: Components
+---
+
+# Radio
+
+A styled native radio input. Groups along works with `name` as any radio
+group should — one choice per group, arrow-key navigation, no custom state
+to keep in sync.
+
+<ComponentPreview label="Radio group">
+
+<demos.Forms.RadioRowDemo />
+
+</ComponentPreview>
+
+## Installation
+
+```bash
+npx ellora add radio
+```
+
+## Sizes
+
+`sm`, `md` (default) and `lg` control the control size. The gap/click target
+scales too, keeping taps comfortable on touch screens.
+
+## Grouped
+
+Share a `name` — that's the whole group API. To control the selection
+programmatically you'd manage the `checked` value yourself; the component
+doesn't shadow the native behavior.
+
+```tsx
+import { Radio } from "@elloraui/ui";
+
+export function PlanPicker() {
+  return (
+    <div className="flex gap-4">
+      <Radio defaultChecked name="plan" value="free" aria-label="Free plan" />
+      <Radio name="plan" value="pro" aria-label="Pro plan" />
+    </div>
+  );
+}
+```
+
+### Accessibility
+
+- Renders a real `<input type="radio">`, so keyboard, focus and form
+  submission are native.
+- Label each option with `aria-label` or a visible `Label`.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      default: "md",
+      description: "Diameter of the radio control.",
+    },
+    {
+      name: "checked",
+      type: "boolean",
+      description: "Controlled check state.",
+    },
+    {
+      name: "defaultChecked",
+      type: "boolean",
+      description: "Initial check state (uncontrolled).",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      description: "Accessible name for the option.",
+    },
+  ]}
+/>

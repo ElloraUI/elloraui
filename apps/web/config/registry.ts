@@ -47,6 +47,28 @@ export const components: ComponentEntry[] = [
     command: "npx ellora add button",
   },
   {
+    slug: "icon-button",
+    name: "Icon Button",
+    description:
+      "A square, single-action control for icons — close, more, search.",
+    category: "Buttons",
+    tier: "free",
+    keywords: ["icon", "action", "close", "more", "search"],
+    href: "/docs/components/icon-button",
+    command: "npx ellora add icon-button",
+  },
+  {
+    slug: "button-group",
+    name: "Button Group",
+    description:
+      "Segmented actions — joined or spaced, horizontal or vertical.",
+    category: "Buttons",
+    tier: "free",
+    keywords: ["group", "segment", "toolbar", "attached", "split"],
+    href: "/docs/components/button-group",
+    command: "npx ellora add button-group",
+  },
+  {
     slug: "badge",
     name: "Badge",
     description: "A compact label for statuses, counts and mini callouts.",
@@ -101,6 +123,39 @@ export const components: ComponentEntry[] = [
     command: "npx ellora add select",
   },
   {
+    slug: "textarea",
+    name: "Textarea",
+    description:
+      "Multi-line text input with a consistent hit-area scale.",
+    category: "Inputs",
+    tier: "free",
+    keywords: ["multiline", "paragraph", "message", "form", "notes"],
+    href: "/docs/components/textarea",
+    command: "npx ellora add textarea",
+  },
+  {
+    slug: "label",
+    name: "Label",
+    description:
+      "The text that names a field — programmatically tied to its input.",
+    category: "Inputs",
+    tier: "free",
+    keywords: ["field", "form", "caption", "legend"],
+    href: "/docs/components/label",
+    command: "npx ellora add label",
+  },
+  {
+    slug: "radio",
+    name: "Radio",
+    description:
+      "Pick one from a set — native radio semantics with custom styling.",
+    category: "Inputs",
+    tier: "free",
+    keywords: ["option", "choice", "one-of-many", "form"],
+    href: "/docs/components/radio",
+    command: "npx ellora add radio",
+  },
+  {
     slug: "tabs",
     name: "Tabs",
     description:
@@ -144,7 +199,7 @@ export const components: ComponentEntry[] = [
     href: "/docs/components/progress",
     command: "npx ellora add progress",
   },
-  {
+{
     slug: "toast",
     name: "Toast",
     description:
@@ -154,6 +209,39 @@ export const components: ComponentEntry[] = [
     keywords: ["notification", "snackbar", "alert", "toast"],
     href: "/docs/components/toast",
     command: "npx ellora add toast",
+  },
+  {
+    slug: "alert",
+    name: "Alert",
+    description:
+      "Inline status banners — info, warning, danger and success in soft tones.",
+    category: "Feedback",
+    tier: "free",
+    keywords: ["banner", "notice", "warning", "error", "success"],
+    href: "/docs/components/alert",
+    command: "npx ellora add alert",
+  },
+  {
+    slug: "spinner",
+    name: "Spinner",
+    description:
+      "A tiny, self-contained loading indicator for inline busy states.",
+    category: "Feedback",
+    tier: "free",
+    keywords: ["loading", "loader", "busy", "progress"],
+    href: "/docs/components/spinner",
+    command: "npx ellora add spinner",
+  },
+  {
+    slug: "separator",
+    name: "Separator",
+    description:
+      "A hairline rule that groups related content — horizontal or vertical.",
+    category: "Layout",
+    tier: "free",
+    keywords: ["divider", "rule", "hr", "line"],
+    href: "/docs/components/separator",
+    command: "npx ellora add separator",
   },
   {
     slug: "avatar",

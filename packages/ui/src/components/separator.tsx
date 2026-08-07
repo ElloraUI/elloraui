@@ -18,7 +18,7 @@ const separatorVariants = cva("shrink-0 bg-line", {
 export interface SeparatorProps
   extends React.HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof separatorVariants> {
-  /** Render the separator without a role so it is skipped by AT. */
+  /** Render without the separator role so assistive tech skips it. */
   decorative?: boolean;
 }
 

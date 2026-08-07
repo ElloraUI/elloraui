@@ -94,6 +94,16 @@
   }
 }
 
+@keyframes progress-indeterminate {
+  0% {
+    transform: translateX(-100%) scaleX(0.35);
+  }
+
+  100% {
+    transform: translateX(320%) scaleX(0.35);
+  }
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -124,6 +134,11 @@
   animation: spin 0.8s linear infinite;
 }
 
+.animate-progress-indeterminate {
+  animation: progress-indeterminate var(--duration-slower) var(--ease-standard)
+    infinite;
+}
+
 .pulse-dot {
   animation: pulse-dot 2.4s ease-in-out infinite;
 }
@@ -138,6 +153,7 @@
   .animate-scale-in,
   .animate-fade-down,
   .animate-slide-in-right,
+  .animate-progress-indeterminate,
   .pulse-dot,
   .caret-blink {
     animation: none;
