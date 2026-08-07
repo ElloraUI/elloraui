@@ -1,0 +1,213 @@
+/**
+ * ElloraUI design tokens.
+ *
+ * The single source of truth for every visual decision in the system.
+ * Monochrome by design — black, white and neutral grays only.
+ *
+ * Naming:
+ *   --background / --foreground   page chrome and primary text
+ *   --surface .. --soft-strong    raised surfaces, lightest -> darkest
+ *   --line / --line-strong        hairline borders
+ *   --muted / --faint             secondary and tertiary text
+ *   --accent / --accent-foreground monochrome accent (inverted pair)
+ *
+ * Everything else (spacing, radius, shadow, motion, z-index) is defined
+ * below and mapped into Tailwind utilities via `theme.css`.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* --- Color: surfaces -------------------------------------------------- */
+
+  --background: #ffffff;
+  --foreground: #0a0a0b;
+
+  --surface: #ffffff;
+  --raised: #fdfdfd;
+  --soft: #f5f5f6;
+  --soft-strong: #ececed;
+
+  --code: #0a0a0b;
+  --code-foreground: #e7e7e9;
+
+  /* --- Color: lines ----------------------------------------------------- */
+
+  --line: #e9e9eb;
+  --line-strong: #d4d4d8;
+
+  /* --- Color: text ------------------------------------------------------ */
+
+  --muted: #5b5b62;
+  --faint: #9b9ba1;
+
+  /* --- Color: accent (monochrome) --------------------------------------- */
+
+  --accent: #0a0a0b;
+  --accent-foreground: #ffffff;
+
+  /* --- Color: semantic -------------------------------------------------- */
+
+  --success: #16a34a;
+
+  /* --- Typography ------------------------------------------------------- */
+
+  /* Overridable by an app-level font loader (e.g. next/font sets these
+     inline on <html>, which wins over :root). */
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
+
+  /* Fluid display scale */
+
+  --text-display-hero: clamp(3.25rem, 8vw, 6.75rem);
+  --text-display-xl: clamp(3rem, 7vw, 5.5rem);
+  --text-display-lg: clamp(2.25rem, 4.5vw, 3.5rem);
+  --text-display-md: clamp(1.75rem, 3.2vw, 2.5rem);
+  --text-display-sm: clamp(1.375rem, 2.4vw, 1.75rem);
+
+  --leading-display-hero: 0.92;
+  --leading-display-xl: 0.95;
+  --leading-display-lg: 1;
+  --leading-display-md: 1.08;
+  --leading-display-sm: 1.15;
+
+  /* --- Spacing scale ---------------------------------------------------- */
+
+  --space-0: 0px;
+  --space-px: 1px;
+  --space-0\.5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-1\.5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-2\.5: 0.625rem;
+  --space-3: 0.75rem;
+  --space-3\.5: 0.875rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-9: 2.25rem;
+  --space-10: 2.5rem;
+  --space-11: 2.75rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-28: 7rem;
+  --space-32: 8rem;
+  --space-36: 9rem;
+  --space-40: 10rem;
+  --space-44: 11rem;
+  --space-48: 12rem;
+  --space-52: 13rem;
+  --space-56: 14rem;
+  --space-60: 15rem;
+  --space-64: 16rem;
+  --space-72: 18rem;
+  --space-80: 20rem;
+  --space-96: 24rem;
+
+  /* --- Radius ----------------------------------------------------------- */
+
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-full: 9999px;
+
+  /* --- Shadows (soft monochrome elevation) ------------------------------ */
+
+  --shadow-line: inset 0 0 0 1px var(--line);
+  --shadow-grid: 0 1px 3px rgb(10 10 11 / 0.05);
+  --shadow-xs: 0 1px 2px 0 rgb(10 10 11 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(10 10 11 / 0.06),
+    0 1px 2px -1px rgb(10 10 11 / 0.06);
+  --shadow-md: 0 4px 6px -1px rgb(10 10 11 / 0.08),
+    0 2px 4px -2px rgb(10 10 11 / 0.06);
+  --shadow-lg: 0 10px 15px -3px rgb(10 10 11 / 0.1),
+    0 4px 6px -4px rgb(10 10 11 / 0.06);
+  --shadow-xl: 0 20px 25px -5px rgb(10 10 11 / 0.12),
+    0 8px 10px -6px rgb(10 10 11 / 0.06);
+
+  /* --- Borders ---------------------------------------------------------- */
+
+  --border-width: 1px;
+  --border-width-strong: 2px;
+
+  /* --- Motion ----------------------------------------------------------- */
+
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 350ms;
+  --duration-slower: 600ms;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* --- Z-index ---------------------------------------------------------- */
+
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 20;
+  --z-overlay: 30;
+  --z-modal: 40;
+  --z-popover: 50;
+  --z-toast: 60;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* --- Color: surfaces -------------------------------------------------- */
+
+  --background: #0a0a0b;
+  --foreground: #f7f7f8;
+
+  --surface: #101012;
+  --raised: #131316;
+  --soft: #161618;
+  --soft-strong: #1e1e21;
+
+  --code: #000000;
+  --code-foreground: #e7e7e9;
+
+  /* --- Color: lines ----------------------------------------------------- */
+
+  --line: #212124;
+  --line-strong: #333336;
+
+  /* --- Color: text ------------------------------------------------------ */
+
+  --muted: #a1a1a7;
+  --faint: #717178;
+
+  /* --- Color: accent ---------------------------------------------------- */
+
+  --accent: #f7f7f8;
+  --accent-foreground: #0a0a0b;
+
+  --success: #2ec46e;
+
+  /* --- Shadows ---------------------------------------------------------- */
+
+  --shadow-grid: 0 1px 3px rgb(0 0 0 / 0.4);
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.5), 0 1px 2px -1px rgb(0 0 0 / 0.5);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.45),
+    0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5),
+    0 4px 6px -4px rgb(0 0 0 / 0.35);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.55),
+    0 8px 10px -6px rgb(0 0 0 / 0.4);
+}

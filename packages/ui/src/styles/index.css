@@ -1,0 +1,14 @@
+/**
+ * ElloraUI styles — the design system entry point.
+ *
+ * Consumers import this after Tailwind:
+ *
+ *   @import "tailwindcss";
+ *   @import "@elloraui/ui/styles.css";
+ */
+
+@import "./tokens.css";
+@import "./theme.css";
+@import "./typography.css";
+@import "./animations.css";
+@import "./utilities.css";

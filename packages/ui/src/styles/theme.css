@@ -1,0 +1,127 @@
+/**
+ * Maps ElloraUI tokens into Tailwind v4 theme namespaces so every token
+ * becomes a utility: `bg-surface`, `text-muted`, `border-line`, `rounded-lg`,
+ * `shadow-line`, `z-sticky`, `duration-fast`, `ease-standard` ...
+ *
+ * `inline` is required wherever the value is an arbitrary expression that
+ * references a runtime CSS custom property (dark-mode swaps) — e.g. shadows
+ * and fonts must stay `var(--…)` resolved at the point of use. Static scales
+ * (breakpoints, spacing) live in a plain `@theme` block.
+ */
+
+@theme inline {
+  /* Colors — utilities: bg-* text-* border-* outline-* fill-* stroke-* */
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-soft: var(--soft);
+  --color-soft-strong: var(--soft-strong);
+  --color-code: var(--code);
+  --color-code-foreground: var(--code-foreground);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+
+  /* Fonts — utilities: font-sans font-mono */
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Radius — utilities: rounded-xs .. rounded-full */
+
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-3xl: var(--radius-3xl);
+  --radius-full: var(--radius-full);
+
+  /* Shadows — utilities: shadow-line shadow-grid shadow-xs .. shadow-xl */
+
+  --shadow-line: var(--shadow-line);
+  --shadow-grid: var(--shadow-grid);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+
+  /* Motion — utilities: duration-fast ease-standard */
+
+  --transition-duration-fast: var(--duration-fast);
+  --transition-duration-base: var(--duration-base);
+  --transition-duration-slow: var(--duration-slow);
+  --transition-duration-slower: var(--duration-slower);
+
+  --ease-standard: var(--ease-standard);
+  --ease-in: var(--ease-in);
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+  --ease-bounce: var(--ease-bounce);
+
+  /* Z-index — utilities: z-base z-raised z-sticky z-overlay z-modal
+     z-popover z-toast */
+
+  --z-index-base: var(--z-base);
+  --z-index-raised: var(--z-raised);
+  --z-index-sticky: var(--z-sticky);
+  --z-index-overlay: var(--z-overlay);
+  --z-index-modal: var(--z-modal);
+  --z-index-popover: var(--z-popover);
+  --z-index-toast: var(--z-toast);
+}
+
+@theme {
+  /* Breakpoints — utilities: sm md lg xl 2xl */
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+
+  /* Spacing scale — utilities: p-* m-* gap-* w-* h-* space-* */
+
+  --spacing-px: var(--space-px);
+  --spacing-0\.5: var(--space-0\.5);
+  --spacing-1: var(--space-1);
+  --spacing-1\.5: var(--space-1\.5);
+  --spacing-2: var(--space-2);
+  --spacing-2\.5: var(--space-2\.5);
+  --spacing-3: var(--space-3);
+  --spacing-3\.5: var(--space-3\.5);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-7: var(--space-7);
+  --spacing-8: var(--space-8);
+  --spacing-9: var(--space-9);
+  --spacing-10: var(--space-10);
+  --spacing-11: var(--space-11);
+  --spacing-12: var(--space-12);
+  --spacing-14: var(--space-14);
+  --spacing-16: var(--space-16);
+  --spacing-20: var(--space-20);
+  --spacing-24: var(--space-24);
+  --spacing-28: var(--space-28);
+  --spacing-32: var(--space-32);
+  --spacing-36: var(--space-36);
+  --spacing-40: var(--space-40);
+  --spacing-44: var(--space-44);
+  --spacing-48: var(--space-48);
+  --spacing-52: var(--space-52);
+  --spacing-56: var(--space-56);
+  --spacing-60: var(--space-60);
+  --spacing-64: var(--space-64);
+  --spacing-72: var(--space-72);
+  --spacing-80: var(--space-80);
+  --spacing-96: var(--space-96);
+}

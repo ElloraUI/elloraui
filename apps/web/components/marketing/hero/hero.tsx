@@ -1,5 +1,6 @@
 "use client";
 
+import { Accessibility, Braces, Copy, Zap } from "lucide-react";
 import { motion } from "framer-motion";
 
 import { Container } from "@/components/layout";
@@ -14,11 +15,11 @@ const fadeUp = (delay: number) => ({
   transition: { duration: 0.7, delay, ease: MOTION.ease },
 });
 
-const facts = [
-  "v0.1 · early access",
-  "TypeScript",
-  "Tailwind v4",
-  "zero runtime deps",
+const features = [
+  { label: "Copy & Own", icon: Copy },
+  { label: "TypeScript first", icon: Braces },
+  { label: "Accessible", icon: Accessibility },
+  { label: "Zero runtime", icon: Zap },
 ];
 
 export function Hero() {
@@ -35,57 +36,82 @@ export function Hero() {
       />
 
       <Container size="xl">
-        <div className="relative grid items-center gap-16 py-24 lg:grid-cols-12 lg:gap-12 lg:py-32">
+        <div className="relative grid items-center gap-16 py-24 lg:grid-cols-12 lg:gap-14 lg:py-36">
           <div className="lg:col-span-5 xl:col-span-6">
             <motion.div {...fadeUp(0)}>
-              <p className="kicker">The copy-and-own React toolkit</p>
+              <span className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-3.5 py-1.5 text-xs font-medium text-muted">
+                <span className="h-1.5 w-1.5 rounded-full bg-foreground" />
+                Copy-and-own registry
+              </span>
             </motion.div>
 
             <motion.h1
-              {...fadeUp(0.06)}
-              className="mt-7 text-display-hero font-medium text-foreground"
+              {...fadeUp(0.05)}
+              className="mt-8 text-[clamp(3.75rem,8vw,6rem)] font-semibold leading-[0.92] tracking-[-0.05em] text-foreground"
             >
-              Copy.
+              Write less.
               <br />
-              Own.
+              <span className="italic">Ship</span> more.
               <br />
-              <span className="italic">Ship.</span>
+              Own it.
             </motion.h1>
 
             <motion.p
-              {...fadeUp(0.12)}
-              className="mt-8 max-w-md text-lg leading-[1.7] text-muted"
+              {...fadeUp(0.1)}
+              className="mt-8 max-w-md text-lg leading-[1.8] text-muted"
             >
-              ElloraUI is a registry of React components, blocks and templates —
-              typed, accessible, and delivered straight into your codebase as
-              code you own.
+              An open registry of production-ready React components — typed,
+              accessible, and styled for Tailwind CSS v4. Installed into your
+              repo as source you own, with no runtime and no lock-in.
             </motion.p>
 
             <motion.div
-              {...fadeUp(0.18)}
+              {...fadeUp(0.15)}
               className="mt-10 flex flex-wrap items-center gap-3"
             >
-              <Button href="/docs/getting-started/installation" size="lg">
-                Install ElloraUI
+              <Button href="/docs/getting-started/installation" size="lg" arrow>
+                Get started
               </Button>
 
               <Button href="#components" variant="secondary" size="lg">
-                Browse the catalog
+                Browse components
               </Button>
             </motion.div>
 
-            <motion.div
-              {...fadeUp(0.24)}
-              className="mt-12 inline-flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-line bg-surface px-6 py-3.5 font-mono text-xs text-faint"
+            <motion.ul
+              {...fadeUp(0.2)}
+              className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2"
             >
-              {facts.map((fact, index) => (
-                <span key={fact} className="flex items-center">
-                  {index > 0 && (
-                    <span className="mr-6 h-1 w-1 rounded-full bg-line-strong" />
-                  )}
-                  {fact}
-                </span>
+              {features.map((feature) => (
+                <li
+                  key={feature.label}
+                  className="flex items-center gap-2.5 bg-surface px-4 py-3.5 transition-colors duration-200 hover:bg-soft"
+                >
+                  <feature.icon
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-muted"
+                  />
+                  <span className="text-sm font-medium text-foreground">
+                    {feature.label}
+                  </span>
+                </li>
               ))}
+            </motion.ul>
+
+            <motion.div
+              {...fadeUp(0.25)}
+              className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3"
+            >
+              <code className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 font-mono text-[13px] text-muted">
+                <span aria-hidden="true" className="text-faint">
+                  $
+                </span>
+                npx ellora add button
+              </code>
+
+              <span className="text-sm text-faint">
+                React 19 · Tailwind v4 · MIT
+              </span>
             </motion.div>
           </div>
 
