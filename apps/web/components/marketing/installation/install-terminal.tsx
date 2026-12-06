@@ -9,10 +9,10 @@ import { MOTION } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 
 const managers = [
-  { id: "npm", label: "npm", command: "npx ellora add button" },
-  { id: "pnpm", label: "pnpm", command: "pnpm dlx ellora add button" },
-  { id: "yarn", label: "yarn", command: "yarn dlx ellora add button" },
-  { id: "bun", label: "bun", command: "bunx ellora add button" },
+  { id: "npm", label: "npm", command: "npx @elloraui/cli add button" },
+  { id: "pnpm", label: "pnpm", command: "pnpm dlx @elloraui/cli add button" },
+  { id: "yarn", label: "yarn", command: "yarn dlx @elloraui/cli add button" },
+  { id: "bun", label: "bun", command: "bunx @elloraui/cli add button" },
 ] as const;
 
 type ManagerId = (typeof managers)[number]["id"];
@@ -24,8 +24,8 @@ const SUCCESS_DELAY_MS = 420;
 
 const outputLines = [
   { tone: "info", text: "Resolving registry…" },
-  { tone: "info", text: "Installing dependencies…" },
-  { tone: "info", text: "Writing files into src/components…" },
+  { tone: "info", text: "Resolving dependencies…" },
+  { tone: "info", text: "Writing components/ui/button.tsx" },
   { tone: "success", text: "button installed — it is yours now." },
 ] as const;
 
@@ -184,7 +184,7 @@ function TerminalSession({ command }: { command: string }) {
                 <span
                   key={index}
                   className={
-                    token === "ellora"
+                    token.includes("elloraui") || token === "ellora"
                       ? "text-emerald-300"
                       : "text-zinc-200"
                   }

@@ -16,6 +16,7 @@ import {
   Separator,
   Skeleton,
   Spinner,
+  Toast,
 } from "@elloraui/ui";
 
 import { Info, TriangleAlert } from "lucide-react";
@@ -294,6 +295,59 @@ export function SeparatorVertical() {
       <span className="flex items-center">Activity</span>
       <Separator orientation="vertical" />
       <span className="flex items-center">Members</span>
+    </div>
+  );
+}
+export function ToastDemo() {
+  const [variant, setVariant] = React.useState<
+    "info" | "success" | "warning" | "error"
+  >("success");
+  const [open, setOpen] = React.useState(true);
+
+  const messages = {
+    info: {
+      title: "Sync in progress",
+      description: "Three files are uploading in the background.",
+    },
+    success: {
+      title: "Settings saved",
+      description: "Your changes are live across the team.",
+    },
+    warning: {
+      title: "Approaching the plan limit",
+      description: "You have used 90% of this month's quota.",
+    },
+    error: {
+      title: "Deploy failed",
+      description: "The build failed on the static export step.",
+    },
+  } as const;
+
+  return (
+    <div className="w-full max-w-sm space-y-3">
+      <div className="flex flex-wrap justify-center gap-2">
+        {(["info", "success", "warning", "error"] as const).map((value) => (
+          <Button
+            key={value}
+            size="sm"
+            variant={variant === value ? "soft" : "outline"}
+            onClick={() => {
+              setVariant(value);
+              setOpen(true);
+            }}
+          >
+            {value}
+          </Button>
+        ))}
+      </div>
+
+      <Toast
+        open={open}
+        onOpenChange={setOpen}
+        variant={variant}
+        title={messages[variant].title}
+        description={messages[variant].description}
+      />
     </div>
   );
 }

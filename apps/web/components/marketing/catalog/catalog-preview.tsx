@@ -30,6 +30,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
   type DataTableColumn,
   Drawer,
   DrawerContent,
@@ -49,7 +50,6 @@ import {
   MenubarMenu,
   MenubarSeparator,
   MenubarTrigger,
-  PageButton,
   Pagination,
   Popover,
   PopoverContent,
@@ -608,9 +608,9 @@ const previews: Record<string, () => React.ReactElement> = {
   /* --- Data -------------------------------------------------------------- */
   avatar: () => (
     <Center className="flex-row gap-3">
-      <Avatar name="Ava Carter" />
-      <Avatar name="Ryan Okafor" variant="soft" />
-      <Avatar name="Mara Lee" variant="accent" />
+      <Avatar aria-label="Ava Carter" fallback="AC" />
+      <Avatar aria-label="Ryan Okafor" fallback="RO" shape="rounded" />
+      <Avatar aria-label="Mara Lee" fallback="ML" size="lg" />
     </Center>
   ),
   table: () => (

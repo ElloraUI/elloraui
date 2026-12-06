@@ -1,10 +1,10 @@
 "use client";
 
-import { Accessibility, Braces, Copy, Zap } from "lucide-react";
+import { Accessibility, Braces, Copy, Layers } from "lucide-react";
 import { motion } from "framer-motion";
 
 import { Container } from "@/components/layout";
-import { RegistryWorkbench } from "@/components/marketing/hero/registry-workbench";
+import { RegistryWorkbench } from "@/components/marketing/playground/playground-workbench";
 import { Button } from "@/components/ui/button";
 
 import { MOTION } from "@/lib/motion";
@@ -16,10 +16,10 @@ const fadeUp = (delay: number) => ({
 });
 
 const features = [
-  { label: "Copy & Own", icon: Copy },
+  { label: "Copy & own", icon: Copy },
   { label: "TypeScript first", icon: Braces },
   { label: "Accessible", icon: Accessibility },
-  { label: "Zero runtime", icon: Zap },
+  { label: "Composable", icon: Layers },
 ];
 
 export function Hero() {
@@ -41,7 +41,7 @@ export function Hero() {
             <motion.div {...fadeUp(0)}>
               <span className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-3.5 py-1.5 text-xs font-medium text-muted">
                 <span className="h-1.5 w-1.5 rounded-full bg-foreground" />
-                Copy-and-own registry
+                Package + copy-and-own
               </span>
             </motion.div>
 
@@ -60,9 +60,9 @@ export function Hero() {
               {...fadeUp(0.1)}
               className="mt-8 max-w-md text-lg leading-[1.8] text-muted"
             >
-              An open registry of production-ready React components — typed,
-              accessible, and styled for Tailwind CSS v4. Installed into your
-              repo as source you own, with no runtime and no lock-in.
+              Production-ready React components. Typed, accessible and styled
+              for Tailwind CSS v4 — available as an npm package or installed
+              into your repository as source you own.
             </motion.p>
 
             <motion.div
@@ -106,7 +106,7 @@ export function Hero() {
                 <span aria-hidden="true" className="text-faint">
                   $
                 </span>
-                npx ellora add button
+                pnpm dlx @elloraui/cli add button
               </code>
 
               <span className="text-sm text-faint">
@@ -119,7 +119,7 @@ export function Hero() {
             {...fadeUp(0.1)}
             className="lg:col-span-7 xl:col-span-6"
           >
-            <div className="transition-transform duration-500 ease-out lg:rotate-[1.5deg] lg:scale-[1.02] hover:rotate-0 hover:scale-100">
+            <div className="transition-transform duration-500 ease-out lg:scale-[1.01] lg:hover:scale-100">
               <RegistryWorkbench />
             </div>
           </motion.div>

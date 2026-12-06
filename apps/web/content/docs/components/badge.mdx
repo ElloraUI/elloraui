@@ -4,8 +4,6 @@ description: A compact label for statuses, counts and mini callouts.
 category: Components
 ---
 
-# Badge
-
 A badge draws attention to a small piece of state — a count, a status, a
 version — without interrupting the surrounding hierarchy.
 
@@ -18,8 +16,10 @@ version — without interrupting the surrounding hierarchy.
 
 ## Installation
 
+Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+
 ```bash
-npx ellora add badge
+pnpm dlx @elloraui/cli add badge
 ```
 
 ## Variants
@@ -62,9 +62,10 @@ export function Status() {
 
 ## Accessibility
 
-- Badges are decorative by default — always pair them with visible text.
-- When a badge conveys a status on its own, add an `aria-label` or wrap the
-  text in a visually hidden span on the parent.
+- A badge is a plain text span, so its label is exposed to assistive tech.
+- The optional dot is decorative (`aria-hidden`) and carries no meaning.
+- When a badge conveys status, make sure the surrounding text explains what
+  the status refers to.
 
 ## Props
 

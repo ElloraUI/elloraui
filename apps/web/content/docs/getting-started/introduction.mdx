@@ -1,78 +1,91 @@
 ---
 title: Introduction
-description: Learn how ElloraUI works.
+description: Learn how ElloraUI works and which installation path fits your team.
 category: Getting Started
 ---
 
-# Introduction
-
-Welcome to **ElloraUI** — a monochrome, copy-and-own component library for
-React and Tailwind CSS v4.
+Welcome to **ElloraUI** — a monochrome component library for React and
+Tailwind CSS v4. It is designed to be read, not just imported.
 
 <Callout>
 
-ElloraUI follows a copy-and-own philosophy. You get readable source files in
-your own repo, never a black-box runtime dependency.
+ElloraUI gives you two legitimate paths: install `@elloraui/ui` as a normal
+npm dependency, or copy component source into your repository with the CLI.
+The components are the same; only the ownership model changes.
 
 </Callout>
 
 ## Why ElloraUI?
 
-Building beautiful interfaces usually means choosing between two poles:
+Most UI libraries force a choice between consistency and control:
 
-- **Design systems** are consistent but rigid — every change is an upstream
-  migration and a lock-in conversation.
-- **Hand-rolled components** are flexible but drift — no shared tokens, no
+- **Design systems** keep a team consistent, but every change becomes an
+  upstream migration.
+- **Hand-rolled components** stay flexible, but drift — no shared tokens, no
   accessibility baseline, no design language.
 
-ElloraUI sits between them. It gives you a small, strict design language —
-black, white and neutral grays — and components that ship as editable source
-so you can shape them without fighting the library.
+ElloraUI sits between them. It provides a small, strict visual language —
+black, white and neutral grays — plus components that are ordinary React,
+typed end to end and built on semantic tokens.
 
 ### What you get
 
-- **Copy-and-own components** — the CLI writes real, readable files into your
-  project. Nothing is hidden at runtime.
+- **Accessible primitives** — semantic HTML, visible focus, keyboard
+  interaction and correct ARIA are part of the implementation, not an add-on.
 - **A token-driven base** — colors, type, spacing, radius, shadow, motion,
-  z-index and breakpoints live in one place and scale with your app.
-- **Accessible by default** — keyboard focus rings, ARIA hooks and reduced-
-  motion support are built into every primitive.
+  z-index and breakpoints live in one stylesheet and map to Tailwind utilities.
 - **Light and dark mode** — every surface and text token has a dark pairing.
   Swap by adding a `.dark` class.
+- **Two distribution models** — install the package, or copy the source and
+  edit it without limits.
 
-## Philosophy
+## Two ways to use it
 
-Every component is fully customizable because it lives in your own codebase.
+### 1. Install the package
 
-Adding a component does not add a package. There is no `@elloraui/ui` in your
-`package.json`, no version skew, no upgrade treadmill. The files in your repo
-are final — edit, extend and refactor them however you like.
-
-This is what "owning your UI" means:
-
-1. **The source is yours.** The CLI writes components it can read and reason
-   about, scoped to your setup.
-2. **Tokens come first.** Components reference semantic colors (`foreground`,
-   `surface`, `line`) rather than hard-coded hex values, so your theme stays
-   coherent when you change it.
-3. **Composition beats inheritance.** Small primitives (Button, Text, Surface,
-   Stack, Flex) compose into features — features never duplicate styling.
-
-## How it works
-
-The workflow takes about a minute:
+Best when you want a stable dependency and automatic updates.
 
 ```bash
-npx ellora add button
+pnpm add @elloraui/ui
 ```
 
-1. The CLI resolves the component in the registry.
-2. It checks your project for Tailwind v4 and required peer dependencies.
-3. It writes the component into `components/ui`.
-4. It prints a diff of everything it added.
+```css
+/* app/globals.css */
+@import "tailwindcss";
+@import "@elloraui/ui/styles.css";
+```
 
-From there the component is indistinguishable from hand-written code — edit it,
-rename it, or take it apart. Nothing tracks or updates it for you.
+```tsx
+import { Button } from "@elloraui/ui";
+
+export function Actions() {
+  return <Button>Deploy project</Button>;
+}
+```
+
+### 2. Copy the source
+
+Best when you want to own every line and change anything without forking.
+
+```bash
+pnpm dlx @elloraui/cli add button
+```
+
+The CLI writes `components/ui/button.tsx`, the shared helpers it needs and the
+token stylesheet. Import the tokens once in your global CSS:
+
+```css
+@import "../components/ui/ellora/styles/index.css";
+```
+
+Then import the component from your own tree:
+
+```tsx
+import { Button } from "@/components/ui/button";
+```
+
+Both paths produce the same component. The copy path simply moves ownership
+into your repository.
 
 ## Design language
 
@@ -85,32 +98,33 @@ ElloraUI is deliberately restrained:
 - **Semantic lines** — `line` and `line-strong` define every hairline, so
   borders adapt automatically when the theme changes.
 - **Motion with respect** — short durations, standard ease curves and
-  `prefers-reduced-motion` handling for free in every primitive.
+  `prefers-reduced-motion` handling in every animated primitive.
 
 The full token map is documented under [Theming](../guides/theming).
 
-## Included in this release
+## What ships in 0.1.0
 
-| Area          | Covered                                                     |
-| ------------- | ----------------------------------------------------------- |
-| Foundations   | Tokens, typography, primitives (Button, Text, Heading, ...) |
-| Components    | Button, Card, Input, Badge, Tabs, Select, Tooltip, Dialog   |
-| Feedback      | Toast, Progress, Skeleton, Switch, Checkbox                 |
-| Layout        | Container, Stack, Flex, Separator, Surface                  |
-| Guides        | Theming, dark mode, animations                              |
+The package exports the full current catalog. The initial release is
+validated around ten core components:
 
-<Callout type="tip">
+| Area       | Components                                      |
+| ---------- | ----------------------------------------------- |
+| Actions    | Button                                          |
+| Forms      | Input, Textarea, Checkbox, Switch               |
+| Data       | Badge, Avatar                                   |
+| Layout     | Separator                                       |
+| Navigation | Tabs                                            |
+| Feedback   | Toast                                           |
 
-Not every component page is complete yet — the docs grow alongside the
-catalog. Check the [roadmap](/roadmap) for what lands next.
-</Callout>
+Additional components are available in the catalog and documented alongside
+the core set. Components that are still being hardened are labeled on the
+[roadmap](/roadmap) rather than presented as finished.
 
 ## Next steps
 
-- Follow the [installation guide](./installation) to scaffold your project in
-  under a minute, or add your first component
-- Get to know the [CLI](../getting-started/cli) for add, update and remove.
-- Browse the [components](../components/button) catalog to see what shipped.
+- Follow the [installation guide](./installation) for package or source setup.
+- Read the [CLI reference](./cli) for `add`, `list` and `remove`.
+- Browse the [component catalog](../components/button).
 - Read the [theming guide](../guides/theming) to tune tokens to your brand.
 
 <Callout type="note">

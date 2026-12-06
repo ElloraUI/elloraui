@@ -27,13 +27,13 @@ const pageEntries: SearchEntry[] = [
     title: "Installation",
     href: "/docs/getting-started/installation",
     group: "Getting started",
-    keywords: "setup install pnpm npm yarn bun",
+    keywords: "setup install pnpm npm yarn bun cli",
   },
   {
     title: "CLI",
     href: "/docs/getting-started/cli",
     group: "Getting started",
-    keywords: "ellora add init command line",
+    keywords: "ellora add init command line registry",
   },
   {
     title: "Theming",
@@ -52,6 +52,24 @@ const pageEntries: SearchEntry[] = [
     href: "/docs/guides/animations",
     group: "Guides",
     keywords: "motion transition animation",
+  },
+  {
+    title: "Templates",
+    href: "/templates",
+    group: "Pages",
+    keywords: "dashboard authentication settings starter layout",
+  },
+  {
+    title: "Blocks",
+    href: "/blocks",
+    group: "Pages",
+    keywords: "sections patterns composed authentication settings stats search",
+  },
+  {
+    title: "Roadmap",
+    href: "/roadmap",
+    group: "Pages",
+    keywords: "status planned in progress available release",
   },
 ];
 

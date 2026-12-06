@@ -10,23 +10,23 @@ export const navigation = {
   main: [
     {
       title: "Components",
-      href: "/#components",
+      href: "/components",
     },
     {
       title: "Templates",
-      href: "/#templates",
+      href: "/templates",
     },
     {
-      title: "Showcase",
-      href: "/#showcase",
+      title: "Blocks",
+      href: "/blocks",
     },
     {
       title: "Docs",
       href: "/docs",
     },
     {
-      title: "Blog",
-      href: "/blog",
+      title: "Roadmap",
+      href: "/roadmap",
     },
   ],
 

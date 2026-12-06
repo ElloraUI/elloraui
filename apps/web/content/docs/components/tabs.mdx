@@ -4,8 +4,6 @@ description: Switch between grouped panels with full keyboard landmarks.
 category: Components
 ---
 
-# Tabs
-
 Tabs flip between grouped views without leaving the page. The whole group is
 wired with the WAI-ARIA tabs pattern — arrow keys, Home/End, and a labelled
 tabpanel — so it behaves like the platform tabs it resembles.
@@ -19,8 +17,10 @@ tabpanel — so it behaves like the platform tabs it resembles.
 
 ## Installation
 
+Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+
 ```bash
-npx ellora add tabs
+pnpm dlx @elloraui/cli add tabs
 ```
 
 ## Usage
@@ -99,7 +99,7 @@ panels are matched by `value`, and ids are generated so `aria-controls` and
       name: "variant",
       type: '"tabs" | "pills"',
       default: '"tabs"',
-      description: "Visual style of the tab list.",
+      description: "Set on `TabsList`; visual style of the tab list.",
     },
   ]}
 />

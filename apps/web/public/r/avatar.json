@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "description": "User faces — images, initials and stacked groups with proper fallbacks.",
+  "category": "Data Display",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/avatar.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\n\nimport { cva, type VariantProps } from \"./ellora/lib/variants\";\nimport { cn } from \"./ellora/lib/cn\";\n\n/**\n * Avatar — user faces with graceful fallbacks: image → initials → generic\n * mark. Requires an accessible name via `alt` (when `src` is set) or\n * `aria-label`.\n */\n\nconst avatarVariants = cva(\n  \"relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden bg-soft font-medium text-muted\",\n  {\n    variants: {\n      size: {\n        xs: \"size-6 text-[10px]\",\n        sm: \"size-8 text-xs\",\n        md: \"size-10 text-sm\",\n        lg: \"size-12 text-base\",\n        xl: \"size-16 text-xl\",\n      },\n      shape: {\n        circle: \"rounded-full\",\n        rounded: \"rounded-lg\",\n        square: \"rounded-md\",\n      },\n    },\n    defaultVariants: {\n      size: \"md\",\n      shape: \"circle\",\n    },\n  }\n);\n\nconst fallbackMarkVariants = cva(\"\", {\n  variants: {\n    size: {\n      xs: \"size-1.5\",\n      sm: \"size-2\",\n      md: \"size-2.5\",\n      lg: \"size-3\",\n      xl: \"size-4\",\n    },\n  },\n});\n\nexport interface AvatarProps\n  extends React.HTMLAttributes<HTMLSpanElement>,\n    VariantProps<typeof avatarVariants> {\n  /** Image source. Renders `fallback` when missing or on load error. */\n  src?: string;\n  /** Accessible name; also used as the image `alt` when `src` is set. */\n  \"aria-label\"?: string;\n  /** Alternative text used only by the image (defaults to the label). */\n  alt?: string;\n  /** Shown when no image (or when the image fails to load). */\n  fallback?: React.ReactNode;\n}\n\nexport function Avatar({\n  className,\n  size = \"md\",\n  shape = \"circle\",\n  src,\n  alt,\n  fallback,\n  \"aria-label\": ariaLabel,\n  ...props\n}: AvatarProps) {\n  const [failed, setFailed] = React.useState(false);\n\n  const showImage = Boolean(src) && !failed;\n\n  const name = ariaLabel ?? alt;\n\n  return (\n    <span\n      className={cn(avatarVariants({ size, shape }), className)}\n      aria-label={name}\n      role={name ? \"img\" : undefined}\n      {...props}\n    >\n      {showImage ? (\n        <img\n          src={src}\n          alt={alt ?? name ?? \"\"}\n          onError={() => setFailed(true)}\n          className=\"size-full object-cover\"\n        />\n      ) : (\n        <>\n          {fallback ?? (\n            <span\n              aria-hidden=\"true\"\n              className={cn(\n                \"rounded-full bg-line-strong/60\",\n                fallbackMarkVariants({ size })\n              )}\n            />\n          )}\n        </>\n      )}\n    </span>\n  );\n}\n\nexport { avatarVariants };"
+    },
+    {
+      "path": "components/ui/ellora/lib/cn.ts",
+      "type": "registry:lib",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/**\n * Merge class names with `clsx`, then resolve Tailwind conflicts with\n * `twMerge`. This is the single entry point every primitive uses.\n */\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}"
+    },
+    {
+      "path": "components/ui/ellora/lib/variants.ts",
+      "type": "registry:lib",
+      "content": "/**\n * Variant system — thin, typed layer over `class-variance-authority`.\n *\n * Every styleable primitive exports a `*Variants` record so consumers can\n * reference the class set directly (e.g. in a registry, or for `asChild`\n * rendering), plus the component itself which accepts the matching props.\n */\n\nexport { cva, type VariantProps } from \"class-variance-authority\";\n\nimport { clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/** Merge pre-composed variant class strings, last one wins on conflicts. */\nexport function mergeVariantClasses(\n  ...classNames: Array<string | undefined | null>\n): string {\n  return twMerge(clsx(classNames));\n}\n\n/**\n * Boolean-less variant guard used by a11y helpers — collapses \"true\"/\"false\"\n * props into a class only when the flag is set.\n */\nexport function when(condition: unknown, className: string): string {\n  return condition ? className : \"\";\n}"
+    }
+  ]
+}

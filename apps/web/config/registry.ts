@@ -1,13 +1,13 @@
 export type ComponentTier = "free" | "pro";
 
 export type ComponentCategory =
-  | "Buttons"
-  | "Inputs"
+  | "Actions"
+  | "Forms"
   | "Feedback"
   | "Navigation"
   | "Overlays"
   | "Layout"
-  | "Data";
+  | "Data Display";
 
 export interface ComponentEntry {
   /** Stable unique id, also the docs slug. */
@@ -27,13 +27,13 @@ export interface ComponentEntry {
 }
 
 export const componentCategories: ComponentCategory[] = [
-  "Buttons",
-  "Inputs",
-  "Feedback",
+  "Actions",
+  "Forms",
   "Navigation",
-  "Overlays",
+  "Feedback",
+  "Data Display",
   "Layout",
-  "Data",
+  "Overlays",
 ];
 
 export const components: ComponentEntry[] = [
@@ -42,120 +42,120 @@ export const components: ComponentEntry[] = [
     name: "Button",
     description:
       "Press it. A flexible action primitive with variants, sizes and loading states.",
-    category: "Buttons",
+    category: "Actions",
     tier: "free",
     keywords: ["action", "cta", "submit", "click", "variant"],
     href: "/docs/components/button",
-    command: "npx ellora add button",
+    command: "pnpm dlx @elloraui/cli add button",
   },
   {
     slug: "icon-button",
     name: "Icon Button",
     description:
       "A square, single-action control for icons — close, more, search.",
-    category: "Buttons",
+    category: "Actions",
     tier: "free",
     keywords: ["icon", "action", "close", "more", "search"],
     href: "/docs/components/icon-button",
-    command: "npx ellora add icon-button",
+    command: "pnpm dlx @elloraui/cli add icon-button",
   },
   {
     slug: "button-group",
     name: "Button Group",
     description:
       "Segmented actions — joined or spaced, horizontal or vertical.",
-    category: "Buttons",
+    category: "Actions",
     tier: "free",
     keywords: ["group", "segment", "toolbar", "attached", "split"],
     href: "/docs/components/button-group",
-    command: "npx ellora add button-group",
+    command: "pnpm dlx @elloraui/cli add button-group",
   },
   {
     slug: "badge",
     name: "Badge",
     description: "A compact label for statuses, counts and mini callouts.",
-    category: "Buttons",
+    category: "Data Display",
     tier: "free",
     keywords: ["label", "status", "pill", "chip", "count"],
     href: "/docs/components/badge",
-    command: "npx ellora add badge",
+    command: "pnpm dlx @elloraui/cli add badge",
   },
   {
     slug: "input",
     name: "Input",
     description:
       "A text field with labels, hints, errors and focus that is always visible.",
-    category: "Inputs",
+    category: "Forms",
     tier: "free",
     keywords: ["field", "text", "form", "label", "password"],
     href: "/docs/components/input",
-    command: "npx ellora add input",
+    command: "pnpm dlx @elloraui/cli add input",
   },
   {
     slug: "switch",
     name: "Switch",
     description:
       "A binary toggle. Screen-reader friendly with a smooth thumb motion.",
-    category: "Inputs",
+    category: "Forms",
     tier: "free",
     keywords: ["toggle", "boolean", "checkbox", "on", "off"],
     href: "/docs/components/switch",
-    command: "npx ellora add switch",
+    command: "pnpm dlx @elloraui/cli add switch",
   },
   {
     slug: "checkbox",
     name: "Checkbox",
     description:
       "A selectable control with indeterminate support and checked icons.",
-    category: "Inputs",
+    category: "Forms",
     tier: "free",
     keywords: ["check", "toggle", "form", "multi"],
     href: "/docs/components/checkbox",
-    command: "npx ellora add checkbox",
+    command: "pnpm dlx @elloraui/cli add checkbox",
   },
   {
     slug: "select",
     name: "Select",
     description:
       "A styled native select — keyboard-friendly in every context.",
-    category: "Inputs",
+    category: "Forms",
     tier: "free",
     keywords: ["dropdown", "option", "form", "menu"],
     href: "/docs/components/select",
-    command: "npx ellora add select",
+    command: "pnpm dlx @elloraui/cli add select",
   },
   {
     slug: "textarea",
     name: "Textarea",
     description:
       "Multi-line text input with a consistent hit-area scale.",
-    category: "Inputs",
+    category: "Forms",
     tier: "free",
     keywords: ["multiline", "paragraph", "message", "form", "notes"],
     href: "/docs/components/textarea",
-    command: "npx ellora add textarea",
+    command: "pnpm dlx @elloraui/cli add textarea",
   },
   {
     slug: "label",
     name: "Label",
     description:
       "The text that names a field — programmatically tied to its input.",
-    category: "Inputs",
+    category: "Forms",
     tier: "free",
     keywords: ["field", "form", "caption", "legend"],
     href: "/docs/components/label",
-    command: "npx ellora add label",
+    command: "pnpm dlx @elloraui/cli add label",
   },
   {
     slug: "radio",
     name: "Radio",
     description:
       "Pick one from a set — native radio semantics with custom styling.",
-    category: "Inputs",
+    category: "Forms",
     tier: "free",
     keywords: ["option", "choice", "one-of-many", "form"],
     href: "/docs/components/radio",
-    command: "npx ellora add radio",
+    command: "pnpm dlx @elloraui/cli add radio",
   },
   {
     slug: "tabs",
@@ -166,7 +166,7 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["tab", "panel", "nav", "segment"],
     href: "/docs/components/tabs",
-    command: "npx ellora add tabs",
+    command: "pnpm dlx @elloraui/cli add tabs",
   },
   {
     slug: "breadcrumb",
@@ -177,7 +177,7 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["trail", "path", "history", "hierarchy", "links"],
     href: "/docs/components/breadcrumb",
-    command: "npx ellora add breadcrumb",
+    command: "pnpm dlx @elloraui/cli add breadcrumb",
   },
   {
     slug: "pagination",
@@ -188,7 +188,7 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["pages", "prev", "next", "browse", "ellipsis"],
     href: "/docs/components/pagination",
-    command: "npx ellora add pagination",
+    command: "pnpm dlx @elloraui/cli add pagination",
   },
   {
     slug: "dropdown-menu",
@@ -199,7 +199,7 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["menu", "actions", "popover", "context", "items"],
     href: "/docs/components/dropdown-menu",
-    command: "npx ellora add dropdown-menu",
+    command: "pnpm dlx @elloraui/cli add dropdown-menu",
   },
   {
     slug: "menubar",
@@ -210,7 +210,7 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["menu", "toolbar", "navigation", "bar", "file-edit-view"],
     href: "/docs/components/menubar",
-    command: "npx ellora add menubar",
+    command: "pnpm dlx @elloraui/cli add menubar",
   },
   {
     slug: "tooltip",
@@ -221,7 +221,7 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["hover", "hint", "tip", "aria"],
     href: "/docs/components/tooltip",
-    command: "npx ellora add tooltip",
+    command: "pnpm dlx @elloraui/cli add tooltip",
   },
   {
     slug: "dialog",
@@ -232,7 +232,7 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["modal", "alert", "popover", "focus"],
     href: "/docs/components/dialog",
-    command: "npx ellora add dialog",
+    command: "pnpm dlx @elloraui/cli add dialog",
   },
   {
     slug: "drawer",
@@ -243,7 +243,7 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["sheet", "bottom", "modal", "mobile", "actions"],
     href: "/docs/components/drawer",
-    command: "npx ellora add drawer",
+    command: "pnpm dlx @elloraui/cli add drawer",
   },
   {
     slug: "sheet",
@@ -254,7 +254,7 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["panel", "side", "sidebar", "slide", "modal"],
     href: "/docs/components/sheet",
-    command: "npx ellora add sheet",
+    command: "pnpm dlx @elloraui/cli add sheet",
   },
   {
     slug: "popover",
@@ -265,7 +265,7 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["floating", "anchor", "dropdown", "card", "menu"],
     href: "/docs/components/popover",
-    command: "npx ellora add popover",
+    command: "pnpm dlx @elloraui/cli add popover",
   },
   {
     slug: "hover-card",
@@ -276,7 +276,7 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["preview", "hover", "card", "rich", "tooltip"],
     href: "/docs/components/hover-card",
-    command: "npx ellora add hover-card",
+    command: "pnpm dlx @elloraui/cli add hover-card",
   },
   {
     slug: "progress",
@@ -287,7 +287,7 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["loading", "bar", "percent", "status"],
     href: "/docs/components/progress",
-    command: "npx ellora add progress",
+    command: "pnpm dlx @elloraui/cli add progress",
   },
 {
     slug: "toast",
@@ -298,7 +298,7 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["notification", "snackbar", "alert", "toast"],
     href: "/docs/components/toast",
-    command: "npx ellora add toast",
+    command: "pnpm dlx @elloraui/cli add toast",
   },
   {
     slug: "alert",
@@ -309,7 +309,7 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["banner", "notice", "warning", "error", "success"],
     href: "/docs/components/alert",
-    command: "npx ellora add alert",
+    command: "pnpm dlx @elloraui/cli add alert",
   },
   {
     slug: "spinner",
@@ -320,7 +320,7 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["loading", "loader", "busy", "progress"],
     href: "/docs/components/spinner",
-    command: "npx ellora add spinner",
+    command: "pnpm dlx @elloraui/cli add spinner",
   },
   {
     slug: "separator",
@@ -331,18 +331,18 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["divider", "rule", "hr", "line"],
     href: "/docs/components/separator",
-    command: "npx ellora add separator",
+    command: "pnpm dlx @elloraui/cli add separator",
   },
   {
     slug: "avatar",
     name: "Avatar",
     description:
       "User faces — images, initials and stacked groups with proper fallbacks.",
-    category: "Data",
+    category: "Data Display",
     tier: "free",
     keywords: ["profile", "user", "image", "initials", "face"],
     href: "/docs/components/avatar",
-    command: "npx ellora add avatar",
+    command: "pnpm dlx @elloraui/cli add avatar",
   },
   {
     slug: "card",
@@ -353,7 +353,7 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["surface", "container", "panel", "section"],
     href: "/docs/components/card",
-    command: "npx ellora add card",
+    command: "pnpm dlx @elloraui/cli add card",
   },
   {
     slug: "accordion",
@@ -364,7 +364,7 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["expand", "collapse", "faq", "sections", "disclosure"],
     href: "/docs/components/accordion",
-    command: "npx ellora add accordion",
+    command: "pnpm dlx @elloraui/cli add accordion",
   },
   {
     slug: "collapsible",
@@ -375,7 +375,7 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["expand", "collapse", "details", "disclosure", "read-more"],
     href: "/docs/components/collapsible",
-    command: "npx ellora add collapsible",
+    command: "pnpm dlx @elloraui/cli add collapsible",
   },
   {
     slug: "scroll-area",
@@ -386,29 +386,29 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["scroll", "viewport", "scrollbar", "overflow", "thumbs"],
     href: "/docs/components/scroll-area",
-    command: "npx ellora add scroll-area",
+    command: "pnpm dlx @elloraui/cli add scroll-area",
   },
   {
     slug: "table",
     name: "Table",
     description:
       "A clean, accessible table set — hover rows, compact density, easy overflow.",
-    category: "Data",
+    category: "Data Display",
     tier: "free",
     keywords: ["rows", "columns", "grid", "thead", "density"],
     href: "/docs/components/table",
-    command: "npx ellora add table",
+    command: "pnpm dlx @elloraui/cli add table",
   },
   {
     slug: "data-table",
     name: "Data Table",
     description:
       "A config-driven table with search, sorting, selection and pagination.",
-    category: "Data",
+    category: "Data Display",
     tier: "free",
     keywords: ["sort", "search", "select", "pagination", "rows"],
     href: "/docs/components/data-table",
-    command: "npx ellora add data-table",
+    command: "pnpm dlx @elloraui/cli add data-table",
   },
   {
     slug: "skeleton",
@@ -419,7 +419,7 @@ export const components: ComponentEntry[] = [
     tier: "free",
     keywords: ["loading", "placeholder", "shimmer", "fallback"],
     href: "/docs/components/skeleton",
-    command: "npx ellora add skeleton",
+    command: "pnpm dlx @elloraui/cli add skeleton",
   },
 ];
 

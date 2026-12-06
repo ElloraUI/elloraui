@@ -1,0 +1,714 @@
+{
+  "name": "elloraui",
+  "version": "0.1.0",
+  "homepage": "https://elloraui.com",
+  "generatedAt": "2026-12-06T04:46:09.551Z",
+  "styles": "styles",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Press it. A flexible action primitive with variants, sizes and loading states.",
+      "category": "Actions",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "spinner"
+      ],
+      "files": [
+        "components/ui/button.tsx",
+        "components/ui/spinner.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:ui",
+      "title": "Icon Button",
+      "description": "A square, single-action control for icons — close, more, search.",
+      "category": "Actions",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/icon-button.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Segmented actions — joined or spaced, horizontal or vertical.",
+      "category": "Actions",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/button-group.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "A compact label for statuses, counts and mini callouts.",
+      "category": "Data Display",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/badge.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A text field with labels, hints, errors and focus that is always visible.",
+      "category": "Forms",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/field.tsx",
+        "components/ui/input.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A binary toggle. Screen-reader friendly with a smooth thumb motion.",
+      "category": "Forms",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/switch.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A selectable control with indeterminate support and checked icons.",
+      "category": "Forms",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/checkbox.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A styled native select — keyboard-friendly in every context.",
+      "category": "Forms",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/field.tsx",
+        "components/ui/select.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Multi-line text input with a consistent hit-area scale.",
+      "category": "Forms",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/field.tsx",
+        "components/ui/textarea.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "The text that names a field — programmatically tied to its input.",
+      "category": "Forms",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/label.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio",
+      "description": "Pick one from a set — native radio semantics with custom styling.",
+      "category": "Forms",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/radio.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switch between grouped panels with full keyboard landmarks.",
+      "category": "Navigation",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/tabs.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Path-based navigation that shows where you are and how you got here.",
+      "category": "Navigation",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/breadcrumb.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts"
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Page traversal over large datasets with auto-ellipsis and edge buttons.",
+      "category": "Navigation",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/pagination.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "A popover menu of actions — keyboard-first, with danger variants.",
+      "category": "Navigation",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/dropdown-menu.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/menu.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/overlay.tsx",
+        "components/ui/ellora/lib/position.ts"
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "A horizontal bar of menus — full arrow-key navigation between menus.",
+      "category": "Navigation",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/menubar.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/menu.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/overlay.tsx",
+        "components/ui/ellora/lib/position.ts"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "In-context clarification on hover and keyboard focus.",
+      "category": "Overlays",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/tooltip.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/overlay.tsx",
+        "components/ui/ellora/lib/position.ts"
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A modal that traps focus, blocks scroll and supports dismissals.",
+      "category": "Overlays",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "spinner"
+      ],
+      "files": [
+        "components/ui/button.tsx",
+        "components/ui/dialog.tsx",
+        "components/ui/spinner.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/overlay.tsx",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A bottom sheet for quick actions — a modal without the full screen.",
+      "category": "Overlays",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "spinner"
+      ],
+      "files": [
+        "components/ui/button.tsx",
+        "components/ui/dialog.tsx",
+        "components/ui/drawer.tsx",
+        "components/ui/spinner.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/overlay.tsx",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A side panel that slides in from the left or right edge.",
+      "category": "Overlays",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "spinner"
+      ],
+      "files": [
+        "components/ui/button.tsx",
+        "components/ui/dialog.tsx",
+        "components/ui/sheet.tsx",
+        "components/ui/spinner.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/overlay.tsx",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A floating card anchored to a trigger — rich, dismissible content.",
+      "category": "Overlays",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/popover.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/overlay.tsx",
+        "components/ui/ellora/lib/position.ts"
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "A rich preview that appears on hover and stays open while you interact.",
+      "category": "Overlays",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/hover-card.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/overlay.tsx",
+        "components/ui/ellora/lib/position.ts"
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A lightweight linear progress indicator with an accessible label.",
+      "category": "Feedback",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/progress.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Transient notifications with stacking, icons and auto dismissal.",
+      "category": "Feedback",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/toast.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Inline status banners — info, warning, danger and success in soft tones.",
+      "category": "Feedback",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/alert.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A tiny, self-contained loading indicator for inline busy states.",
+      "category": "Feedback",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/spinner.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "A hairline rule that groups related content — horizontal or vertical.",
+      "category": "Layout",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/separator.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "User faces — images, initials and stacked groups with proper fallbacks.",
+      "category": "Data Display",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/avatar.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A surface group for a distinct unit of content.",
+      "category": "Layout",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/card.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/variants.ts",
+        "components/ui/ellora/primitives/flex.tsx",
+        "components/ui/ellora/primitives/heading.tsx",
+        "components/ui/ellora/primitives/stack.tsx",
+        "components/ui/ellora/primitives/text.tsx"
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Stacked expanding sections — smooth grid animation, single or multiple.",
+      "category": "Layout",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/accordion.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "A lone expandable region for details, keyboards and read-more.",
+      "category": "Layout",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/collapsible.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts"
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "A scrollable region with slim, style-matched custom scrollbars.",
+      "category": "Layout",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/scroll-area.tsx",
+        "components/ui/ellora/lib/cn.ts"
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "A clean, accessible table set — hover rows, compact density, easy overflow.",
+      "category": "Data Display",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/table.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "A config-driven table with search, sorting, selection and pagination.",
+      "category": "Data Display",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "checkbox",
+        "input",
+        "pagination",
+        "table"
+      ],
+      "files": [
+        "components/ui/checkbox.tsx",
+        "components/ui/data-table.tsx",
+        "components/ui/field.tsx",
+        "components/ui/input.tsx",
+        "components/ui/pagination.tsx",
+        "components/ui/table.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Low-fidelity placeholders that pace loading content gracefully.",
+      "category": "Feedback",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/skeleton.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    }
+  ]
+}

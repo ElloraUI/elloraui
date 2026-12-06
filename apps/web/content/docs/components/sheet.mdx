@@ -4,8 +4,6 @@ description: A side panel that slides in from the left or right edge.
 category: Components
 ---
 
-# Sheet
-
 A panel that slides in from the left or right edge — settings drawers,
 contextual editors, and chat surfacing side rails. It keeps the full modal
 machinery while reading as a view, not a popup.
@@ -19,8 +17,10 @@ machinery while reading as a view, not a popup.
 
 ## Installation
 
+Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+
 ```bash
-npx ellora add sheet
+pnpm dlx @elloraui/cli add sheet
 ```
 
 ## Usage
@@ -63,7 +63,7 @@ never scrolls the page underneath.
       name: "side",
       type: '"left" | "right"',
       default: "right",
-      description: "Edge the sheet slides from and returns to.",
+      description: "Set on `SheetContent`; edge the sheet slides from.",
     },
     {
       name: "open",
@@ -76,10 +76,16 @@ never scrolls the page underneath.
       description: "Called when the sheet opens or closes.",
     },
     {
+      name: "defaultOpen",
+      type: "boolean",
+      default: "false",
+      description: "Initial open state when uncontrolled.",
+    },
+    {
       name: "asChild",
       type: "boolean",
       default: "false",
-      description: "Merge trigger styles into your own element.",
+      description: "On `SheetTrigger`; merge onto your own element.",
     },
   ]}
 />

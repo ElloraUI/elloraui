@@ -1,13 +1,13 @@
 import {
   Announcement,
-  Catalog,
-  Craft,
   CTA,
   Docs,
   Hero,
   Installation,
+  Playground,
   Showcase,
   Templates,
+  Why,
 } from "@/components/marketing";
 
 import { Footer, Navbar } from "@/components/navigation";
@@ -19,12 +19,12 @@ export default function MarketingPage() {
       <Navbar />
       <main>
         <Hero />
-        <Catalog />
+        <Why />
+        <Playground />
         <Showcase />
         <Templates />
         <Installation />
         <Docs />
-        <Craft />
         <CTA />
       </main>
       <Footer />

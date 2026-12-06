@@ -4,51 +4,109 @@ description: Tune tokens, radius, density and fonts without touching components.
 category: Guides
 ---
 
-Components never hardcode a color or a radius. They reference the design
-token layer, which lives in `@theme` — so theming is a case of editing
-variables, not components.
+Components never hardcode a color or a radius. They reference semantic CSS
+custom properties, and `@theme inline` maps those properties to Tailwind
+utilities such as `bg-surface`, `text-muted`, `border-line` and `rounded-lg`.
 
-## Tokens
+## Where tokens live
 
-Tokens are CSS custom properties resolved in `globals.css`:
+- **Package:** `node_modules/@elloraui/ui/dist/styles.css`
+- **Copy path:** `components/ui/ellora/styles/`
+
+Import the stylesheet once, after Tailwind:
+
+```css
+/* app/globals.css */
+@import "tailwindcss";
+@import "@elloraui/ui/styles.css";
+```
+
+Then override the variables after the import. Later declarations win:
+
+```css
+:root {
+  --background: #fbfbfa;
+  --foreground: #111113;
+  --accent: #111113;
+  --accent-foreground: #ffffff;
+  --radius-lg: 0.75rem;
+}
+```
+
+The mapping layer looks like this — it is already included in the published
+stylesheet, so you only need it if you assemble the CSS yourself:
 
 ```css
 @theme inline {
   --color-foreground: var(--foreground);
   --color-soft: var(--soft);
+  --radius-lg: var(--radius-lg);
 }
 ```
 
-Because the components read through these tokens, changing any value restyles
-the entire catalog in one place.
+## Color tokens
+
+| Token               | Role                                      |
+| ------------------- | ----------------------------------------- |
+| `--background`      | Page chrome.                              |
+| `--surface`         | Cards, fields and panels.                 |
+| `--raised`          | A surface that sits above `--surface`.    |
+| `--soft`            | Quiet fills and secondary buttons.        |
+| `--soft-strong`     | Hover state for soft fills.               |
+| `--line`            | Default hairline.                         |
+| `--line-strong`     | Emphasized hairline and borders.          |
+| `--muted`           | Secondary text.                           |
+| `--faint`           | Tertiary text and placeholders.           |
+| `--accent`          | Monochrome accent (inverted pair).        |
+| `--accent-foreground` | Text on `--accent`.                     |
+| `--success`         | Positive status.                          |
+| `--danger`          | Destructive and invalid states.           |
+
+Every token has a dark pairing under `.dark` in the same stylesheet.
 
 ## Radius
 
 ```css
 :root {
-  --radius-sm: 6px;
-  --radius-lg: 12px;
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
 }
 ```
 
-Run a review pass: radius values react to density. Small shells get small
-radius; hero cards get larger.
+Change a value once and every component that uses that step follows.
 
 ## Density
 
-Control density through the `size` prop per component — `xs`, `sm`, `md`,
-`lg`, `icon`. Space affordances stay consistent within a page.
+Density is a per-component `size` prop, not a global mode. `Button` exposes
+`xs`, `sm`, `md`, `lg` and `icon`; fields expose `sm`, `md` and `lg`. Use the
+smallest size that keeps the hit area comfortable for the context.
 
-| Density     | Use for                     |
-| ----------- | --------------------------- |
-| `sm`        | Tables, toolbars, forms     |
-| `md`        | Page-level actions (default)|
-| `lg`        | Marketing surfaces          |
+| Size | Use for                        |
+| ---- | ------------------------------ |
+| `sm` | Tables, toolbars and dense forms |
+| `md` | Page-level actions (default)   |
+| `lg` | Marketing surfaces and first-run actions |
+
+## Fonts
+
+Set the font variables on `:root`, or let a framework such as `next/font`
+write them onto `<html>`:
+
+```css
+:root {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+```
 
 ## Dark mode
 
-Dark mode is a second token set under `[data-theme="dark"]`. Every component
-re-renders correctly because it never references a static value.
+Dark mode is a second token set under `.dark`. Add the class to `<html>`; no
+provider is required. See [Dark Mode](./dark-mode) for the toggle and
+flash-prevention pattern.
 
 <Callout type="tip">
 

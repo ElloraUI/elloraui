@@ -4,8 +4,6 @@ description: User faces — images, initials and proper fallbacks.
 category: Components
 ---
 
-# Avatar
-
 Displays a person. Images with graceful fallback to initials — when the
 image is missing or fails to load, the `fallback` appears automatically.
 
@@ -18,13 +16,15 @@ image is missing or fails to load, the `fallback` appears automatically.
 
 ## Installation
 
+Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+
 ```bash
-npx ellora add avatar
+pnpm dlx @elloraui/cli add avatar
 ```
 
 ## Sizes
 
-`xs` (24px), `sm` (28px), `md` (36px), `lg` (48px) and `xl` (64px). Pick
+`xs` (24px), `sm` (32px), `md` (40px), `lg` (48px) and `xl` (64px). Pick
 `sm` for comments, `md` for lists, `xl` for profile pages.
 
 ## Fallback

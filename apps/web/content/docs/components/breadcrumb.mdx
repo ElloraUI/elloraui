@@ -4,8 +4,6 @@ description: Path-based navigation that shows where you are and how you got here
 category: Components
 ---
 
-# Breadcrumb
-
 A trail of links that shows the user's position in a hierarchy and lets them
 jump back to any ancestor page. Compose with the granular subcomponents so
 separators, icons and the current page look the way you want.
@@ -19,8 +17,10 @@ separators, icons and the current page look the way you want.
 
 ## Installation
 
+Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+
 ```bash
-npx ellora add breadcrumb
+pnpm dlx @elloraui/cli add breadcrumb
 ```
 
 ## Anatomy
@@ -53,8 +53,9 @@ location.
 
 ## Ellipsis
 
-Long paths collapse into an ellipsis that expands to the remaining steps —
-handy before the list overflows on small screens.
+`BreadcrumbEllipsis` is a decorative marker for a collapsed path. It is
+`aria-hidden` and not interactive, so wrap it in your own button if the
+collapsed steps should expand.
 
 <ComponentPreview label="Ellipsis">
 
@@ -85,8 +86,8 @@ hidden, so a long hierarchy never breaks the layout.
 
 - The list is an ordered list (`<ol>`); items are list items.
 - The current page carries `aria-current="page"`.
-- The ellipsis is hidden from the accessibility tree unless you pass an
-  `aria-label`, which turns it into a button.
+- The ellipsis is always hidden from the accessibility tree. If it needs
+  to expand a menu, provide a labelled button around it.
 
 ## Props
 
@@ -96,12 +97,12 @@ hidden, so a long hierarchy never breaks the layout.
       name: "asChild",
       type: "boolean",
       default: "false",
-      description: "Merge styles into the single child element.",
+      description: "On `BreadcrumbLink`; merge styles into a router link.",
     },
     {
-      name: "data-…",
-      type: "string",
-      description: "Passed through to the rendered DOM node.",
+      name: "aria-current",
+      type: '"page"',
+      description: "Set automatically by `BreadcrumbPage`.",
     },
   ]}
 />

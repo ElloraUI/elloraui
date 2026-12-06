@@ -4,8 +4,6 @@ description: Motion primitives that stay out of the way.
 category: Guides
 ---
 
-# Animations
-
 Motion in ElloraUI is minimal by design: transform and opacity only, tuned to
 feel fast, and always tamed by the user's reduced-motion preference.
 
@@ -14,8 +12,9 @@ feel fast, and always tamed by the user's reduced-motion preference.
 Every animation in the catalog follows three rules:
 
 - Transform and opacity only — the cheap properties.
-- Duration under 300ms — it should feel like a response, not a show.
-- Power-eased — controls relationships, not snowflakes.
+- Tokenized durations — `duration-fast` (120ms), `duration-base` (200ms)
+  and `duration-slow` (350ms) cover almost every interaction.
+- Shared easing — `ease-standard` and friends keep motion consistent.
 
 ## Focus transitions
 

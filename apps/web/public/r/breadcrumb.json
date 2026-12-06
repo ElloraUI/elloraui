@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb",
+  "type": "registry:ui",
+  "title": "Breadcrumb",
+  "description": "Path-based navigation that shows where you are and how you got here.",
+  "category": "Navigation",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/breadcrumb.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\n\nimport { cn } from \"./ellora/lib/cn\";\nimport { focusRing } from \"./ellora/lib/focus-ring\";\n\n/**\n * Breadcrumb — the path back. Minimal markup (ul/li), screen-reader\n * separators and a collapse-safe horizontal scroll on small screens.\n */\n\nexport interface BreadcrumbProps\n  extends Omit<React.HTMLAttributes<HTMLElement>, \"onChange\"> {\n  as?: React.ElementType;\n}\n\nexport function Breadcrumb({\n  className,\n  as: Comp = \"nav\",\n  ...props\n}: BreadcrumbProps) {\n  return (\n    <Comp\n      aria-label=\"Breadcrumb\"\n      className={cn(\n        \"flex min-w-0 items-center gap-2 overflow-x-auto no-scrollbar\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function BreadcrumbList({\n  className,\n  ...props\n}: React.OlHTMLAttributes<HTMLOListElement>) {\n  return (\n    <ol className={cn(\"flex items-center gap-2\", className)} {...props} />\n  );\n}\n\nexport function BreadcrumbItem({\n  className,\n  ...props\n}: React.LiHTMLAttributes<HTMLLIElement>) {\n  return <li className={cn(\"flex min-w-0 items-center gap-2\", className)} {...props} />;\n}\n\n/** The current page — rendered as text with `aria-current=\"page\"`. */\nexport function BreadcrumbPage({\n  className,\n  ...props\n}: React.HTMLAttributes<HTMLSpanElement>) {\n  return (\n    <span\n      aria-current=\"page\"\n      className={cn(\"text-sm font-medium text-foreground\", className)}\n      {...props}\n    />\n  );\n}\n\nexport interface BreadcrumbLinkProps\n  extends React.AnchorHTMLAttributes<HTMLAnchorElement> {\n  /** Merge styling with your own element (e.g. next/link). */\n  asChild?: boolean;\n}\n\nexport function BreadcrumbLink({\n  className,\n  asChild,\n  children,\n  ...props\n}: BreadcrumbLinkProps) {\n  const classes = cn(\n    \"inline-flex items-center gap-1.5 text-sm text-muted transition-colors\",\n    \"hover:text-foreground\",\n    focusRing,\n    className\n  );\n\n  if (asChild && React.isValidElement(children)) {\n    const child = children as React.ReactElement<{ className?: string }>;\n    return React.cloneElement(child, { className: cn(classes, child.props.className) });\n  }\n\n  return (\n    <a className={classes} {...props}>\n      {children}\n    </a>\n  );\n}\n\n/** Separator between crumbs. */\nexport function BreadcrumbSeparator({\n  className,\n  children,\n  ...props\n}: React.HTMLAttributes<HTMLSpanElement>) {\n  return (\n    <span\n      aria-hidden=\"true\"\n      className={cn(\"flex shrink-0 items-center text-faint\", className)}\n      {...props}\n    >\n      {children ?? (\n        <svg\n          viewBox=\"0 0 24 24\"\n          fill=\"none\"\n          stroke=\"currentColor\"\n          strokeWidth=\"2\"\n          className=\"size-3.5\"\n        >\n          <path d=\"m9 6 6 6-6 6\" strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n        </svg>\n      )}\n    </span>\n  );\n}\n\n/** Visually hidden link target for screen-reader \"you are here\" context. */\nexport function BreadcrumbEllipsis({\n  className,\n  ...props\n}: React.HTMLAttributes<HTMLSpanElement>) {\n  return (\n    <span\n      aria-hidden=\"true\"\n      className={cn(\"flex size-9 items-center justify-center text-faint\", className)}\n      {...props}\n    >\n      <svg viewBox=\"0 0 24 24\" fill=\"currentColor\" className=\"size-4\">\n        <circle cx=\"12\" cy=\"12\" r=\"1\" />\n        <circle cx=\"12\" cy=\"5\" r=\"1\" />\n        <circle cx=\"12\" cy=\"19\" r=\"1\" />\n      </svg>\n    </span>\n  );\n}"
+    },
+    {
+      "path": "components/ui/ellora/lib/cn.ts",
+      "type": "registry:lib",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/**\n * Merge class names with `clsx`, then resolve Tailwind conflicts with\n * `twMerge`. This is the single entry point every primitive uses.\n */\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}"
+    },
+    {
+      "path": "components/ui/ellora/lib/focus-ring.ts",
+      "type": "registry:lib",
+      "content": "/**\n * Focus ring — one accessible focus treatment for every interactive element.\n * Uses the monochrome `--foreground` so it stays visible in both modes.\n *\n * Prefer these constants over ad-hoc focus classes so keyboard users get a\n * consistent, high-contrast indicator across the whole system.\n */\n\n/** Base focus ring for interactive elements on any surface. */\nexport const focusRing =\n  \"outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-foreground\";\n\n/** Focus ring that sits inside the element (cards, rows, list items). */\nexport const focusRingInset =\n  \"outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[-2px] focus-visible:outline-foreground\";"
+    }
+  ]
+}

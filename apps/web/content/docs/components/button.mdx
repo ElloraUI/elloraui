@@ -4,8 +4,6 @@ description: A flexible action primitive with variants, sizes and loading states
 category: Components
 ---
 
-# Button
-
 The button is the most-used primitive in any interface — and the one that
 most benefits from getting the details right. Focus rings, motion on press,
 and a consistent scale make actions feel deliberate instead of incidental.
@@ -18,10 +16,10 @@ and a consistent scale make actions feel deliberate instead of incidental.
 
 ## Installation
 
-Copy the component into your project with a single command.
+Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
 
 ```bash
-npx ellora add button
+pnpm dlx @elloraui/cli add button
 ```
 
 ## Variants
@@ -37,6 +35,8 @@ emphasis from there.
 | `soft`      | Quiet, filled, still interactive.  |
 | `outline`   | Bordered action, lower emphasis.   |
 | `ghost`     | Inline within toolbars and menus.  |
+| `inverse`   | Inverted surface for dark panels.  |
+| `danger`    | Destructive, irreversible actions. |
 
 ```tsx
 import { Button } from "@elloraui/ui";
@@ -73,8 +73,8 @@ The `size` prop scales the hit area while keeping type readable.
 
 ## With an icon
 
-Icons slot cleanly into any button. The default export ships the whole design
-system; drop in any icon and it inherits the correct size and spacing.
+Icons slot cleanly into any button. Drop in any icon and it inherits the
+button's color and spacing.
 
 <ComponentPreview label="With icon">
 
@@ -123,7 +123,7 @@ assistive tech reports the control as disabled.
 - Buttons are natively focusable and operable with the keyboard.
 - A visible focus ring is applied on `:focus-visible` only, targeting contrast
   against both light and dark backgrounds.
-- Disabled buttons are skipped by assistive tech.
+- Disabled buttons are removed from the tab order and report their disabled state to assistive tech.
 - While `loading`, the button stays focused and announces its `loadingLabel`.
 
 <Callout type="tip">
@@ -139,7 +139,7 @@ none of them feel primary.
   props={[
     {
       name: "variant",
-      type: '"primary" | "secondary" | "soft" | "outline" | "ghost" | "inverse"',
+      type: '"primary" | "secondary" | "soft" | "outline" | "ghost" | "inverse" | "danger"',
       default: "primary",
       description: "Visual style of the button.",
     },

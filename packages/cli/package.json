@@ -1,0 +1,53 @@
+{
+  "name": "@elloraui/cli",
+  "version": "0.1.0",
+  "description": "Add ElloraUI components to your project as source you own.",
+  "license": "MIT",
+  "author": "ElloraUI",
+  "homepage": "https://elloraui.com/docs/getting-started/cli",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shivamx64/elloraui.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/shivamx64/elloraui/issues"
+  },
+  "keywords": [
+    "react",
+    "components",
+    "ui",
+    "tailwindcss",
+    "cli",
+    "registry",
+    "copy-and-own"
+  ],
+  "type": "module",
+  "bin": {
+    "ellora": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "registry",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && tsx scripts/build-registry.ts",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "tsx": "^4.23.0",
+    "typescript": "^6.0.3"
+  }
+}

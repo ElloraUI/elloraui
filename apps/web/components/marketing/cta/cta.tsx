@@ -42,7 +42,7 @@ export function CTA() {
                   size="lg"
                   arrow
                 >
-                  Install the component
+                  Get started
                 </Button>
 
                 <Button
@@ -55,7 +55,7 @@ export function CTA() {
               </div>
 
               <p className="mt-9 font-mono text-[13px] text-background/50">
-                pnpm dlx ellora add button · no account · no payment · yours to keep
+                pnpm dlx @elloraui/cli add button · no account · no payment · yours to keep
               </p>
             </div>
           </div>

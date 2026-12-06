@@ -3,132 +3,113 @@ import Link from "next/link";
 
 import { Container, Section } from "@/components/layout";
 
-import { cn } from "@/lib/cn";
-
 import { Reveal, SectionHeader } from "../shared";
-import { MockAnalytics } from "./mock-analytics";
-import { MockBoard } from "./mock-board";
+import { AuthPreview, DashboardPreview, SettingsPreview } from "./previews";
 
-interface TemplateFeatureProps {
-  eyebrow: string;
+interface BlockCardProps {
   title: string;
   description: string;
-  bullets: string[];
-  command: string;
   href: string;
-  mock: React.ReactNode;
-  reversed?: boolean;
+  children: React.ReactNode;
 }
 
-function TemplateFeature({
-  eyebrow,
-  title,
-  description,
-  bullets,
-  command,
-  href,
-  mock,
-  reversed,
-}: TemplateFeatureProps) {
+function BlockCard({ title, description, href, children }: BlockCardProps) {
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-      <Reveal
-        className={cn("lg:col-span-5", reversed && "lg:order-2")}
-      >
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-faint">
-          {eyebrow}
-        </p>
+    <Link
+      href={href}
+      className="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-[border-color,box-shadow] duration-300 hover:border-line-strong hover:shadow-[0_20px_48px_-32px_rgba(10,10,11,0.2)]"
+    >
+      <div className="overflow-hidden border-b border-line bg-soft">
+        <div className="pointer-events-none origin-top scale-[0.92]">{children}</div>
+      </div>
 
-        <h3 className="mt-5 text-balance text-display-md font-medium leading-[1.05] text-foreground">
-          {title}
-        </h3>
-
-        <p className="mt-5 max-w-md text-[17px] leading-[1.75] text-muted">
-          {description}
-        </p>
-
-        <ul className="mt-7 space-y-3">
-          {bullets.map((bullet) => (
-            <li key={bullet} className="flex items-start gap-3 text-sm leading-6 text-muted">
-              <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-foreground" />
-              {bullet}
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-8 flex flex-wrap items-center gap-5">
-          <Link
-            href={href}
-            className="group inline-flex items-center gap-2 text-sm font-medium text-foreground"
-          >
-            View the template
-            <ArrowUpRight className="h-4 w-4 text-faint transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-muted" />
-          </Link>
-
-          <span className="font-mono text-xs text-faint">{command}</span>
+      <div className="flex items-start justify-between gap-4 p-5">
+        <div>
+          <h3 className="text-sm font-medium tracking-tight text-foreground">
+            {title}
+          </h3>
+          <p className="mt-1 text-sm leading-6 text-muted">{description}</p>
         </div>
-      </Reveal>
 
-      <Reveal
-        delay={0.1}
-        className={cn(
-          "lg:col-span-7",
-          reversed ? "lg:order-1" : "lg:-mr-8 xl:-mr-12"
-        )}
-      >
-        <div className="overflow-hidden rounded-xl border border-line shadow-[0_32px_80px_-40px_rgba(0,0,0,0.25)] transition-shadow duration-300 hover:shadow-[0_40px_90px_-40px_rgba(0,0,0,0.3)]">
-          {mock}
-        </div>
-      </Reveal>
-    </div>
+        <ArrowUpRight
+          aria-hidden="true"
+          className="mt-0.5 size-4 shrink-0 text-line-strong transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
+        />
+      </div>
+    </Link>
   );
 }
 
 export function Templates() {
   return (
-    <Section spacing="lg" id="showcase" className="scroll-mt-24">
-      <Container size="xl" id="templates" className="scroll-mt-24">
+    <Section spacing="lg" id="templates" className="scroll-mt-24 border-t border-line">
+      <Container size="xl">
         <SectionHeader
-          badge="Templates"
-            title={
-              <>
-                Start from something that{" "}
-                <span className="italic">already works.</span>
-              </>
-            }
-          description="Every template is a real, thought-through interface — not a box of rectangles. Copy it in, adapt it, and make it yours."
+          badge="Templates & Blocks"
+          title={
+            <>
+              Start from something that{" "}
+              <span className="italic">already works.</span>
+            </>
+          }
+          description="Real interfaces assembled from the same components in the registry — not illustrations of interfaces. Preview the layout, inspect the pieces, then build your own version."
         />
 
-        <div className="mt-20 space-y-24">
-          <TemplateFeature
-            eyebrow="Template · 001"
-            title="Analytics — a dashboard that earns its density"
-            description="Sidebar, metrics, charts and a data table, composed into one calm screen. Built on the same components you would compose yourself — just already assembled."
-            bullets={[
-              "Responsive sidebar with collapsible groups",
-              "SVG charts with the design system tokens",
-              "Data table with sorting, filtering and empty states",
-            ]}
-            command="ellora add analytics"
-            href="/docs/templates/dashboard"
-            mock={<MockAnalytics />}
-          />
+        <Reveal className="mt-14">
+          <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_1px_2px_rgba(10,10,11,0.04),0_32px_80px_-48px_rgba(10,10,11,0.24)]">
+            <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3">
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="size-2.5 rounded-full bg-line-strong/90" />
+                  <span className="size-2.5 rounded-full bg-line-strong/60" />
+                  <span className="size-2.5 rounded-full bg-line-strong/40" />
+                </div>
+                <span className="font-mono text-[11px] text-faint">
+                  templates / analytics-dashboard
+                </span>
+              </div>
 
-          <TemplateFeature
-            reversed
-            eyebrow="Template · 002"
-            title="Board — a workflow your team can live in"
-            description="A project board with columns, tags, assignees and keyboard-driven movement. The kind of tool that disappears once the team starts using it."
-            bullets={[
-              "Keyboard-first column navigation",
-              "Accessible drag-and-drop patterns",
-              "Optimistic updates with pending states",
-            ]}
-            command="ellora add board"
-            href="/docs/templates/dashboard"
-            mock={<MockBoard />}
-          />
+              <Link
+                href="/templates"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
+              >
+                Open template
+                <ArrowUpRight className="size-3.5" />
+              </Link>
+            </div>
+
+            <div className="pointer-events-none">
+              <DashboardPreview />
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          <Reveal delay={0.05}>
+            <BlockCard
+              title="Authentication"
+              description="A focused sign-in screen with validation-ready fields and a clear primary action."
+              href="/blocks#authentication"
+            >
+              <AuthPreview />
+            </BlockCard>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <BlockCard
+              title="Workspace settings"
+              description="Switches, fields and destructive actions arranged for a settings page."
+              href="/blocks#settings"
+            >
+              <SettingsPreview />
+            </BlockCard>
+          </Reveal>
         </div>
+
+        <p className="mt-5 font-mono text-[11px] text-faint">
+          Every preview is composed from installed components. Template source
+          is being prepared for the registry — the pieces are available today.
+        </p>
       </Container>
     </Section>
   );

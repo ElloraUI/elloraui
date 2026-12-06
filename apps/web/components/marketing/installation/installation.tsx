@@ -1,23 +1,23 @@
 import { Container, Section } from "@/components/layout";
 
-import { Reveal, SectionHeader } from "../shared";
+import { CodePane, Reveal, SectionHeader } from "../shared";
 import { InstallTerminal } from "./install-terminal";
 
 const points = [
   {
-    title: "Your code, your repo",
+    title: "Two ways in",
     description:
-      "The component lands in your source tree as readable code you own. No package to version, nothing to maintain.",
+      "Install @elloraui/ui as a versioned dependency, or run the CLI to copy readable TypeScript into your repository.",
   },
   {
-    title: "Zero runtime dependencies",
+    title: "No proprietary runtime",
     description:
-      "Nothing new ships into your bundle. What you add is what you get — nothing hidden underneath.",
+      "Plain React components and a small token layer. No provider, no proprietary runtime, nothing to unmount.",
   },
   {
     title: "Registry-resolved",
     description:
-      "Dependencies are fetched, pinned and versioned for you by the registry at install time.",
+      "The CLI resolves each component and its shared helpers from the registry, writes them once and gets out of the way.",
   },
   {
     title: "Strict TypeScript",
@@ -26,32 +26,39 @@ const points = [
   },
 ];
 
+const usage = `import { Button } from "@/components/ui/button";
+
+export function DeployButton() {
+  return (
+    <Button onClick={deploy}>
+      Deploy project
+    </Button>
+  );
+}`;
+
 export function Installation() {
   return (
-    <Section spacing="lg" id="install" className="scroll-mt-24">
+    <Section spacing="lg" id="install" className="scroll-mt-24 border-t border-line">
       <Container size="xl">
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
             <SectionHeader
-              badge="Installation"
+              badge="Developer experience"
               align="left"
               title={
                 <>
-                  One command. It&apos;s{" "}
-                  <span className="italic text-foreground">
-                    yours
-                  </span>{" "}
-                  forever.
+                  Install it. Or{" "}
+                  <span className="italic text-foreground">own</span> it.
                 </>
               }
-              description="ElloraUI does not ship a runtime package. The CLI resolves the registry, writes real source into your project and gets out of the way. What remains is code you can read, edit and trust."
+              description="Use @elloraui/ui as a package, or run the CLI to write real source into your project. Both paths share the same components and tokens — the choice is about ownership, not features."
             />
 
             <div className="mt-10 space-y-6">
               {points.map((point, index) => (
                 <Reveal key={point.title} delay={index * 0.06}>
                   <div className="flex items-start gap-4">
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line bg-surface font-mono text-[11px] text-faint">
+                    <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border border-line bg-surface font-mono text-[11px] text-faint">
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
@@ -69,11 +76,16 @@ export function Installation() {
             </div>
           </Reveal>
 
-          <Reveal
-            delay={0.1}
-            className="lg:col-span-7 lg:-mr-8 xl:-mr-16"
-          >
+          <Reveal delay={0.1} className="lg:col-span-7">
             <InstallTerminal />
+
+            <div className="mt-4 overflow-hidden rounded-xl border border-line bg-code text-code-foreground shadow-[0_24px_60px_-48px_rgba(10,10,11,0.2)]">
+              <CodePane
+                title="app/dashboard/page.tsx"
+                code={usage}
+                bodyClassName="max-h-[240px] overflow-y-auto"
+              />
+            </div>
           </Reveal>
         </div>
       </Container>

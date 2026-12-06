@@ -29,7 +29,7 @@ export function AccordionSingle() {
         <AccordionContent>
           Add components with the CLI:{" "}
           <code className="rounded bg-soft px-1.5 py-0.5 font-mono text-xs">
-            npx ellora add button
+            pnpm dlx @elloraui/cli add button
           </code>{" "}
           and they land in your repo, ready to edit.
         </AccordionContent>

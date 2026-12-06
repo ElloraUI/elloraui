@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:ui",
+  "title": "Alert",
+  "description": "Inline status banners — info, warning, danger and success in soft tones.",
+  "category": "Feedback",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/alert.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\n\nimport { cva, type VariantProps } from \"./ellora/lib/variants\";\nimport { cn } from \"./ellora/lib/cn\";\n\n/**\n * Alert — a framed inline message for contextual feedback. Defaults to a\n * soft monochrome surface; `danger` / `success` tint the chrome only when\n * the tone is genuinely semantic.\n */\n\nconst alertVariants = cva(\n  [\"relative flex gap-3.5 rounded-xl border p-5\"],\n  {\n    variants: {\n      variant: {\n        default: \"border-line bg-surface text-muted\",\n        info: \"border-line-strong bg-soft text-foreground\",\n        warning: \"border-line-strong bg-soft text-foreground\",\n        danger: \"border-danger/40 bg-danger/10 text-foreground\",\n        success: \"border-success/40 bg-success/10 text-foreground\",\n      },\n      size: {\n        sm: \"gap-3 rounded-lg p-3.5\",\n        md: \"gap-3.5 rounded-xl p-5\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n      size: \"md\",\n    },\n  }\n);\n\nexport interface AlertProps\n  extends Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">,\n    VariantProps<typeof alertVariants> {\n  /** Short emphasis line rendered above the message. */\n  title?: React.ReactNode;\n  /** Icon shown in the leading slot. */\n  icon?: React.ReactNode;\n}\n\nexport function Alert({\n  className,\n  variant = \"default\",\n  size = \"md\",\n  title,\n  icon,\n  children,\n  \"aria-live\": ariaLive,\n  role,\n  ...props\n}: AlertProps) {\n  const isDanger = variant === \"danger\";\n\n  return (\n    <div\n      role={role ?? (isDanger ? \"alert\" : undefined)}\n      aria-live={ariaLive ?? (isDanger ? \"assertive\" : \"polite\")}\n      className={cn(alertVariants({ variant, size }), className)}\n      {...props}\n    >\n      {icon ? (\n        <div className=\"mt-0.5 shrink-0 [&>svg]:size-[18px] [&>svg]:text-current\">\n          {icon}\n        </div>\n      ) : null}\n\n      <div className=\"min-w-0 flex-1\">\n        {title ? (\n          <p className=\"mb-1 text-sm font-medium text-foreground\">\n            {title}\n          </p>\n        ) : null}\n        <div className={cn(\"text-[15px]\", title ? \"text-muted\" : \"text-foreground\")}>{children}</div>\n      </div>\n    </div>\n  );\n}\n\nexport { alertVariants };"
+    },
+    {
+      "path": "components/ui/ellora/lib/cn.ts",
+      "type": "registry:lib",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/**\n * Merge class names with `clsx`, then resolve Tailwind conflicts with\n * `twMerge`. This is the single entry point every primitive uses.\n */\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}"
+    },
+    {
+      "path": "components/ui/ellora/lib/variants.ts",
+      "type": "registry:lib",
+      "content": "/**\n * Variant system — thin, typed layer over `class-variance-authority`.\n *\n * Every styleable primitive exports a `*Variants` record so consumers can\n * reference the class set directly (e.g. in a registry, or for `asChild`\n * rendering), plus the component itself which accepts the matching props.\n */\n\nexport { cva, type VariantProps } from \"class-variance-authority\";\n\nimport { clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/** Merge pre-composed variant class strings, last one wins on conflicts. */\nexport function mergeVariantClasses(\n  ...classNames: Array<string | undefined | null>\n): string {\n  return twMerge(clsx(classNames));\n}\n\n/**\n * Boolean-less variant guard used by a11y helpers — collapses \"true\"/\"false\"\n * props into a class only when the flag is set.\n */\nexport function when(condition: unknown, className: string): string {\n  return condition ? className : \"\";\n}"
+    }
+  ]
+}

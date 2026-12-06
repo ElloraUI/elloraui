@@ -4,8 +4,6 @@ description: A binary toggle, screen-reader friendly with a smooth thumb motion.
 category: Components
 ---
 
-# Switch
-
 A binary toggle for settings — dark mode, notifications, autoplay. Built as
 a real button with the `switch` ARIA role, so it announces state and responds
 to `Enter`/`Space` natively.
@@ -19,8 +17,10 @@ to `Enter`/`Space` natively.
 
 ## Installation
 
+Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+
 ```bash
-npx ellora add switch
+pnpm dlx @elloraui/cli add switch
 ```
 
 ## Sizes
@@ -38,17 +38,15 @@ npx ellora add switch
 ## Controlled / uncontrolled
 
 Works both ways. For forms reach for the uncontrolled `defaultChecked`;
-## Controlled / uncontrolled
-
-Works both ways. For forms reach for the uncontrolled `defaultChecked`;
 drive it yourself with `checked` + `onCheckedChange` when another element
 needs to react to the toggle:
 
 ```tsx
+import * as React from "react";
 import { Switch } from "@elloraui/ui";
 
 export function Notifications() {
-  const [enabled, setEnabled] = useState(true);
+  const [enabled, setEnabled] = React.useState(true);
 
   return (
     <Switch

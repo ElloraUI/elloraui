@@ -4,8 +4,6 @@ description: A square, single-action control for icons — close, more, search.
 category: Components
 ---
 
-# Icon Button
-
 When an action needs just an icon — close, search, settings — the IconButton
 keeps the hit area generous while staying visually quiet. It ships the same
 `size` system as the Button, in square form.
@@ -19,8 +17,10 @@ keeps the hit area generous while staying visually quiet. It ships the same
 
 ## Installation
 
+Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+
 ```bash
-npx ellora add icon-button
+pnpm dlx @elloraui/cli add icon-button
 ```
 
 ## Variants
@@ -47,8 +47,8 @@ export function Actions() {
 
 ## Sizes
 
-Sizes follow the button scale (`xs` 32px, `sm` 36px, `md` 40px, `lg` 48px,
-`xl` 56px). Use `xl` only for mobile primary actions.
+Sizes are square: `xs` 28px, `sm` 32px, `md` 36px, `lg` 40px and `xl`
+44px. Use `xl` only for mobile primary actions.
 
 ## Accessibility
 

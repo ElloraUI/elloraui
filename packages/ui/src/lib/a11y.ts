@@ -64,7 +64,7 @@ export function useControllableState<T>(options: {
   onChange?: (value: T) => void;
   name?: string;
 }): [T, (value: T | ((prev: T) => T)) => void] {
-  const { value, defaultValue, onChange, name } = options;
+  const { value, defaultValue, onChange } = options;
 
   const isControlled = value !== undefined;
 
@@ -92,14 +92,6 @@ export function useControllableState<T>(options: {
     },
     [isControlled, onChange, currentValue, defaultValue]
   );
-
-  if (value !== undefined && defaultValue !== undefined && name) {
-    // Controlled + default simultaneously is almost always a bug.
-    console.warn(
-      `[ElloraUI] "${name}" received both \`value\` and \`defaultValue\`; ` +
-        "defaultValue is ignored."
-    );
-  }
 
   return [currentValue, setValue];
 }

@@ -4,8 +4,6 @@ description: A selectable control with indeterminate support and checked icons.
 category: Components
 ---
 
-# Checkbox
-
 A checkbox captures a true/false choice — and with indeterminate support, an
 in-between state for partially selected groups.
 
@@ -18,8 +16,10 @@ in-between state for partially selected groups.
 
 ## Installation
 
+Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+
 ```bash
-npx ellora add checkbox
+pnpm dlx @elloraui/cli add checkbox
 ```
 
 ## Indeterminate
@@ -35,17 +35,18 @@ A group of nested checkboxes can surface a "mixed" state with the
 </ComponentPreview>
 
 ```tsx
+import * as React from "react";
 import { Checkbox } from "@elloraui/ui";
 
 export function SelectAll() {
   const [all, setAll] = React.useState(true);
-  const [someChecked] = React.useState(false);
+  const someChecked = false;
 
   return (
     <Checkbox
       checked={all}
       indeterminate={someChecked}
-      onCheckedChange={setAll}
+      onChange={(event) => setAll(event.target.checked)}
       aria-label="Select all rows"
     />
   );

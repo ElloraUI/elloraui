@@ -24,10 +24,10 @@ export const docGroups: { label: string; entries: DocEntry[] }[] = [
         label: "Introduction",
         href: "/docs/getting-started/introduction",
         kind: "page",
-        title: "Copy-and-own, from the start",
+        title: "Package or source, your call",
         blurb:
-          "ElloraUI gives you components you can read, modify and ship. Nothing sits in a black-box package.",
-        code: `import { Button } from "@/components/ui/button";
+          "Install @elloraui/ui as a dependency, or copy the same components into your repository and edit them freely.",
+        code: `import { Button } from "@elloraui/ui";
 
 export default function Page() {
   return <Button variant="secondary">Styled</Button>;
@@ -54,10 +54,11 @@ export default function Page() {
         href: "/docs/getting-started/installation",
         kind: "page",
         title: "Two commands in",
-        blurb: "Install the CLI, then add anything from the registry.",
-        code: `npm install -g ellora
-ellora init
-ellora add button dialog toast`,
+        blurb: "Install the package, or add anything from the registry with the CLI.",
+        code: `pnpm add @elloraui/ui
+
+# or copy the source
+pnpm dlx @elloraui/cli add button dialog toast`,
         filename: "terminal",
         preview: () => (
           <div className="w-full max-w-[240px] rounded-lg border border-line bg-surface p-4">
@@ -79,11 +80,10 @@ ellora add button dialog toast`,
         kind: "page",
         title: "The CLI knows the catalog",
         blurb:
-          "Add, update and remove entries by name. The registry resolves versions and dependencies for you.",
-        code: `ellora add card
-ellora update button
-ellora remove old-table
-ellora info --json`,
+          "Add, list and remove entries by name. The registry resolves local helpers and npm dependencies for you.",
+        code: `pnpm dlx @elloraui/cli add card
+pnpm dlx @elloraui/cli list
+pnpm dlx @elloraui/cli remove table`,
         filename: "terminal",
         preview: () => (
           <div className="w-full max-w-[260px]">
@@ -93,10 +93,10 @@ ellora info --json`,
             </div>
             <div className="flex items-center justify-between border-b border-line py-2 text-xs">
               <span className="text-faint">button</span>
-              <span className="font-mono text-muted">updated</span>
+              <span className="font-mono text-muted">installed</span>
             </div>
             <div className="flex items-center justify-between py-2 text-xs">
-              <span className="text-faint">old-table</span>
+              <span className="text-faint">table</span>
               <span className="font-mono text-muted">removed</span>
             </div>
           </div>
@@ -113,14 +113,14 @@ ellora info --json`,
         label: "Button",
         href: "/docs/components/button",
         kind: "component",
-        title: "Button — five variants, no surprises",
+        title: "Button — seven variants, no surprises",
         blurb:
-          "A single component with a consistent API. Variants, sizes and icon support stay predictable across the whole system.",
+          "A single component with a consistent API. Variants, sizes and loading states stay predictable across the whole system.",
         code: `<Button variant="primary" size="lg">
   Continue
 </Button>
 
-<Button variant="ghost" size="sm" arrow>
+<Button variant="ghost" size="sm">
   Try it free
 </Button>`,
         filename: "components/button.tsx",
@@ -135,10 +135,10 @@ ellora info --json`,
           </div>
         ),
         props: [
-          { name: "variant", type: '"primary" | "secondary" | "inverse" | "ghost"', description: "Visual style of the button." },
-          { name: "size", type: '"sm" | "md" | "lg"', description: "Height and padding scale." },
-          { name: "icon", type: "ReactNode", description: "Leading or trailing icon." },
-          { name: "loading", type: "boolean", description: "Shows a spinner and disables input." },
+          { name: "variant", type: '"primary" | "secondary" | "soft" | "outline" | "ghost" | "inverse" | "danger"', description: "Visual style of the button." },
+          { name: "size", type: '"xs" | "sm" | "md" | "lg" | "icon"', description: "Height and padding scale." },
+          { name: "loading", type: "boolean", description: "Shows a spinner, disables input and announces the label." },
+          { name: "asChild", type: "boolean", description: "Renders the child element as the button." },
         ],
       },
       {
@@ -149,12 +149,15 @@ ellora info --json`,
         title: "Input — accessible by default",
         blurb:
           "Labels, hints and errors always announce correctly. Focus is visible, and every state has a place in the tokens.",
-        code: `<Input
-  name="email"
-  type="email"
-  label="Email"
-  placeholder="you@company.com"
-/>`,
+        code: `<div className="space-y-2">
+  <Label htmlFor="email">Email</Label>
+  <Input
+    id="email"
+    name="email"
+    type="email"
+    placeholder="you@company.com"
+  />
+</div>`,
         filename: "input.tsx",
         preview: () => (
           <div className="flex w-full max-w-[240px] flex-col gap-2">
@@ -168,10 +171,10 @@ ellora info --json`,
           </div>
         ),
         props: [
-          { name: "label", type: "string", description: "Associates a visible label." },
-          { name: "error", type: "string", description: "Sets invalid state and message." },
-          { name: "prefix", type: "ReactNode", description: "Element rendered before input." },
-          { name: "hint", type: "string", description: "Helper text under the field." },
+          { name: "size", type: '"sm" | "md" | "lg"', description: "Height and padding scale." },
+          { name: "invalid", type: "boolean", description: "Danger border and inferred aria-invalid." },
+          { name: "leadingIcon", type: "ReactNode", description: "Icon rendered inside the field." },
+          { name: "trailingIcon", type: "ReactNode", description: "Icon rendered after the text." },
         ],
       },
       {
@@ -184,10 +187,14 @@ ellora info --json`,
           "A surface for grouping content. Borders, radii and shadows come from design tokens, not one-off values.",
         filename: "card.tsx",
         code: `<Card>
-  <CardHeader>Analytics</CardHeader>
-  <CardBody>
-    <Trend value={12.4} direction="up" />
-  </CardBody>
+  <CardHeader>
+    <div>
+      <CardTitle>Analytics</CardTitle>
+      <CardDescription>Last 30 days</CardDescription>
+    </div>
+    <Badge variant="soft">+12.4%</Badge>
+  </CardHeader>
+  <CardBody>…</CardBody>
 </Card>`,
         preview: () => (
           <div className="w-full max-w-[220px] rounded-xl border border-line bg-surface p-5">
@@ -214,8 +221,8 @@ ellora info --json`,
           </div>
         ),
         props: [
-          { name: "variant", type: '"outline" | "elevated"', description: "Border or shadow surface." },
-          { name: "padding", type: '"sm" | "md" | "lg"', description: "Internal scale." },
+          { name: "variant", type: '"static" | "interactive"', description: "Plain surface or hover/focus treatment." },
+          { name: "padding", type: '"none" | "sm" | "md" | "lg"', description: "Internal padding scale." },
         ],
       },
     ],
@@ -232,10 +239,12 @@ ellora info --json`,
         blurb:
           "Every color, radius and shadow is a token. Swap the palette once and the whole system follows.",
         filename: "tokens.css",
-        code: `--background: 0 0% 100%;
---foreground: 240 6% 6%;
---line: 240 6% 94%;
---radius: 0.625rem;`,
+        code: `:root {
+  --background: #ffffff;
+  --foreground: #0a0a0b;
+  --line: #e9e9eb;
+  --radius-lg: 0.875rem;
+}`,
         preview: () => (
           <div className="w-full max-w-[240px]">
             <div className="flex gap-2">

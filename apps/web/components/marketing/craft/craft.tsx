@@ -16,7 +16,7 @@ const principles = [
   {
     title: "Nothing hidden",
     description:
-      "You read the source you ship. No runtime, no magic, no obfuscation — every pixel and prop is accountable.",
+      "You can read the source you ship. No proprietary runtime, no magic, no obfuscation — every pixel and prop is accountable.",
   },
   {
     title: "Designed as a system",
@@ -86,7 +86,7 @@ export function Craft() {
             <Reveal delay={0.15}>
               <p className="mt-6 font-mono text-xs text-faint">
                 ✓ TypeScript strictly enforced · ✓ accessibility audited per
-                component · ✓ zero runtime dependencies
+                component · ✓ no proprietary runtime
               </p>
             </Reveal>
           </div>

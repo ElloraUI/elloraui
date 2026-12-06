@@ -6,7 +6,7 @@ import { focusRing } from "../lib/focus-ring";
 
 /**
  * IconButton — a square, single-action control for icons (close, more,
- * search, …). Every size keeps a ≥ 32px hit target.
+ * search, …). `sm` and above keep a 32px-or-larger hit target.
  */
 
 const iconButtonVariants = cva(

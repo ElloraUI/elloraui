@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio",
+  "type": "registry:ui",
+  "title": "Radio",
+  "description": "Pick one from a set — native radio semantics with custom styling.",
+  "category": "Forms",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/radio.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\n\nimport { cva, type VariantProps } from \"./ellora/lib/variants\";\nimport { cn } from \"./ellora/lib/cn\";\n\n/**\n * Radio — native `<input type=\"radio\">` under the hood. Complete groups with\n * a shared `name` and `type=\"radio\"` semantics come for free.\n */\n\nconst radioVariants = cva(\n  [\n    \"pointer-events-none flex shrink-0 items-center justify-center rounded-full\",\n    \"border border-line-strong bg-surface\",\n    \"transition-[border-color,box-shadow,background-color] duration-fast ease-out\",\n    \"peer-focus-visible:outline-2 peer-focus-visible:outline-solid peer-focus-visible:outline-offset-2 peer-focus-visible:outline-foreground\",\n    \"peer-hover:border-foreground\",\n    \"peer-disabled:cursor-not-allowed peer-disabled:opacity-50\",\n    \"data-[state=checked]:border-accent\",\n  ].join(\" \"),\n  {\n    variants: {\n      size: {\n        sm: \"size-3.5\",\n        md: \"size-4\",\n        lg: \"size-5\",\n      },\n    },\n    defaultVariants: {\n      size: \"md\",\n    },\n  }\n);\n\nexport interface RadioProps\n  extends Omit<\n      React.InputHTMLAttributes<HTMLInputElement>,\n      \"size\" | \"type\" | \"checked\" | \"defaultChecked\"\n    >,\n    VariantProps<typeof radioVariants> {\n  checked?: boolean;\n  defaultChecked?: boolean;\n  /** Accessible label. Required when there is no visible text child. */\n  \"aria-label\"?: string;\n}\n\nexport const Radio = React.forwardRef<HTMLInputElement, RadioProps>(\n  function Radio(\n    {\n      className,\n      size = \"md\",\n      checked,\n      defaultChecked,\n      onChange,\n      children,\n      ...props\n    },\n    ref\n  ) {\n    const isControlled = checked !== undefined;\n    const [internalChecked, setInternalChecked] = React.useState<boolean>(\n      defaultChecked ?? false\n    );\n\n    const resolvedChecked = isControlled ? Boolean(checked) : internalChecked;\n\n    return (\n      <label\n        className={cn(\n          \"group/radio inline-flex cursor-pointer select-none items-center gap-2 disabled:cursor-not-allowed\",\n          className\n        )}\n      >\n        <input\n          ref={ref}\n          type=\"radio\"\n          className=\"peer sr-only\"\n          checked={resolvedChecked}\n          defaultChecked={isControlled ? undefined : defaultChecked}\n          onChange={(event) => {\n            if (!isControlled) {\n              setInternalChecked(event.target.checked);\n            }\n            onChange?.(event);\n          }}\n          {...props}\n        />\n\n        <span\n          className={radioVariants({ size })}\n          data-state={resolvedChecked ? \"checked\" : \"unchecked\"}\n        >\n          <span\n            aria-hidden=\"true\"\n            className={cn(\n              \"block rounded-full bg-accent transition-transform duration-fast ease-out\",\n              size === \"lg\" ? \"size-2.5\" : \"size-2\",\n              resolvedChecked ? \"scale-100\" : \"scale-0\"\n            )}\n          />\n        </span>\n\n        {children ? (\n          <span className=\"text-sm leading-6 text-muted\">\n            {children}\n          </span>\n        ) : null}\n      </label>\n    );\n  }\n);\n\nexport { radioVariants };"
+    },
+    {
+      "path": "components/ui/ellora/lib/cn.ts",
+      "type": "registry:lib",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/**\n * Merge class names with `clsx`, then resolve Tailwind conflicts with\n * `twMerge`. This is the single entry point every primitive uses.\n */\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}"
+    },
+    {
+      "path": "components/ui/ellora/lib/variants.ts",
+      "type": "registry:lib",
+      "content": "/**\n * Variant system — thin, typed layer over `class-variance-authority`.\n *\n * Every styleable primitive exports a `*Variants` record so consumers can\n * reference the class set directly (e.g. in a registry, or for `asChild`\n * rendering), plus the component itself which accepts the matching props.\n */\n\nexport { cva, type VariantProps } from \"class-variance-authority\";\n\nimport { clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/** Merge pre-composed variant class strings, last one wins on conflicts. */\nexport function mergeVariantClasses(\n  ...classNames: Array<string | undefined | null>\n): string {\n  return twMerge(clsx(classNames));\n}\n\n/**\n * Boolean-less variant guard used by a11y helpers — collapses \"true\"/\"false\"\n * props into a class only when the flag is set.\n */\nexport function when(condition: unknown, className: string): string {\n  return condition ? className : \"\";\n}"
+    }
+  ]
+}

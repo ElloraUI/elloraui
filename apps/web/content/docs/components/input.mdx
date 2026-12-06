@@ -4,10 +4,8 @@ description: A text field with labels, hints, errors and a focus always visible.
 category: Components
 ---
 
-# Input
-
-A styled native input. Required with a label for usable forms — pair it with
-`Label` from this library so the two are wired together for free.
+A styled native input. Always give it a visible label — pair it with `Label`
+from this library, or pass `aria-label` when a visible label is not possible.
 
 <ComponentPreview label="Input">
 
@@ -18,8 +16,10 @@ A styled native input. Required with a label for usable forms — pair it with
 
 ## Installation
 
+Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+
 ```bash
-npx ellora add input label
+pnpm dlx @elloraui/cli add input label
 ```
 
 ## Sizes
@@ -55,7 +55,13 @@ import { Input } from "@elloraui/ui";
 import { Search } from "lucide-react";
 
 export function SearchInput() {
-  return <Input leadingIcon={<Search className="size-4" />} placeholder="Search…" />;
+  return (
+    <Input
+      aria-label="Search"
+      leadingIcon={<Search className="size-4" />}
+      placeholder="Search…"
+    />
+  );
 }
 ```
 

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "type": "registry:ui",
+  "title": "Scroll Area",
+  "description": "A scrollable region with slim, style-matched custom scrollbars.",
+  "category": "Layout",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/scroll-area.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\n\nimport { cn } from \"./ellora/lib/cn\";\n\n/**\n * ScrollArea — a scrollable region with styled, unobtrusive scrollbars.\n *\n * The native scrollbar is hidden; a slim custom thumb is rendered via\n * `::-webkit-scrollbar` and `scrollbar-width` so it matches the design\n * tokens in every Chromium and Firefox version.\n *\n * - Must have a bounded height (or grow from a flex/grid parent).\n * - The inner viewport keeps native scrolling and keyboard behavior.\n * - When content fits, the thumb simply does not show.\n */\n\nexport interface ScrollAreaProps\n  extends React.HTMLAttributes<HTMLDivElement> {\n  orientation?: \"vertical\" | \"horizontal\" | \"both\";\n}\n\nexport function ScrollArea({\n  className,\n  orientation = \"vertical\",\n  children,\n  ...props\n}: ScrollAreaProps) {\n  const scrollbarClass =\n    orientation === \"horizontal\"\n      ? \"overflow-x-auto overflow-y-hidden\"\n      : orientation === \"both\"\n        ? \"overflow-auto\"\n        : \"overflow-y-auto overflow-x-hidden\";\n\n  return (\n    <div\n      className={cn(\"scroll-area relative w-full\", className)}\n      {...props}\n    >\n      <div className={cn(\"h-full w-full\", scrollbarClass)}>{children}</div>\n    </div>\n  );\n}\n\nexport interface ScrollBarProps\n  extends React.HTMLAttributes<HTMLDivElement> {\n  orientation?: \"vertical\" | \"horizontal\";\n}\n\nexport function ScrollBar({\n  className,\n  orientation = \"vertical\",\n  ...props\n}: ScrollBarProps) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      data-orientation={orientation}\n      className={cn(\n        \"scroll-area-bar pointer-events-none\",\n        orientation === \"vertical\"\n          ? \"absolute right-1 top-1 h-[calc(100%-0.5rem)] w-1.5\"\n          : \"absolute bottom-1 left-1 h-1.5 w-[calc(100%-0.5rem)]\",\n        className\n      )}\n      {...props}\n    />\n  );\n}"
+    },
+    {
+      "path": "components/ui/ellora/lib/cn.ts",
+      "type": "registry:lib",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/**\n * Merge class names with `clsx`, then resolve Tailwind conflicts with\n * `twMerge`. This is the single entry point every primitive uses.\n */\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}"
+    }
+  ]
+}

@@ -9,9 +9,15 @@ interface CodePaneProps {
   title: string;
   code: string;
   className?: string;
+  bodyClassName?: string;
 }
 
-export function CodePane({ title, code, className }: CodePaneProps) {
+export function CodePane({
+  title,
+  code,
+  className,
+  bodyClassName,
+}: CodePaneProps) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -49,7 +55,9 @@ export function CodePane({ title, code, className }: CodePaneProps) {
         </button>
       </div>
 
-      <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-6 text-zinc-200">
+      <pre
+        className={`overflow-x-auto p-5 font-mono text-[13px] leading-6 text-zinc-200 ${bodyClassName ?? ""}`}
+      >
         {highlight(code)}
       </pre>
     </div>

@@ -1,0 +1,284 @@
+/**
+ * Build the copy-and-own registry.
+ *
+ * Every registry item is self-contained: the component source plus every
+ * local helper it imports (lib/, primitives/, other components) is bundled
+ * into one JSON payload. Import specifiers are rewritten so the files can be
+ * written into a consumer's `components/ui` directory without any build step.
+ *
+ * Outputs:
+ *   packages/cli/registry/*.json     (bundled with the CLI)
+ *   apps/web/public/r/*.json         (served by the website)
+ */
+
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import { components } from "../../../apps/web/config/registry";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const repoRoot = resolve(here, "../../..");
+const uiRoot = join(repoRoot, "packages/ui/src");
+const cliRegistryDir = join(repoRoot, "packages/cli/registry");
+const webRegistryDir = join(repoRoot, "apps/web/public/r");
+
+const packageJson = JSON.parse(
+  readFileSync(join(repoRoot, "packages/ui/package.json"), "utf8")
+);
+
+const STYLE_FILES = [
+  "tokens.css",
+  "theme.css",
+  "typography.css",
+  "animations.css",
+  "utilities.css",
+  "index.css",
+] as const;
+
+const styleFiles = STYLE_FILES.map((file) => {
+  const source = readFileSync(join(uiRoot, "styles", file), "utf8");
+
+  return {
+    path: `components/ui/ellora/styles/${file}`,
+    type: "registry:style",
+    content: source,
+  };
+});
+
+function extensionCandidates(base: string): string[] {
+  return [
+    base,
+    `${base}.ts`,
+    `${base}.tsx`,
+    `${base}/index.ts`,
+    `${base}/index.tsx`,
+  ];
+}
+
+function resolveLocalFile(fromFile: string, specifier: string): string | null {
+  const base = resolve(dirname(fromFile), specifier);
+
+  for (const candidate of extensionCandidates(base)) {
+    if (existsSync(candidate) && candidate.startsWith(uiRoot)) {
+      return candidate;
+    }
+  }
+
+  return null;
+}
+
+function collectImports(source: string): string[] {
+  const imports: string[] = [];
+  const pattern = /from\s+["']([^"']+)["']/g;
+  let match: RegExpExecArray | null;
+
+  while ((match = pattern.exec(source)) !== null) {
+    imports.push(match[1]);
+  }
+
+  return imports;
+}
+
+function collectLocalGraph(entry: string): Set<string> {
+  const visited = new Set<string>();
+  const queue = [entry];
+
+  while (queue.length > 0) {
+    const file = queue.pop()!;
+    if (visited.has(file)) continue;
+    visited.add(file);
+
+    const source = readFileSync(file, "utf8");
+
+    for (const specifier of collectImports(source)) {
+      if (!specifier.startsWith(".")) continue;
+
+      const resolved = resolveLocalFile(file, specifier);
+      if (resolved && !visited.has(resolved)) {
+        queue.push(resolved);
+      }
+    }
+  }
+
+  return visited;
+}
+
+function outputPathFor(file: string): string {
+  const rel = relative(uiRoot, file).replaceAll("\\", "/");
+
+  if (rel.startsWith("components/")) {
+    return `components/ui/${rel.slice("components/".length)}`;
+  }
+
+  if (rel.startsWith("primitives/")) {
+    return `components/ui/ellora/${rel}`;
+  }
+
+  if (rel.startsWith("lib/")) {
+    return `components/ui/ellora/${rel}`;
+  }
+
+  throw new Error(`Unsupported registry source path: ${rel}`);
+}
+
+function rewriteImports(file: string, source: string): string {
+  if (!file.includes("/components/")) {
+    return source;
+  }
+
+  return source
+    .replace(/(["'])\.\.\/lib\//g, "$1./ellora/lib/")
+    .replace(/(["'])\.\.\/lib(["'])/g, "$1./ellora/lib$2")
+    .replace(/(["'])\.\.\/primitives\//g, "$1./ellora/primitives/")
+    .replace(/(["'])\.\.\/primitives(["'])/g, "$1./ellora/primitives$2");
+}
+
+function packageNameFor(specifier: string): string | null {
+  if (specifier.startsWith(".") || specifier.startsWith("/")) return null;
+  if (specifier.startsWith("node:")) return null;
+  if (specifier === "react" || specifier === "react-dom") return null;
+
+  const parts = specifier.split("/");
+
+  return specifier.startsWith("@") ? parts.slice(0, 2).join("/") : parts[0];
+}
+
+function sha256(content: string): string {
+  return createHash("sha256").update(content).digest("hex");
+}
+
+const slugBySource = new Map(
+  components.map((component) => [
+    join(uiRoot, "components", `${component.slug}.tsx`),
+    component.slug,
+  ])
+);
+
+const items: Array<Record<string, unknown>> = [];
+
+for (const component of components) {
+  const entry = join(uiRoot, "components", `${component.slug}.tsx`);
+
+  if (!existsSync(entry)) {
+    console.warn(`[registry] Skipping ${component.slug}: ${entry} not found`);
+    continue;
+  }
+
+  const graph = collectLocalGraph(entry);
+  const dependencies = new Set<string>();
+  const registryDependencies = new Set<string>();
+
+  const files = [...graph]
+    .sort((a, b) => a.localeCompare(b))
+    .map((file) => {
+      const source = readFileSync(file, "utf8");
+      const rewritten = rewriteImports(file, source);
+
+      for (const specifier of collectImports(rewritten)) {
+        const dependency = packageNameFor(specifier);
+        if (dependency) dependencies.add(dependency);
+      }
+
+      const registrySlug = slugBySource.get(file);
+      if (registrySlug && registrySlug !== component.slug) {
+        registryDependencies.add(registrySlug);
+      }
+
+      return {
+        path: outputPathFor(file),
+        type: registrySlug ? "registry:ui" : "registry:lib",
+        content: rewritten,
+      };
+    });
+
+  const item = {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: component.slug,
+    type: "registry:ui",
+    title: component.name,
+    description: component.description,
+    category: component.category,
+    dependencies: [...dependencies].sort(),
+    registryDependencies: [...registryDependencies].sort(),
+    files,
+  };
+
+  items.push({
+    name: item.name,
+    type: item.type,
+    title: item.title,
+    description: item.description,
+    category: item.category,
+    dependencies: item.dependencies,
+    registryDependencies: item.registryDependencies,
+    files: files.map((file) => file.path),
+  });
+
+  writeFileSync(
+    join(cliRegistryDir, `${component.slug}.json`),
+    `${JSON.stringify(item, null, 2)}\n`
+  );
+}
+
+const stylesItem = {
+  $schema: "https://ui.shadcn.com/schema/registry-item.json",
+  name: "styles",
+  type: "registry:style",
+  title: "ElloraUI tokens",
+  description:
+    "Design tokens, Tailwind v4 theme mapping, typography and animation utilities.",
+  dependencies: [],
+  registryDependencies: [],
+  files: styleFiles,
+};
+
+writeFileSync(
+  join(cliRegistryDir, "styles.json"),
+  `${JSON.stringify(stylesItem, null, 2)}\n`
+);
+
+const index = {
+  name: "elloraui",
+  version: packageJson.version,
+  homepage: "https://elloraui.com",
+  generatedAt: new Date().toISOString(),
+  styles: "styles",
+  items,
+};
+
+const indexJson = `${JSON.stringify(index, null, 2)}\n`;
+
+writeFileSync(join(cliRegistryDir, "registry.json"), indexJson);
+
+// The website serves the same payload from /r for manual installs.
+mkdirSync(webRegistryDir, { recursive: true });
+writeFileSync(join(webRegistryDir, "registry.json"), indexJson);
+
+for (const item of items) {
+  const name = item.name as string;
+  const source = readFileSync(join(cliRegistryDir, `${name}.json`), "utf8");
+  writeFileSync(join(webRegistryDir, `${name}.json`), source);
+}
+
+writeFileSync(
+  join(webRegistryDir, "styles.json"),
+  `${JSON.stringify(stylesItem, null, 2)}\n`
+);
+
+const fileCount = items.reduce(
+  (total, item) => total + (item.files as string[]).length,
+  0
+);
+
+console.log(
+  `[registry] ${items.length} components · ${fileCount} files · ` +
+    `${styleFiles.length} style files → packages/cli/registry`
+);
+
+// A small integrity file makes accidental edits to generated payloads visible.
+writeFileSync(
+  join(cliRegistryDir, ".checksum"),
+  `${sha256(indexJson)}\n`
+);

@@ -4,11 +4,9 @@ description: Multi-line text input with a consistent hit-area scale.
 category: Components
 ---
 
-# Textarea
-
 A multi-line variant of the field system — same scale, borders and focus
-ring, built on the native `<textarea>`. Starts at four rows and grows with
-content.
+ring, built on the native `<textarea>`. Starts at four rows and can be
+resized vertically.
 
 <ComponentPreview label="Textarea">
 
@@ -19,8 +17,10 @@ content.
 
 ## Installation
 
+Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+
 ```bash
-npx ellora add textarea
+pnpm dlx @elloraui/cli add textarea
 ```
 
 ## Sizes
@@ -43,9 +43,8 @@ export function Notes() {
 
 ## Rows and growth
 
-`minRows` (default 4) sets the minimum height — the element grows as content
-is added and `resize-y` lets users adjust it further. Pass `rows` explicitly
-to fix the initial height.
+`minRows` (default 4) sets the initial height. `resize-y` lets users adjust
+it further. Pass `rows` explicitly to override the initial row count.
 
 ## Accessibility
 
@@ -60,7 +59,7 @@ to fix the initial height.
       name: "size",
       type: '"sm" | "md" | "lg"',
       default: "md",
-      description: "Height and padding scale of the field.",
+      description: "Padding and type scale of the field.",
     },
     {
       name: "invalid",
@@ -72,12 +71,12 @@ to fix the initial height.
       name: "minRows",
       type: "number",
       default: "4",
-      description: "Minimum height in rows before the textarea grows.",
+      description: "Initial height in rows when `rows` is not provided.",
     },
     {
       name: "rows",
       type: "number",
-      description: "Initial height in rows; the textarea can still grow.",
+      description: "Explicit initial height in rows; overrides `minRows`.",
     },
   ]}
 />

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:ui",
+  "title": "Spinner",
+  "description": "A tiny, self-contained loading indicator for inline busy states.",
+  "category": "Feedback",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/spinner.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\n\nimport { cva, type VariantProps } from \"./ellora/lib/variants\";\nimport { cn } from \"./ellora/lib/cn\";\nimport { motion } from \"./ellora/lib/motion\";\n\nconst spinnerVariants = cva(\"animate-spin text-current\", {\n  variants: {\n    size: {\n      xs: \"size-3.5\",\n      sm: \"size-4\",\n      md: \"size-5\",\n      lg: \"size-6\",\n      xl: \"size-8\",\n    },\n  },\n  defaultVariants: {\n    size: \"md\",\n  },\n});\n\nexport interface SpinnerProps\n  extends React.SVGAttributes<SVGSVGElement>,\n    VariantProps<typeof spinnerVariants> {\n  /** Label announced while loading. Omit for decorative spinners. */\n  label?: string;\n}\n\n/** A lightweight loading indicator. Reduces motion for `prefers-reduced-motion`. */\nexport function Spinner({\n  className,\n  size,\n  label,\n  style,\n  ...props\n}: SpinnerProps) {\n  return (\n    <span role={label ? \"status\" : undefined} aria-label={label}>\n      <svg\n        aria-hidden=\"true\"\n        className={cn(spinnerVariants({ size }), className)}\n        style={{ animationDuration: `${motion.duration.slower / 1000}s`, ...style }}\n        viewBox=\"0 0 24 24\"\n        fill=\"none\"\n        {...props}\n      >\n        <circle\n          className=\"opacity-25\"\n          cx=\"12\"\n          cy=\"12\"\n          r=\"10\"\n          stroke=\"currentColor\"\n          strokeWidth=\"4\"\n        />\n        <path\n          className=\"opacity-90\"\n          fill=\"currentColor\"\n          d=\"M4 12a8 8 0 0 1 8-8v4a4 4 0 0 0-4 4H4z\"\n        />\n      </svg>\n    </span>\n  );\n}\n\nexport { spinnerVariants };"
+    },
+    {
+      "path": "components/ui/ellora/lib/cn.ts",
+      "type": "registry:lib",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/**\n * Merge class names with `clsx`, then resolve Tailwind conflicts with\n * `twMerge`. This is the single entry point every primitive uses.\n */\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}"
+    },
+    {
+      "path": "components/ui/ellora/lib/motion.ts",
+      "type": "registry:lib",
+      "content": "import * as React from \"react\";\n\n/**\n * Animation helpers — token-consistent durations/easings plus a\n * `prefers-reduced-motion` hook so animations never fight user settings.\n *\n * The CSS side of these values lives in `styles/animations.css`.\n */\n\n/** Mirrors the CSS motion tokens (see `styles/tokens.css`). */\nexport const motion = {\n  duration: {\n    fast: 120,\n    base: 200,\n    slow: 350,\n    slower: 600,\n  },\n  ease: {\n    standard: [0.2, 0, 0, 1] as const,\n    in: [0.4, 0, 1, 1] as const,\n    out: [0, 0, 0.2, 1] as const,\n    inOut: [0.4, 0, 0.2, 1] as const,\n  },\n} as const;\n\nconst reducedMotionQuery =\n  typeof window !== \"undefined\"\n    ? window.matchMedia(\"(prefers-reduced-motion: reduce)\")\n    : null;\n\n/** True when the user prefers reduced motion. SSR-safe (defaults false). */\nexport function prefersReducedMotion(): boolean {\n  return reducedMotionQuery?.matches ?? false;\n}\n\n/**\n * React hook mirror of `prefersReducedMotion` — reactive to changes while\n * the user tweaks OS settings.\n */\nexport function usePrefersReducedMotion(): boolean {\n  const [prefersReduced, setPrefersReduced] = React.useState(\n    prefersReducedMotion\n  );\n\n  React.useEffect(() => {\n    const query = window.matchMedia(\"(prefers-reduced-motion: reduce)\");\n\n    const onChange = () => setPrefersReduced(query.matches);\n\n    onChange();\n    query.addEventListener(\"change\", onChange);\n\n    return () => query.removeEventListener(\"change\", onChange);\n  }, []);\n\n  return prefersReduced;\n}\n\n/** Drop-in safe duration: instant when the user prefers reduced motion. */\nexport function safeDuration(ms: number): number {\n  return prefersReducedMotion() ? 0 : ms;\n}"
+    },
+    {
+      "path": "components/ui/ellora/lib/variants.ts",
+      "type": "registry:lib",
+      "content": "/**\n * Variant system — thin, typed layer over `class-variance-authority`.\n *\n * Every styleable primitive exports a `*Variants` record so consumers can\n * reference the class set directly (e.g. in a registry, or for `asChild`\n * rendering), plus the component itself which accepts the matching props.\n */\n\nexport { cva, type VariantProps } from \"class-variance-authority\";\n\nimport { clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/** Merge pre-composed variant class strings, last one wins on conflicts. */\nexport function mergeVariantClasses(\n  ...classNames: Array<string | undefined | null>\n): string {\n  return twMerge(clsx(classNames));\n}\n\n/**\n * Boolean-less variant guard used by a11y helpers — collapses \"true\"/\"false\"\n * props into a class only when the flag is set.\n */\nexport function when(condition: unknown, className: string): string {\n  return condition ? className : \"\";\n}"
+    }
+  ]
+}

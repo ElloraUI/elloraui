@@ -4,8 +4,6 @@ description: A bottom sheet for quick actions — a modal without the full scree
 category: Components
 ---
 
-# Drawer
-
 A bottom sheet that keeps context while asking for a decision — the modal
 that feels native on mobile. Same focus trap, scroll lock and escape handling
 as Dialog; the surface just arrives from the bottom edge.
@@ -19,8 +17,10 @@ as Dialog; the surface just arrives from the bottom edge.
 
 ## Installation
 
+Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+
 ```bash
-npx ellora add drawer
+pnpm dlx @elloraui/cli add drawer
 ```
 
 ## Usage
@@ -73,10 +73,16 @@ only reach for `useScrollLock`-style lockboxes in your own overlays, prefer
       description: "Called when the drawer opens or closes.",
     },
     {
+      name: "defaultOpen",
+      type: "boolean",
+      default: "false",
+      description: "Initial open state when uncontrolled.",
+    },
+    {
       name: "asChild",
       type: "boolean",
       default: "false",
-      description: "Merge trigger styles into your own element.",
+      description: "On `DrawerTrigger`; merge onto your own element.",
     },
   ]}
 />

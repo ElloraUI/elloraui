@@ -4,8 +4,6 @@ description: A hairline rule that groups related content — horizontal or verti
 category: Components
 ---
 
-# Separator
-
 A hairline divider for grouping related content. Horizontal in stacked
 layouts, vertical in toolbars and side-by-side panels.
 
@@ -18,8 +16,10 @@ layouts, vertical in toolbars and side-by-side panels.
 
 ## Installation
 
+Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+
 ```bash
-npx ellora add separator
+pnpm dlx @elloraui/cli add separator
 ```
 
 ## Orientation
@@ -35,7 +35,7 @@ Swap `orientation="vertical"` for full-height dividers between columns:
 </ComponentPreview>
 
 ```tsx
-import { Separator } from "@elloraui/ui";
+import { Button, Separator } from "@elloraui/ui";
 
 export function Toolbar() {
   return (

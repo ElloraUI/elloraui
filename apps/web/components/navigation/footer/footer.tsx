@@ -22,20 +22,24 @@ export function Footer() {
             </Link>
 
             <p className="mt-5 max-w-xs text-sm leading-7 text-muted">
-              Production-ready React components, copied into your codebase as
-              code you own. Typed, accessible and free.
+              Production-ready React components. Install the package, or
+              copy the source and own every line. Typed, accessible and free.
             </p>
 
             <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-muted">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-success" />
+              <span className="relative flex size-1.5">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60" />
+                <span className="relative inline-flex size-1.5 rounded-full bg-success" />
               </span>
               v0.1.0 — early access
             </div>
+
+            <p className="mt-4 font-mono text-[11px] text-faint">
+              MIT licensed · React 19 · Tailwind CSS v4
+            </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {footerSections.map((section) => (
               <div key={section.title}>
                 <h3 className="text-xs font-medium uppercase tracking-[0.16em] text-faint">
@@ -76,7 +80,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-line py-8 text-sm text-muted md:flex-row">
-          <p>© {new Date().getFullYear()} ElloraUI. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} ElloraUI. Released under the MIT License.</p>
 
           <p className="flex items-center gap-2 text-faint">
             Crafted for developers who care about design.

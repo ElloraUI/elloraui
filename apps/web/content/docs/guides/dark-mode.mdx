@@ -1,49 +1,92 @@
 ---
 title: Dark Mode
-description: How Ellora handles light and dark — and how you can, too.
+description: How ElloraUI handles light and dark — and how you can, too.
 category: Guides
 ---
 
-# Dark Mode
-
-Dark mode in ElloraUI is not a special build. It is a token swap: the
-components re-render from a second variable file, and the same code keeps its
+Dark mode in ElloraUI is not a special build. It is a token swap: every color
+has a dark pairing under the `.dark` class, so the same components keep their
 meaning in both themes.
 
 ## The default
 
-The ThemeProvider listens to `prefers-color-scheme` by default, so dark mode
-works before a user decides anything.
+The stylesheet sets `color-scheme: light` on `:root` and
+`color-scheme: dark` under `.dark`. Native controls, scrollbars and form
+widgets follow automatically.
 
-```tsx
-import { ThemeProvider } from "@/components/providers/theme-provider";
+There is no provider and no runtime requirement. Add the class to the
+document element:
 
-<ThemeProvider>{children}</ThemeProvider>;
+```html
+<html class="dark">
 ```
 
-## The switch
-
-The navbar ships a theme toggle that flips the document class and persists
-the choice.
-
-## In-app
-
-You can force a theme per route:
+Or toggle it at runtime:
 
 ```tsx
-<ThemeProvider forcedTheme="dark">…</ThemeProvider>
+const root = document.documentElement;
+const isDark = root.classList.toggle("dark");
+localStorage.setItem("theme", isDark ? "dark" : "light");
 ```
 
-## Customization rules
+## Avoid the flash
 
-- Never import `dark:` Tailwind variants directly into components — theming
-  belongs in tokens.
-- Keep contrast equal in both themes; test with
-  `prefers-contrast: more`.
+Decide the theme before the page paints. A small inline script in `<head>` is
+enough:
+
+```tsx
+<script
+  dangerouslySetInnerHTML={{
+    __html: `(() => {
+      const saved = localStorage.getItem("theme");
+      const dark = saved
+        ? saved === "dark"
+        : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.classList.toggle("dark", dark);
+    })()`,
+  }}
+/>
+```
+
+## With next-themes
+
+If your app already uses [next-themes](https://github.com/pacocoursey/next-themes),
+configure it to write a class. This is optional and belongs to your app, not
+to `@elloraui/ui`:
+
+```tsx
+import { ThemeProvider } from "next-themes";
+
+<ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+  {children}
+</ThemeProvider>;
+```
+
+The ElloraUI website uses this setup for its own navbar toggle.
+
+## Customizing dark tokens
+
+Override the dark block after importing the stylesheet:
+
+```css
+.dark {
+  --background: #09090b;
+  --surface: #111114;
+  --accent: #fafafa;
+  --accent-foreground: #09090b;
+}
+```
+
+## Rules
+
+- Prefer tokens over `dark:` variants inside your own components, so both
+  paths stay consistent.
+- Keep contrast equal in both themes; test with `prefers-contrast: more`.
+- Never hide information in one theme that is available in the other.
 
 <Callout type="warning">
 
-Don't disable dark mode in read-only documents — the marketing site and docs
-are two different themes under the same surfaces.
+The marketing site and the docs share the same surfaces. If you fork the
+website, keep both themes intact rather than removing one.
 
 </Callout>

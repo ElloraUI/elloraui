@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table",
+  "type": "registry:ui",
+  "title": "Table",
+  "description": "A clean, accessible table set — hover rows, compact density, easy overflow.",
+  "category": "Data Display",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/table.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\nimport * as React from \"react\";\n\nimport { cn } from \"./ellora/lib/cn\";\nimport { cva, type VariantProps } from \"./ellora/lib/variants\";\n\n/**\n * Table — a plain, accessible `<table>` set composed the Ellora way.\n *\n * Rows show hover emphasis and a hairline divider; columns align via\n * `<thead>` cells. Wrap in `ScrollArea` for overflow, or use DataTable for\n * sorting, search, selection and pagination out of the box.\n */\n\nconst tableCellVars = cva(\"text-sm\", {\n  variants: {\n    density: {\n      comfortable: \"px-4 py-3\",\n      compact: \"px-3 py-2\",\n    },\n  },\n  defaultVariants: {\n    density: \"comfortable\",\n  },\n});\n\nexport type TableDensity = NonNullable<\n  VariantProps<typeof tableCellVars>[\"density\"]\n>;\n\nconst TableCtx = React.createContext<TableDensity>(\"comfortable\");\n\nexport interface TableProps\n  extends React.TableHTMLAttributes<HTMLTableElement> {\n  density?: TableDensity;\n}\n\nexport function Table({\n  className,\n  density = \"comfortable\",\n  children,\n  ...props\n}: TableProps) {\n  return (\n    <TableCtx.Provider value={density}>\n      <div className=\"scroll-area w-full overflow-x-auto\">\n        <table\n          data-density={density}\n          className={cn(\"w-full border-collapse text-left\", className)}\n          {...props}\n        >\n          {children}\n        </table>\n      </div>\n    </TableCtx.Provider>\n  );\n}\n\nexport type TableHeaderProps =\n  React.HTMLAttributes<HTMLTableSectionElement>;\n\nexport function TableHeader({ className, ...props }: TableHeaderProps) {\n  return (\n    <thead\n      className={cn(\n        \"border-b border-line bg-soft/60 text-xs uppercase tracking-wide text-muted\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport type TableBodyProps =\n  React.HTMLAttributes<HTMLTableSectionElement>;\n\nexport function TableBody({ className, ...props }: TableBodyProps) {\n  return (\n    <tbody className={cn(\"[&>tr:last-child]:border-0\", className)} {...props} />\n  );\n}\n\nexport type TableRowProps = React.HTMLAttributes<HTMLTableRowElement>;\n\nexport function TableRow({ className, ...props }: TableRowProps) {\n  return (\n    <tr\n      className={cn(\n        \"border-b border-line transition-colors duration-fast hover:bg-soft\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport type TableHeadProps =\n  React.ThHTMLAttributes<HTMLTableCellElement>;\n\nexport function TableHead({ className, ...props }: TableHeadProps) {\n  const density = React.useContext(TableCtx);\n  return (\n    <th\n      scope=\"col\"\n      className={cn(\n        tableCellVars({ density }),\n        \"font-semibold text-foreground\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport type TableCellProps = React.TdHTMLAttributes<HTMLTableCellElement>;\n\nexport function TableCell({ className, ...props }: TableCellProps) {\n  const density = React.useContext(TableCtx);\n  return (\n    <td\n      className={cn(\n        tableCellVars({ density }),\n        \"align-middle text-muted\",\n        className\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { tableCellVars };"
+    },
+    {
+      "path": "components/ui/ellora/lib/cn.ts",
+      "type": "registry:lib",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/**\n * Merge class names with `clsx`, then resolve Tailwind conflicts with\n * `twMerge`. This is the single entry point every primitive uses.\n */\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}"
+    },
+    {
+      "path": "components/ui/ellora/lib/variants.ts",
+      "type": "registry:lib",
+      "content": "/**\n * Variant system — thin, typed layer over `class-variance-authority`.\n *\n * Every styleable primitive exports a `*Variants` record so consumers can\n * reference the class set directly (e.g. in a registry, or for `asChild`\n * rendering), plus the component itself which accepts the matching props.\n */\n\nexport { cva, type VariantProps } from \"class-variance-authority\";\n\nimport { clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/** Merge pre-composed variant class strings, last one wins on conflicts. */\nexport function mergeVariantClasses(\n  ...classNames: Array<string | undefined | null>\n): string {\n  return twMerge(clsx(classNames));\n}\n\n/**\n * Boolean-less variant guard used by a11y helpers — collapses \"true\"/\"false\"\n * props into a class only when the flag is set.\n */\nexport function when(condition: unknown, className: string): string {\n  return condition ? className : \"\";\n}"
+    }
+  ]
+}

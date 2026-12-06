@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "type": "registry:ui",
+  "title": "Progress",
+  "description": "A lightweight linear progress indicator with an accessible label.",
+  "category": "Feedback",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/progress.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\n\nimport { cva } from \"./ellora/lib/variants\";\nimport { cn } from \"./ellora/lib/cn\";\n\nconst progressVariants = cva(\n  \"relative w-full overflow-hidden rounded-full bg-soft\",\n  {\n    variants: {\n      size: {\n        sm: \"h-1.5\",\n        md: \"h-2\",\n        lg: \"h-2.5\",\n      },\n    },\n    defaultVariants: {\n      size: \"md\",\n    },\n  }\n);\n\ninterface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** Completed portion of `max`. Defaults to 0. */\n  value?: number;\n  /** Maximum value. Defaults to 100. */\n  max?: number;\n  /** When true, renders an indeterminate animated bar instead of `value`. */\n  indeterminate?: boolean;\n  /** Bar thickness. */\n  size?: \"sm\" | \"md\" | \"lg\";\n  /** Accessible label describing what the progress represents. */\n  \"aria-label\"?: string;\n}\n\nfunction clamp(value: number, min: number, max: number): number {\n  return Math.min(Math.max(value, min), max);\n}\n\nexport function Progress({\n  value = 0,\n  max = 100,\n  indeterminate = false,\n  size = \"md\",\n  className,\n  role: roleProp,\n  \"aria-label\": ariaLabel,\n  ...props\n}: ProgressProps) {\n  const pct = max > 0 ? clamp((value / max) * 100, 0, 100) : 0;\n\n  return (\n    <div\n      role={roleProp ?? \"progressbar\"}\n      aria-label={ariaLabel}\n      aria-valuemin={0}\n      aria-valuemax={max}\n      aria-valuenow={indeterminate ? undefined : Math.round(pct)}\n      className={cn(progressVariants({ size }), className)}\n      {...props}\n    >\n      <div\n        className={cn(\n          \"h-full rounded-full bg-accent transition-[width] duration-base ease-out\",\n          indeterminate &&\n            \"animate-progress-indeterminate w-full rounded-none bg-none\"\n        )}\n        style={\n          indeterminate ? undefined : { width: `${pct}%` }\n        }\n        data-indeterminate={indeterminate || undefined}\n      />\n    </div>\n  );\n}\n\nexport { progressVariants };"
+    },
+    {
+      "path": "components/ui/ellora/lib/cn.ts",
+      "type": "registry:lib",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/**\n * Merge class names with `clsx`, then resolve Tailwind conflicts with\n * `twMerge`. This is the single entry point every primitive uses.\n */\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}"
+    },
+    {
+      "path": "components/ui/ellora/lib/variants.ts",
+      "type": "registry:lib",
+      "content": "/**\n * Variant system — thin, typed layer over `class-variance-authority`.\n *\n * Every styleable primitive exports a `*Variants` record so consumers can\n * reference the class set directly (e.g. in a registry, or for `asChild`\n * rendering), plus the component itself which accepts the matching props.\n */\n\nexport { cva, type VariantProps } from \"class-variance-authority\";\n\nimport { clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/** Merge pre-composed variant class strings, last one wins on conflicts. */\nexport function mergeVariantClasses(\n  ...classNames: Array<string | undefined | null>\n): string {\n  return twMerge(clsx(classNames));\n}\n\n/**\n * Boolean-less variant guard used by a11y helpers — collapses \"true\"/\"false\"\n * props into a class only when the flag is set.\n */\nexport function when(condition: unknown, className: string): string {\n  return condition ? className : \"\";\n}"
+    }
+  ]
+}
