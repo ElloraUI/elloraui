@@ -64,6 +64,8 @@ export function Navbar() {
   );
 
   useEffect(() => {
+    // Pathname changes = navigation = close mobile menu
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMenuOpen(false);
   }, [pathname]);
 

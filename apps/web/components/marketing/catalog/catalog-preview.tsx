@@ -84,16 +84,13 @@ import {
 } from "@elloraui/ui";
 
 import {
-  ArrowRight,
   Bell,
   Check,
-  Home,
   Mail,
   MoreHorizontal,
   Search,
   Settings,
   Sun,
-  User,
 } from "lucide-react";
 
 function Center({
@@ -113,10 +110,10 @@ function Center({
 }
 
 export function CatalogPreview({ slug }: { slug: string }) {
-  const Preview = previews[slug] ?? (() => null);
+  const preview = previews[slug] ?? (() => null);
   return (
     <div className="pointer-events-none relative flex h-full w-full items-center justify-center overflow-hidden rounded-t-2xl">
-      <Preview />
+      {preview()}
     </div>
   );
 }
