@@ -55,7 +55,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsup && node scripts/build-css.mjs",
+    "build": "tsup",
     "dev": "tsup --watch",
     "clean": "rimraf dist",
     "lint": "eslint .",

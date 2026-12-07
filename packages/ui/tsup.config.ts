@@ -7,6 +7,9 @@ export default defineConfig({
   format: ["esm", "cjs"],
   dts: true,
   clean: true,
+  // tsup wipes dist on every build, so regenerate the distributable
+  // stylesheet after each (re)build, including watch mode.
+  onSuccess: "node scripts/build-css.mjs",
   splitting: false,
   sourcemap: true,
   treeshake: true,
