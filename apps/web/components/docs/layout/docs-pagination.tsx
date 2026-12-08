@@ -22,7 +22,7 @@ export function DocsPagination({
       {previous && (
         <Link
           href={previous.url}
-          className="group flex min-h-20 flex-col justify-center gap-1 rounded-xl border border-line bg-surface px-5 py-4 transition-colors hover:border-line-strong"
+          className="group flex min-h-20 flex-col justify-center gap-1 rounded-xl border border-line bg-surface px-5 py-4 transition-[border-color,transform,box-shadow] hover:-translate-y-0.5 hover:border-line-strong hover:shadow-sm focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <span className="flex items-center gap-1.5 text-xs text-faint">
             <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
@@ -38,7 +38,7 @@ export function DocsPagination({
       {next && (
         <Link
           href={next.url}
-          className="group flex min-h-20 flex-col items-end justify-center gap-1 rounded-xl border border-line bg-surface px-5 py-4 text-right transition-colors hover:border-line-strong sm:col-start-2"
+          className="group flex min-h-20 flex-col items-end justify-center gap-1 rounded-xl border border-line bg-surface px-5 py-4 text-right transition-[border-color,transform,box-shadow] hover:-translate-y-0.5 hover:border-line-strong hover:shadow-sm focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:col-start-2"
         >
           <span className="flex items-center gap-1.5 text-xs text-faint">
             Next

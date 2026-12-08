@@ -111,13 +111,14 @@ export function DocsTOC() {
       <h3 className="text-[13px] font-medium text-foreground">On this page</h3>
 
       <nav className="mt-3" aria-label="Table of contents">
-        <ul className="border-l border-line">
+        <ul className="border-l border-line/80">
           {items.map((item) => (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
+                aria-current={activeId === item.id ? "location" : undefined}
                 className={cn(
-                  "-ml-px block border-l py-1 text-[13px] leading-5 transition-colors",
+                  "-ml-0.5 block border-l-2 py-1 text-[13px] leading-5 transition-colors",
                   item.level <= 2 && "pl-3",
                   item.level === 3 && "pl-6",
                   item.level === 4 && "pl-9",

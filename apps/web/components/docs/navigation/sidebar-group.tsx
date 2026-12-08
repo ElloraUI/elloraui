@@ -15,11 +15,11 @@ export function SidebarGroup({ group }: SidebarGroupProps) {
 
   return (
     <section>
-      <h3 className="px-3 text-[11px] font-medium uppercase tracking-[0.16em] text-faint">
+      <h3 className="px-2.5 text-[12.5px] font-medium text-faint">
         {group.title}
       </h3>
 
-      <div className="mt-3 space-y-px">
+      <div className="mt-2 space-y-px">
         {group.items.map((item) => {
           const active = pathname === item.href;
 
@@ -29,13 +29,19 @@ export function SidebarGroup({ group }: SidebarGroupProps) {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "block rounded-lg px-3 py-2 text-sm leading-5 transition-colors",
+                "flex h-[30px] items-center justify-between gap-2 rounded-md px-2.5 text-[13.5px] leading-5 transition-colors",
                 active
                   ? "bg-soft font-medium text-foreground"
                   : "text-muted hover:bg-soft/60 hover:text-foreground"
               )}
             >
-              {item.title}
+              <span className="truncate">{item.title}</span>
+
+              {item.badge && (
+                <span className="shrink-0 rounded-full border border-line bg-surface px-1.5 py-px text-[10px] font-medium text-foreground">
+                  {item.badge}
+                </span>
+              )}
             </Link>
           );
         })}

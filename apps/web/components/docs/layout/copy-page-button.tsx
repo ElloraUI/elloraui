@@ -37,14 +37,14 @@ export function CopyPageButton() {
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-soft"
+      className="inline-flex h-8 min-w-[112px] items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-[13px] font-medium text-foreground transition-[background-color,transform] hover:bg-soft active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       {copied ? (
         <Check className="h-3.5 w-3.5" aria-hidden="true" />
       ) : (
         <Copy className="h-3.5 w-3.5" aria-hidden="true" />
       )}
-      {copied ? "Copied" : "Copy Page"}
+      <span aria-live="polite">{copied ? "Copied" : "Copy Page"}</span>
     </button>
   );
 }

@@ -74,7 +74,7 @@ export function DocsPageHeader({
       </div>
 
       {description && (
-        <p className="mt-3 max-w-2xl text-base leading-7 text-muted md:text-lg">
+        <p className="mt-3 max-w-[760px] text-[15px] leading-6 text-muted">
           {description}
         </p>
       )}
