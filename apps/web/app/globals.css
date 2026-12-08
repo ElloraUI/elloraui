@@ -169,6 +169,40 @@ body {
   }
 }
 
+/* Transform-only marquee used by the Marquee primitive. */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll var(--marquee-duration, 32s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-track[data-reverse="true"] {
+  animation-direction: reverse;
+}
+
+.marquee[data-pause="true"]:hover .marquee-track,
+.marquee[data-pause="true"]:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+}
+
 /* Code block line numbers (Shiki emits <span class="line">) */
 .shiki code {
   counter-reset: line;
