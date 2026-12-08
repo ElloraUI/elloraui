@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { getComponentBySlug } from "@/config/registry";
-
 import { DocsBreadcrumb } from "@/components/docs/layout/docs-breadcrumb";
-import { DocsPageHeader } from "@/components/docs/layout/docs-page-header";
+import {
+  DocsPageHeader,
+  type DocsNavLink,
+} from "@/components/docs/layout/docs-page-header";
 import { DocsPagination } from "@/components/docs/layout/docs-pagination";
 import { resetHeadingSlugger } from "@/components/docs/mdx";
 import { getMDXComponents } from "@/lib/mdx";
@@ -43,9 +44,18 @@ export async function generateMetadata({
   };
 }
 
-export default async function DocsPage({
-  params,
-}: DocsPageProps) {
+function toNavLink(
+  page: { url: string; data: { title: string } } | null | undefined
+): DocsNavLink | undefined {
+  if (!page) return undefined;
+
+  return {
+    title: page.data.title,
+    href: page.url,
+  };
+}
+
+export default async function DocsPage({ params }: DocsPageProps) {
   const { slug } = await params;
 
   const resolvedSlug = slug?.length ? slug : defaultSlug;
@@ -56,12 +66,6 @@ export default async function DocsPage({
     notFound();
   }
 
-  const isComponentPage = resolvedSlug[0] === "components";
-
-  const component = isComponentPage
-    ? getComponentBySlug(resolvedSlug[resolvedSlug.length - 1] ?? "")
-    : undefined;
-
   const neighbors = getNeighbors(page.slug);
 
   resetHeadingSlugger();
@@ -70,12 +74,12 @@ export default async function DocsPage({
     <article>
       <DocsBreadcrumb />
 
-      <div className="mt-8">
+      <div className="mt-6">
         <DocsPageHeader
           title={page.data.title}
           description={page.data.description || undefined}
-          category={component?.category}
-          tier={component?.tier}
+          previous={toNavLink(neighbors.previous)}
+          next={toNavLink(neighbors.next)}
         />
 
         <page.body components={getMDXComponents()} />

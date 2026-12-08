@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { highlightCode } from "@/lib/highlight";
 
-import { CodeCopyButton } from "./copy-button";
+import { CodeCopyButton } from "./code-copy-button";
 import { extractLanguage, extractText } from "./extract";
 
 interface CodeBlockProps {
@@ -47,7 +47,7 @@ export async function CodeBlock({
           )}
         </div>
 
-        <CodeCopyButton value={raw} label="" />
+        <CodeCopyButton value={raw} />
       </div>
 
       <div className="overflow-x-auto p-4 text-[13.5px] leading-6">

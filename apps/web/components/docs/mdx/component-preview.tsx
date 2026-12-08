@@ -1,36 +1,46 @@
+import type { ReactNode } from "react";
+
+import { CodeBlock } from "../code/code-block";
+
+import { PreviewTabs } from "./preview-tabs";
+
 interface ComponentPreviewProps {
-  children: React.ReactNode;
+  children: ReactNode;
+  /** Source shown in the Code tab. Without it, only the preview canvas renders. */
+  code?: string;
+  filename?: string;
+  language?: string;
   label?: string;
   className?: string;
 }
 
 /**
- * A framed canvas for a live component demo. Used inside MDX docs as
- * `<ComponentPreview>…</ComponentPreview>`.
+ * Framed live demo with Preview | Code tabs. Usage in MDX:
+ *
+ *   <ComponentPreview code={`<Button>Click</Button>`} filename="button-demo.tsx">
+ *     <Button>Click</Button>
+ *   </ComponentPreview>
  */
 export function ComponentPreview({
   children,
+  code,
+  filename,
+  language = "tsx",
   label,
   className,
 }: ComponentPreviewProps) {
   return (
-    <div className="my-6">
-      <div
-        className={className}
-        aria-label={label ?? "Live component preview"}
-      >
-        <div className="relative overflow-hidden rounded-xl border border-line bg-surface">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 dot-grid opacity-[0.45]"
-            style={{ backgroundSize: "24px 24px" }}
-          />
-
-          <div className="relative flex min-h-[220px] w-full items-center justify-center p-10">
-            {children}
-          </div>
-        </div>
-      </div>
-    </div>
+    <PreviewTabs
+      label={label}
+      className={className}
+      preview={children}
+      code={
+        code ? (
+          <CodeBlock filename={filename} language={language}>
+            {code}
+          </CodeBlock>
+        ) : undefined
+      }
+    />
   );
 }
