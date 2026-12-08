@@ -7,7 +7,7 @@ Design direction: neutral Magic UI / Aceternity UI. No brand colour anywhere. Ex
 | 0 | Audit | done (AUDIT.md) |
 | 1 | Foundation | done |
 | 2 | Docs shell | done |
-| 3 | Docs content | pending |
+| 3 | Docs content | done |
 | 4 | All 35 component pages | pending |
 | 5 | Effect primitives | pending |
 | 6 | Global shell | pending |
@@ -35,3 +35,10 @@ Design direction: neutral Magic UI / Aceternity UI. No brand colour anywhere. Ex
 - Decisions: sidebar labels are 12.5px normal case, rows are 30px, active rows use soft surface. "New" badge is supported in the type/component but no page is falsely marked new (the changelog is still 0.1.0). Breadcrumb no longer links to the non-existent `/docs/components`; that crumb points at the `/components` catalogue. Mobile docs gain a native disclosure listing all groups. The TOC column already reserves its 200px width, so the client-rendered TOC causes no page layout shift; it keeps reading DOM headings to stay in sync with MDX.
 - Verified: typecheck, lint, build, Playwright 1440/390 light/dark on `/docs/components/button` and `/docs`; no console errors.
 - Unverified: none in this phase.
+
+### Phase 3 — Docs content
+- Status: done.
+- Files: `lib/code-theme.ts`, `app/globals.css`, `components/docs/code/{code-block,code-copy-button}.tsx`, `components/docs/mdx/{component-preview,preview-tabs,mdx-components,callout,props-table,tabs}.tsx`, `lib/mdx.ts`, `app/design/page.tsx`.
+- Decisions: replaced the monochrome Shiki theme with a restrained GitHub-dark palette; the code surface stays dark in both themes. Removed every `!important` token override. Code headers always show a file icon + filename (or language for fences). Preview/Code is an accessible pill tab list with roving tab focus and arrow-key support. MDX H2 is 28/30px semibold with 56px top margin and a hover hash link; body is 16px/1.7. Table headers are normal case. `ol` and `blockquote` are now mapped through `lib/mdx.ts` (they were missing). Turbopack served stale CSS after the theme change; reset `apps/web/.next` and re-verified colors.
+- Verified: typecheck, lint, build. Playwright at 1440/390 light/dark on Button docs plus a dedicated Code-tab screenshot; computed token colors are the new palette; no console errors.
+- Unverified: the Code tab is only exercised on `/design` until Phase 4 adds `code` props across pages.

@@ -39,53 +39,18 @@ body {
   outline-offset: 2px;
 }
 
-/* Shiki — monochrome code surfaces */
-.shiki,
-.shiki span {
-  color: var(--code-foreground) !important;
-  background-color: transparent !important;
-  font-style: normal !important;
-  font-weight: normal !important;
-  text-decoration: none !important;
-}
-
+/*
+ * Shiki — the theme lives in lib/code-theme.ts. The surface stays dark in
+ * both site themes; do not force every token to one colour here.
+ */
 .shiki {
   margin: 0;
+  background: transparent;
 }
 
-/* Code tokens: learn lightness from the single token family */
 .shiki code {
   display: grid;
   font-variant-ligatures: none;
-}
-
-.shiki .token.comment {
-  color: var(--muted) !important;
-}
-
-.shiki .token.string,
-.shiki .token.attr-value {
-  color: var(--code-foreground) !important;
-}
-
-.shiki .token.keyword,
-.shiki .token.operator,
-.shiki .token.punctuation,
-.shiki .token.delimiter {
-  color: var(--faint) !important;
-}
-
-.shiki .token.function,
-.shiki .token.attr-name,
-.shiki .token.tag {
-  color: #ffffff !important;
-  font-weight: 500;
-}
-
-.shiki .token.number,
-.shiki .token.boolean,
-.shiki .token.constant {
-  color: #ffffff !important;
 }
 
 /* Inline code in prose */
@@ -215,7 +180,7 @@ body {
   width: 2rem;
   margin-right: 1rem;
   text-align: right;
-  color: var(--faint);
+  color: rgb(255 255 255 / 0.28);
   user-select: none;
 }
 

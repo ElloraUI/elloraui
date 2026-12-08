@@ -53,10 +53,10 @@ export function Callout({
       />
 
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-faint">
+        <p className="text-[12.5px] font-medium text-faint">
           {style.label}
         </p>
-        <div className="mt-1.5 text-[15px] leading-7 text-muted [&_p]:my-1.5 [&_a]:text-foreground [&_a]:underline">
+        <div className="mt-1.5 text-[15.5px] leading-[1.7] text-muted [&_p]:my-1.5 [&_a]:text-foreground [&_a]:underline">
           {children}
         </div>
       </div>

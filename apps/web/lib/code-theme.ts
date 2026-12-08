@@ -1,69 +1,66 @@
 import type { ThemeRegistration } from "shiki";
 
 /**
- * ElloraUI monochrome code theme — no color, only value.
- * Token foregrounds are derived from the code surface so a single
- * highlighting family works in both light and dark modes.
+ * Two-tone code theme for the docs. The surface stays dark in both site
+ * themes (like Magic UI's code view), so a single colored palette is enough.
+ * Palette is a restrained GitHub-dark set rather than a rainbow.
  */
 export const codeTheme: ThemeRegistration = {
   name: "ellora-code",
   type: "dark",
   colors: {
     background: "transparent",
-    foreground: "#e7e7e9",
+    foreground: "#e6edf3",
   },
   tokenColors: [
     {
       scope: ["comment", "punctuation.definition.comment"],
-      settings: { foreground: "#7c7c85", fontStyle: "italic" },
+      settings: { foreground: "#8b949e", fontStyle: "italic" },
     },
     {
-      scope: ["keyword", "keyword.control"],
-      settings: { foreground: "#ffffff", fontStyle: "bold" },
+      scope: [
+        "keyword",
+        "keyword.control",
+        "storage.type",
+        "storage.modifier",
+      ],
+      settings: { foreground: "#ff7b72" },
+    },
+    {
+      scope: ["string", "string.quoted", "markup.inline.raw"],
+      settings: { foreground: "#a5d6ff" },
+    },
+    {
+      scope: ["constant", "constant.numeric", "number", "boolean"],
+      settings: { foreground: "#79c0ff" },
     },
     {
       scope: ["variable", "variable.other", "variable.parameter"],
-      settings: { foreground: "#d4d4d8" },
+      settings: { foreground: "#ffa657" },
     },
     {
-      scope: ["string", "string.quoted"],
-      settings: { foreground: "#ffffff" },
+      scope: [
+        "entity.name.function",
+        "support.function",
+        "meta.function-call",
+      ],
+      settings: { foreground: "#d2a8ff" },
     },
     {
-      scope: ["entity.name.tag", "tag"],
-      settings: { foreground: "#9a9aa2" },
+      scope: ["entity.name.tag", "support.class", "support.type"],
+      settings: { foreground: "#7ee787" },
     },
     {
-      scope: ["entity.attribute-name", "attr-name"],
-      settings: { foreground: "#c9c9d0" },
+      scope: ["entity.other.attribute-name", "attr-name"],
+      settings: { foreground: "#79c0ff" },
     },
     {
-      scope: ["punctuation", "punctuation.definition"],
-      settings: { foreground: "#6f6f78" },
+      scope: ["punctuation", "punctuation.definition", "meta.delimiter"],
+      settings: { foreground: "#8b949e" },
     },
     {
-      scope: ["constant", "constant.numeric", "number"],
-      settings: { foreground: "#f4f4f6" },
-    },
-    {
-      scope: ["function", "entity.name.function", "meta.function-call"],
-      settings: { foreground: "#e7e7e9" },
-    },
-    {
-      scope: ["tag", "support.class", "support.type"],
-      settings: { foreground: "#ffffff", fontStyle: "bold" },
-    },
-    {
-      scope: ["meta.tag.sgml", "meta.delimiter"],
-      settings: { foreground: "#6f6f78" },
-    },
-    {
-      scope: ["storage.type", "storage.modifier"],
-      settings: { foreground: "#ffffff", fontStyle: "bold" },
-    },
-    {
-      scope: ["markup.bold"],
-      settings: { fontStyle: "bold" },
+      scope: ["variable.other.property", "meta.object-literal.key"],
+      settings: { foreground: "#e6edf3" },
     },
   ],
 };

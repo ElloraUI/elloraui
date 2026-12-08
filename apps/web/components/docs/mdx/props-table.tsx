@@ -27,7 +27,7 @@ export function PropsTable({ props }: PropsTableProps) {
                 <th
                   key={heading}
                   scope="col"
-                  className="px-5 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-faint"
+                  className="px-5 py-3 text-[12.5px] font-medium text-faint"
                 >
                   {heading}
                 </th>

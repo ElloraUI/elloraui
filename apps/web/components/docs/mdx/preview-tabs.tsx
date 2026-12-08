@@ -1,7 +1,7 @@
 "use client";
 
 import { RotateCcw } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useId, useState, type KeyboardEvent, type ReactNode } from "react";
 
 import { cn } from "@/lib/cn";
 
@@ -28,8 +28,30 @@ export function PreviewTabs({
 }: PreviewTabsProps) {
   const [tab, setTab] = useState<Tab>("preview");
   const [replayKey, setReplayKey] = useState(0);
+  const uid = useId();
 
   const hasCode = Boolean(code);
+
+  function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    const current = tabs.findIndex((item) => item.id === tab);
+    let next = current;
+
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      next = (current - 1 + tabs.length) % tabs.length;
+    } else if (event.key === "Home") {
+      next = 0;
+    } else if (event.key === "End") {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    setTab(tabs[next].id);
+    document.getElementById(`${uid}-${tabs[next].id}-tab`)?.focus();
+  }
 
   return (
     <div className={cn("my-8", className)}>
@@ -37,35 +59,45 @@ export function PreviewTabs({
         <div
           role="tablist"
           aria-label="Preview or code"
-          className="mb-3 flex gap-5"
+          className="mb-3 inline-flex items-center gap-1 rounded-lg border border-line bg-soft/60 p-1"
         >
-          {tabs.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={tab === item.id}
-              onClick={() => setTab(item.id)}
-              className={cn(
-                "text-[15px] font-medium transition-colors",
-                tab === item.id
-                  ? "text-foreground"
-                  : "text-faint hover:text-muted"
-              )}
-            >
-              {item.label}
-            </button>
-          ))}
+          {tabs.map((item) => {
+            const selected = tab === item.id;
+
+            return (
+              <button
+                key={item.id}
+                id={`${uid}-${item.id}-tab`}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-controls={`${uid}-${item.id}-panel`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setTab(item.id)}
+                onKeyDown={handleKeyDown}
+                className={cn(
+                  "rounded-md px-3 py-1 text-[13px] font-medium transition-colors",
+                  "outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-1 focus-visible:ring-offset-soft",
+                  selected
+                    ? "bg-surface text-foreground shadow-xs"
+                    : "text-muted hover:text-foreground"
+                )}
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </div>
       )}
 
       <div
+        id={`${uid}-preview-panel`}
         role="tabpanel"
-        hidden={tab !== "preview"}
-        aria-label={label ?? "Live component preview"}
+        aria-labelledby={hasCode ? `${uid}-preview-tab` : undefined}
+        aria-label={!hasCode ? (label ?? "Live component preview") : undefined}
+        hidden={hasCode && tab !== "preview"}
         className="relative overflow-hidden rounded-xl border border-line bg-surface"
       >
-        {/* Dot grid, faded toward the edges */}
         <div
           aria-hidden="true"
           className="dot-grid pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"
@@ -77,7 +109,7 @@ export function PreviewTabs({
             type="button"
             onClick={() => setReplayKey((key) => key + 1)}
             aria-label="Replay preview"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-soft hover:text-foreground"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-soft hover:text-foreground focus-visible:ring-2 focus-visible:ring-foreground"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -92,7 +124,13 @@ export function PreviewTabs({
       </div>
 
       {hasCode && (
-        <div hidden={tab !== "code"} role="tabpanel" className="[&_figure]:my-0">
+        <div
+          id={`${uid}-code-panel`}
+          role="tabpanel"
+          aria-labelledby={`${uid}-code-tab`}
+          hidden={tab !== "code"}
+          className="[&_figure]:my-0"
+        >
           {code}
         </div>
       )}

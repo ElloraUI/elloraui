@@ -1,4 +1,5 @@
 import GithubSlugger from "github-slugger";
+import { Link2 } from "lucide-react";
 import type { HTMLAttributes, ReactNode } from "react";
 
 import type { MDXComponents } from "mdx/types";
@@ -62,11 +63,15 @@ export function DocsH2(props: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h2
       id={id}
-      className="group mt-14 scroll-mt-28 text-2xl font-medium tracking-[-0.02em] text-foreground"
+      className="group mt-14 scroll-mt-28 text-[28px] font-semibold leading-tight tracking-[-0.025em] text-foreground md:text-[30px]"
       {...props}
     >
-      <a href={`#${id}`} className="outline-none">
+      <a href={`#${id}`} className="inline-flex items-center gap-2 outline-none">
         {props.children}
+        <Link2
+          className="h-4 w-4 shrink-0 text-faint opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+          aria-hidden="true"
+        />
       </a>
     </h2>
   );
@@ -78,11 +83,15 @@ export function DocsH3(props: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
       id={id}
-      className="group mt-10 scroll-mt-28 text-[19px] font-medium tracking-[-0.01em] text-foreground"
+      className="group mt-10 scroll-mt-28 text-[20px] font-semibold tracking-[-0.015em] text-foreground"
       {...props}
     >
-      <a href={`#${id}`} className="outline-none">
+      <a href={`#${id}`} className="inline-flex items-center gap-2 outline-none">
         {props.children}
+        <Link2
+          className="h-3.5 w-3.5 shrink-0 text-faint opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+          aria-hidden="true"
+        />
       </a>
     </h3>
   );
@@ -94,11 +103,15 @@ export function DocsH4(props: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h4
       id={id}
-      className="mt-8 scroll-mt-28 text-base font-medium tracking-[-0.01em] text-foreground"
+      className="group mt-8 scroll-mt-28 text-base font-semibold tracking-[-0.01em] text-foreground"
       {...props}
     >
-      <a href={`#${id}`} className="outline-none">
+      <a href={`#${id}`} className="inline-flex items-center gap-2 outline-none">
         {props.children}
+        <Link2
+          className="h-3.5 w-3.5 shrink-0 text-faint opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+          aria-hidden="true"
+        />
       </a>
     </h4>
   );
@@ -107,7 +120,7 @@ export function DocsH4(props: HTMLAttributes<HTMLHeadingElement>) {
 export function DocsParagraph(props: HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className="my-5 text-[15.5px] leading-[1.85] text-muted [&_code]:text-[13px]"
+      className="my-5 text-[16px] leading-[1.7] text-muted [&_code]:text-[13px]"
       {...props}
     />
   );
@@ -116,7 +129,7 @@ export function DocsParagraph(props: HTMLAttributes<HTMLParagraphElement>) {
 export function DocsUnorderedList(props: HTMLAttributes<HTMLUListElement>) {
   return (
     <ul
-      className="my-6 list-disc space-y-2.5 pl-6 text-[15.5px] leading-[1.85] text-muted marker:text-line-strong [&_code]:text-[13px]"
+      className="my-6 list-disc space-y-2 pl-6 text-[16px] leading-[1.7] text-muted marker:text-line-strong [&_code]:text-[13px]"
       {...props}
     />
   );
@@ -125,14 +138,14 @@ export function DocsUnorderedList(props: HTMLAttributes<HTMLUListElement>) {
 export function DocsOrderedList(props: HTMLAttributes<HTMLOListElement>) {
   return (
     <ol
-      className="my-6 list-decimal space-y-2.5 pl-6 text-[15.5px] leading-[1.85] text-muted marker:text-faint [&_code]:text-[13px]"
+      className="my-6 list-decimal space-y-2 pl-6 text-[16px] leading-[1.7] text-muted marker:text-faint [&_code]:text-[13px]"
       {...props}
     />
   );
 }
 
 export function DocsListItem(props: HTMLAttributes<HTMLLIElement>) {
-  return <li className="leading-[1.85]" {...props} />;
+  return <li className="leading-[1.7]" {...props} />;
 }
 
 export function DocsLink(props: HTMLAttributes<HTMLAnchorElement>) {
@@ -151,7 +164,7 @@ export function DocsStrong(props: HTMLAttributes<HTMLElement>) {
 export function DocsBlockquote(props: HTMLAttributes<HTMLQuoteElement>) {
   return (
     <blockquote
-      className="my-6 border-l-2 border-foreground pl-5 text-[15.5px] leading-7 text-muted italic"
+      className="my-6 border-l-2 border-foreground pl-5 text-[16px] leading-[1.7] text-muted italic"
       {...props}
     />
   );
@@ -177,7 +190,7 @@ export function DocsThead(props: HTMLAttributes<HTMLTableSectionElement>) {
 export function DocsTh(props: HTMLAttributes<HTMLTableCellElement>) {
   return (
     <th
-      className="px-5 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-faint"
+      className="px-5 py-3 text-[12.5px] font-medium text-faint"
       {...props}
     />
   );
@@ -185,7 +198,10 @@ export function DocsTh(props: HTMLAttributes<HTMLTableCellElement>) {
 
 export function DocsTd(props: HTMLAttributes<HTMLTableCellElement>) {
   return (
-    <td className="border-b border-line px-5 py-3.5 text-[14px] leading-6 text-muted last:border-0" {...props} />
+    <td
+      className="border-b border-line px-5 py-3.5 text-[14px] leading-[1.6] text-muted last:border-0"
+      {...props}
+    />
   );
 }
 

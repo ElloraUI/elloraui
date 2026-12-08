@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { ComponentPreview } from "@/components/docs/mdx";
 import { Container, Section } from "@/components/layout";
 import {
   Badge,
@@ -125,6 +126,17 @@ export default function DesignPage() {
               </Tooltip>
             </div>
           </div>
+        </Section>
+
+        <Section spacing="md" className="border-t border-line">
+          <h2 className="text-display-sm font-semibold">Preview tabs</h2>
+          <ComponentPreview
+            label="Preview tabs example"
+            filename="example.tsx"
+            code={`<Button variant="secondary">Secondary</Button>`}
+          >
+            <Button variant="secondary">Secondary</Button>
+          </ComponentPreview>
         </Section>
 
         <Section spacing="md" className="border-t border-line">

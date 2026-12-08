@@ -36,7 +36,7 @@ export function ComponentPreview({
       preview={children}
       code={
         code ? (
-          <CodeBlock filename={filename} language={language}>
+          <CodeBlock filename={filename ?? "example.tsx"} language={language}>
             {code}
           </CodeBlock>
         ) : undefined
