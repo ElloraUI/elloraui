@@ -123,7 +123,7 @@ export function Navbar() {
             >
               <span className="relative flex size-[33px] shrink-0 items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
                 <Image
-                  src="/logos/elloraui-logo.png"
+                  src="/logos/logo.png"
                   alt="ElloraUI"
                   width={33}
                   height={33}
@@ -219,11 +219,7 @@ export function Navbar() {
               </button>
 
               {/* Get started */}
-              <div className="hidden md:block">
-                <Button href={INSTALLATION_URL} size="sm" arrow>
-                  Get started
-                </Button>
-              </div>
+              {/* TODO; in future either add an arrow or something else */}
 
               {/* Mobile menu toggle */}
               <button

@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 import { Container } from "@/components/layout";
 
@@ -15,8 +16,15 @@ export function Footer() {
               href="/"
               className="flex items-center gap-2.5 text-lg font-medium tracking-[-0.04em] text-foreground"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-foreground text-sm font-semibold text-background">
-                ◆
+              <span className="relative flex size-[33px] shrink-0 items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
+                <Image
+                  src="/logos/logo.png"
+                  alt="ElloraUI"
+                  width={33}
+                  height={33}
+                  priority
+                  className="h-[33px] w-[33px] object-contain"
+                />
               </span>
               ElloraUI
             </Link>
