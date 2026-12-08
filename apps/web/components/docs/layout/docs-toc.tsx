@@ -122,7 +122,7 @@ export function DocsTOC() {
                   item.level === 3 && "pl-6",
                   item.level === 4 && "pl-9",
                   activeId === item.id
-                    ? "border-brand font-medium text-foreground"
+                    ? "border-foreground font-medium text-foreground"
                     : "border-transparent text-faint hover:text-foreground"
                 )}
               >

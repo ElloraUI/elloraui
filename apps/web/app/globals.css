@@ -14,8 +14,10 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -105,11 +107,11 @@ body {
  */
 
 @theme {
-  --text-display-hero: clamp(3.25rem, 8vw, 6.75rem);
+  --text-display-hero: clamp(3rem, 7.5vw, 6.75rem);
   --text-display-hero--line-height: 0.95;
   --text-display-hero--letter-spacing: -0.045em;
 
-  --text-display-xl: clamp(3rem, 7vw, 5.5rem);
+  --text-display-xl: clamp(2.75rem, 6.5vw, 5.5rem);
   --text-display-xl--line-height: 0.98;
   --text-display-xl--letter-spacing: -0.04em;
 
@@ -126,23 +128,79 @@ body {
   --text-display-sm--letter-spacing: -0.02em;
 }
 
-/* Brand accent (saffron): used sparingly for active states and focus */
-:root {
-  --brand: #f59e0b;
-}
+/*
+ * Site-level effect primitives. These are plain CSS classes, not Tailwind
+ * utilities, so they intentionally live outside @theme.
+ */
+@layer utilities {
+  /* Faint square grid that fades out towards the edges. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
 
-@theme inline {
-  --color-brand: var(--brand);
-}
+  .mask-fade-edges {
+    -webkit-mask-image: radial-gradient(
+      ellipse 70% 60% at 50% 40%,
+      black 35%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 70% 60% at 50% 40%,
+      black 35%,
+      transparent 100%
+    );
+  }
 
-::selection {
-  background: var(--brand);
-  color: #0a0a0b;
-}
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      black 0%,
+      black 55%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      black 0%,
+      black 55%,
+      transparent 100%
+    );
+  }
 
-:where(a, button, input, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
+  /* Subtle white-to-gray headline gradient for dark mode. */
+  .text-hero-gradient {
+    background-image: linear-gradient(
+      180deg,
+      var(--foreground) 20%,
+      color-mix(in oklab, var(--foreground) 62%, transparent) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Cool, low-opacity glow wash used *behind* primary CTAs only. */
+  .glow-cool {
+    background-image: linear-gradient(
+      90deg,
+      #60a5fa,
+      #a78bfa,
+      #f472b6
+    );
+    filter: blur(42px);
+    opacity: 0.22;
+  }
+
+  /* Soft neutral spotlight cone for dark hero backgrounds. */
+  .spotlight-neutral {
+    background: radial-gradient(
+      ellipse 55% 45% at 50% 0%,
+      color-mix(in oklab, var(--foreground) 14%, transparent),
+      transparent 72%
+    );
+  }
 }
 
 /* Code block line numbers (Shiki emits <span class="line">) */
@@ -159,4 +217,15 @@ body {
   text-align: right;
   color: var(--faint);
   user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,10 +1,11 @@
-export const EASE = [0.21, 0.47, 0.32, 0.98] as const;
+export const EASE = [0.22, 1, 0.36, 1] as const;
 
 export const MOTION = {
   ease: EASE,
   duration: {
-    fast: 0.35,
-    base: 0.6,
+    fast: 0.2,
+    base: 0.7,
     slow: 0.85,
   },
+  stagger: 0.08,
 } as const;

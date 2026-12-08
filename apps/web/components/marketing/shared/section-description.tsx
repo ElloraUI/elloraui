@@ -12,7 +12,7 @@ export function SectionDescription({
   return (
     <p
       className={cn(
-        "mt-6 max-w-2xl text-[17px] leading-[1.75] text-muted",
+        "mt-5 max-w-[60ch] text-[17px] leading-[1.7] text-muted",
         className
       )}
     >

@@ -10,11 +10,11 @@ const sectionVariants = cva("", {
 
       sm: "py-12 md:py-16",
 
-      md: "py-16 md:py-24",
+      md: "py-14 md:py-20",
 
-      lg: "py-24 md:py-32",
+      lg: "py-[72px] md:py-[120px]",
 
-      xl: "py-28 md:py-44",
+      xl: "py-24 md:py-40",
     },
   },
 

@@ -5,12 +5,14 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 
 export const buttonVariants = cva(
-  "group/button inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium outline-none transition-[background-color,color,border-color,box-shadow,transform,opacity] duration-200 focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 active:scale-[0.985]",
+  "group/button inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg font-medium outline-none transition-[background-color,color,border-color,box-shadow,transform,opacity,filter] duration-200 focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
   {
     variants: {
       variant: {
         primary:
-          "bg-accent text-accent-foreground hover:opacity-90",
+          "bg-foreground text-background hover:bg-foreground/90",
+        glow:
+          "bg-foreground text-background shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_10px_36px_-10px_rgba(96,165,250,0.5),0_10px_44px_-14px_rgba(244,114,182,0.35)] hover:bg-foreground/90 hover:shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_12px_44px_-8px_rgba(96,165,250,0.55),0_12px_52px_-12px_rgba(244,114,182,0.4)]",
         secondary:
           "border border-line-strong bg-surface text-foreground hover:border-foreground",
         soft: "bg-soft text-foreground hover:bg-soft-strong",

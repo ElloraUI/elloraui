@@ -42,8 +42,8 @@ export function SectionHeader({
 
       <h2
         className={cn(
-          "mt-6 text-balance font-medium tracking-[-0.03em] text-foreground",
-          size === "lg" ? "display-lg" : "display-md",
+          "mt-6 text-balance font-semibold tracking-[-0.03em] text-foreground",
+          size === "lg" ? "text-display-lg" : "text-display-md",
           titleClassName
         )}
       >
