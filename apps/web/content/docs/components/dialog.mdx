@@ -9,7 +9,38 @@ input or confirm a choice: focus is trapped inside, background scroll is
 locked, and all three dismissal paths (Escape, backdrop click, a close
 button) are wired from the start.
 
-<ComponentPreview label="Basic dialog">
+<ComponentPreview label="Basic dialog" code={`"use client";
+
+import * as React from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose, Button, Input } from "@elloraui/ui";
+
+export function DialogBasic() {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open dialog</Button>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Share this project</DialogTitle>
+            <DialogDescription>
+              Send an invite link — anyone with it can view the workspace.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogBody>
+            <Input placeholder="team@example.com" aria-label="Email to invite" />
+          </DialogBody>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="ghost">Cancel</Button>
+            </DialogClose>
+            <Button onClick={() => setOpen(false)}>Send invite</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}`} filename="dialog-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.Overlays.DialogBasic />
@@ -18,25 +49,70 @@ button) are wired from the start.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+<Install slug="dialog" />
 
-```bash
-pnpm dlx @elloraui/cli add dialog
+
+## Usage
+
+Import the component from `@elloraui/ui` and compose it with your own content:
+
+```tsx
+import * as React from "react";
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@elloraui/ui";
+
+export function InviteDialog() {
+  const [open, setOpen] = React.useState(false);
+
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Invite teammate</Button>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Invite a teammate</DialogTitle>
+            <DialogDescription>
+              They will get an email with a join link.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button onClick={() => setOpen(false)}>Send invite</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
 ```
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Anatomy
 
 ```tsx
 import {
+  Button,
   Dialog,
-  DialogTrigger,
+  DialogBody,
+  DialogClose,
   DialogContent,
+  DialogDescription,
+  DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
-  DialogBody,
-  DialogFooter,
-  DialogClose,
+  DialogTrigger,
+  Input,
+  Label,
 } from "@elloraui/ui";
 
 <Dialog>
@@ -48,7 +124,10 @@ import {
       <DialogTitle>Share this project</DialogTitle>
       <DialogDescription>Anyone with the link can view it.</DialogDescription>
     </DialogHeader>
-    <DialogBody>{/* your fields and content */}</DialogBody>
+    <DialogBody className="grid gap-2">
+      <Label htmlFor="invite-email">Email address</Label>
+      <Input id="invite-email" type="email" placeholder="teammate@company.com" />
+    </DialogBody>
     <DialogFooter>
       <DialogClose asChild><Button variant="ghost">Cancel</Button></DialogClose>
       <Button>Send invite</Button>
@@ -63,7 +142,42 @@ import {
   renders a button that closes on click.
 - Without `DialogTrigger`, drive open state with `open` + `onOpenChange`.
 
-<ComponentPreview label="Trigger pattern">
+<ComponentPreview label="Trigger pattern" code={`import {
+  Button,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@elloraui/ui";
+
+export function ConfirmDelete() {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="outline">Open with trigger</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Confirm deletion</DialogTitle>
+          <DialogDescription>
+            This removes the workspace and everything in it. This action cannot
+            be undone.
+          </DialogDescription>
+        </DialogHeader>
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button variant="ghost">Keep workspace</Button>
+          </DialogClose>
+          <Button variant="danger">Delete workspace</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}`} filename="dialog-trigger-pattern.tsx">
 
 {/* prettier-ignore */}
 <demos.Overlays.DialogTriggerDemo />
@@ -79,7 +193,60 @@ import {
 
 A close button is easy to add — see the demo.
 
-<ComponentPreview label="Form dialog">
+<ComponentPreview label="Form dialog" code={`import * as React from "react";
+import {
+  Button,
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  Input,
+  Textarea,
+} from "@elloraui/ui";
+import { Info } from "lucide-react";
+
+export function ReportIssue() {
+  const [open, setOpen] = React.useState(false);
+  const [message, setMessage] = React.useState("");
+
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>
+        <Info className="size-4" /> Report issue
+      </Button>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Report an issue</DialogTitle>
+            <DialogDescription>
+              Tell us what went wrong — screenshots help.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogBody className="space-y-3">
+            <Input placeholder="Component or page" aria-label="Issue location" />
+            <Textarea
+              placeholder="Describe the problem…"
+              aria-label="Issue description"
+              rows={3}
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
+            />
+          </DialogBody>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="ghost">Cancel</Button>
+            </DialogClose>
+            <Button onClick={() => setOpen(false)}>Send report</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}`} filename="dialog-form-dialog.tsx">
 
 {/* prettier-ignore */}
 <demos.Overlays.DialogForm />
@@ -141,3 +308,7 @@ the presentation, nothing else in the layout must change.
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

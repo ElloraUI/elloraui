@@ -9,7 +9,39 @@ height animates, via a CSS grid `grid-template-rows` trick, which means no
 JavaScript measurement and perfectly smooth curves that also respect
 `prefers-reduced-motion`.
 
-<ComponentPreview label="Single, collapsible">
+<ComponentPreview label="Single, collapsible" code={`"use client";
+
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@elloraui/ui";
+
+export function AccordionSingle() {
+  return (
+    <Accordion type="single" defaultValue="item-1">
+      <AccordionItem value="item-1">
+        <AccordionTrigger>What is ElloraUI?</AccordionTrigger>
+        <AccordionContent>
+          A copy-and-own React component system — typed, accessible and free.
+          Every component reads from the same design tokens.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="item-2">
+        <AccordionTrigger>How do I install it?</AccordionTrigger>
+        <AccordionContent>
+          Add components with the CLI:{" "}
+          <code className="rounded bg-soft px-1.5 py-0.5 font-mono text-xs">
+            pnpm dlx @elloraui/cli add button
+          </code>{" "}
+          and they land in your repo, ready to edit.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="item-3">
+        <AccordionTrigger>Is it free?</AccordionTrigger>
+        <AccordionContent>
+          Yes — every component in the catalog is free and MIT-licensed.
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}`} filename="accordion-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.Layout.AccordionSingle />
@@ -18,11 +50,7 @@ JavaScript measurement and perfectly smooth curves that also respect
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
-
-```bash
-pnpm dlx @elloraui/cli add accordion
-```
+<Install slug="accordion" />
 
 ## Usage
 
@@ -30,7 +58,10 @@ pnpm dlx @elloraui/cli add accordion
 <Accordion type="single" collapsible defaultValue="item-1">
   <AccordionItem value="item-1">
     <AccordionTrigger>What is ElloraUI?</AccordionTrigger>
-    <AccordionContent>Answer text goes here.</AccordionContent>
+    <AccordionContent>
+      An open-source React component system for building interfaces that feel
+      considered.
+    </AccordionContent>
   </AccordionItem>
 </Accordion>
 ```
@@ -44,12 +75,50 @@ pnpm dlx @elloraui/cli add accordion
 Open sections are `value` / `onValueChange`-driven for control, or
 `defaultValue` (a string for `single`, an array for `multiple`).
 
-<ComponentPreview label="Multiple open">
+<ComponentPreview label="Multiple open" code={`import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@elloraui/ui";
+import { Settings2 } from "lucide-react";
+
+export function SettingsAccordion() {
+  return (
+    <Accordion type="multiple" defaultValue={["appearance"]}>
+      <AccordionItem value="appearance">
+        <AccordionTrigger className="justify-start gap-3">
+          <Settings2 className="size-4 text-faint" /> Appearance
+        </AccordionTrigger>
+        <AccordionContent>
+          Theme, radius and density preferences.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="notifications">
+        <AccordionTrigger className="justify-start gap-3">
+          <Settings2 className="size-4 text-faint" /> Notifications
+        </AccordionTrigger>
+        <AccordionContent>Email digests, mentions and alerts.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="privacy">
+        <AccordionTrigger className="justify-start gap-3">
+          <Settings2 className="size-4 text-faint" /> Privacy
+        </AccordionTrigger>
+        <AccordionContent>Data sharing, exports and consent.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}`} filename="accordion-multiple-open.tsx">
 
 {/* prettier-ignore */}
 <demos.Layout.AccordionMultiple />
 
 </ComponentPreview>
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Animation
 
@@ -103,3 +172,7 @@ is already the accessible one.
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

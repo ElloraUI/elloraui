@@ -8,7 +8,93 @@ The same bits as Table, wired into a working grid: client-side search,
 single-column sorting, row selection and pagination. Define `columns`, hand
 it `data`, flip the feature flags — nothing else to assemble.
 
-<ComponentPreview label="Search, sort, paginate">
+<ComponentPreview label="Search, sort, paginate" code={`"use client";
+
+import { DataTable, type DataTableColumn, Badge, IconButton } from "@elloraui/ui";
+import { MoreHorizontal } from "lucide-react";
+
+interface Project {
+  id: string;
+  name: string;
+  status: "Active" | "Paused" | "Draft";
+  storage: number;
+  members: number;
+  role: string;
+}
+
+const projects: Project[] = [
+  { id: "aurora", name: "Aurora", status: "Active", storage: 8.2, members: 12, role: "Owner" },
+  { id: "meridian", name: "Meridian", status: "Paused", storage: 3.1, members: 7, role: "Editor" },
+  { id: "halcyon", name: "Halcyon", status: "Draft", storage: 0.4, members: 2, role: "Viewer" },
+  { id: "nova", name: "Nova", status: "Active", storage: 1.9, members: 5, role: "Editor" },
+  { id: "quasar", name: "Quasar", status: "Active", storage: 5.6, members: 9, role: "Viewer" },
+  { id: "orion", name: "Orion", status: "Draft", storage: 0.1, members: 1, role: "Owner" },
+  { id: "pulsar", name: "Pulsar", status: "Paused", storage: 2.4, members: 4, role: "Editor" },
+  { id: "vega", name: "Vega", status: "Active", storage: 12.7, members: 21, role: "Owner" },
+];
+
+const statusTone: Record<Project["status"], "soft" | "outline" | "neutral"> = {
+  Active: "soft",
+  Paused: "outline",
+  Draft: "neutral",
+};
+
+const projectColumns: DataTableColumn<Project>[] = [
+  {
+    id: "name",
+    header: "Project",
+    sortValue: (row) => row.name,
+    cell: (row) => (
+      <span className="font-medium text-foreground">{row.name}</span>
+    ),
+  },
+  {
+    id: "status",
+    header: "Status",
+    sortable: true,
+    sortValue: (row) => row.status,
+    cell: (row) => <Badge variant={statusTone[row.status]}>{row.status}</Badge>,
+  },
+  {
+    id: "storage",
+    header: "Storage",
+    align: "right",
+    sortable: true,
+    sortValue: (row) => row.storage,
+    cell: (row) => \`\${row.storage.toFixed(1)} GB\`,
+  },
+  {
+    id: "members",
+    header: "Members",
+    align: "right",
+    sortable: true,
+    sortValue: (row) => row.members,
+    cell: (row) => String(row.members),
+  },
+  {
+    id: "actions",
+    header: "",
+    align: "right",
+    cell: () => (
+      <IconButton aria-label="Row actions" size="sm">
+        <MoreHorizontal className="size-4" />
+      </IconButton>
+    ),
+  },
+];
+
+export function DataTableBasic() {
+  return (
+    <DataTable
+      columns={projectColumns}
+      data={projects}
+      searchable
+      sortable
+      pageable
+      pageSize={5}
+    />
+  );
+}`} filename="data-table-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.Tables.DataTableBasic />
@@ -17,11 +103,7 @@ it `data`, flip the feature flags — nothing else to assemble.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
-
-```bash
-pnpm dlx @elloraui/cli add data-table
-```
+<Install slug="data-table" />
 
 ## Usage
 
@@ -53,6 +135,11 @@ Every flag composes:
 | `selectable`| Checkboxes per row plus a select-all header.       |
 | `pageable`  | Pagination footer driven by `pageSize` / `page`.   |
 
+
+## Examples
+
+Each example pairs a live preview with copyable source.
+
 ## Rendering
 
 Use `cell` to render rich cells; use `sortValue` to supply the value used for
@@ -70,7 +157,61 @@ displaying `row[column.id]` when no `cell` is given.
 
 ## Selection
 
-<ComponentPreview label="Selectable">
+<ComponentPreview label="Selectable" code={`import * as React from "react";
+import { Badge, DataTable, type DataTableColumn } from "@elloraui/ui";
+
+interface Project {
+  id: string;
+  name: string;
+  status: "Active" | "Paused" | "Draft";
+  storage: number;
+}
+
+const columns: DataTableColumn<Project>[] = [
+  {
+    id: "name",
+    header: "Project",
+    sortValue: (row) => row.name,
+    cell: (row) => (
+      <span className="font-medium text-foreground">{row.name}</span>
+    ),
+  },
+  {
+    id: "status",
+    header: "Status",
+    sortable: true,
+    sortValue: (row) => row.status,
+    cell: (row) => <Badge variant="soft">{row.status}</Badge>,
+  },
+  {
+    id: "storage",
+    header: "Storage",
+    align: "right",
+    sortable: true,
+    sortValue: (row) => row.storage,
+    cell: (row) => row.storage.toFixed(1) + " GB",
+  },
+];
+
+const projects: Project[] = [
+  { id: "aurora", name: "Aurora", status: "Active", storage: 8.2 },
+  { id: "meridian", name: "Meridian", status: "Paused", storage: 3.1 },
+  { id: "halcyon", name: "Halcyon", status: "Draft", storage: 0.4 },
+];
+
+export function ProjectTable() {
+  const [selected, setSelected] = React.useState<string[]>(["aurora"]);
+
+  return (
+    <DataTable
+      columns={columns}
+      data={projects}
+      selectable
+      selected={selected}
+      onSelectionChange={setSelected}
+    />
+  );
+}`} filename="data-table-selectable.tsx">
 
 {/* prettier-ignore */}
 <demos.Tables.DataTableSelection />
@@ -83,7 +224,31 @@ checked set. Selecting updates the footer count live.
 
 ## Empty state
 
-<ComponentPreview label="Custom empty state">
+<ComponentPreview label="Custom empty state" code={`import { DataTable, type DataTableColumn } from "@elloraui/ui";
+import { ArrowUpRight } from "lucide-react";
+
+const columns: DataTableColumn<{ id: string; name: string }>[] = [
+  {
+    id: "name",
+    header: "Project",
+    cell: (row) => row.name,
+  },
+];
+
+export function EmptyTable() {
+  return (
+    <DataTable
+      columns={columns}
+      data={[]}
+      emptyState={
+        <div className="flex flex-col items-center gap-2">
+          <ArrowUpRight className="size-5 text-faint" />
+          <p className="text-sm text-muted">No projects match right now.</p>
+        </div>
+      }
+    />
+  );
+}`} filename="data-table-custom-empty-state.tsx">
 
 {/* prettier-ignore */}
 <demos.Tables.DataTableEmpty />
@@ -161,3 +326,7 @@ respects the density.
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

@@ -8,7 +8,41 @@ A bottom sheet that keeps context while asking for a decision — the modal
 that feels native on mobile. Same focus trap, scroll lock and escape handling
 as Dialog; the surface just arrives from the bottom edge.
 
-<ComponentPreview label="Bottom drawer">
+<ComponentPreview label="Bottom drawer" code={`"use client";
+
+import * as React from "react";
+import { DialogHeader, DialogTitle, DialogDescription, DialogBody, Drawer, DrawerContent, Button } from "@elloraui/ui";
+import { ArrowRight } from "lucide-react";
+
+export function DrawerBasic() {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open drawer</Button>
+      <Drawer open={open} onOpenChange={setOpen}>
+        <DrawerContent>
+          <DialogHeader>
+            <DialogTitle>Add a widget</DialogTitle>
+            <DialogDescription>
+              Choose a widget to pin to your dashboard.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogBody className="space-y-2">
+            {["Revenue chart", "Traffic map", "Health check"].map((item) => (
+              <button
+                key={item}
+                type="button"
+                className="flex w-full items-center justify-between rounded-lg border border-line px-4 py-3 text-left text-sm font-medium text-foreground transition-colors hover:border-line-strong hover:bg-soft"
+              >
+                {item} <ArrowRight className="size-4 text-faint" />
+              </button>
+            ))}
+          </DialogBody>
+        </DrawerContent>
+      </Drawer>
+    </>
+  );
+}`} filename="drawer-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.Overlays.DrawerBasic />
@@ -17,11 +51,7 @@ as Dialog; the surface just arrives from the bottom edge.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
-
-```bash
-pnpm dlx @elloraui/cli add drawer
-```
+<Install slug="drawer" />
 
 ## Usage
 
@@ -30,14 +60,28 @@ pnpm dlx @elloraui/cli add drawer
 `DrawerFooter`, `DrawerClose` — lines up with the dialog equivalents:
 
 ```tsx
-import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from "@elloraui/ui";
+import {
+  Button,
+  Drawer,
+  DrawerBody,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+} from "@elloraui/ui";
 
 <Drawer>
   <DrawerContent>
     <DrawerHeader>
       <DrawerTitle>Add a widget</DrawerTitle>
     </DrawerHeader>
-    {/* … */}
+    <DrawerBody className="space-y-2">
+      <Button variant="outline" className="w-full justify-start">
+        Revenue chart
+      </Button>
+      <Button variant="outline" className="w-full justify-start">
+        Recent activity
+      </Button>
+    </DrawerBody>
   </DrawerContent>
 </Drawer>
 ```
@@ -45,6 +89,11 @@ import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from "@elloraui/ui";
 The panel uses `rounded-t-2xl`, slides up with `animate-slide-up`, and caps
 its width so it reads as a sheet, not a screen. Long content scrolls inside
 the panel.
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## With a trigger
 
@@ -86,3 +135,7 @@ only reach for `useScrollLock`-style lockboxes in your own overlays, prefer
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

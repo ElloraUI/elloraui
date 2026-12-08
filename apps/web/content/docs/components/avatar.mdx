@@ -7,7 +7,28 @@ category: Components
 Displays a person. Images with graceful fallback to initials — when the
 image is missing or fails to load, the `fallback` appears automatically.
 
-<ComponentPreview label="Avatar sizes">
+<ComponentPreview label="Avatar sizes" code={`"use client";
+
+import * as React from "react";
+import { Avatar } from "@elloraui/ui";
+
+function Row(props: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-3" {...props} />
+  );
+}
+
+export function AvatarSizes() {
+  return (
+    <Row>
+      <Avatar size="xs" fallback="SX" aria-label="Shivam" />
+      <Avatar size="sm" fallback="SX" aria-label="Shivam" />
+      <Avatar size="md" fallback="SX" aria-label="Shivam" />
+      <Avatar size="lg" fallback="SX" aria-label="Shivam" />
+      <Avatar size="xl" fallback="SX" aria-label="Shivam" />
+    </Row>
+  );
+}`} filename="avatar-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.FeedbackDisplay.AvatarSizes />
@@ -16,11 +37,31 @@ image is missing or fails to load, the `fallback` appears automatically.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+<Install slug="avatar" />
 
-```bash
-pnpm dlx @elloraui/cli add avatar
+
+## Usage
+
+Import the component from `@elloraui/ui` and compose it with your own content:
+
+```tsx
+import { Avatar } from "@elloraui/ui";
+
+export function UserAvatar() {
+  return (
+    <Avatar
+      src="/avatars/ada.png"
+      fallback="AL"
+      aria-label="Ada Lovelace"
+    />
+  );
+}
 ```
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Sizes
 
@@ -31,7 +72,27 @@ pnpm dlx @elloraui/cli add avatar
 
 Initials make identity readable even before images load:
 
-<ComponentPreview label="Fallbacks">
+<ComponentPreview label="Fallbacks" code={`import { Avatar } from "@elloraui/ui";
+
+export function AvatarFallbacks() {
+  return (
+    <div className="flex items-center gap-3">
+      <Avatar
+        src="/logos/elloraui-logo.png"
+        fallback="EL"
+        aria-label="ElloraUI logo"
+        className="bg-white"
+      />
+      <Avatar aria-label="MK" className="bg-soft" />
+      <Avatar
+        aria-label="Unknown"
+        shape="rounded"
+        fallback="★"
+        className="bg-soft"
+      />
+    </div>
+  );
+}`} filename="avatar-fallbacks.tsx">
 
 {/* prettier-ignore */}
 <demos.FeedbackDisplay.AvatarFallback />
@@ -97,3 +158,7 @@ or channel avatars.
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

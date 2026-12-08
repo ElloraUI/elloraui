@@ -9,7 +9,59 @@ hairline dividers, a density switch and a horizontal-overflow guard. Each
 subcomponent maps 1:1 to a native table element, so the markup stays valid
 and screen-reader friendly without any extra effort.
 
-<ComponentPreview label="Projects table">
+<ComponentPreview label="Projects table" code={`"use client";
+
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, Badge } from "@elloraui/ui";
+
+interface Project {
+  id: string;
+  name: string;
+  status: "Active" | "Paused" | "Draft";
+  storage: number;
+  members: number;
+  role: string;
+}
+
+export function TableBasic() {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow className="hover:bg-transparent">
+          <TableHead>Project</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead align="right">Storage</TableHead>
+          <TableHead align="right">Members</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell className="font-medium text-foreground">Aurora</TableCell>
+          <TableCell>
+            <Badge variant="soft">Active</Badge>
+          </TableCell>
+          <TableCell className="text-right">8.2 GB</TableCell>
+          <TableCell className="text-right">12</TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell className="font-medium text-foreground">Meridian</TableCell>
+          <TableCell>
+            <Badge variant="outline">Paused</Badge>
+          </TableCell>
+          <TableCell className="text-right">3.1 GB</TableCell>
+          <TableCell className="text-right">7</TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell className="font-medium text-foreground">Halcyon</TableCell>
+          <TableCell>
+            <Badge variant="neutral">Draft</Badge>
+          </TableCell>
+          <TableCell className="text-right">0.4 GB</TableCell>
+          <TableCell className="text-right">2</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  );
+}`} filename="table-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.Tables.TableBasic />
@@ -18,11 +70,47 @@ and screen-reader friendly without any extra effort.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+<Install slug="table" />
 
-```bash
-pnpm dlx @elloraui/cli add table
+
+## Usage
+
+Import the component from `@elloraui/ui` and compose it with your own content:
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@elloraui/ui";
+
+export function Members() {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Member</TableHead>
+          <TableHead>Role</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>Ada Lovelace</TableCell>
+          <TableCell>Owner</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  );
+}
 ```
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Anatomy
 
@@ -63,7 +151,39 @@ import {
 | `comfortable` | `px-4 py-3` | Content-first, readable rows (default). |
 | `compact`     | `px-3 py-2` | Dense grids of small values.          |
 
-<ComponentPreview label="Compact density">
+<ComponentPreview label="Compact density" code={`import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@elloraui/ui";
+
+export function CompactTable() {
+  return (
+    <Table density="compact">
+      <TableHeader>
+        <TableRow className="hover:bg-transparent">
+          <TableHead>Key</TableHead>
+          <TableHead>Value</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell className="font-medium text-foreground">
+            latency_p95
+          </TableCell>
+          <TableCell>42 ms</TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell className="font-medium text-foreground">errors</TableCell>
+          <TableCell>0</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  );
+}`} filename="table-compact-density.tsx">
 
 {/* prettier-ignore */}
 <demos.Tables.TableDensity />
@@ -99,3 +219,7 @@ announcement, and the markup never relies on ARIA to be understood.
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

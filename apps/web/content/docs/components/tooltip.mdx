@@ -8,7 +8,30 @@ A tooltip labels a control or a truncated value without taking up space. It
 appears on hover, on keyboard focus and via `aria-describedby` — never as
 the only way to know what a control does.
 
-<ComponentPreview label="Tooltip placement">
+<ComponentPreview label="Tooltip placement" code={`"use client";
+
+import { Tooltip, Button, IconButton } from "@elloraui/ui";
+import { Settings2, Bell } from "lucide-react";
+
+export function TooltipBasic() {
+  return (
+    <div className="flex items-center gap-4">
+      <Tooltip content="Add a new note to this space">
+        <Button variant="outline">Hover me</Button>
+      </Tooltip>
+      <Tooltip content="Settings" placement="top">
+        <IconButton aria-label="Settings">
+          <Settings2 className="size-4" />
+        </IconButton>
+      </Tooltip>
+      <Tooltip content="Notifications — 3 unread" placement="bottom">
+        <IconButton aria-label="Notifications">
+          <Bell className="size-4" />
+        </IconButton>
+      </Tooltip>
+    </div>
+  );
+}`} filename="tooltip-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.Overlays.TooltipBasic />
@@ -17,11 +40,7 @@ the only way to know what a control does.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
-
-```bash
-pnpm dlx @elloraui/cli add tooltip
-```
+<Install slug="tooltip" />
 
 ## Usage
 
@@ -44,6 +63,11 @@ export function SaveTooltip() {
 defaults to 450 ms so a cursor passing over a row of icons doesn't flash
 tooltips; focus opens it instantly for keyboard users.
 
+
+## Examples
+
+Each example pairs a live preview with copyable source.
+
 ## Timing
 
 | Interaction | Behavior                       |
@@ -62,6 +86,13 @@ depends on its tooltip, give the button an `aria-label` so screen readers
 announce it even when the tooltip is closed.
 
 </Callout>
+
+## Accessibility
+
+- Tooltips are supplemental. Never make the tooltip the only source of a control's name or instructions.
+- The trigger remains focusable and the tooltip opens on keyboard focus, not just hover.
+- Keep the content short and non-interactive; a tooltip is not a menu or a dialog.
+- `Escape` dismisses the tip, and the trigger exposes the content through `aria-describedby`.
 
 ## Props
 
@@ -105,3 +136,7 @@ announce it even when the tooltip is closed.
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

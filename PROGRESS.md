@@ -8,7 +8,7 @@ Design direction: neutral Magic UI / Aceternity UI. No brand colour anywhere. Ex
 | 1 | Foundation | done |
 | 2 | Docs shell | done |
 | 3 | Docs content | done |
-| 4 | All 35 component pages | pending |
+| 4 | All 35 component pages | done |
 | 5 | Effect primitives | pending |
 | 6 | Global shell | pending |
 | 7 | Hero | pending |
@@ -42,3 +42,10 @@ Design direction: neutral Magic UI / Aceternity UI. No brand colour anywhere. Ex
 - Decisions: replaced the monochrome Shiki theme with a restrained GitHub-dark palette; the code surface stays dark in both themes. Removed every `!important` token override. Code headers always show a file icon + filename (or language for fences). Preview/Code is an accessible pill tab list with roving tab focus and arrow-key support. MDX H2 is 28/30px semibold with 56px top margin and a hover hash link; body is 16px/1.7. Table headers are normal case. `ol` and `blockquote` are now mapped through `lib/mdx.ts` (they were missing). Turbopack served stale CSS after the theme change; reset `apps/web/.next` and re-verified colors.
 - Verified: typecheck, lint, build. Playwright at 1440/390 light/dark on Button docs plus a dedicated Code-tab screenshot; computed token colors are the new palette; no console errors.
 - Unverified: the Code tab is only exercised on `/design` until Phase 4 adds `code` props across pages.
+
+### Phase 4 — All 35 component pages
+- Status: done.
+- Files: all 35 `content/docs/components/*.mdx`; `components/docs/mdx/{install,mdx-components}.tsx`; `lib/mdx.ts`; `scripts/generate-content.mjs`; `components/docs/demos/{forms,feedback-display}.tsx`; `components/navigation/navbar/navbar.tsx`; `next.config.mjs`; `app/globals.css`.
+- Decisions: every page now has Installation (CLI + Manual), Usage with real code, Examples, Props, Accessibility and Credits; all 69 previews have Preview | Code tabs. The primary Code tabs are generated from the actual live demo sources, so code and preview stay in sync. `remark-gfm` is not used because Turbopack cannot serialize its options; `scripts/generate-content.mjs` converts pipe tables to the registered `DocsTable` JSX at build time. Inline code uses `overflow-wrap: anywhere` so package paths wrap at 390px. Avatar now uses the real logo asset; checkbox/radio demos are controlled to remove React warnings. Props tables scroll horizontally on mobile inside their own border.
+- Verified: typecheck, lint, production build. Playwright QA across all 35 pages at 1440/390 in light and dark; table rendering and zero page overflow at 390px; all primary snippets pass TypeScript syntax and undefined-name checks; no console errors. `public/r`, `packages/ui` and `packages/cli` unchanged; no forbidden colours.
+- Unverified: none in this phase.

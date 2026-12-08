@@ -6,6 +6,7 @@ import type { MDXComponents } from "mdx/types";
 
 import { Callout } from "./callout";
 import { ComponentPreview } from "./component-preview";
+import { Install } from "./install";
 import { PropsTable } from "./props-table";
 import { Steps } from "./steps";
 import { Tabs } from "./tabs";
@@ -174,7 +175,7 @@ export function DocsTable(props: HTMLAttributes<HTMLTableElement>) {
   return (
     <div className="my-6 overflow-x-auto rounded-xl border border-line">
       <table
-        className="w-full min-w-[520px] border-collapse text-left text-sm"
+        className="w-full min-w-[520px] border-collapse text-left text-sm [&_tbody_tr:last-child_td]:border-b-0"
         {...props}
       />
     </div>
@@ -199,7 +200,7 @@ export function DocsTh(props: HTMLAttributes<HTMLTableCellElement>) {
 export function DocsTd(props: HTMLAttributes<HTMLTableCellElement>) {
   return (
     <td
-      className="border-b border-line px-5 py-3.5 text-[14px] leading-[1.6] text-muted last:border-0"
+      className="border-b border-line px-5 py-3.5 text-[14px] leading-[1.6] text-muted"
       {...props}
     />
   );
@@ -217,6 +218,7 @@ export function useMDXComponents(
   return {
     Callout,
     ComponentPreview,
+    Install,
     PropsTable,
     Steps,
     Tabs,

@@ -9,7 +9,38 @@ but less than a modal. It flips before it leaves the viewport, closes on
 Escape or an outside click, and stays put while you study or interact with
 it.
 
-<ComponentPreview label="Quick actions">
+<ComponentPreview label="Quick actions" code={`"use client";
+
+import { Popover, PopoverTrigger, PopoverContent, Button } from "@elloraui/ui";
+import { Sparkles, Sun } from "lucide-react";
+
+export function PopoverBasic() {
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button variant="outline">
+          Quick actions
+          <Sparkles className="size-4" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-72">
+        <div className="space-y-1">
+          {["New project", "Invite member", "Change theme", "Run report"].map(
+            (action) => (
+              <button
+                key={action}
+                type="button"
+                className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm text-muted transition-colors hover:bg-soft hover:text-foreground"
+              >
+                <Sun className="size-4 text-faint" /> {action}
+              </button>
+            )
+          )}
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+}`} filename="popover-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.Overlays.PopoverBasic />
@@ -18,11 +49,7 @@ it.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
-
-```bash
-pnpm dlx @elloraui/cli add popover
-```
+<Install slug="popover" />
 
 ## Usage
 
@@ -34,7 +61,10 @@ import { Popover, PopoverTrigger, PopoverContent } from "@elloraui/ui";
     <Button variant="outline">Quick actions</Button>
   </PopoverTrigger>
   <PopoverContent className="w-72">
-    {/* any content — links, forms, lists */}
+    <div className="grid gap-1 text-sm">
+      <a href="/settings">Project settings</a>
+      <a href="/members">Manage members</a>
+    </div>
   </PopoverContent>
 </Popover>
 ```
@@ -42,6 +72,11 @@ import { Popover, PopoverTrigger, PopoverContent } from "@elloraui/ui";
 `PopoverContent` positions itself relative to the trigger and takes the usual
 floating props: `placement` (default `bottom`), `align`, `offset`, and the
 `className` width that fits your content.
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Why Popover over Dialog
 
@@ -99,3 +134,7 @@ The content is exposed with `role="dialog"`; the trigger accepts an
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

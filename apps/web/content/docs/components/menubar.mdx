@@ -8,7 +8,41 @@ The classic application bar — File / Edit / View style menus in a row.
 Menubar adds the one behavior menus alone lack: horizontal arrow keys move
 between menus and open the neighbor as you arrive.
 
-<ComponentPreview label="Menubar">
+<ComponentPreview label="Menubar" code={`"use client";
+
+import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarSeparator } from "@elloraui/ui";
+
+export function MenubarBasic() {
+  return (
+    <Menubar>
+      <MenubarMenu value="file">
+        <MenubarTrigger>File</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>New file</MenubarItem>
+          <MenubarItem>Open…</MenubarItem>
+          <MenubarSeparator />
+          <MenubarItem variant="danger">Exit</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+      <MenubarMenu value="edit">
+        <MenubarTrigger>Edit</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>Undo</MenubarItem>
+          <MenubarItem>Redo</MenubarItem>
+          <MenubarSeparator />
+          <MenubarItem>Find</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+      <MenubarMenu value="view">
+        <MenubarTrigger>View</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>Zoom in</MenubarItem>
+          <MenubarItem>Zoom out</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
+  );
+}`} filename="menubar-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.Navigation.MenubarBasic />
@@ -17,11 +51,41 @@ between menus and open the neighbor as you arrive.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+<Install slug="menubar" />
 
-```bash
-pnpm dlx @elloraui/cli add menubar
+
+## Usage
+
+Import the component from `@elloraui/ui` and compose it with your own content:
+
+```tsx
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarTrigger,
+} from "@elloraui/ui";
+
+export function AppMenu() {
+  return (
+    <Menubar>
+      <MenubarMenu value="file">
+        <MenubarTrigger>File</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>New file</MenubarItem>
+          <MenubarItem>Open…</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
+  );
+}
 ```
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Anatomy
 
@@ -103,3 +167,7 @@ arrow-key roving focus, `Enter` to select, and `Home`/`End` jumps.
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

@@ -8,7 +8,43 @@ Groups related actions into a single visual unit. Use `attached` for a
 segmented, joined control (like text alignment) or leave it off for a spaced
 row of related actions.
 
-<ComponentPreview label="Button group">
+<ComponentPreview label="Button group" code={`"use client";
+
+import * as React from "react";
+import { Button, ButtonGroup } from "@elloraui/ui";
+
+function Row(props: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-3" {...props} />
+  );
+}
+
+export function ButtonGroupDemo() {
+  return (
+    <Row>
+      <ButtonGroup label="Text alignment" attached>
+        <Button variant="outline" size="sm">
+          Left
+        </Button>
+        <Button variant="outline" size="sm">
+          Center
+        </Button>
+        <Button variant="outline" size="sm">
+          Right
+        </Button>
+      </ButtonGroup>
+
+      <ButtonGroup label="View mode">
+        <Button variant="soft" size="sm">
+          Grid
+        </Button>
+        <Button variant="soft" size="sm">
+          List
+        </Button>
+      </ButtonGroup>
+    </Row>
+  );
+}`} filename="button-group-demo.tsx">
 
 <demos.Button.ButtonGroupDemo />
 
@@ -16,11 +52,34 @@ row of related actions.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+<Install slug="button-group" />
 
-```bash
-pnpm dlx @elloraui/cli add button-group
+
+## Usage
+
+Import the component from `@elloraui/ui` and compose it with your own content:
+
+```tsx
+import { Button, ButtonGroup } from "@elloraui/ui";
+
+export function ViewToggle() {
+  return (
+    <ButtonGroup label="View mode">
+      <Button variant="soft" size="sm">
+        Grid
+      </Button>
+      <Button variant="soft" size="sm">
+        List
+      </Button>
+    </ButtonGroup>
+  );
+}
 ```
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Attached
 
@@ -44,7 +103,28 @@ export function Align() {
 
 ## Vertical
 
-<ComponentPreview label="Vertical group">
+<ComponentPreview label="Vertical group" code={`import { Button, ButtonGroup } from "@elloraui/ui";
+
+export function ActionList() {
+  return (
+    <ButtonGroup
+      orientation="vertical"
+      label="Actions"
+      attached
+      className="w-40"
+    >
+      <Button variant="outline" size="sm" className="w-full">
+        Copy link
+      </Button>
+      <Button variant="outline" size="sm" className="w-full">
+        Edit
+      </Button>
+      <Button variant="outline" size="sm" className="w-full">
+        Delete
+      </Button>
+    </ButtonGroup>
+  );
+}`} filename="button-group-vertical-group.tsx">
 
 <demos.Button.ButtonGroupVertical />
 
@@ -89,3 +169,7 @@ Vertical groups suit stacked menus and overflow actions:
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

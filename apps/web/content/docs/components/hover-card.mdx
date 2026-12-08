@@ -9,7 +9,43 @@ Tooltip, with room for links and actions. Unlike a mere hint, it stays open
 while the pointer is over the card itself, so visitors can read and act on
 it.
 
-<ComponentPreview label="Hover card">
+<ComponentPreview label="Hover card" code={`"use client";
+
+import { HoverCard, Badge } from "@elloraui/ui";
+import { ArrowRight, CreditCard } from "lucide-react";
+import { default as Link } from "next/link";
+
+export function HoverCardBasic() {
+  return (
+    <HoverCard
+      placement="top"
+      content={
+        <div className="flex items-start gap-3">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-soft text-foreground">
+            <CreditCard className="size-5" />
+          </div>
+          <div>
+            <p className="text-sm font-medium text-foreground">
+              Ellora — Pro plan
+            </p>
+            <p className="mt-1 text-xs leading-5 text-muted">
+              Unlimited components, five seats and priority support. Renews on
+              October 12.
+            </p>
+            <Link
+              href="/docs/components"
+              className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-foreground hover:underline"
+            >
+              Manage plan <ArrowRight className="size-3" />
+            </Link>
+          </div>
+        </div>
+      }
+    >
+      <Badge variant="soft">@ellora/pro</Badge>
+    </HoverCard>
+  );
+}`} filename="hover-card-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.Overlays.HoverCardBasic />
@@ -18,11 +54,7 @@ it.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
-
-```bash
-pnpm dlx @elloraui/cli add hover-card
-```
+<Install slug="hover-card" />
 
 ## Usage
 
@@ -46,6 +78,11 @@ The trigger is any single element. The `content` prop is rendered inside a
 card that floats near it. Tune the behaviour with `placement`, `offset`,
 `openDelay` (default 350 ms) and `closeDelay` (120 ms) — the delays stop the
 card from flickering while the pointer travels to it.
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Pointer choreography
 
@@ -109,3 +146,7 @@ genuine attention.
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

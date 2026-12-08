@@ -18,6 +18,7 @@ import {
   DocsTh,
   DocsThead,
   DocsUnorderedList,
+  Install,
   PropsTable,
   Steps,
   Tabs,
@@ -38,7 +39,14 @@ export function getMDXComponents(
     Tabs,
     Steps,
     ComponentPreview,
+    Install,
     PropsTable,
+    // Capitalized aliases are used by generated pipe tables in
+    // `scripts/generate-content.mjs`.
+    DocsTable,
+    DocsThead,
+    DocsTh,
+    DocsTd,
     demos,
     ui,
     h1: DocsH1,

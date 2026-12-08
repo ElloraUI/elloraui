@@ -9,7 +9,35 @@ reference, the advanced options block. Use Accordion when several sections
 relate; use Collapsible for the one-off disclosure that doesn't deserve a
 whole pattern.
 
-<ComponentPreview label="Collapsible">
+<ComponentPreview label="Collapsible" code={`"use client";
+
+import * as React from "react";
+import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@elloraui/ui";
+import { Plus, Minus } from "lucide-react";
+
+export function CollapsibleBasic() {
+  const [open, setOpen] = React.useState(true);
+  return (
+    <Collapsible open={open} onOpenChange={setOpen} className="max-w-md">
+      <CollapsibleTrigger className="rounded-lg border border-line bg-surface px-4 py-3 text-left w-full transition-colors hover:border-line-strong">
+        <span className="flex items-center justify-between font-medium text-foreground">
+          Why this plan is right for you
+          <span className="ml-2 inline-flex items-center justify-center rounded-full bg-soft size-6">
+            {open ? (
+              <Minus className="size-3.5 text-muted" />
+            ) : (
+              <Plus className="size-3.5 text-muted" />
+            )}
+          </span>
+        </span>
+      </CollapsibleTrigger>
+      <CollapsibleContent>
+        Teammate activity, custom domains, priority support and a 99.9% SLA —
+        included on the Pro plan from day one.
+      </CollapsibleContent>
+    </Collapsible>
+  );
+}`} filename="collapsible-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.Layout.CollapsibleBasic />
@@ -18,11 +46,7 @@ whole pattern.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
-
-```bash
-pnpm dlx @elloraui/cli add collapsible
-```
+<Install slug="collapsible" />
 
 ## Usage
 
@@ -40,6 +64,11 @@ import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@elloraui/u
 `Collapsible` takes `open` / `onOpenChange` to go fully controlled, and
 `defaultOpen` to start expanded. The trigger is a real `<button>` that
 toggles with click, `Enter` or `Space`.
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Anatomy
 
@@ -77,3 +106,7 @@ toggles with click, `Enter` or `Space`.
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

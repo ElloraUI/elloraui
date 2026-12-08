@@ -8,7 +8,28 @@ A lightweight loading indicator for inline busy states — save buttons,
 sync toasts, table row actions. For whole panels, prefer `Progress` or
 `Skeleton`.
 
-<ComponentPreview label="Spinner sizes">
+<ComponentPreview label="Spinner sizes" code={`"use client";
+
+import * as React from "react";
+import { Spinner } from "@elloraui/ui";
+
+function Row(props: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-3" {...props} />
+  );
+}
+
+export function SpinnerSizes() {
+  return (
+    <Row>
+      <Spinner size="xs" />
+      <Spinner size="sm" />
+      <Spinner size="md" />
+      <Spinner size="lg" />
+      <Spinner size="xl" />
+    </Row>
+  );
+}`} filename="spinner-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.FeedbackDisplay.SpinnerSizes />
@@ -17,18 +38,46 @@ sync toasts, table row actions. For whole panels, prefer `Progress` or
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+<Install slug="spinner" />
 
-```bash
-pnpm dlx @elloraui/cli add spinner
+
+## Usage
+
+Import the component from `@elloraui/ui` and compose it with your own content:
+
+```tsx
+import { Spinner } from "@elloraui/ui";
+
+export function Saving() {
+  return (
+    <div className="flex items-center gap-2 text-sm text-muted">
+      <Spinner size="sm" />
+      Saving…
+    </div>
+  );
+}
 ```
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## With a label
 
 Pass `label` to render the spinner with `role="status"` so screen readers
 announce the state:
 
-<ComponentPreview label="Labeled spinner">
+<ComponentPreview label="Labeled spinner" code={`import { Spinner } from "@elloraui/ui";
+
+export function SigningIn() {
+  return (
+    <div className="flex items-center gap-2.5 text-sm text-muted">
+      <Spinner size="sm" />
+      Signing you in…
+    </div>
+  );
+}`} filename="spinner-labeled-spinner.tsx">
 
 {/* prettier-ignore */}
 <demos.FeedbackDisplay.SpinnerLabeled />
@@ -71,3 +120,7 @@ export function Saving() {
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

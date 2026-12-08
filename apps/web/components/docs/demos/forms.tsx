@@ -147,18 +147,32 @@ export function CheckboxIndeterminate() {
   );
 }
 
+function SizeCheckbox({
+  size,
+  children,
+}: {
+  size: "sm" | "md" | "lg";
+  children: React.ReactNode;
+}) {
+  const [checked, setChecked] = React.useState(true);
+
+  return (
+    <Checkbox
+      size={size}
+      checked={checked}
+      onChange={(event) => setChecked(event.target.checked)}
+    >
+      {children}
+    </Checkbox>
+  );
+}
+
 export function CheckboxSizes() {
   return (
     <div className="flex items-center gap-6">
-      <Checkbox size="sm" defaultChecked>
-        Small
-      </Checkbox>
-      <Checkbox size="md" defaultChecked>
-        Medium
-      </Checkbox>
-      <Checkbox size="lg" defaultChecked>
-        Large
-      </Checkbox>
+      <SizeCheckbox size="sm">Small</SizeCheckbox>
+      <SizeCheckbox size="md">Medium</SizeCheckbox>
+      <SizeCheckbox size="lg">Large</SizeCheckbox>
     </div>
   );
 }
@@ -197,13 +211,27 @@ export function RadioGroupDemo() {
 }
 
 export function RadioRowDemo() {
+  const [value, setValue] = React.useState("a");
+
   return (
-    <div className="flex items-center gap-6">
-      <Radio name="row-demo" defaultChecked>
+    <div role="radiogroup" aria-label="Options" className="flex items-center gap-6">
+      <Radio
+        name="row-demo"
+        value="a"
+        checked={value === "a"}
+        onChange={() => setValue("a")}
+      >
         Option A
       </Radio>
-      <Radio name="row-demo">Option B</Radio>
-      <Radio name="row-demo" disabled>
+      <Radio
+        name="row-demo"
+        value="b"
+        checked={value === "b"}
+        onChange={() => setValue("b")}
+      >
+        Option B
+      </Radio>
+      <Radio name="row-demo" value="c" disabled>
         Disabled
       </Radio>
     </div>

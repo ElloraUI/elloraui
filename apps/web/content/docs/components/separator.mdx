@@ -7,7 +7,30 @@ category: Components
 A hairline divider for grouping related content. Horizontal in stacked
 layouts, vertical in toolbars and side-by-side panels.
 
-<ComponentPreview label="Horizontal separator">
+<ComponentPreview label="Horizontal separator" code={`"use client";
+
+import { Separator } from "@elloraui/ui";
+
+export function SeparatorHorizontal() {
+  return (
+    <div className="flex w-full max-w-sm flex-col gap-4 text-sm text-muted">
+      <div className="flex items-center justify-between">
+        <span>Workspace</span>
+        <span className="text-faint">Veronika &amp; co</span>
+      </div>
+      <Separator />
+      <div className="flex items-center justify-between">
+        <span>Members</span>
+        <span className="text-faint">8</span>
+      </div>
+      <Separator />
+      <div className="flex items-center justify-between">
+        <span>Storage</span>
+        <span className="text-faint">2.4 GB of 5 GB</span>
+      </div>
+    </div>
+  );
+}`} filename="separator-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.FeedbackDisplay.SeparatorHorizontal />
@@ -16,17 +39,49 @@ layouts, vertical in toolbars and side-by-side panels.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+<Install slug="separator" />
 
-```bash
-pnpm dlx @elloraui/cli add separator
+
+## Usage
+
+Import the component from `@elloraui/ui` and compose it with your own content:
+
+```tsx
+import { Separator } from "@elloraui/ui";
+
+export function Details() {
+  return (
+    <div className="space-y-3">
+      <p>Workspace</p>
+      <Separator />
+      <p>Members</p>
+    </div>
+  );
+}
 ```
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Orientation
 
 Swap `orientation="vertical"` for full-height dividers between columns:
 
-<ComponentPreview label="Vertical separator">
+<ComponentPreview label="Vertical separator" code={`import { Separator } from "@elloraui/ui";
+
+export function VerticalSeparators() {
+  return (
+    <div className="flex h-36 items-stretch gap-6 text-sm text-muted">
+      <span className="flex items-center">Files</span>
+      <Separator orientation="vertical" />
+      <span className="flex items-center">Activity</span>
+      <Separator orientation="vertical" />
+      <span className="flex items-center">Members</span>
+    </div>
+  );
+}`} filename="separator-vertical-separator.tsx">
 
 {/* prettier-ignore */}
 
@@ -72,3 +127,7 @@ carries meaning (rare).
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

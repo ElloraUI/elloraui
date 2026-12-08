@@ -8,7 +8,38 @@ A binary toggle for settings — dark mode, notifications, autoplay. Built as
 a real button with the `switch` ARIA role, so it announces state and responds
 to `Enter`/`Space` natively.
 
-<ComponentPreview label="Switch">
+<ComponentPreview label="Switch" code={`"use client";
+
+import * as React from "react";
+import { Switch } from "@elloraui/ui";
+
+export function SwitchDemo() {
+  const [notifications, setNotifications] = React.useState(true);
+
+  return (
+    <div className="grid w-full max-w-sm gap-3">
+      <div className="flex items-center justify-between rounded-lg border border-line bg-surface p-3.5">
+        <div>
+          <p className="text-sm font-medium text-foreground">Notifications</p>
+          <p className="text-[13px] text-faint">Get notified about activity</p>
+        </div>
+        <Switch
+          checked={notifications}
+          onCheckedChange={setNotifications}
+          aria-label="Toggle notifications"
+        />
+      </div>
+
+      <div className="flex items-center justify-between rounded-lg border border-line bg-surface p-3.5">
+        <div>
+          <p className="text-sm font-medium text-foreground">Dark mode</p>
+          <p className="text-[13px] text-faint">Prefer reduced brightness</p>
+        </div>
+        <Switch defaultChecked aria-label="Toggle dark mode" />
+      </div>
+    </div>
+  );
+}`} filename="switch-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.Forms.SwitchDemo />
@@ -17,15 +48,48 @@ to `Enter`/`Space` natively.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+<Install slug="switch" />
 
-```bash
-pnpm dlx @elloraui/cli add switch
+
+## Usage
+
+Import the component from `@elloraui/ui` and compose it with your own content:
+
+```tsx
+import * as React from "react";
+import { Switch } from "@elloraui/ui";
+
+export function DarkMode() {
+  const [enabled, setEnabled] = React.useState(false);
+
+  return (
+    <Switch
+      checked={enabled}
+      onCheckedChange={setEnabled}
+      aria-label="Dark mode"
+    />
+  );
+}
 ```
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Sizes
 
-<ComponentPreview label="Switch sizes">
+<ComponentPreview label="Switch sizes" code={`import { Switch } from "@elloraui/ui";
+
+export function SwitchSizes() {
+  return (
+    <div className="flex items-center gap-6">
+      <Switch size="sm" defaultChecked aria-label="Small switch" />
+      <Switch defaultChecked aria-label="Medium switch" />
+      <Switch size="lg" defaultChecked aria-label="Large switch" />
+    </div>
+  );
+}`} filename="switch-switch-sizes.tsx">
 
 
 
@@ -98,3 +162,7 @@ export function Notifications() {
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

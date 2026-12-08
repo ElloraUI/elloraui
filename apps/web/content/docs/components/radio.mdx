@@ -4,11 +4,42 @@ description: Pick one from a set — native radio semantics with custom styling.
 category: Components
 ---
 
-A styled native radio input. Groups along works with `name` as any radio
-group should — one choice per group, arrow-key navigation, no custom state
-to keep in sync.
+A styled native radio input. Group radios with `name` as any radio group
+should — one choice per group, arrow-key navigation, no custom state to keep
+in sync.
 
-<ComponentPreview label="Radio group">
+<ComponentPreview label="Radio group" code={`"use client";
+
+import * as React from "react";
+import { Radio } from "@elloraui/ui";
+
+export function RadioRowDemo() {
+  const [value, setValue] = React.useState("a");
+
+  return (
+    <div role="radiogroup" aria-label="Options" className="flex items-center gap-6">
+      <Radio
+        name="row-demo"
+        value="a"
+        checked={value === "a"}
+        onChange={() => setValue("a")}
+      >
+        Option A
+      </Radio>
+      <Radio
+        name="row-demo"
+        value="b"
+        checked={value === "b"}
+        onChange={() => setValue("b")}
+      >
+        Option B
+      </Radio>
+      <Radio name="row-demo" value="c" disabled>
+        Disabled
+      </Radio>
+    </div>
+  );
+}`} filename="radio-demo.tsx">
 
 <demos.Forms.RadioRowDemo />
 
@@ -16,11 +47,47 @@ to keep in sync.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+<Install slug="radio" />
 
-```bash
-pnpm dlx @elloraui/cli add radio
+
+## Usage
+
+Import the component from `@elloraui/ui` and compose it with your own content:
+
+```tsx
+import * as React from "react";
+import { Radio } from "@elloraui/ui";
+
+export function PlanPicker() {
+  const [plan, setPlan] = React.useState("free");
+
+  return (
+    <div role="radiogroup" aria-label="Plan" className="flex gap-4">
+      <Radio
+        name="plan"
+        value="free"
+        checked={plan === "free"}
+        onChange={() => setPlan("free")}
+      >
+        Free
+      </Radio>
+      <Radio
+        name="plan"
+        value="pro"
+        checked={plan === "pro"}
+        onChange={() => setPlan("pro")}
+      >
+        Pro
+      </Radio>
+    </div>
+  );
+}
 ```
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Sizes
 
@@ -46,11 +113,12 @@ export function PlanPicker() {
 }
 ```
 
-### Accessibility
+## Accessibility
 
-- Renders a real `<input type="radio">`, so keyboard, focus and form
-  submission are native.
-- Label each option with `aria-label` or a visible `Label`.
+- Renders a real `<input type="radio">`, so keyboard, focus and form submission are native.
+- Give each option a visible `Label` or an `aria-label`; never rely on the circle alone.
+- Wrap the group in a labelled `role="radiogroup"` (or a `<fieldset>` with a `<legend>`) so the choice set has a name.
+- Arrow keys move within the group and select on focus, which is the native radio behaviour.
 
 ## Props
 
@@ -79,3 +147,7 @@ export function PlanPicker() {
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

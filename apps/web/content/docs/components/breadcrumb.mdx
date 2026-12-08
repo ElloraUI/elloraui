@@ -8,7 +8,29 @@ A trail of links that shows the user's position in a hierarchy and lets them
 jump back to any ancestor page. Compose with the granular subcomponents so
 separators, icons and the current page look the way you want.
 
-<ComponentPreview label="Breadcrumb">
+<ComponentPreview label="Breadcrumb" code={`"use client";
+
+import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@elloraui/ui";
+
+export function BreadcrumbBasic() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/docs">Docs</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/docs/components">Components</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}`} filename="breadcrumb-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.Navigation.BreadcrumbBasic />
@@ -17,11 +39,44 @@ separators, icons and the current page look the way you want.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+<Install slug="breadcrumb" />
 
-```bash
-pnpm dlx @elloraui/cli add breadcrumb
+
+## Usage
+
+Import the component from `@elloraui/ui` and compose it with your own content:
+
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@elloraui/ui";
+
+export function SettingsCrumbs() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/">Home</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Settings</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
 ```
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Anatomy
 
@@ -44,7 +99,36 @@ announced correctly. The final item should use `BreadcrumbPage` — it renders
 an `<span aria-current="page">` so screen readers announce the current
 location.
 
-<ComponentPreview label="With icons">
+<ComponentPreview label="With icons" code={`import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@elloraui/ui";
+import { Home } from "lucide-react";
+
+export function BreadcrumbWithIcons() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/" className="inline-flex items-center gap-1.5">
+            <Home className="size-3.5" />
+            Home
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/docs/components">Components</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbPage>Icon Button</BreadcrumbPage>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}`} filename="breadcrumb-with-icons.tsx">
 
 {/* prettier-ignore */}
 <demos.Navigation.BreadcrumbWithIcons />
@@ -57,7 +141,37 @@ location.
 `aria-hidden` and not interactive, so wrap it in your own button if the
 collapsed steps should expand.
 
-<ComponentPreview label="Ellipsis">
+<ComponentPreview label="Ellipsis" code={`import {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@elloraui/ui";
+
+export function CollapsedPath() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/">Home</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbEllipsis aria-label="More pages" />
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/docs">Docs</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbPage>Current page</BreadcrumbPage>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}`} filename="breadcrumb-ellipsis.tsx">
 
 {/* prettier-ignore */}
 <demos.Navigation.BreadcrumbEllipsisDemo />
@@ -106,3 +220,7 @@ hidden, so a long hierarchy never breaks the layout.
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

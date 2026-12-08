@@ -7,7 +7,30 @@ category: Components
 A styled native input. Always give it a visible label — pair it with `Label`
 from this library, or pass `aria-label` when a visible label is not possible.
 
-<ComponentPreview label="Input">
+<ComponentPreview label="Input" code={`"use client";
+
+import * as React from "react";
+import { Input, Label } from "@elloraui/ui";
+
+function Field(props: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div className="grid w-full max-w-sm gap-3" {...props} />
+  );
+}
+
+export function InputBasic() {
+  return (
+    <Field>
+      <Label htmlFor="input-email">Email address</Label>
+      <Input
+        id="input-email"
+        type="email"
+        placeholder="you@example.com"
+        autoComplete="email"
+      />
+    </Field>
+  );
+}`} filename="input-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.Forms.InputBasic />
@@ -16,18 +39,47 @@ from this library, or pass `aria-label` when a visible label is not possible.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+<Install slug="input label" />
 
-```bash
-pnpm dlx @elloraui/cli add input label
+
+## Usage
+
+Import the component from `@elloraui/ui` and compose it with your own content:
+
+```tsx
+import { Input, Label } from "@elloraui/ui";
+
+export function EmailField() {
+  return (
+    <div className="grid gap-2">
+      <Label htmlFor="email">Email</Label>
+      <Input id="email" type="email" placeholder="you@company.com" />
+    </div>
+  );
+}
 ```
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Sizes
 
 The shared field scale comes from a single variant source, so `<Input>`,
 `<Textarea>` and the native `<Select>` all line up pixel-perfect:
 
-<ComponentPreview label="Input sizes">
+<ComponentPreview label="Input sizes" code={`import { Input } from "@elloraui/ui";
+
+export function InputSizes() {
+  return (
+    <div className="grid w-full max-w-sm gap-3">
+      <Input size="sm" placeholder="Small" aria-label="Small input" />
+      <Input placeholder="Medium" aria-label="Medium input" />
+      <Input size="lg" placeholder="Large" aria-label="Large input" />
+    </div>
+  );
+}`} filename="input-input-sizes.tsx">
 
 <demos.Forms.InputSizes />
 
@@ -44,7 +96,27 @@ The shared field scale comes from a single variant source, so `<Input>`,
 Leading and trailing icons are placed inside the field and inherit focus
 color automatically — one prop each, no wrapper fiddling:
 
-<ComponentPreview label="Input icons">
+<ComponentPreview label="Input icons" code={`import { Input } from "@elloraui/ui";
+import { AtSign, Search, User } from "lucide-react";
+
+export function InputIcons() {
+  return (
+    <div className="grid w-full max-w-sm gap-3">
+      <Input
+        placeholder="Search docs…"
+        aria-label="Search"
+        leadingIcon={<Search className="size-4" />}
+      />
+      <Input
+        placeholder="your.name"
+        aria-label="Username"
+        leadingIcon={<User className="size-4" />}
+        trailingIcon={<AtSign className="size-4" />}
+        defaultValue="shivam"
+      />
+    </div>
+  );
+}`} filename="input-input-icons.tsx">
 
 <demos.Forms.InputIcons />
 
@@ -70,7 +142,19 @@ export function SearchInput() {
 Pass `invalid` to flip the border to the danger token and set
 `aria-invalid`. Announced to screen readers automatically:
 
-<ComponentPreview label="Invalid state">
+<ComponentPreview label="Invalid state" code={`import { Input, Label } from "@elloraui/ui";
+
+export function InvalidInput() {
+  return (
+    <div className="grid w-full max-w-sm gap-3">
+      <Label htmlFor="coupon">Coupon code</Label>
+      <Input id="coupon" invalid placeholder="ENTER-PROMO" />
+      <p className="text-[13px] leading-5 text-danger">
+        That code has expired or never existed.
+      </p>
+    </div>
+  );
+}`} filename="input-invalid-state.tsx">
 
 <demos.Forms.InputInvalid />
 
@@ -123,3 +207,7 @@ export function NameField() {
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

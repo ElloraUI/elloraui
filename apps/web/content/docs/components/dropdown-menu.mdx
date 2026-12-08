@@ -8,7 +8,38 @@ A floating menu anchored to a trigger, for actions that don't deserve their
 own screen. The menu roams with the trigger, flips before it leaves the
 viewport, and closes on Escape or an outside click.
 
-<ComponentPreview label="Account menu">
+<ComponentPreview label="Account menu" code={`"use client";
+
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, Button } from "@elloraui/ui";
+import { Settings2, ChevronDown, LogOut, Sun } from "lucide-react";
+
+export function DropdownMenuBasic() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">
+          Account
+          <ChevronDown className="size-4" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuLabel>Signed in as you@ellora.dev</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={() => alert("Profile")}>Profile</DropdownMenuItem>
+        <DropdownMenuItem>
+          <Settings2 className="size-4" /> Settings
+        </DropdownMenuItem>
+        <DropdownMenuItem>
+          <Sun className="size-4" /> Appearance
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="danger">
+          <LogOut className="size-4" /> Sign out
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}`} filename="dropdown-menu-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.Navigation.DropdownMenuBasic />
@@ -17,11 +48,41 @@ viewport, and closes on Escape or an outside click.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+<Install slug="dropdown-menu" />
 
-```bash
-pnpm dlx @elloraui/cli add dropdown-menu
+
+## Usage
+
+Import the component from `@elloraui/ui` and compose it with your own content:
+
+```tsx
+import {
+  Button,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@elloraui/ui";
+
+export function ProjectMenu() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">Actions</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem>Rename</DropdownMenuItem>
+        <DropdownMenuItem variant="danger">Delete</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
 ```
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Anatomy
 
@@ -52,7 +113,60 @@ import {
 - `DropdownMenuItem` fires `onSelect` then closes the menu. `variant="danger"`
   styles destructive actions.
 
-<ComponentPreview label="Icon triggers">
+<ComponentPreview label="Icon triggers" code={`import {
+  Button,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  IconButton,
+} from "@elloraui/ui";
+import { Bell, ChevronDown, Copy, Download, Plus, Star, Trash2 } from "lucide-react";
+
+export function RowActions() {
+  return (
+    <div className="flex items-center gap-3">
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <IconButton aria-label="Row actions">
+            <Star className="size-4" />
+          </IconButton>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="center">
+          <DropdownMenuItem>
+            <Copy className="size-4" /> Duplicate
+          </DropdownMenuItem>
+          <DropdownMenuItem>
+            <Plus className="size-4" /> Add to
+          </DropdownMenuItem>
+          <DropdownMenuItem variant="danger">
+            <Trash2 className="size-4" /> Delete
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline">
+            Actions
+            <ChevronDown className="size-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuItem>
+            <Download className="size-4" /> Export
+          </DropdownMenuItem>
+          <DropdownMenuItem>
+            <Bell className="size-4" /> Notify
+          </DropdownMenuItem>
+          <DropdownMenuItem variant="danger">
+            <Trash2 className="size-4" /> Remove all
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}`} filename="dropdown-menu-icon-triggers.tsx">
 
 {/* prettier-ignore */}
 <demos.Navigation.DropdownMenuIcons />
@@ -120,3 +234,7 @@ sections. Icons slot in naturally on the leading edge.
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

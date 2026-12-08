@@ -89,6 +89,108 @@ function cleanIdentifier(relPath) {
   return relPath.replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_+|_+$/g, "");
 }
 
+// -----------------------------------------------------------------------------
+// Markdown pipe tables -> JSX
+//
+// Turbopack cannot serialize remark plugin options, so remark-gfm is not an
+// option in next.config.mjs. The docs only need GFM tables, so convert them
+// here, before MDX compiles the page. The generated <table>/<thead>/<th>/<td>
+// elements are mapped to styled components in `lib/mdx.ts`.
+// -----------------------------------------------------------------------------
+
+function escapeCellText(value) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\{/g, "&#123;")
+    .replace(/\}/g, "&#125;");
+}
+
+function renderInline(value) {
+  return value
+    .split(/(`[^`]+`)/g)
+    .map((part) => {
+      if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+        return `<code>${escapeCellText(part.slice(1, -1))}</code>`;
+      }
+
+      return escapeCellText(part).replace(
+        /\*\*([^*]+)\*\*/g,
+        "<strong>$1</strong>"
+      );
+    })
+    .join("");
+}
+
+function splitTableRow(line) {
+  return line
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((cell) => cell.trim());
+}
+
+function isSeparatorRow(line) {
+  if (!line || !line.includes("|")) return false;
+
+  const cells = splitTableRow(line);
+  return cells.length > 0 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
+}
+
+function convertTables(source) {
+  const lines = source.split(/\r?\n/);
+  const output = [];
+
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
+    const next = lines[index + 1];
+
+    if (
+      !/^\s*\|/.test(line) ||
+      !next ||
+      !isSeparatorRow(next.trim())
+    ) {
+      output.push(line);
+      continue;
+    }
+
+    const header = splitTableRow(line);
+    const rows = [];
+    let cursor = index + 2;
+
+    while (cursor < lines.length && /^\s*\|/.test(lines[cursor])) {
+      rows.push(splitTableRow(lines[cursor]));
+      cursor += 1;
+    }
+
+    const cell = (tag, value) =>
+      `        <${tag}>${renderInline(value ?? "")}</${tag}>`;
+
+    output.push(
+      "<DocsTable>",
+      "  <DocsThead>",
+      "    <tr>",
+      ...header.map((value) => cell("DocsTh", value)),
+      "    </tr>",
+      "  </DocsThead>",
+      "  <tbody>",
+      ...rows.flatMap((row) => [
+        "    <tr>",
+        ...header.map((_, column) => cell("DocsTd", row[column] ?? "")),
+        "    </tr>",
+      ]),
+      "  </tbody>",
+      "</DocsTable>"
+    );
+
+    index = cursor - 1;
+  }
+
+  return output.join("\n");
+}
+
 // Clean previous output so removed source files never linger in the bundle.
 if (existsSync(outputDir)) {
   rmSync(outputDir, { recursive: true, force: true });
@@ -97,7 +199,6 @@ if (existsSync(outputDir)) {
 const pages = collectFiles(contentDir).map((filePath) => {
   const relPath = relative(contentDir, filePath).replace(/\.mdx$/, "");
   const { data, content } = parseFrontmatter(readFileSync(filePath, "utf8"));
-
   const fallbackTitle = titleCase(relPath.split("/").pop() || "Documentation");
 
   return {
@@ -109,7 +210,7 @@ const pages = collectFiles(contentDir).map((filePath) => {
       description: data.description ? String(data.description) : "",
       category: data.category ? String(data.category) : "",
     },
-    content,
+    content: convertTables(content),
   };
 });
 

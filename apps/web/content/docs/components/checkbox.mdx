@@ -7,7 +7,34 @@ category: Components
 A checkbox captures a true/false choice — and with indeterminate support, an
 in-between state for partially selected groups.
 
-<ComponentPreview label="Checkbox">
+<ComponentPreview label="Checkbox" code={`"use client";
+
+import * as React from "react";
+import { Checkbox } from "@elloraui/ui";
+
+export function CheckboxBasic() {
+  const [state, setState] = React.useState<"none" | "some" | "all">("none");
+
+  return (
+    <div className="grid w-full max-w-sm gap-2.5">
+      <Checkbox
+        checked={state === "all"}
+        indeterminate={state === "some"}
+        onChange={(event) => {
+          setState(event.target.checked ? "all" : "none");
+        }}
+      >
+        Notify me about everything
+      </Checkbox>
+
+      <div className="flex flex-col gap-2.5 pl-7">
+        <Checkbox>Product updates</Checkbox>
+        <Checkbox>Security alerts</Checkbox>
+        <Checkbox>Weekly digest</Checkbox>
+      </div>
+    </div>
+  );
+}`} filename="checkbox-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.Forms.CheckboxBasic />
@@ -16,18 +43,66 @@ in-between state for partially selected groups.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+<Install slug="checkbox" />
 
-```bash
-pnpm dlx @elloraui/cli add checkbox
+
+## Usage
+
+Import the component from `@elloraui/ui` and compose it with your own content:
+
+```tsx
+import * as React from "react";
+import { Checkbox } from "@elloraui/ui";
+
+export function Notifications() {
+  const [enabled, setEnabled] = React.useState(true);
+
+  return (
+    <Checkbox
+      checked={enabled}
+      onChange={(event) => setEnabled(event.target.checked)}
+    >
+      Email notifications
+    </Checkbox>
+  );
+}
 ```
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Indeterminate
 
 A group of nested checkboxes can surface a "mixed" state with the
 `indeterminate` prop:
 
-<ComponentPreview label="Indeterminate">
+<ComponentPreview label="Indeterminate" code={`import * as React from "react";
+import { Checkbox } from "@elloraui/ui";
+
+export function SelectRow() {
+  const [checked, setChecked] = React.useState(false);
+  const [mixed, setMixed] = React.useState(true);
+
+  return (
+    <div className="flex items-center gap-4">
+      <Checkbox
+        checked={mixed && checked ? true : checked}
+        indeterminate={mixed}
+        onChange={(event) => {
+          setMixed(false);
+          setChecked(event.target.checked);
+        }}
+      >
+        Select row
+      </Checkbox>
+      <span className="text-sm text-faint">
+        {mixed ? "Mixed selection" : checked ? "All selected" : "None selected"}
+      </span>
+    </div>
+  );
+}`} filename="checkbox-indeterminate.tsx">
 
 {/* prettier-ignore */}
 <demos.Forms.CheckboxIndeterminate />
@@ -55,7 +130,23 @@ export function SelectAll() {
 
 ## Sizes
 
-<ComponentPreview label="Sizes">
+<ComponentPreview label="Sizes" code={`import { Checkbox } from "@elloraui/ui";
+
+export function CheckboxSizes() {
+  return (
+    <div className="flex items-center gap-6">
+      <Checkbox size="sm" defaultChecked>
+        Small
+      </Checkbox>
+      <Checkbox size="md" defaultChecked>
+        Medium
+      </Checkbox>
+      <Checkbox size="lg" defaultChecked>
+        Large
+      </Checkbox>
+    </div>
+  );
+}`} filename="checkbox-sizes.tsx">
 
 <demos.Forms.CheckboxSizes />
 
@@ -116,3 +207,7 @@ export function FeatureAgreement() {
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

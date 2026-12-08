@@ -8,13 +8,34 @@ A styled `<label>` with the same `htmlFor` wiring you already use. Slots a
 `size` scale for compact and large forms, and clicks always focus the bound
 field — the accessible thing to do.
 
+<ComponentPreview
+  label="Label with input"
+  filename="label-demo.tsx"
+  code={`import { Input, Label } from "@elloraui/ui";
+
+export function EmailField() {
+  return (
+    <div className="grid w-full max-w-sm gap-2">
+      <Label htmlFor="email">Email</Label>
+      <Input id="email" name="email" type="email" placeholder="you@company.com" />
+    </div>
+  );
+}`}
+>
+  <div className="grid w-full max-w-sm gap-2">
+    <ui.Label htmlFor="preview-email">Email</ui.Label>
+    <ui.Input
+      id="preview-email"
+      name="preview-email"
+      type="email"
+      placeholder="you@company.com"
+    />
+  </div>
+</ComponentPreview>
+
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
-
-```bash
-pnpm dlx @elloraui/cli add label
-```
+<Install slug="label" />
 
 ## Usage
 
@@ -33,6 +54,11 @@ export function EmailField() {
 
 Pair the two and the association is announced to screen readers for free —
 no ARIA required.
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Sizes
 
@@ -64,3 +90,7 @@ without shouting.
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

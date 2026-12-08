@@ -8,7 +8,38 @@ Tabs flip between grouped views without leaving the page. The whole group is
 wired with the WAI-ARIA tabs pattern — arrow keys, Home/End, and a labelled
 tabpanel — so it behaves like the platform tabs it resembles.
 
-<ComponentPreview label="Tabs — default">
+<ComponentPreview label="Tabs — default" code={`"use client";
+
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@elloraui/ui";
+import { User, Bell, SlidersHorizontal } from "lucide-react";
+
+export function TabsDefault() {
+  return (
+    <Tabs defaultValue="account">
+      <TabsList>
+        <TabsTrigger value="account">Account</TabsTrigger>
+        <TabsTrigger value="billing">Billing</TabsTrigger>
+        <TabsTrigger value="team">Team</TabsTrigger>
+      </TabsList>
+      <TabsContent value="account">
+        <div className="flex items-center gap-3 rounded-lg border border-line bg-surface p-4 text-sm text-muted">
+          <User className="size-4" /> Account settings live here — profile,
+          email and password.
+        </div>
+      </TabsContent>
+      <TabsContent value="billing">
+        <div className="flex items-center gap-3 rounded-lg border border-line bg-surface p-4 text-sm text-muted">
+          <Bell className="size-4" /> Invoices, payment methods and plans.
+        </div>
+      </TabsContent>
+      <TabsContent value="team">
+        <div className="flex items-center gap-3 rounded-lg border border-line bg-surface p-4 text-sm text-muted">
+          <SlidersHorizontal className="size-4" /> Add and manage teammates.
+        </div>
+      </TabsContent>
+    </Tabs>
+  );
+}`} filename="tabs-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.Navigation.TabsDefault />
@@ -17,11 +48,7 @@ tabpanel — so it behaves like the platform tabs it resembles.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
-
-```bash
-pnpm dlx @elloraui/cli add tabs
-```
+<Install slug="tabs" />
 
 ## Usage
 
@@ -42,6 +69,11 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@elloraui/ui";
 panels are matched by `value`, and ids are generated so `aria-controls` and
 `aria-labelledby` stay in sync even with multiple tab groups on a page.
 
+
+## Examples
+
+Each example pairs a live preview with copyable source.
+
 ## Variants
 
 `TabsList` accepts a `variant`:
@@ -51,7 +83,25 @@ panels are matched by `value`, and ids are generated so `aria-controls` and
 | `tabs`   | Underline style, border-bottom track (default). |
 | `pills`  | Soft pill track, active pill filled.  |
 
-<ComponentPreview label="Tabs — pills">
+<ComponentPreview label="Tabs — pills" code={`import * as React from "react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@elloraui/ui";
+
+export function PillTabs() {
+  const [tab, setTab] = React.useState("notes");
+
+  return (
+    <Tabs value={tab} onValueChange={setTab}>
+      <TabsList variant="pills">
+        <TabsTrigger value="notes">Notes</TabsTrigger>
+        <TabsTrigger value="reminders">Reminders</TabsTrigger>
+        <TabsTrigger value="archive">Archive</TabsTrigger>
+      </TabsList>
+      <TabsContent value="notes">Quick thoughts and links.</TabsContent>
+      <TabsContent value="reminders">Follow-ups, scheduled.</TabsContent>
+      <TabsContent value="archive">Everything you tuck away.</TabsContent>
+    </Tabs>
+  );
+}`} filename="tabs-tabs-pills.tsx">
 
 {/* prettier-ignore */}
 <demos.Navigation.TabsPills />
@@ -103,3 +153,7 @@ panels are matched by `value`, and ids are generated so `aria-controls` and
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

@@ -7,7 +7,32 @@ category: Components
 A surface that calls out a condition without blocking the page — inline
 status messages for validation results, plan limits and system notices.
 
-<ComponentPreview label="Alert variants">
+<ComponentPreview label="Alert variants" code={`"use client";
+
+import { Alert } from "@elloraui/ui";
+import { Info, TriangleAlert } from "lucide-react";
+
+export function AlertVariants() {
+  return (
+    <div className="grid w-full max-w-md gap-3">
+      <Alert variant="info" title="We added dark mode">
+        It follows your system preference until you override it in settings.
+      </Alert>
+      <Alert variant="warning" title="Plan limits" icon={<TriangleAlert className="text-foreground" />}>
+        You are at 90% of your monthly API quota. It resets on the 1st.
+      </Alert>
+      <Alert variant="danger" title="Deploy failed">
+        The build failed on the static export step. Check the logs to retry.
+      </Alert>
+      <Alert
+        variant="default"
+        icon={<Info className="text-faint" />}
+      >
+        ElloraUI is free while in beta. No card required.
+      </Alert>
+    </div>
+  );
+}`} filename="alert-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.FeedbackDisplay.AlertVariants />
@@ -16,11 +41,29 @@ status messages for validation results, plan limits and system notices.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+<Install slug="alert" />
 
-```bash
-pnpm dlx @elloraui/cli add alert
+
+## Usage
+
+Import the component from `@elloraui/ui` and compose it with your own content:
+
+```tsx
+import { Alert } from "@elloraui/ui";
+
+export function BillingAlert() {
+  return (
+    <Alert variant="warning" title="Plan limit reached">
+      Upgrade before the next billing cycle to keep publishing.
+    </Alert>
+  );
+}
 ```
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Variants
 
@@ -97,3 +140,7 @@ export function Danger() {
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

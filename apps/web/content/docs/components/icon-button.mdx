@@ -8,7 +8,61 @@ When an action needs just an icon — close, search, settings — the IconButton
 keeps the hit area generous while staying visually quiet. It ships the same
 `size` system as the Button, in square form.
 
-<ComponentPreview label="Icon button variants">
+<ComponentPreview label="Icon button variants" code={`"use client";
+
+import * as React from "react";
+import { IconButton, type IconButtonProps } from "@elloraui/ui";
+
+function Row(props: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-3" {...props} />
+  );
+}
+
+export function IconButtonVariants() {
+  return (
+    <Row>
+      <ButtonIconDemo variant="solid" label="Solid" />
+      <ButtonIconDemo variant="soft" label="Soft" />
+      <ButtonIconDemo variant="outline" label="Outline" />
+      <ButtonIconDemo variant="ghost" label="Ghost" />
+    </Row>
+  );
+}
+
+function ButtonIconDemo({
+  variant,
+  label,
+}: {
+  variant: NonNullable<IconButtonProps["variant"]>;
+  label: string;
+}) {
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <IconButton variant={variant} aria-label={label}>
+        <StarIcon />
+      </IconButton>
+      <span className="text-xs text-faint">{label}</span>
+    </div>
+  );
+}
+
+function StarIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-4"
+    >
+      <path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9L6.7 19.6l1.1-6L3.4 9.4l6-.8z" />
+    </svg>
+  );
+}`} filename="icon-button-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.Button.IconButtonVariants />
@@ -17,11 +71,30 @@ keeps the hit area generous while staying visually quiet. It ships the same
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+<Install slug="icon-button" />
 
-```bash
-pnpm dlx @elloraui/cli add icon-button
+
+## Usage
+
+Import the component from `@elloraui/ui` and compose it with your own content:
+
+```tsx
+import { IconButton } from "@elloraui/ui";
+import { Settings2 } from "lucide-react";
+
+export function SettingsButton() {
+  return (
+    <IconButton aria-label="Settings">
+      <Settings2 className="size-4" />
+    </IconButton>
+  );
+}
 ```
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Variants
 
@@ -80,3 +153,7 @@ Sizes are square: `xs` 28px, `sm` 32px, `md` 36px, `lg` 40px and `xl`
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

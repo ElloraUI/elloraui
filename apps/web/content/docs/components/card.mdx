@@ -8,7 +8,50 @@ A card groups related content into a single unit — with its own surface,
 padding and a quiet hierarchy. It is a layout primitive, not a container for
 everything.
 
-<ComponentPreview label="Card">
+<ComponentPreview label="Card" code={`"use client";
+
+import * as React from "react";
+import { Badge, Button, Card, CardBody, CardDescription, CardFooter, CardHeader, CardTitle, Progress, Separator } from "@elloraui/ui";
+
+function Row(props: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-3" {...props} />
+  );
+}
+
+export function CardDemo() {
+  return (
+    <Row>
+      <Card className="w-full max-w-sm">
+        <CardHeader>
+          <div>
+            <CardTitle>Usage this month</CardTitle>
+            <CardDescription>Across all your workspaces.</CardDescription>
+          </div>
+          <Badge variant="soft">+12%</Badge>
+        </CardHeader>
+        <CardBody>
+          <div className="flex items-end gap-2">
+            <span className="text-3xl font-medium tracking-[-0.03em] text-foreground">
+              $1,248
+            </span>
+            <span className="mb-1 text-sm text-faint">vs $1,114 last month</span>
+          </div>
+          <div className="mt-5">
+            <Progress value={68} aria-label="Plan usage" />
+          </div>
+        </CardBody>
+        <Separator className="my-5" />
+        <CardFooter>
+          <Button variant="outline" size="sm">
+            View invoice
+          </Button>
+          <Button size="sm">Upgrade</Button>
+        </CardFooter>
+      </Card>
+    </Row>
+  );
+}`} filename="card-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.FeedbackDisplay.CardDemo />
@@ -17,11 +60,43 @@ everything.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+<Install slug="card" />
 
-```bash
-pnpm dlx @elloraui/cli add card
+
+## Usage
+
+Import the component from `@elloraui/ui` and compose it with your own content:
+
+```tsx
+import {
+  Card,
+  CardBody,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@elloraui/ui";
+
+export function PlanCard() {
+  return (
+    <Card>
+      <CardHeader>
+        <div>
+          <CardTitle>Pro plan</CardTitle>
+          <CardDescription>
+            Everything in Free, plus unlimited projects.
+          </CardDescription>
+        </div>
+      </CardHeader>
+      <CardBody>Billed monthly. Cancel any time.</CardBody>
+    </Card>
+  );
+}
 ```
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Structure
 
@@ -32,6 +107,7 @@ unit, exported as one component set:
 ```tsx
 import {
   Badge,
+  Button,
   Card,
   CardBody,
   CardDescription,
@@ -66,7 +142,18 @@ export function MetricCard() {
 `variant="interactive"` lifts the card on hover for tappable tiles and
 navigation cards:
 
-<ComponentPreview label="Interactive card">
+<ComponentPreview label="Interactive card" code={`import { Card, CardDescription, CardTitle } from "@elloraui/ui";
+
+export function ResourceCard() {
+  return (
+    <Card variant="interactive" className="w-full max-w-xs p-6">
+      <CardTitle>Read the docs</CardTitle>
+      <CardDescription>
+        Everything from tokens to the full component API.
+      </CardDescription>
+    </Card>
+  );
+}`} filename="card-interactive-card.tsx">
 
 <demos.FeedbackDisplay.CardInteractive />
 
@@ -93,6 +180,12 @@ layout in denial.
 
 </Callout>
 
+## Accessibility
+
+- A card is a container and adds no semantics of its own. Use a real heading inside `CardTitle` so the card can be navigated by headings.
+- When the whole card is clickable, make one clear primary action. Do not nest buttons or links inside another interactive wrapper.
+- `variant="interactive"` adds hover styling only; keyboard users still need a visible focus ring on the underlying link or button.
+
 ## Props
 
 <PropsTable
@@ -117,3 +210,7 @@ layout in denial.
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

@@ -128,7 +128,7 @@ export function Navbar() {
                   width={33}
                   height={33}
                   priority
-                  className="h-[34px] w-[34px] object-contain"
+                  className="h-[33px] w-[33px] object-contain"
                 />
               </span>
 

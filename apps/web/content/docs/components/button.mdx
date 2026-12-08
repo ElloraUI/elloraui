@@ -8,7 +8,28 @@ The button is the most-used primitive in any interface — and the one that
 most benefits from getting the details right. Focus rings, motion on press,
 and a consistent scale make actions feel deliberate instead of incidental.
 
-<ComponentPreview label="Button variants">
+<ComponentPreview label="Button variants" code={`"use client";
+
+import * as React from "react";
+import { Button } from "@elloraui/ui";
+
+function Row(props: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-3" {...props} />
+  );
+}
+
+export function ButtonVariants() {
+  return (
+    <Row>
+      <Button>Primary</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="soft">Soft</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="ghost">Ghost</Button>
+    </Row>
+  );
+}`} filename="button-demo.tsx">
 
 <demos.Button.ButtonVariants />
 
@@ -16,11 +37,25 @@ and a consistent scale make actions feel deliberate instead of incidental.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+<Install slug="button" />
 
-```bash
-pnpm dlx @elloraui/cli add button
+
+## Usage
+
+Import the component from `@elloraui/ui` and compose it with your own content:
+
+```tsx
+import { Button } from "@elloraui/ui";
+
+export function SaveButton() {
+  return <Button>Save changes</Button>;
+}
 ```
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Variants
 
@@ -58,7 +93,18 @@ export function Variants() {
 
 The `size` prop scales the hit area while keeping type readable.
 
-<ComponentPreview label="Sizes">
+<ComponentPreview label="Sizes" code={`import { Button } from "@elloraui/ui";
+
+export function ButtonSizes() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button size="xs">Extra small</Button>
+      <Button size="sm">Small</Button>
+      <Button size="md">Medium</Button>
+      <Button size="lg">Large</Button>
+    </div>
+  );
+}`} filename="button-sizes.tsx">
 
 <demos.Button.ButtonSizes />
 
@@ -76,7 +122,26 @@ The `size` prop scales the hit area while keeping type readable.
 Icons slot cleanly into any button. Drop in any icon and it inherits the
 button's color and spacing.
 
-<ComponentPreview label="With icon">
+<ComponentPreview label="With icon" code={`import { Button } from "@elloraui/ui";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+
+export function ButtonWithIcon() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button>
+        Continue
+        <ArrowRight className="size-4" />
+      </Button>
+      <Button variant="ghost" asChild>
+        <Link href="/docs/components/button">
+          Read the docs
+          <ArrowRight className="size-4" />
+        </Link>
+      </Button>
+    </div>
+  );
+}`} filename="button-with-icon.tsx">
 
   <demos.Button.ButtonWithIcon />
 
@@ -89,7 +154,29 @@ the interaction cannot be double-fired. Pass `loadingLabel` to announce
 something specific to screen readers (defaults to `"Loading"` — the "Saving…"
 text you see in the demo only shows outside the loading state).
 
-<ComponentPreview label="Loading">
+<ComponentPreview label="Loading" code={`import * as React from "react";
+import { Button } from "@elloraui/ui";
+
+export function SaveButton() {
+  const [loading, setLoading] = React.useState(false);
+
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button
+        loading={loading}
+        onClick={() => {
+          setLoading(true);
+          window.setTimeout(() => setLoading(false), 1600);
+        }}
+      >
+        {loading ? "Saving…" : "Save changes"}
+      </Button>
+      <Button variant="outline" loading>
+        Loading…
+      </Button>
+    </div>
+  );
+}`} filename="button-loading.tsx">
 
   <demos.Button.ButtonLoading />
 
@@ -112,7 +199,21 @@ export function SaveButton() {
 Outlines trigger the `disabled` attribute natively — no JS needed, and
 assistive tech reports the control as disabled.
 
-<ComponentPreview label="Disabled">
+<ComponentPreview label="Disabled" code={`import { Button } from "@elloraui/ui";
+
+export function DisabledButtons() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button disabled>Disabled</Button>
+      <Button variant="secondary" disabled>
+        Disabled
+      </Button>
+      <Button variant="ghost" disabled>
+        Disabled
+      </Button>
+    </div>
+  );
+}`} filename="button-disabled.tsx">
 
 <demos.Button.ButtonDisabled />
 
@@ -169,3 +270,7 @@ none of them feel primary.
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

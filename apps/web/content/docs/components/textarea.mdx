@@ -8,7 +8,29 @@ A multi-line variant of the field system — same scale, borders and focus
 ring, built on the native `<textarea>`. Starts at four rows and can be
 resized vertically.
 
-<ComponentPreview label="Textarea">
+<ComponentPreview label="Textarea" code={`"use client";
+
+import * as React from "react";
+import { Label, Textarea } from "@elloraui/ui";
+
+function Field(props: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div className="grid w-full max-w-sm gap-3" {...props} />
+  );
+}
+
+export function TextareaBasic() {
+  return (
+    <Field>
+      <Label htmlFor="textarea-bio">Bio</Label>
+      <Textarea
+        id="textarea-bio"
+        placeholder="Tell people what you build…"
+      />
+      <p className="text-xs text-faint">You can write up to 160 characters.</p>
+    </Field>
+  );
+}`} filename="textarea-demo.tsx">
 
 {/* prettier-ignore */}
 <demos.Forms.TextareaBasic />
@@ -17,17 +39,50 @@ resized vertically.
 
 ## Installation
 
-Ships in `@elloraui/ui` as a package dependency. To copy the source instead:
+<Install slug="textarea" />
 
-```bash
-pnpm dlx @elloraui/cli add textarea
+
+## Usage
+
+Import the component from `@elloraui/ui` and compose it with your own content:
+
+```tsx
+import { Textarea } from "@elloraui/ui";
+
+export function NoteField() {
+  return <Textarea placeholder="Add a note…" aria-label="Note" />;
+}
 ```
+
+
+## Examples
+
+Each example pairs a live preview with copyable source.
 
 ## Sizes
 
 Share the field scale with `Input` — `sm`, `md` (default), `lg`:
 
-<ComponentPreview label="Textarea sizes">
+<ComponentPreview label="Textarea sizes" code={`import { Textarea } from "@elloraui/ui";
+
+export function TextareaSizes() {
+  return (
+    <div className="grid w-full max-w-sm gap-3">
+      <Textarea
+        size="sm"
+        minRows={3}
+        placeholder="Small"
+        aria-label="Small textarea"
+      />
+      <Textarea
+        size="lg"
+        minRows={5}
+        placeholder="Large"
+        aria-label="Large textarea"
+      />
+    </div>
+  );
+}`} filename="textarea-textarea-sizes.tsx">
 
 <demos.Forms.TextareaSizes />
 
@@ -80,3 +135,7 @@ it further. Pass `rows` explicitly to override the initial row count.
     },
   ]}
 />
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.
