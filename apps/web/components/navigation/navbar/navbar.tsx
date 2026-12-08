@@ -121,14 +121,14 @@ export function Navbar() {
               aria-label="ElloraUI home"
               className="group flex shrink-0 items-center gap-2.5"
             >
-              <span className="relative flex size-[33px] shrink-0 items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
+              <span className="relative flex size-[28px] shrink-0 items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
                 <Image
                   src="/logos/logo.png"
                   alt="ElloraUI"
-                  width={33}
-                  height={33}
+                  width={28}
+                  height={28}
                   priority
-                  className="h-[33px] w-[33px] object-contain"
+                  className="h-[28px] w-[28px] object-contain"
                 />
               </span>
 
