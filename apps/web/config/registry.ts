@@ -19,6 +19,11 @@ export interface ComponentEntry {
   category: ComponentCategory;
   /** FREE by default; PRO reserved for the future paid catalog. */
   tier: ComponentTier;
+  /**
+   * Release that first shipped this component, e.g. "0.2.0".
+   * Docs-only: the CLI registry builder does not read this field.
+   */
+  addedIn?: string;
   /** Search weight, higher first. */
   keywords: string[];
   href: string;
