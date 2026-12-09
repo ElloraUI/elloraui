@@ -1,11 +1,15 @@
 "use client";
 
-import type { HTMLAttributes, ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import type { ReactNode } from "react";
+import {
+  motion,
+  useReducedMotion,
+  type HTMLMotionProps,
+} from "framer-motion";
 
 import { MOTION } from "@/lib/motion";
 
-export interface BlurFadeProps extends HTMLAttributes<HTMLDivElement> {
+export interface BlurFadeProps extends HTMLMotionProps<"div"> {
   children: ReactNode;
   delay?: number;
   duration?: number;
