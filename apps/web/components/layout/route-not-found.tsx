@@ -6,7 +6,11 @@ import { Button } from "@/components/ui/button";
 export function RouteNotFound() {
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center px-6 py-24 text-center">
-      <Link href="/" aria-label="ElloraUI home" className="rounded-sm">
+      <Link
+        href="/"
+        aria-label="ElloraUI home"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm"
+      >
         <Logo variant="mark" size="lg" />
       </Link>
 

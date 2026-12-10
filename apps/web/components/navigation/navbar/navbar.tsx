@@ -119,7 +119,7 @@ export function Navbar() {
               href="/"
               onClick={closeMenu}
               aria-label="ElloraUI home"
-              className="flex shrink-0 items-center"
+              className="flex min-h-11 shrink-0 items-center"
             >
               <Logo priority />
             </Link>

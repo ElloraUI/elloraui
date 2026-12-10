@@ -12,7 +12,10 @@ export function Footer() {
       <Container size="xl">
         <div className="grid gap-12 py-16 md:grid-cols-[1.4fr_2fr] md:py-20">
           <div>
-            <Link href="/" className="inline-flex items-center">
+            <Link
+              href="/"
+              className="-my-2 inline-flex items-center py-2"
+            >
               <Logo />
             </Link>
 
