@@ -11,6 +11,7 @@ import { useTheme } from "next-themes";
 import { Logo } from "@/components/brand";
 import { GithubIcon } from "@/components/icons";
 import { Container } from "@/components/layout";
+import { Announcement } from "@/components/marketing/announcement/announcement";
 import { Button } from "@/components/ui/button";
 
 import { cn } from "@/lib/cn";
@@ -111,6 +112,13 @@ export function Navbar() {
 
   return (
     <>
+      {/*
+       * The announcement sits above the sticky header in normal flow, so it
+       * scrolls away while the navbar stays pinned. Every docs and marketing
+       * route renders Navbar, which keeps the bar global without page imports.
+       */}
+      <Announcement />
+
       <header className="sticky top-0 z-50 w-full border-b border-line bg-background/90 shadow-[0_1px_3px_rgba(0,0,0,0.025)] backdrop-blur-2xl">
         <Container size="xl">
           <div className="flex h-[48px] items-center justify-between gap-4">

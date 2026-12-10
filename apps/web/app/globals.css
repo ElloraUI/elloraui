@@ -45,6 +45,14 @@ body {
 }
 
 /*
+ * The bootstrap script sets this before paint so a dismissed announcement
+ * never flashes in while React hydrates.
+ */
+html[data-announcement-dismissed="true"] [data-announcement] {
+  display: none;
+}
+
+/*
  * Shiki — the theme lives in lib/code-theme.ts. The surface stays dark in
  * both site themes; do not force every token to one colour here.
  */
