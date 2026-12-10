@@ -39,6 +39,11 @@ body {
   outline-offset: 2px;
 }
 
+/* The command palette marks focus on the whole search row. */
+.command-input:focus-visible {
+  outline: none;
+}
+
 /*
  * Shiki — the theme lives in lib/code-theme.ts. The surface stays dark in
  * both site themes; do not force every token to one colour here.

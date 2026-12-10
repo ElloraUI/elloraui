@@ -1,11 +1,11 @@
 "use client";
 
 import { Command } from "cmdk";
-import { ArrowUpRight, CornerDownLeft, Search } from "lucide-react";
+import { ArrowUpRight, CornerDownLeft, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type RefObject } from "react";
 
-import { components } from "@/config/registry";
+import { getComponentGroups, isNew, searchScore } from "@/lib/catalog";
 
 import { cn } from "@/lib/cn";
 
@@ -33,7 +33,7 @@ const pageEntries: SearchEntry[] = [
     title: "CLI",
     href: "/docs/getting-started/cli",
     group: "Getting started",
-    keywords: "ellora add init command line registry",
+    keywords: "ellora add command line registry",
   },
   {
     title: "Theming",
@@ -66,6 +66,12 @@ const pageEntries: SearchEntry[] = [
     keywords: "sections patterns composed authentication settings stats search",
   },
   {
+    title: "Changelog",
+    href: "/changelog",
+    group: "Pages",
+    keywords: "release notes versions",
+  },
+  {
     title: "Roadmap",
     href: "/roadmap",
     group: "Pages",
@@ -73,158 +79,242 @@ const pageEntries: SearchEntry[] = [
   },
 ];
 
-const componentEntries: SearchEntry[] = components.map((component) => ({
-  title: component.name,
-  href: component.href,
-  group: "Components",
-  keywords: component.keywords.join(" "),
-}));
+const groupHeadingClasses =
+  "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-muted";
+
+const itemClasses = cn(
+  "flex w-full cursor-pointer items-center justify-between gap-4 rounded-lg px-3 py-2.5 text-left",
+  "text-sm data-[selected=true]:bg-soft",
+  "outline-none",
+);
 
 interface CommandMenuProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  returnFocusRef?: RefObject<HTMLElement | null>;
 }
 
-export function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
+export function CommandMenu({
+  open,
+  onOpenChange,
+  returnFocusRef,
+}: CommandMenuProps) {
   const router = useRouter();
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const skipFocusRestore = useRef(false);
   const [internalOpen, setInternalOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const titleId = useId();
 
   const isOpen = open ?? internalOpen;
-  const isOpenRef = useRef(isOpen);
+  const groups = getComponentGroups();
 
   useEffect(() => {
-    isOpenRef.current = isOpen;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (isOpen && !dialog.open) {
+      dialog.showModal();
+      window.setTimeout(() => inputRef.current?.focus(), 0);
+    } else if (!isOpen && dialog.open) {
+      dialog.close();
+    }
   }, [isOpen]);
 
-  const setOpen = (value: boolean) => {
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+    const previousOverflow = document.body.style.overflow;
+    const previousPadding = document.body.style.paddingRight;
+
+    document.body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPadding;
+    };
+  }, [isOpen]);
+
+  function setOpen(value: boolean) {
     onOpenChange?.(value);
     setInternalOpen(value);
-  };
 
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setOpen(!isOpenRef.current);
-      }
+    if (!value) {
+      setQuery("");
     }
-
-    window.addEventListener("keydown", onKeyDown);
-
-    return () => window.removeEventListener("keydown", onKeyDown);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    if (isOpen) {
-      window.setTimeout(() => inputRef.current?.focus(), 0);
-    }
-  }, [isOpen]);
+  }
 
   function navigate(href: string) {
+    skipFocusRestore.current = true;
     setOpen(false);
     router.push(href);
   }
 
+  function handleClose() {
+    setOpen(false);
+
+    if (!skipFocusRestore.current) {
+      returnFocusRef?.current?.focus();
+    }
+
+    skipFocusRestore.current = false;
+  }
+
+  function clearSearch() {
+    setQuery("");
+    inputRef.current?.focus();
+  }
+
   return (
-    <Command.Dialog
-      open={isOpen}
-      onOpenChange={setOpen}
-      label="Search"
-      className="fixed inset-0 z-[100] flex items-start justify-center p-4 pt-[12vh]"
-      overlayClassName="fixed inset-0 bg-background/70 backdrop-blur-sm"
-      contentClassName="w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_32px_96px_-24px_rgba(0,0,0,0.4)]"
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      onClose={handleClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          setOpen(false);
+        }
+      }}
+      className="fixed left-1/2 top-[12vh] m-0 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-2xl border border-line bg-surface p-0 text-foreground shadow-[0_32px_96px_-24px_rgba(0,0,0,0.4)] outline-none backdrop:bg-background/70 backdrop:backdrop-blur-sm"
     >
-      <div className="flex items-center gap-3 border-b border-line px-4">
-        <Search className="h-4 w-4 shrink-0 text-faint" />
+      <h2 id={titleId} className="sr-only">
+        Search components and docs
+      </h2>
 
-        <Command.Input
-          ref={inputRef}
-          placeholder="Search components and docs"
-          className="h-12 w-full bg-transparent text-[15px] text-foreground outline-none placeholder:text-faint"
-        />
+      <Command
+        label="Search components and docs"
+        filter={searchScore}
+        className="flex w-full flex-col"
+      >
+        <div className="flex items-center gap-3 border-b border-line px-4 transition-colors focus-within:bg-soft/40 focus-within:ring-2 focus-within:ring-inset focus-within:ring-foreground">
+          <Search aria-hidden="true" className="h-4 w-4 shrink-0 text-faint" />
 
-        <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[11px] text-faint">
-          esc
-        </kbd>
-      </div>
+          <Command.Input
+            ref={inputRef}
+            value={query}
+            onValueChange={setQuery}
+            placeholder="Search components and docs"
+            className="command-input h-12 w-full bg-transparent text-[15px] text-foreground outline-none placeholder:text-faint"
+          />
 
-      <Command.List className="max-h-[44vh] overflow-y-auto p-2">
-        <Command.Empty className="px-4 py-10 text-center text-sm text-faint">
-          Nothing found. Try a component name or a guide.
-        </Command.Empty>
-
-        <Command.Group
-          heading="Components"
-          className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-faint"
-        >
-          {componentEntries.map((entry) => (
-            <Command.Item
-              key={entry.href}
-              value={`${entry.group} ${entry.title} ${entry.keywords}`}
-              onSelect={() => navigate(entry.href)}
-              className={cn(
-                "flex w-full cursor-pointer items-center justify-between gap-4 rounded-lg px-3 py-2.5 text-left",
-                "text-sm data-[selected=true]:bg-soft",
-                "outline-none"
-              )}
+          {query ? (
+            <button
+              type="button"
+              onClick={clearSearch}
+              aria-label="Clear search"
+              className="flex size-8 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-soft hover:text-foreground"
             >
-              <span className="min-w-0">
-                <span className="block font-medium text-foreground">
-                  {entry.title}
-                </span>
-              </span>
+              <X aria-hidden="true" className="size-4" />
+            </button>
+          ) : (
+            <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[11px] text-muted">
+              esc
+            </kbd>
+          )}
+        </div>
 
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-line-strong" />
-            </Command.Item>
-          ))}
-        </Command.Group>
+        <Command.List className="max-h-[44vh] overflow-y-auto p-2">
+          <Command.Empty
+            role="status"
+            className="px-4 py-10 text-center text-sm leading-6 text-muted"
+          >
+            {query
+              ? `No matches for “${query}”. Try a component name, a category like Forms, or installation.`
+              : "Type a component name, a category, or a docs page."}
+          </Command.Empty>
 
-        <Command.Group
-          heading="Docs"
-          className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-faint"
-        >
-          {pageEntries.map((entry) => (
-            <Command.Item
-              key={entry.href}
-              value={`${entry.group} ${entry.title} ${entry.keywords}`}
-              onSelect={() => navigate(entry.href)}
-              className={cn(
-                "flex w-full cursor-pointer items-center justify-between gap-4 rounded-lg px-3 py-2.5 text-left",
-                "text-sm data-[selected=true]:bg-soft",
-                "outline-none"
-              )}
+          {groups.map((group) => (
+            <Command.Group
+              key={group.category}
+              heading={group.category}
+              className={groupHeadingClasses}
             >
-              <span className="min-w-0">
-                <span className="block font-medium text-foreground">
-                  {entry.title}
-                </span>
-                <span className="mt-0.5 block text-xs text-faint">
-                  {entry.group}
-                </span>
-              </span>
+              {group.items.map((component) => (
+                <Command.Item
+                  key={component.href}
+                  value={component.name}
+                  keywords={[
+                    component.category,
+                    component.description,
+                    ...component.keywords,
+                  ]}
+                  onSelect={() => navigate(component.href)}
+                  className={itemClasses}
+                >
+                  <span className="min-w-0">
+                    <span className="flex items-center gap-2 font-medium text-foreground">
+                      <span className="truncate">{component.name}</span>
 
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-line-strong" />
-            </Command.Item>
+                      {isNew(component) && (
+                        <span className="shrink-0 rounded-full border border-line px-1.5 py-px text-[10px] font-medium text-muted">
+                          New
+                        </span>
+                      )}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-muted">
+                      {component.category}
+                    </span>
+                  </span>
+
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-line-strong"
+                  />
+                </Command.Item>
+              ))}
+            </Command.Group>
           ))}
-        </Command.Group>
-      </Command.List>
 
-      <div className="flex items-center gap-4 border-t border-line px-4 py-2.5 text-[11px] text-faint">
-        <span className="flex items-center gap-1.5">
-          <kbd className="rounded border border-line px-1">↵</kbd>
-          Open
-        </span>
-        <span className="flex items-center gap-1.5">
-          <kbd className="rounded border border-line px-1">esc</kbd>
-          Close
-        </span>
-        <span className="ml-auto flex items-center gap-1">
-          <CornerDownLeft className="h-3 w-3" />
-          ElloraUI search
-        </span>
-      </div>
-    </Command.Dialog>
+          <Command.Group heading="Docs" className={groupHeadingClasses}>
+            {pageEntries.map((entry) => (
+              <Command.Item
+                key={entry.href}
+                value={entry.title}
+                keywords={[entry.group, entry.keywords ?? ""]}
+                onSelect={() => navigate(entry.href)}
+                className={itemClasses}
+              >
+                <span className="min-w-0">
+                  <span className="block font-medium text-foreground">
+                    {entry.title}
+                  </span>
+                  <span className="mt-0.5 block text-xs text-muted">
+                    {entry.group}
+                  </span>
+                </span>
+
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="h-4 w-4 shrink-0 text-line-strong"
+                />
+              </Command.Item>
+            ))}
+          </Command.Group>
+        </Command.List>
+
+        <div className="flex items-center gap-4 border-t border-line px-4 py-2.5 text-[11px] text-muted">
+          <span className="flex items-center gap-1.5">
+            <kbd aria-hidden="true" className="rounded border border-line px-1">
+              ↵
+            </kbd>
+            Open
+          </span>
+          <span className="flex items-center gap-1.5">
+            <kbd className="rounded border border-line px-1">esc</kbd>
+            Close
+          </span>
+          <span className="ml-auto flex items-center gap-1">
+            <CornerDownLeft aria-hidden="true" className="h-3 w-3" />
+            ElloraUI search
+          </span>
+        </div>
+      </Command>
+    </dialog>
   );
 }

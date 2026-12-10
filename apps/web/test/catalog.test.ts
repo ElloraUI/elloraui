@@ -14,6 +14,7 @@ import {
   getSearchText,
   isNew,
   latestRelease,
+  searchScore,
   totalCategories,
   totalComponents,
 } from "../lib/catalog";
@@ -104,5 +105,31 @@ describe("component catalogue", () => {
     expect(isNew(nextRelease, "0.2.0")).toBe(true);
     expect(isNew(nextRelease, "0.3.0")).toBe(false);
     expect(isNew(nextRelease, "0.1.0")).toBe(false);
+  });
+});
+
+describe("command palette ranking", () => {
+  it("ranks a name match above a keyword match", () => {
+    const button = searchScore("Button", "button", ["action", "click"]);
+    const iconButton = searchScore("Icon Button", "button", ["icon"]);
+
+    expect(button).toBe(1);
+    expect(iconButton).toBeGreaterThan(0);
+    expect(button).toBeGreaterThan(iconButton);
+  });
+
+  it("finds categories and keywords without fuzzy noise", () => {
+    expect(searchScore("Checkbox", "check", ["Forms", "check"])).toBeGreaterThan(
+      0,
+    );
+    expect(searchScore("Switch", "check", ["Forms", "checkbox"])).toBeGreaterThan(
+      0,
+    );
+    expect(searchScore("Breadcrumb", "check", ["Navigation", "path"])).toBe(0);
+    expect(searchScore("Button", "check", ["Actions", "click"])).toBe(0);
+  });
+
+  it("returns every item for an empty query", () => {
+    expect(searchScore("Anything", "  ")).toBe(1);
   });
 });

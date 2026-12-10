@@ -34,6 +34,7 @@ import {
   type DataTableColumn,
   Drawer,
   DrawerContent,
+  DrawerTrigger,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -61,6 +62,7 @@ import {
   Separator,
   Sheet,
   SheetContent,
+  SheetTrigger,
   Skeleton,
   Spinner,
   Switch,
@@ -206,7 +208,7 @@ const previews: Record<string, () => React.ReactElement> = {
   checkbox: () => (
     <Center>
       <div className="flex flex-col items-start gap-1.5">
-        <Checkbox size="sm" defaultChecked>
+        <Checkbox size="sm" checked onChange={() => {}}>
           Design tokens
         </Checkbox>
         <Checkbox size="sm">Component library</Checkbox>
@@ -219,7 +221,7 @@ const previews: Record<string, () => React.ReactElement> = {
   radio: () => (
     <Center>
       <div className="flex flex-col items-start gap-1.5">
-        <Radio name="demo-radio" defaultChecked />
+        <Radio name="demo-radio" checked onChange={() => {}} />
         <span className="-mt-1.5 ml-2 text-sm text-foreground">Pixel</span>
         <Radio name="demo-radio" />
         <span className="ml-2 text-sm text-foreground">Verified</span>
@@ -249,7 +251,7 @@ const previews: Record<string, () => React.ReactElement> = {
 
   /* --- Navigation -------------------------------------------------------- */
   tabs: () => (
-    <Center className="justify-start">
+    <Center className="items-start">
       <div className="w-full max-w-[300px]">
         <Tabs defaultValue="design">
           <TabsList variant="pills" className="justify-start">
@@ -271,7 +273,7 @@ const previews: Record<string, () => React.ReactElement> = {
     </Center>
   ),
   breadcrumb: () => (
-    <Center className="justify-start">
+    <Center className="items-start">
       <Breadcrumb>
         <BreadcrumbList>
           <BreadcrumbItem>
@@ -288,14 +290,14 @@ const previews: Record<string, () => React.ReactElement> = {
     </Center>
   ),
   pagination: () => (
-    <Center className="justify-start">
+    <Center className="items-start">
       <Pagination page={2} pageCount={3} />
     </Center>
   ),
   "dropdown-menu": () => (
     <Center>
       <DropdownMenu>
-        <DropdownMenuTrigger>
+        <DropdownMenuTrigger asChild>
           <Button size="sm" variant="outline">
             Actions
           </Button>
@@ -335,7 +337,7 @@ const previews: Record<string, () => React.ReactElement> = {
   /* --- Overlays ---------------------------------------------------------- */
   tooltip: () => (
     <Center className="flex-row gap-3">
-      <Tooltip content="Current version — 1.0" defaultOpen placement="top">
+      <Tooltip content="Current version — 1.0" placement="top">
         <IconButton aria-label="Version">
           <Bell className="size-4" />
         </IconButton>
@@ -375,6 +377,11 @@ const previews: Record<string, () => React.ReactElement> = {
   drawer: () => (
     <Center>
       <Drawer>
+        <DrawerTrigger asChild>
+          <Button size="sm" variant="outline">
+            Open drawer
+          </Button>
+        </DrawerTrigger>
         <DrawerContent>
           <DialogHeader>
             <DialogTitle>New widget</DialogTitle>
@@ -394,6 +401,11 @@ const previews: Record<string, () => React.ReactElement> = {
   sheet: () => (
     <Center>
       <Sheet>
+        <SheetTrigger asChild>
+          <Button size="sm" variant="outline">
+            Open sheet
+          </Button>
+        </SheetTrigger>
         <SheetContent>
           <DialogHeader>
             <DialogTitle>Settings</DialogTitle>
@@ -441,7 +453,6 @@ const previews: Record<string, () => React.ReactElement> = {
       <div className="pointer-events-none">
         <HoverCard
           placement="top"
-          defaultOpen
           content={
             <div className="flex items-start gap-3">
               <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-soft">
@@ -560,7 +571,7 @@ const previews: Record<string, () => React.ReactElement> = {
     </Center>
   ),
   accordion: () => (
-    <Center className="justify-start">
+    <Center className="items-start">
       <Accordion type="single" collapsible defaultValue="item-1" className="w-full max-w-[300px]">
         <AccordionItem value="item-1">
           <AccordionTrigger className="px-4 py-2.5">
@@ -580,7 +591,7 @@ const previews: Record<string, () => React.ReactElement> = {
     </Center>
   ),
   collapsible: () => (
-    <Center className="justify-start">
+    <Center className="items-start">
       <Collapsible className="w-full max-w-[280px]">
         <CollapsibleTrigger className="w-full rounded-lg border border-line bg-surface px-4 py-2.5 text-left">
           <span className="text-sm font-medium text-foreground">Advanced</span>
@@ -591,7 +602,7 @@ const previews: Record<string, () => React.ReactElement> = {
     </Center>
   ),
   "scroll-area": () => (
-    <Center className="justify-start">
+    <Center className="items-start">
       <ScrollArea className="h-24 w-full max-w-[280px] rounded-lg border border-line bg-surface">
         <div className="space-y-1.5 p-3 text-[13px] leading-5 text-muted">
           {Array.from({ length: 6 }, (_, i) => (
@@ -611,7 +622,7 @@ const previews: Record<string, () => React.ReactElement> = {
     </Center>
   ),
   table: () => (
-    <Center className="justify-start">
+    <Center className="items-start">
       <div className="w-full max-w-[320px] overflow-hidden rounded-lg border border-line">
         <Table className="text-xs">
           <TableHeader>
@@ -667,7 +678,7 @@ const previews: Record<string, () => React.ReactElement> = {
       { id: "c", name: "Nova", status: "Paused" },
     ];
     return (
-      <Center className="justify-start">
+      <Center className="items-start">
         <div className="w-full max-w-[320px]">
           <DataTable columns={columns} data={rows} density="compact" />
         </div>

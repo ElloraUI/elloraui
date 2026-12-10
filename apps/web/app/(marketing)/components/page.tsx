@@ -1,97 +1,71 @@
 import type { Metadata } from "next";
 
-import { CatalogHeader } from "@/components/marketing/catalog/catalog-header";
-import { Container } from "@/components/layout";
-
 import { Footer, Navbar } from "@/components/navigation";
+import { CatalogGrid } from "@/components/marketing/catalog/catalog-grid";
+import { CatalogHeader } from "@/components/marketing/catalog/catalog-header";
+import { CatalogMobileNav } from "@/components/marketing/catalog/catalog-mobile-nav";
+import { CatalogRail } from "@/components/marketing/catalog/catalog-rail";
+import { CatalogSidebar } from "@/components/marketing/catalog/catalog-sidebar";
 
-import { componentCategories, components } from "@/config/registry";
+import {
+  getComponentGroups,
+  totalCategories,
+  totalComponents,
+} from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Components",
   description:
-    "The ElloraUI catalog — production-ready React components that are typed, accessible and free.",
+    "Browse the ElloraUI component catalog: typed React primitives with keyboard behavior, visible focus, and documentation for every state.",
 };
 
 export default function ComponentsPage() {
-  const freeCount = components.filter((c) => c.tier === "free").length;
+  const groups = getComponentGroups();
 
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-toast focus:rounded-md focus:bg-foreground focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-background"
+      >
+        Skip to components
+      </a>
+
       <Navbar />
-      <main>
-        <CatalogHeader total={components.length} free={freeCount} />
 
-        <Container size="xl" className="py-20">
-          <div className="space-y-20">
-            {componentCategories.map((category) => {
-              const items = components.filter(
-                (component) => component.category === category
-              );
+      <main id="main-content" tabIndex={-1} className="outline-none">
+        <div className="mx-auto w-full max-w-[1400px] px-6 lg:px-8">
+          <CatalogHeader
+            total={totalComponents}
+            categories={totalCategories}
+          />
 
-              if (items.length === 0) {
-                return null;
-              }
+          <div className="flex items-start gap-6 pb-24 pt-8 xl:gap-8">
+            <aside
+              aria-label="Component navigation"
+              className="sticky top-12 hidden h-[calc(100dvh-3rem)] w-[216px] shrink-0 overflow-y-auto pb-10 no-scrollbar lg:block"
+            >
+              <CatalogSidebar groups={groups} total={totalComponents} />
+            </aside>
 
-              return (
-                <section key={category}>
-                  <div className="flex items-end justify-between gap-6 border-b border-line pb-4">
-                    <h2 className="text-sm font-medium uppercase tracking-[0.16em] text-faint">
-                      {category}
-                    </h2>
-                    <p className="font-mono text-xs text-faint">
-                      {String(items.length).padStart(2, "0")}
-                    </p>
-                  </div>
+            <div className="min-w-0 flex-1">
+              <div className="mb-6 lg:hidden">
+                <CatalogMobileNav groups={groups} total={totalComponents} />
+              </div>
 
-                  <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {items.map((component) => (
-                      <a
-                        key={component.slug}
-                        href={component.href}
-                        className="group relative flex flex-col justify-between gap-6 overflow-hidden rounded-xl border border-line bg-surface p-6 transition-colors duration-200 hover:border-line-strong"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between gap-3">
-                            <span className="font-mono text-xs text-faint">
-                              {component.command}
-                            </span>
+              <CatalogGrid groups={groups} />
+            </div>
 
-                            <span className="inline-flex items-center rounded-full border border-line bg-soft px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.1em] text-muted">
-                              {component.tier === "free" ? "free" : "pro"}
-                            </span>
-                          </div>
-
-                          <h3 className="mt-6 text-lg font-medium tracking-[-0.02em] text-foreground">
-                            {component.name}
-                          </h3>
-
-                          <p className="mt-2 text-sm leading-6 text-muted">
-                            {component.description}
-                          </p>
-                        </div>
-
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs text-faint">
-                            {component.keywords.slice(0, 3).join(" · ")}
-                          </span>
-
-                          <span
-                            aria-hidden="true"
-                            className="text-sm text-faint transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-foreground"
-                          >
-                            →
-                          </span>
-                        </div>
-                      </a>
-                    ))}
-                  </div>
-                </section>
-              );
-            })}
+            <aside
+              aria-label="Install"
+              className="sticky top-12 hidden h-[calc(100dvh-3rem)] w-[192px] shrink-0 overflow-y-auto pb-10 no-scrollbar xl:block"
+            >
+              <CatalogRail />
+            </aside>
           </div>
-        </Container>
+        </div>
       </main>
+
       <Footer />
     </>
   );

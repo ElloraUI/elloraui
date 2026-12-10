@@ -43,6 +43,39 @@ export function getSearchText(component: ComponentEntry): string {
   ].join(" ");
 }
 
+/**
+ * Ranking for the command palette. Names win, then categories and keywords;
+ * descriptions only match when they contain the query. Returning 0 hides the
+ * item. cmdk calls this for every item on each keystroke.
+ */
+export function searchScore(
+  value: string,
+  search: string,
+  keywords: string[] = [],
+): number {
+  const query = search.trim().toLowerCase();
+  if (!query) return 1;
+
+  const label = value.toLowerCase();
+  if (label === query) return 1;
+  if (label.startsWith(query)) return 0.95;
+  if (label.split(/\s+/).some((word) => word.startsWith(query))) return 0.9;
+  if (label.includes(query)) return 0.8;
+
+  const terms = keywords.map((keyword) => keyword.toLowerCase());
+  if (terms.some((term) => term === query)) return 0.7;
+  if (
+    terms.some((term) =>
+      term.split(/\s+/).some((word) => word.startsWith(query)),
+    )
+  ) {
+    return 0.6;
+  }
+  if (terms.some((term) => term.includes(query))) return 0.5;
+
+  return 0;
+}
+
 export function isNew(
   component: ComponentEntry,
   release: string = latestRelease,
