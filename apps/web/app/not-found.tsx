@@ -1,7 +1,5 @@
+import { RouteNotFound } from "@/components/layout/route-not-found";
+
 export default function NotFound() {
-  return (
-    <main className="flex min-h-screen items-center justify-center">
-      <h1 className="text-3xl font-semibold">404 — Page Not Found</h1>
-    </main>
-  );
+  return <RouteNotFound />;
 }

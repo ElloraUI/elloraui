@@ -1,19 +1,17 @@
-import Image from "next/image";
+import { Logo } from "@/components/brand";
 
 export default function Loading() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-5">
-      <Image
-        src="/logos/logo.png"
-        alt="ElloraUI"
-        width={40}
-        height={40}
-        className="h-10 w-10 animate-pulse"
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-5">
+      <Logo
+        variant="mark"
+        size="lg"
+        className="animate-pulse motion-reduce:animate-none"
       />
 
-      <span className="text-sm text-faint">
+      <p role="status" className="text-sm text-muted">
         Loading ElloraUI…
-      </span>
+      </p>
     </main>
   );
 }

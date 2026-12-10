@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { Menu, MoonStar, Search, Sun, X } from "lucide-react";
@@ -9,6 +8,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 
+import { Logo } from "@/components/brand";
 import { GithubIcon } from "@/components/icons";
 import { Container } from "@/components/layout";
 import { Button } from "@/components/ui/button";
@@ -119,22 +119,9 @@ export function Navbar() {
               href="/"
               onClick={closeMenu}
               aria-label="ElloraUI home"
-              className="group flex shrink-0 items-center gap-2.5"
+              className="flex shrink-0 items-center"
             >
-              <span className="relative flex size-[28px] shrink-0 items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
-                <Image
-                  src="/logos/logo.png"
-                  alt=""
-                  width={28}
-                  height={28}
-                  priority
-                  className="h-[28px] w-[28px] object-contain"
-                />
-              </span>
-
-              <span className="text-[20px] font-semibold tracking-[-0.055em] text-foreground">
-                Ellora<span className="text-muted">UI</span>
-              </span>
+              <Logo priority />
             </Link>
 
             {/* Desktop navigation */}

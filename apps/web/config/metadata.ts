@@ -36,6 +36,9 @@ export const siteMetadata: Metadata = {
     images: [
       {
         url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "ElloraUI — components you can own.",
       },
     ],
   },
@@ -44,7 +47,14 @@ export const siteMetadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.name,
     description: siteConfig.description,
-    images: [siteConfig.ogImage],
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "ElloraUI — components you can own.",
+      },
+    ],
   },
 
   robots: {
