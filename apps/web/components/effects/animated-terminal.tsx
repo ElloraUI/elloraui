@@ -106,7 +106,7 @@ export function AnimatedTerminal({
       return;
     }
 
-    const timers: ReturnType<typeof setTimeout>[] = [];
+    const timers: number[] = [];
     let elapsed = START_DELAY_MS;
 
     lines.forEach((line, index) => {
@@ -136,7 +136,7 @@ export function AnimatedTerminal({
       }
     });
 
-    return () => timers.forEach((timer) => clearTimeout(timer));
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
     // `lines` is expected to be a stable module-level array.
   }, [autoPlay, lines]);
 

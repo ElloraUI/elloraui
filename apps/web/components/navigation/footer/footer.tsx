@@ -19,7 +19,7 @@ export function Footer() {
               <span className="relative flex size-[33px] shrink-0 items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
                 <Image
                   src="/logos/logo.png"
-                  alt="ElloraUI"
+                  alt=""
                   width={33}
                   height={33}
                   priority
@@ -42,7 +42,7 @@ export function Footer() {
               v0.1.0 — early access
             </div>
 
-            <p className="mt-4 font-mono text-[11px] text-faint">
+            <p className="mt-4 font-mono text-[11px] text-muted">
               MIT licensed · React 19 · Tailwind CSS v4
             </p>
           </div>
@@ -50,7 +50,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {footerSections.map((section) => (
               <div key={section.title}>
-                <h3 className="text-xs font-medium uppercase tracking-[0.16em] text-faint">
+                <h3 className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
                   {section.title}
                 </h3>
 
@@ -90,7 +90,7 @@ export function Footer() {
         <div className="flex flex-col items-center justify-between gap-4 border-t border-line py-8 text-sm text-muted md:flex-row">
           <p>© {new Date().getFullYear()} ElloraUI. Released under the MIT License.</p>
 
-          <p className="flex items-center gap-2 text-faint">
+          <p className="flex items-center gap-2 text-muted">
             Crafted for developers who care about design.
           </p>
         </div>

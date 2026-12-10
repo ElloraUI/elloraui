@@ -8,7 +8,9 @@
     "build": "node scripts/generate-content.mjs && next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "posters": "node scripts/generate-posters.mjs"
   },
   "dependencies": {
     "@elloraui/ui": "workspace:*",
@@ -44,6 +46,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3.2.7"
   }
 }

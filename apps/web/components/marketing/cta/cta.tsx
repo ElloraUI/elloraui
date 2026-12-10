@@ -7,27 +7,13 @@ export function CTA() {
       <Container size="xl">
         <Reveal>
           <div className="relative overflow-hidden rounded-2xl bg-foreground px-8 py-20 text-center text-background sm:px-12 sm:py-28">
-            <div
-              className="pointer-events-none absolute inset-0 opacity-[0.18]"
-              style={{
-                background:
-                  "radial-gradient(640px 320px at 50% 0%, rgba(128,128,128,0.5), transparent 70%)",
-              }}
-              aria-hidden="true"
-            />
-
             <div className="relative mx-auto max-w-2xl">
-              <p className="flex items-center justify-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-background/60">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
-                </span>
+              <p className="text-xs font-medium text-background/60">
                 Everything is free
               </p>
 
               <h2 className="mt-7 text-balance text-display-lg font-medium leading-[1.02] text-background sm:text-5xl md:text-[3.5rem]">
-                Start with one{" "}
-                <span className="italic">button.</span>
+                Start with one button.
               </h2>
 
               <p className="mx-auto mt-6 max-w-lg text-[17px] leading-[1.75] text-background/70">

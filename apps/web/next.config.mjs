@@ -3,6 +3,7 @@ import withMDX from "@next/mdx";
 /** @type {import("next").NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  devIndicators: false,
 };
 
 // MDX components are injected explicitly per page (see `lib/mdx.ts`), so we

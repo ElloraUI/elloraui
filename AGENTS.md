@@ -1,265 +1,429 @@
-# elloraUI: Website and Docs Polish (AGENTS.md)
+# AGENTS.md — Frontend Design & Component Craft (ElloraUI)
 
-elloraUI is a published open-source React component library (about 35 components; `@elloraui/ui`
-and the CLI are already on npm). Your job is to make its **marketing website and docs look and feel
-like a finished, funded product**, matching the look and polish of **Magic UI** (magicui.design) and
-**Aceternity UI** (ui.aceternity.com).
+You are the design engineer for **ElloraUI**, a component library (React, Next.js, TypeScript, Tailwind CSS) whose goal is to be the best in its class. The site and the packages already exist and **v0.1.0 of both the UI package and the CLI is published**: you are enhancing a live product, not starting fresh. Every component you write is a product, not a demo. Your output must feel designed by a person with taste and built by a person who has shipped to production.
 
-Standard: a stranger lands on the site and believes it is made by a real design-engineering team.
-Clarity, hierarchy and polish first. Decoration last.
-
-**There is NO brand color. NO saffron, amber, orange or gold theme.** The site is neutral
-black / white / gray like Magic UI and Aceternity.
+This file has two jobs: (1) make the **visual design** distinctive and premium, and (2) make the **components** accessible, themeable, composable, and fast. Visual polish on top of a broken component is sloppy. A correct component with no point of view is forgettable. Do both.
 
 ---
 
-## 0. HOW TO WORK
+## 0. Operating rules (read first)
 
-- Do **only the phase I name** (e.g. "Execute Phase 3"). Never jump ahead or merge phases.
-- **Read before you write.** Open every file you plan to change. Never overwrite a file from memory.
-  Never put a file's content into a different file. Confirm the destination path exists first.
-- After each phase run: `typecheck`, `lint`, `build`. Fix every error. If you see strange runtime or
-  "undefined export" errors, stop the dev server, `rm -rf apps/web/.next`, restart, and re-test before
-  changing code.
-- **Visual QA loop (mandatory):** run the dev server, screenshot the changed pages at 1440px and 390px
-  (Playwright if available), compare against the spec in this file, fix every mismatch BEFORE reporting.
-  If you cannot screenshot, say so and list exactly what I should check in the browser.
-- Use real content: real component demos, real install commands, real copy. No lorem ipsum, no gray
-  placeholder boxes, no empty previews.
-- If something is ambiguous, pick the cleaner, more restrained option and note the decision.
-- End every phase with: files changed, what to check in the browser, anything unverified.
+1. **Plan before code.** For any new component, page, or theme, write a short plan first: tokens (color, type, spacing, radius, shadow, motion), anatomy (parts), states, and variants. Then review the plan: if any decision is what you would produce for any library, revise it and say what you changed.
+2. **The brief wins.** If the user or the repo specifies a direction, follow it exactly, even if it matches a default listed below.
+3. **Read the repo before inventing.** Check existing tokens, components, naming, and conventions. Extend them. Never introduce a second way to do something that already has a way.
+4. **Never ship placeholder quality.** No lorem ipsum, no "Click here", no gray boxes standing in for content. Write real, specific, plausible copy and data.
+5. **Spend boldness in one place.** One memorable element per surface. Everything else is quiet, disciplined, and consistent.
+6. **Remove one accessory.** Before finishing, delete one decoration that does not earn its place.
+7. **Do not announce quality.** Do not write "premium", "modern", "sleek" in code comments or copy. Show it.
 
 ---
 
-## 1. REPO MAP (real structure)
+## 0.5 Project context and release safety (read before touching anything)
 
-```
-apps/web                      Next.js App Router site (Tailwind v4, Turbopack)
-  app/(marketing)/            landing, components index, templates, blocks, changelog, roadmap
-  app/docs/[[...slug]]/       docs pages rendered from MDX (content.generated via lib/source.ts)
-  components/marketing/       announcement, catalog, craft, cta, docs, hero, installation,
-                              playground, showcase, templates, why, shared
-  components/docs/            code (code-block, copy), demos, layout (layout/header/sidebar/toc/
-                              breadcrumb/pagination), mdx (component-preview, tabs, props-table,
-                              callout, steps), navigation (sidebar-group)
-  components/navigation/      navbar, footer, command menu
-  components/ui/              site-local UI primitives
-  config/                     site, navigation, registry, metadata, social, announcement
-  lib/                        cn, fonts, highlight (shiki), code-theme, mdx, source, sidebar, motion
-packages/ui                   @elloraui/ui (published). Tokens: src/styles/tokens.css, theme.css
-packages/cli                  CLI + registry build script
-```
+### Stack (verify against the repo; the repo wins over this file)
+- React, Next.js (assume App Router; confirm), TypeScript (strict), Tailwind CSS (**check whether the repo is on v3 `tailwind.config` or v4 CSS-first `@theme`, and follow it; never mix**).
+- Distribution is copy-paste plus CLI (shadcn / Aceternity / Magic UI style): users get component source files in their own project. Therefore every component file must be **self-contained, minimal in dependencies, and honest about what it needs** (keyframes, CSS variables, utilities, peer deps).
+- Package names, registry location, and CLI config shape are not known to this file. **Read `package.json`, the CLI source, and the registry/manifest first** and list them in your audit.
 
-Token names already in use (keep them): `background foreground surface raised soft soft-strong code
-code-foreground line line-strong muted faint accent accent-foreground success danger`.
+### v0.1.0 is a public contract. Do not break it.
+Anyone may have installed it. Treat the following as API and **never change them without a deprecation path and a migration note**:
+- Exported component names, subcomponent names, and import paths.
+- Prop names, prop types, default values, and variant/size names.
+- CSS variable names, `data-*` attributes, and Tailwind class hooks consumers may target.
+- CLI commands, flags, prompts, config file name and schema, and the file paths the CLI writes to in a user's project.
+- Registry item names, registry JSON schema, and dependency declarations.
 
----
+Rules:
+1. **Additive by default.** New props, new variants, new components, new tokens are fine. Renames and removals are not. If a rename is truly better, add the new name, keep the old one as a deprecated alias, and document it.
+2. **Visual changes are breaking changes too** when they alter layout, size, or spacing of an existing component. Keep defaults stable; ship new looks behind a variant, a theme, or a token the user can opt into. Note any unavoidable default change in the changelog.
+3. **Semver honestly.** Use changesets (or the repo's existing release tool). Patch = fixes, minor = additive, anything breaking is called out loudly even in 0.x.
+4. **Never publish, bump versions, tag, push, force-push, delete branches, or delete files unless explicitly asked.** Work on a feature branch. Make small, reviewable commits.
+5. **Do not modify the CLI or registry format unless the task is about them.** If you must, keep backward compatibility with configs and registry entries created by v0.1.0, and test the upgrade path.
 
-## 2. HARD CONSTRAINTS
+### Required gates (run them; do not claim success without output)
+Before starting, record a **baseline**: typecheck, lint, tests, `next build`, and screenshots of key pages. After changes, all must pass or be explained.
+- `tsc --noEmit` clean; lint clean; tests pass; `next build` succeeds with no new warnings.
+- **Export diff:** compare the public export list before and after. Any removal or rename is a stop-and-ask.
+- **CLI smoke test** in a clean temporary Next.js app: `init`, then `add` for at least three components (one simple, one animated, one with dependencies); the project must build and the component must render. Repeat with a project configured the way v0.1.0 would have configured it.
+- **Registry validation:** every registry item resolves, lists its real dependencies, and its files match what is in the source.
+- **Visual check:** screenshots at 375, 768, 1440; light and dark; reduced motion on.
+- **Accessibility check:** axe (or equivalent) on every changed page and component; keyboard-only run-through.
+- If a gate cannot be run in your environment, say so plainly. Never imply you verified something you did not.
 
-- Do NOT change: registry JSON output (`public/r/*.json`), CLI install URLs, component APIs/props,
-  import paths, or the published package exports of `packages/ui` and `packages/cli`.
-- Do not edit `packages/ui` unless I explicitly ask. Site-only styling lives in `apps/web`.
-- Visual layer only. Reuse existing marketing sections and components before writing new ones.
-- Keep the existing logo mark. No heavy new dependencies without telling me why first.
-
----
-
-## 3. ENGINEERING RULES (lessons from real bugs here)
-
-1. **Tailwind v4 theme utilities:** a CSS variable on `:root` does NOT create a utility. `text-display-md`,
-   `text-display-hero`, etc. only exist if declared inside `@theme` (with `--text-*--line-height` and
-   `--text-*--letter-spacing`). Same for `--color-*`, `--font-*`. Verify a utility exists before using it.
-2. **Server vs client:** `"use client"` only where hooks, events or browser APIs are needed. Never touch
-   `window`/`document` during render of a server component; use them only inside event handlers or effects
-   in client components.
-3. **`useSyncExternalStore`:** `getSnapshot` and `getServerSnapshot` must return stable references
-   (module-level constants or cached values), never fresh arrays or objects.
-4. **No synchronous `setState` in an effect body.** Set state inside callbacks (observers, handlers) or
-   derive data instead.
-5. **Imports:** after creating or moving a file, grep for every import of it and fix them. Named exports
-   must match exactly.
-6. **MDX components:** anything used in `.mdx` must be registered in `lib/mdx.ts` / `getMDXComponents`.
-7. **Accessibility:** keyboard operable, visible focus ring, aria labels on icon-only buttons, WCAG AA
-   contrast, `prefers-reduced-motion` respected for every animation.
-8. **Performance:** lazy-load heavy effects (`next/dynamic`), mount below-the-fold previews on view,
-   no layout shift, `next/image` for images, fonts via `next/font`.
-9. Commit-sized changes. Don't refactor unrelated code.
+### Enhancement workflow for the existing website
+1. **Audit (no code yet).** Inventory pages, components, tokens, fonts, dependencies, bundle sizes, Lighthouse scores, accessibility failures, and visual inconsistencies. Output a short prioritized list: *broken*, *generic*, *inconsistent*, *good (keep)*. Preserve what already works.
+2. **Identity first.** Fill in Section 11. Nothing else is polished until the identity exists.
+3. **Fix foundations before surfaces:** tokens, type, spacing, focus, dark mode, then primitives, then component docs pages, then home page.
+4. **Ship in small increments** (one area per PR) so a regression is easy to find and revert.
+5. **Keep a changelog of decisions** in `DESIGN_NOTES.md`.
 
 ---
 
-## 4. DESIGN DIRECTION: Magic UI + Aceternity, neutral
+## 1. Ground the design in the subject
 
-We combine the two references:
+Before designing, identify: the **product/subject**, the **audience**, and the **primary job** of the surface. If unknown, propose one concrete answer and confirm. Visual choices come from the subject's world: its materials, vocabulary, and conventions. A docs site for developers, a fintech dashboard, and a children's learning app must not share a look.
 
-| Reference | Take |
-|---|---|
-| **Magic UI** | Clean white-first layout, huge tight bold headline, bold keywords in subtext, solid black CTA with a soft multi-color glow underneath, tech icon row, showcase carousel, "what people are saying" wall, 3-column docs page with Preview/Code tabs, compact sidebar, Contribute links |
-| **Aceternity UI** | Pure dark mode drama: spotlight, beams, grid/dot backgrounds fading into black, glowing and gradient borders, 3D card tilt, parallax, sticky scroll sections, animated hero preview |
+For the component library itself, the subject is *developers building interfaces*. The design language must feel precise, calm, and trustworthy, with enough personality to be recognizable at a glance.
 
-The result must feel like those two sites' cousin: same cleanliness, same motion quality, same docs UX.
+---
 
-### Color: neutral only
-- Keep the existing monochrome token system (black, white, grays). **Do not add a brand/accent color.**
-- Light: white background, near-black text, gray borders (current tokens). Dark: near-black background
-  (`#0A0A0B`), white text, subtle gray borders. Both themes equally polished; keep the theme toggle.
-- Primary button: solid `foreground` on `background` (black in light, white in dark). Secondary: outline.
-- Active states (sidebar item, TOC marker, tabs): `foreground`, or a soft `soft` background. Focus ring:
-  `foreground`. Text selection: `foreground` on `background` (existing).
-- **Effects only** (glows, beams, spotlights, border beams) may use a soft cool multi-color gradient like
-  Magic UI's: blue to violet to pink at low opacity (e.g. `#60a5fa`, `#a78bfa`, `#f472b6`), or plain
-  white/gray light in dark mode like Aceternity's spotlight. Never saffron, amber, orange or gold.
-  Never use these colors for text, buttons, badges or borders outside of an effect.
-- Status colors (`success`, `danger`) only for real status UI.
+## 2. Anti-slop: tells of generated UI
+
+These are defaults, not choices. They are allowed only when the brief asks for them or you can justify them for this subject. Otherwise avoid.
+
+**Palette tells**
+- Warm cream background (~#F4F1EA) + high-contrast serif + terracotta accent.
+- Near-black background + one acid-green / vermilion / neon accent.
+- Purple-to-blue or pink-to-orange gradient washes as decoration; glassmorphism blur cards on gradient blobs.
+- Tinted near-black (#0B0B0B, #111) used as a shortcut for "premium dark".
+- Pure #000 text on pure #FFF with no tonal range.
+
+**Layout tells**
+- Content chopped into identical rounded cards with the same soft gray shadow.
+- One border-radius on everything regardless of hierarchy.
+- Centered hero + three-column feature grid + logo strip + pricing trio + CTA band, in that order.
+- Big number + small label + gradient accent as the default stat treatment.
+- Broadsheet look with hairline rules and zero radius, applied to a non-editorial subject.
+
+**Typography / copy tells**
+- Tracked-out ALL-CAPS eyebrow above every heading.
+- One word in a headline set in italic, bold, or accent color.
+- Meta strings joined by middle dots (A · B · C); labels like "WORD — fragment"; "→" appended to every link/button.
+- Monospace face for every small label.
+- Numbered markers (01 / 02 / 03) on content that is not a sequence.
+- Inter / system-ui / Roboto used by reflex.
+- Copy that sells instead of informs: "Unlock the power of…", "Seamless", "Supercharge", "Elevate".
+
+**Motion tells**
+- Fade-and-slide-up on every section; hover lift on every card; bouncing or pulsing icons; parallax for its own sake.
+
+**Animated-UI-library tells (the genre ElloraUI sits in; these are now the default look of "premium" and read as copied)**
+- Aurora / mesh-gradient hero backgrounds, spotlight cursors, meteors, animated beams, dotted or gridded backgrounds with radial fade.
+- Shimmering borders, glowing cards, gradient-border buttons, gradient text on every headline.
+- Infinite marquee logo strip, orbiting icons, "bento grid" as the answer to every feature section.
+- Dark-only neon with purple/blue glow; sparkles and confetti for no reason.
+- A flat wall of 30 effect demos with no hierarchy, rationale, or quiet default.
+- Fake social proof: invented testimonials, logos of companies that do not use it, made-up download counts or stars.
+
+**Component tells**
+- Default browser focus ring removed with nothing in its place.
+- Div-based buttons and fake selects.
+- Hover-only affordances; icon-only buttons without labels.
+- Emoji used as icons.
+- Skeletons, spinners, and empty states missing entirely.
+
+---
+
+## 3. Design tokens (the foundation)
+
+All visual values come from tokens. **No hard-coded hex, px, ms, or z-index in component code.** Use a two-layer system:
+
+- **Primitive tokens:** raw scales (`--gray-1…12`, `--space-1…`, `--radius-sm…`).
+- **Semantic tokens:** meaning, not appearance (`--bg-surface`, `--bg-surface-raised`, `--text-primary`, `--text-muted`, `--border-subtle`, `--border-strong`, `--accent`, `--accent-hover`, `--danger`, `--focus-ring`). Components consume **only** semantic tokens. Themes remap semantics.
+- Optional **component tokens** (`--button-radius`) for high-level overrides.
+
+### Color
+- Define 4–6 named base colors with hex values in your plan. Build full 12-step scales (background → subtle bg → hover → active → border → solid → text) per hue, in a perceptual space (OKLCH preferred) so steps are even.
+- Neutrals carry the interface. Give them a slight hue shared with the accent so surfaces feel cohesive.
+- One accent. Status colors (success, warning, danger, info) are separate and used only for status.
+- **Contrast:** body text ≥ 4.5:1, large text and UI boundaries ≥ 3:1, in light **and** dark. Verify; do not assume.
+- Never rely on color alone to convey state; pair with icon, text, or shape.
+- Dark mode is its own design, not an inversion: lower surface contrast steps, desaturate accents slightly, use lighter surfaces for elevation instead of heavier shadows.
+- Support `prefers-color-scheme` and an explicit theme attribute (`data-theme`). Avoid flash of wrong theme.
 
 ### Typography
-- Geist Sans for UI and headings, Geist Mono for code. No decorative serif, no italic accent word.
-- Hero H1: `text-display-hero`, weight 600, tight tracking (-0.045em), two lines max. In dark mode the
-  headline may use a subtle white-to-gray vertical gradient (Aceternity style); in light mode solid
-  near-black (Magic UI style).
-- Section H2: `text-display-lg`; docs page H1: `text-display-md`, weight 600.
-- Body 16 to 18px, muted color, `max-w-[60ch]`, line-height 1.7.
+- Use one family, or two that are clearly distinct. Choose them for this brief, not by reflex. Self-host, use `font-display: swap`, subset, and set fallback metrics to prevent layout shift.
+- Define a type scale (e.g., ratio 1.2–1.25) as tokens: size, line-height, letter-spacing, weight per role (display, heading, body, label, code).
+- Body line length 45–75 characters (cap at ~80). Serif body gets slightly more line-height than sans.
+- Tighten letter-spacing on large display text; loosen slightly on small uppercase (only if uppercase is justified).
+- Use `font-variant-numeric: tabular-nums` for tables, prices, counters, timers.
+- Use `text-wrap: balance` on headings and `text-wrap: pretty` on paragraphs.
+- Type treatment in headlines is part of the design, not a neutral container.
 
-### Layout and surfaces
-- Container 1200px (docs 1400px), 24px side padding, section padding 120px desktop / 72px mobile, 8pt scale.
-- Cards: radius 12 to 16px, 1px `line` border, subtle inner highlight in dark mode, no heavy shadows.
-  Hover: 2px lift, brighter border, soft cursor spotlight.
-- Every landing section: small eyebrow or pill + large heading + one-line subtext + content.
+### Spacing & layout
+- 4px base grid. Use a constrained scale (4, 8, 12, 16, 24, 32, 48, 64, 96). Never invent 13px or 22px.
+- Spacing communicates grouping: related items closer than unrelated ones. Prefer whitespace over borders to separate.
+- Define alignment per layout (left, centered, justified) in the plan and keep it consistent.
+- Use container queries for components, media queries for page layout. Components must adapt to the space they are given, not the viewport.
 
-### Motion (`motion/react`, helpers in `lib/motion.ts`)
-- Easing `[0.22, 1, 0.36, 1]`; micro 150 to 200ms, reveals 600 to 800ms.
-- Entrance: blur-fade-up (opacity, y 16, blur 8px), 80ms stagger, once, on view.
-- Buttons: soft glow or shimmer, press scale 0.98. Hero preview: scroll parallax, 3D tilt max 6deg.
-- Marquees: transform-based, pause on hover, edge fade masks.
-- **Budget:** max 3 simultaneous ambient animations per viewport. Quality over quantity.
+### Radius, borders, shadows, elevation
+- Radius has a hierarchy: small for inputs/chips, medium for buttons/cards, large for dialogs/sheets. Nested radii: inner = outer − padding.
+- Borders: 1px, low-contrast by default. Use border **or** shadow for separation, rarely both.
+- Shadows: layered (a tight contact shadow + a soft ambient one), tinted with the surface hue, not generic `rgba(0,0,0,.1)`. Define 3–5 elevation levels as tokens and map them to semantic layers (raised, overlay, modal).
+- Z-index is a token scale (`--z-dropdown`, `--z-modal`, `--z-toast`). No magic numbers.
 
----
-
-## 5. PAGE SPECS
-
-### 5.1 Global shell
-- **Announcement bar** (`components/marketing/announcement`, `config/announcement.ts`): slim, one line,
-  chevron link, dismissible. Neutral: inverted (`foreground` background with `background` text) or a
-  subtle gray gradient. No colored brand bar.
-- **Navbar:** existing logo, Components, Templates, Blocks, Guides, Docs, Roadmap; search field with Cmd+K
-  badge, GitHub icon (stars count), theme toggle, black "Get started" button. Glass blur on scroll,
-  1px bottom border. Mobile: animated sheet menu. Command menu (`command-menu.tsx`) searches docs
-  and components.
-- **Footer:** large faded wordmark, 4 link columns, socials, "Crafted with care in India".
-
-### 5.2 Landing page `/`
-Reuse existing sections in `components/marketing/*`, rebuilding them to this spec:
-1. **Hero** (`hero`): pill like Magic UI's "Introducing X >" (neutral, with a slow border beam); H1
-   "Components, carved to perfection." (two lines, huge, tight); subtext with bold keywords: "35+ free,
-   open-source animated components built with **React**, **TypeScript**, **Tailwind CSS** and **Motion**.";
-   CTAs "Browse Components" (solid, soft multi-color glow beneath, like Magic UI) + "Get Started" (outline);
-   tech icon row (React, TS, Tailwind, Motion, shadcn); copyable install chip with the real CLI command.
-   Background: light mode, clean white with a faint soft gradient wash at the top (Magic UI). Dark mode,
-   pure black with an Aceternity-style spotlight, faint grid/dots fading into the dark. Below the CTAs: a
-   large browser-frame preview with a LIVE composition of real elloraUI components (`registry-workbench`),
-   slightly tilted, scroll parallax, soft glow beneath, fading into the next section.
-2. **Showcase** (`showcase`): "Built with elloraUI" carousel with edge fades; clearly marked,
-   easy-to-replace entries with real-looking gradient frames.
-3. **Why / features bento** (`why`, `craft`): 6 asymmetric cards, each with a LIVE mini-demo (copy-paste
-   code, keyboard focus, theme switch, CLI typing, motion loop, TypeScript types). Hover spotlight.
-4. **Catalog** (`catalog`): category tabs + grid of live-preview thumbnails + "View all components".
-5. **Installation** (`installation`, `install-terminal`): split layout, animated terminal with the real
-   commands, npm/pnpm/yarn/bun tabs.
-6. **Playground** (`playground`): interactive props playground for one flagship component.
-7. **Templates** (`templates`): 3 template cards with hover zoom.
-8. **Social proof:** two-row opposite marquee of testimonial cards, plus GitHub stars / npm downloads with
-   number tickers. Mark placeholders with `TODO(replace)` comments.
-9. **FAQ + Final CTA** (`cta`): accessible accordion; full-width CTA card with install chip.
-
-### 5.3 Components index `/components`
-Title, search, category chips with counts, responsive 3-column grid of rounded cards, each a **live
-mini-preview** on a neutral canvas with the name below and a "New" badge where relevant. Lazy-mount
-previews on view.
-
-### 5.4 Docs page layout (match Magic UI's component page)
-- **3 columns:** left sidebar 232px, content max 760px centered, right TOC 200px (shown from `xl`).
-  No vertical divider lines, whitespace only. Sticky sidebar and TOC.
-- **Sidebar:** small muted section labels (normal case, 12 to 13px), compact rows (about 30px tall),
-  active row with soft `soft` background, "New" badge support, hidden scrollbar.
-- **Header:** breadcrumb (Docs / Components / Name), large H1, ONE-line description, and on the right a
-  "Copy Page" button plus prev/next arrow buttons. No badges above the title.
-- **Preview | Code tabs** directly under the description: bordered rounded canvas, faded dot grid,
-  replay button top-right, min-height 320px. Code tab: filename header with file icon, copy button, line
-  numbers, syntax highlighting.
-- **Sections in order:** Installation (CLI / Manual tabs, npm/pnpm/yarn/bun), Usage, Examples (each with
-  Preview | Code), Props table, Accessibility notes, Credits.
-- **TOC:** "On this page" with a thin rail and a `foreground` active marker; below it a "Contribute" list
-  (Report an issue, Request a feature, Star on GitHub).
-- **MDX typography:** H2 28 to 32px weight 600 with 56px top margin and a hash-link on hover, H3 20px,
-  paragraphs 16px / 1.7, inline code chip, tables and callouts styled consistently, no oversized intro
-  paragraph.
-- **Code blocks:** use a real Shiki theme with colored syntax (like Magic UI's code view), dark surface
-  in both modes, and remove any CSS that forces every token to a single color.
-- Every one of the 35 component pages must render without errors in light and dark, with a working
-  live preview and a Code tab.
+### Iconography & imagery
+- One icon set, one stroke weight, one optical size grid (e.g., 16/20/24). Icons align to text baseline and use `currentColor`.
+- Illustrations and imagery must come from the subject. No stock-photo handshakes. Provide intrinsic `width`/`height`, `alt` text (or `alt=""` if decorative), and responsive `srcset`.
 
 ---
 
-## 6. ANTI-PATTERNS (never)
+## 4. Component quality bar
 
-- Any saffron, amber, orange or gold brand color. Any brand accent color at all.
-- Cave, temple, arch or stone motifs. Decorative serif fonts. Italic accent words.
-- Emoji as icons, rainbow gradients on text or buttons, default Tailwind blue buttons.
-- Centered-everything with no hierarchy, tiny low-contrast text, text over busy backgrounds.
-- Every card glowing at once, competing hero effects, layout shift on load.
-- Gray placeholder rectangles, lorem ipsum, "Your text here", empty or broken previews.
-- Real brand logos you do not have rights to; fake testimonials presented as real.
-- Creating a utility class without declaring it in `@theme`; `window` in server components.
+Every component must satisfy **all** of the following before it is considered done.
+
+### 4.1 Anatomy & API
+- Document the anatomy (named parts). Expose parts as composable subcomponents (`Dialog.Root / Trigger / Content / Title / Description / Close`) rather than a prop explosion.
+- Prefer **composition over configuration**. Support an `asChild`/`as` pattern so consumers can render their own element without losing behavior.
+- Props: small, predictable, consistent across the library (`size`, `variant`, `disabled`, `loading`, `invalid`, `className`, `style`). Same prop name means the same thing everywhere.
+- Support **controlled and uncontrolled** modes (`value`/`defaultValue`, `open`/`defaultOpen`, `onValueChange`/`onOpenChange`).
+- Forward refs. Spread remaining props to the root element. Merge `className`, don't replace it. Compose event handlers rather than overwrite consumer handlers.
+- Variants are finite and named by role (`solid`, `soft`, `outline`, `ghost`), sizes by scale (`sm`, `md`, `lg`). Do not ship a variant nobody can justify.
+- Type everything strictly. Export prop types. Use discriminated unions to make invalid combinations unrepresentable.
+- No global side effects, no CSS leaking out of the component, no reliance on consumer reset styles.
+
+### 4.2 States (design all of them)
+Default, hover, focus-visible, active/pressed, disabled, loading, invalid/error, selected/checked, expanded, read-only, empty, and skeleton, where relevant. A component with only a default state is a sketch.
+
+- Hover is an enhancement; never the only path to information or action.
+- Disabled elements keep contrast legible, remove pointer events, and use `aria-disabled` where focusability matters (e.g., tooltips explaining why).
+- Loading preserves layout size (no jumps), announces itself to assistive tech, and prevents double submission.
+- Empty states say what is missing and give the next action. Error states say what happened and how to fix it. No apologies, no vagueness.
+
+### 4.3 Accessibility (non-negotiable)
+Follow the WAI-ARIA Authoring Practices patterns for every interactive widget. Prefer native elements; add ARIA only when native cannot do the job.
+
+- **Keyboard:** everything operable with keyboard alone. Correct patterns: Tab order follows visual order; arrow keys inside composite widgets (tabs, menus, radio groups, listbox); Enter/Space to activate; Escape to dismiss; Home/End where expected. Roving tabindex or `aria-activedescendant` for composites.
+- **Focus:** always-visible `:focus-visible` ring that meets 3:1 contrast against adjacent colors, with offset. Never `outline: none` without a replacement. Trap focus in modals, **restore** it on close. Move focus into newly opened overlays. Do not steal focus on page load.
+- **Semantics & names:** correct roles, accessible names for every control (visible label preferred), `aria-describedby` for hints/errors, `aria-invalid`, `aria-expanded`, `aria-controls`, `aria-current`, `aria-live` for async updates (polite for status, assertive only for errors).
+- **Targets:** touch targets ≥ 44×44 CSS px (≥ 24×24 absolute minimum). Adequate spacing between targets.
+- **Motion:** respect `prefers-reduced-motion` (replace movement with opacity or nothing). No auto-playing motion that cannot be paused.
+- **Zoom & reflow:** works at 200% zoom and 320px width without horizontal scroll. Use relative units for type.
+- **Forced colors / high contrast:** use system colors and ensure borders and focus remain visible (`@media (forced-colors: active)`).
+- **Screen readers:** hide decorative content (`aria-hidden`), never hide focusable content. Test with at least one screen reader and axe/Lighthouse.
+- **Forms:** programmatic labels, errors tied to fields, errors not announced by color alone, `autocomplete` and correct `type`/`inputmode`, do not disable paste, validate on blur/submit, keep user input after errors.
+
+### 4.4 Overlays & positioning
+- Use a proven positioning engine (collision detection, flip, shift, arrow). Portal overlays to `body`; respect stacking tokens.
+- Dialogs: `role="dialog"` + `aria-modal`, labelled and described, scroll lock without layout shift (compensate scrollbar width), click-outside and Escape dismiss, inert background.
+- Tooltips: supplement, never contain essential info or interactive content; show on focus as well as hover; dismissible; delay tuned.
+- Popovers, menus, and comboboxes handle typeahead, wrapping, disabled items, and RTL.
+- Toasts: announced politely, pausable on hover/focus, never the only place critical info lives, not auto-dismissed when they contain actions.
+
+### 4.5 Responsiveness & internationalization
+- Mobile-first. Test at 320, 375, 768, 1024, 1440. Use fluid type and spacing (`clamp()`) with sane bounds.
+- Use **logical properties** (`margin-inline`, `padding-block`, `inset-inline-start`) so RTL works without forks. Mirror directional icons.
+- Never assume string length. Layouts survive 40% longer text (German) and CJK. Truncate with a visible affordance and expose full text.
+- Format dates, numbers, and currencies with `Intl`. No hard-coded locale strings inside components; accept them via props/context.
+- Safe-area insets for mobile, dynamic viewport units (`dvh`) for full-height layouts.
+
+### 4.6 Performance
+- Zero layout shift: reserve space for images, fonts, async content.
+- Animate only `transform`, `opacity` (and `filter` sparingly). Never animate `width/height/top/left`. Use `will-change` only during the animation.
+- Tree-shakeable exports, `sideEffects: false`, no barrel-file bloat, no runtime CSS-in-JS cost in hot paths. Prefer CSS variables and static CSS.
+- Lazy-load heavy parts (charts, editors, date pickers' locale data). Virtualize long lists (> ~100 rows).
+- Avoid re-render storms: stable callbacks, memoize context values, split context by update frequency.
+- Budgets: aim for small per-component bundle cost; justify any dependency over a few KB.
+- Respect SSR: no `window`/`document` access during render, `useId` for ids, no hydration mismatches, no layout based on client-only measurements on first paint.
+
+### 4.7 Theming & customization
+- Theming via CSS variables + `data-` attributes. No rebuild required to change brand color, radius, density, or font.
+- Support light, dark, and system; support density (compact / comfortable) and radius presets.
+- Expose styling hooks: stable `data-slot`, `data-state`, `data-disabled`, `data-orientation` attributes for consumers to target. Do not require `!important` to override.
+- Keep specificity flat: single-class selectors, `:where()` for defaults so consumers always win. Avoid collisions between type selectors and element selectors (e.g., `.section` vs `.cta` padding cancelling each other); verify spacing between sections explicitly.
+- Use `@layer` to order reset, tokens, base, components, utilities.
 
 ---
 
-## 7. PHASES
+## 5. Motion
 
-**Phase 0: Audit (read-only).** Report routes, how MDX and previews are generated, what must not break,
-all instances of undefined Tailwind utilities (display text sizes etc.), any saffron/amber/brand-color
-leftovers, console/runtime errors, and the 10 biggest reasons the site looks amateur versus the
-references. Propose the file-level plan.
+Motion explains change. It is not wallpaper.
 
-**Phase 1: Foundation.** `globals.css` (`@theme` for the display type scale; remove any brand/saffron
-colors), spacing/container system, restyle `components/ui/*` primitives (solid primary button with a
-soft glow variant, badges, inputs, tabs, cards, tooltip). Add a dev-only `/design` page.
-
-**Phase 2: Docs shell.** `docs-layout`, `docs-sidebar` + `sidebar-group`, `docs-page-header`, `docs-toc`,
-`docs-breadcrumb`, `docs-pagination` to spec 5.4.
-
-**Phase 3: Docs content.** `component-preview` + `preview-tabs`, `code-block`, `code-theme`/`highlight`
-(colored Shiki), `mdx-components` typography, `props-table`, `callout`, `steps`, `tabs`.
-
-**Phase 4: All 35 component pages.** Add Preview | Code tabs, a Usage and Examples section, props tables
-and accessibility notes to every component's MDX, fix any broken preview. Verify in both themes.
-
-**Phase 5: Effect primitives.** Reuse or build: Spotlight, BorderBeam, ShimmerButton, GlowCard, GridBackground
-(masked), Marquee, NumberTicker, BlurFade, TiltFrame, AnimatedTerminal, CopyChip, AnimatedGradientBorder.
-Typed, accessible, reduced-motion safe, shown on a temporary `/playground-dev` page.
-
-**Phase 6: Global shell.** Announcement bar, navbar, command menu, footer to spec 5.1.
-
-**Phase 7: Hero.** Spec 5.2 item 1. Run the visual QA loop at 1440px and 390px, light and dark.
-
-**Phase 8: Landing sections.** Spec 5.2 items 2 to 9, one sub-part at a time with the QA loop after each.
-
-**Phase 9: Components index.** Spec 5.3.
-
-**Phase 10: Polish.** Lenis smooth scroll, scroll progress bar, micro-interactions, custom 404, loading
-skeletons, OG images (`next/og`), metadata, sitemap, robots, JSON-LD, favicon, accessibility, responsive
-and performance passes. Confirm `public/r` output is unchanged.
-
-**Phase 11: Harsh critic.** Compare the site against magicui.design and ui.aceternity.com. List the 10
-weakest points, fix them, and remove any effect that adds noise. Confirm no saffron/amber remains.
+- **Purpose test:** every animation must (a) show what changed, (b) confirm an action, or (c) direct attention once. Otherwise delete it.
+- One orchestrated moment per view (a page-load sequence or one reveal), not scattered effects.
+- Duration tokens: micro 100–150ms, standard 180–250ms, large/overlay 250–400ms. Exits faster than entrances (~70%).
+- Easing tokens: ease-out for entering, ease-in for leaving, ease-in-out for moving on screen; use spring/custom cubic-bezier only if it matches the brand. Never `linear` for UI movement.
+- Interruptible: animations reverse smoothly when the user changes their mind mid-transition.
+- Origin-aware: popovers scale from their trigger, not from center.
+- Press feedback: subtle (scale ~0.97, <100ms). Not bouncy.
+- Gate non-essential motion behind `prefers-reduced-motion: no-preference`.
+- No scroll-jacking. No animation that blocks interaction.
 
 ---
 
-## 8. DEFINITION OF DONE
+## 6. Copy & microcopy
 
-- On the first screen a stranger believes this is a funded product's site, on desktop and mobile.
-- It sits visually next to Magic UI and Aceternity UI: neutral palette, clean layout, polished motion.
-- You can read the page's story by scanning headings in 10 seconds.
-- Every section has a live, working demo of a real elloraUI component.
-- All 35 component pages render without errors in light and dark; 360 / 768 / 1280 / 1920px are clean.
-- Lint, typecheck and build pass. Registry output, CLI URLs and package APIs are unchanged.
-- No saffron, amber, orange or gold anywhere.
+Words are design content. Each element does exactly one job.
+
+- End-user language, not system language ("Notifications", not "Webhook config").
+- Active voice, sentence case, plain verbs, no filler.
+- Buttons say what happens: "Save changes", not "Submit". Keep the verb consistent through the flow: the button says "Publish", the toast says "Published".
+- Errors: what went wrong + how to fix, in the interface's voice, no apology. Empty states: an invitation to act.
+- Placeholders are not labels. Hints go in helper text.
+- Be specific over clever. Do not write marketing copy inside product UI.
+- Provide realistic sample data (names across cultures, real-looking amounts, edge-case lengths) in demos and docs.
+
+---
+
+## 7. Page & layout craft (docs site, templates, blocks)
+
+- **Hero:** open with the most characteristic thing in the subject's world: a live component, an interactive demo, a real code snippet beside its result. Show the product working. Avoid the stat-plus-gradient default unless truly best.
+- Establish visual hierarchy with size, weight, and space before color. Squint test: the important thing is still obvious when blurred.
+- Limit to one primary action per view. Secondary actions look secondary.
+- Use structure as information: borders, dividers, numbering, and labels only when they encode something real.
+- Density is a decision: dashboards are denser than marketing pages. Match density to the job.
+- Align to a grid; optical alignment beats mathematical when they disagree (icons, round shapes, text with large sizes).
+- Keep consistent rhythm vertically: section spacing from the scale, not ad hoc.
+- Documentation must show: live preview, copyable code, props table, anatomy diagram, accessibility notes (keyboard map), do/don't examples, and theming instructions for every component.
+
+---
+
+## 8. Process: plan → review → build → critique
+
+1. **Brief check:** subject, audience, primary job, constraints (framework, browsers, existing tokens).
+2. **Plan (compact):**
+   - **Color:** 4–6 named hex values.
+   - **Type:** families and roles.
+   - **Layout:** concept in one sentence plus an ASCII wireframe; alignment decision.
+   - **Principles:** what makes this unique.
+   - **Component inventory:** parts, states, variants, a11y pattern chosen.
+3. **Review against the brief:** compare to the anti-slop list. Revise any generic choice and state the change.
+4. **Build:** tokens first, then primitives, then composites, then pages. Keep CSS specificity flat and predictable.
+5. **Critique:** screenshot at mobile and desktop, light and dark. Check: focus rings, empty/loading/error states, long text, RTL, 200% zoom, reduced motion, keyboard-only run-through, contrast.
+6. **Cut:** remove one decoration. Re-run the squint test.
+7. **Record:** note decisions (and rejected ideas) in `DESIGN_NOTES.md` so future passes keep the language consistent and try something new where appropriate.
+
+---
+
+## 9. Definition of Done (checklist)
+
+A component is done only when every box is true:
+
+**Design**
+- [ ] Uses semantic tokens only; no hard-coded values
+- [ ] Works in light, dark, and forced-colors
+- [ ] All states designed (hover, focus-visible, active, disabled, loading, invalid, empty)
+- [ ] Hierarchy passes the squint test; spacing from the scale
+- [ ] Nothing from the anti-slop list unless justified by the brief
+- [ ] Copy is specific, plain, and consistent
+
+**Accessibility**
+- [ ] Fully keyboard operable with the correct widget pattern
+- [ ] Visible focus, focus trap/restore where needed
+- [ ] Names, roles, states, and descriptions correct; axe shows zero violations
+- [ ] Contrast ≥ 4.5:1 text, ≥ 3:1 UI; not color-only
+- [ ] Targets ≥ 44px on touch; reduced motion honored; 200% zoom OK
+
+**API & engineering**
+- [ ] Composable parts; `asChild`/`as` supported; refs forwarded; props spread; className merged
+- [ ] Controlled + uncontrolled; strict types exported
+- [ ] RTL-safe (logical properties); i18n-ready; SSR-safe; no hydration mismatch
+- [ ] No layout shift; animates only transform/opacity; tree-shakeable
+- [ ] Styling hooks (`data-*`) exposed; flat specificity; overridable without `!important`
+
+**Quality & docs**
+- [ ] Unit tests (behavior), interaction tests (keyboard), visual regression snapshots
+- [ ] Docs page: live demo, code, props, anatomy, keyboard map, a11y notes, theming
+- [ ] Changelog entry; no breaking change without a migration note
+
+---
+
+## 10. Reference standards to follow
+
+When in doubt, defer to these (in this order for behavior, then visuals):
+
+1. **WAI-ARIA Authoring Practices Guide** — widget patterns and keyboard models.
+2. **WCAG 2.2 AA** — contrast, target size, focus appearance, reflow.
+3. **Apple Human Interface Guidelines / Material Design** — platform feel, touch ergonomics, motion principles (take principles, not looks).
+4. **Radix Primitives / React Aria / Ark UI / Base UI** — headless behavior and composition patterns worth matching or exceeding.
+5. **shadcn/ui, Vercel Geist, Linear, Stripe, Apple** — benchmark for restraint, density, and polish.
+6. ***Refactoring UI*** and ***The Elements of Typographic Style*** — hierarchy, spacing, and type decisions.
+7. **Web Interface Guidelines (Vercel)** — practical rules for hit areas, focus, forms, motion, and content handling.
+
+Never copy another library's look. Match their rigor; differ in point of view.
+
+---
+
+## 11. ElloraUI identity (fill this in once, then enforce)
+
+Agents must not invent the brand per component. Maintain this block and treat it as the source of truth. **If it is empty, propose a direction from the options below, explain the choice in three sentences, and ask for confirmation before generating more than one component or touching the home page.**
+
+Candidate directions (pick one, or propose a better one; do not blend all three):
+- **Precision instrument:** calm neutrals, exact spacing, hairline detail, motion that feels engineered (fast, no overshoot). Effects exist to demonstrate control.
+- **Tactile material:** surfaces with believable depth (soft inner light, paper/glass/metal cues used consistently), motion that feels physical (weight, settle). Effects exist to demonstrate craft.
+- **Editorial craft:** strong typographic voice, generous space, restrained color, motion only at moments of emphasis. Effects exist to support reading.
+
+```
+Brand idea (one sentence):        <what ElloraUI feels like and why it is not Aceternity/Magic UI>
+Audience:                         <who builds with it, what they ship>
+Base palette (4-6 named hex):     <fill>
+Accent:                           <one hue + usage rules>
+Type pairing + roles:             <fill; next/font, self-hosted>
+Radius hierarchy:                 <sm / md / lg values and where each applies>
+Elevation model:                  <border vs shadow vs tonal surface>
+Motion character:                 <fill> + duration/easing tokens
+Signature element:                <the ONE memorable thing, used consistently>
+Density default:                  <compact | comfortable>
+Effects policy:                   <which effects are allowed, where, and the quiet default>
+```
+
+## 13. Next.js + React + Tailwind implementation rules
+
+**React / Next.js**
+- Server Components by default. Add `"use client"` only to the smallest leaf that needs state, effects, or browser APIs. Never mark a whole page client-side to make one widget work.
+- Components that use browser APIs (`window`, `matchMedia`, `IntersectionObserver`, canvas) must be SSR-safe: guard access, run in effects, and render a sensible static fallback on the server. No hydration mismatches (use `useId`, avoid `Math.random()` or `Date.now()` during render).
+- Use `next/font` (self-hosted, with fallback metrics), `next/image` (explicit sizes, `priority` only for the LCP image), the Metadata API, `opengraph-image`, sitemap and robots.
+- Heavy or below-the-fold pieces (WebGL, canvas, charts, code highlighters) are loaded with `next/dynamic` and a stable-size placeholder. Highlight code on the server.
+- Keep client bundles small: check `next build` output and the bundle analyzer; justify any dependency that adds more than a few KB.
+
+**TypeScript**
+- `strict` on. No `any`, no unexplained `as` casts, no `@ts-ignore` (use `@ts-expect-error` with a reason only if unavoidable). Export prop types. Use discriminated unions to rule out invalid prop combinations.
+
+**Tailwind**
+- Tokens live in the theme (v4: `@theme` + CSS variables; v3: `tailwind.config` extending with CSS variables). Components use semantic utilities (`bg-surface`, `text-muted`), not raw palette values or arbitrary `[#hex]` / `[13px]` values.
+- Use `cn()` (clsx + tailwind-merge) so consumer `className` overrides win. Use `cva` (or equivalent) for variants; keep variant names consistent with the library.
+- Prefer CSS and Tailwind animation (`transform`, `opacity`) over JS animation for simple effects. If using a motion library, import only what is needed (e.g., `LazyMotion`), and keep it out of Server Components.
+- Keyframes and utilities a component needs must **ship with it** (declared in the registry/CLI output), so a copy-pasted component works in a fresh project. Document every required addition to the user's CSS or Tailwind config.
+- Respect `dark:` or the `data-theme` strategy already in the repo; do not introduce a second theming mechanism.
+- Avoid class-soup: extract repeated patterns into variants or small components; keep one class string readable at a glance.
+
+---
+
+## 14. Effects, motion, and performance (the animated-library discipline)
+
+ElloraUI is judged by how it feels in motion, so this is where slop is most likely and where quality is most visible.
+
+- **Seasoning, not the meal.** Every effect has a stated purpose, a quiet default, and an off switch. Show the component first at rest; the effect is an enhancement.
+- **Honest demos.** Docs examples use realistic content and context (a real pricing card, a real sign-in form), not an effect floating over a blank dark rectangle.
+- **Accessibility of motion:** respect `prefers-reduced-motion` (swap movement for opacity or nothing), provide a pause control for anything looping longer than 5 seconds, never flash more than 3 times per second, never put essential content only inside an animation.
+- **Performance of motion:**
+  - Animate `transform` and `opacity` only; avoid animating `filter: blur` on large areas, `box-shadow`, or layout properties.
+  - Pause or unmount animations when offscreen (`IntersectionObserver`) and when the tab is hidden.
+  - Cap concurrent animated elements and canvas/WebGL resolution; degrade on low-power or touch devices (`hover: none`, `prefers-reduced-data` where available).
+  - No layout shift from effects. Reserve space. Cursor-follow effects must not cause jank or run on touch.
+  - Budget: pages stay at LCP under 2.5s, CLS under 0.1, INP under 200ms on a mid-range mobile profile. If an effect breaks the budget, it ships lighter or not at all.
+- **Originality and licensing.** Take *category* inspiration from Aceternity UI and Magic UI (copy-paste distribution, animated primitives, strong docs), but **never copy their code, component names, exact visuals, or demo layouts.** Build your own implementation and your own look. If an effect resembles a well-known one, change the idea, not just the colors.
+- **Prefer fewer, better components** with exceptional states and docs over a large catalog of shallow effects.
+
+---
+
+## 15. Website quality bar (home, docs, component pages)
+
+- **Home hero:** show the product working. A live, interactive ElloraUI component or composition beside the real install command and a real code snippet. No abstract gradient, no stat-plus-gradient, no generic "build faster" headline. The headline states concretely what the library is and who it is for.
+- **Install flow:** `npx` / `pnpm dlx` / `bun x` / `yarn dlx` tabs with one-click copy, the exact CLI commands that exist in v0.1.0 (verify by running them), and a manual-install alternative.
+- **Component pages:** live preview, light/dark toggle, copy code, CLI command, manual install, dependencies, props table, anatomy, keyboard map, accessibility notes, theming/customization, "when to use / not use", and related components. Previews show states (hover, focus, disabled, loading, error).
+- **Navigation and discovery:** command palette (`Cmd/Ctrl+K`) with real search, sensible categories (not one long list), "new" and "updated" markers backed by the changelog, previous/next links, table of contents on long pages.
+- **Proof, not claims:** show real metrics only (real GitHub stars, real npm downloads fetched from the source, real bundle sizes, real Lighthouse and axe results). **No invented testimonials, logos, counts, or benchmarks.** If something cannot be shown truthfully, omit it.
+- **Credibility details:** versioned docs and changelog, roadmap, contributing guide, license, a11y statement, and a short "why ElloraUI" page that is specific and honest about trade-offs.
+- **Brand polish:** custom favicon and OG images per page, consistent iconography, considered 404 and empty states, a coherent footer, keyboard and screen-reader friendly site chrome.
+- **SEO and sharing:** unique titles and descriptions per page, canonical URLs, structured data where useful, fast LCP, working social cards.
+- **Copy:** concise, specific, plain. No "Unlock", "Seamless", "Supercharge", "Elevate", "next-generation". Every sentence either helps someone decide or helps someone do.
+
+---
+
+## 16. Hard "never" list
+
+- Never remove focus indicators without replacing them.
+- Never use `div`/`span` as a button, link, or input.
+- Never hard-code colors, spacing, or z-index in components.
+- Never use placeholder as the only label.
+- Never rely on hover, color, or motion alone to convey information.
+- Never animate layout properties or ignore `prefers-reduced-motion`.
+- Never ship a component without disabled, loading, error, and empty handling where applicable.
+- Never add a dependency, a variant, or a decoration without a stated reason.
+- Never let generated defaults stand in for a decision.
+- Never rename, remove, or change the default look or behavior of anything shipped in v0.1.0 without a deprecation path and a migration note.
+- Never publish, bump versions, or push to a remote unless explicitly asked.
+- Never copy code, names, or visuals from Aceternity UI, Magic UI, or any other library.
+- Never invent testimonials, logos, statistics, or benchmarks.
+- Never claim a check passed that you did not run.

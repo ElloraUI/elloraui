@@ -4,7 +4,7 @@ export default function Loading() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-5">
       <Image
-        src="/logos/elloraui-logo.png"
+        src="/logos/logo.png"
         alt="ElloraUI"
         width={40}
         height={40}

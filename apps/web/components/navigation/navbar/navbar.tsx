@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-import { ArrowRight, Menu, MoonStar, Search, Sun, X } from "lucide-react";
+import { Menu, MoonStar, Search, Sun, X } from "lucide-react";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -19,11 +19,9 @@ import { CommandMenu } from "../command/command-menu";
 
 const navItems = [
   { label: "Components", href: "/components" },
-  { label: "Templates", href: "/templates" },
   { label: "Blocks", href: "/blocks" },
-  { label: "Guides", href: "/docs/guides/theming" },
-  { label: "Docs", href: "/docs" },
-  { label: "Roadmap", href: "/roadmap" },
+  { label: "Templates", href: "/templates" },
+  { label: "Resources", href: "/docs" },
 ];
 
 const GITHUB_URL = "https://github.com/shivamx64/elloraui";
@@ -40,8 +38,8 @@ function isActive(pathname: string, href: string): boolean {
     return pathname === "/templates" || pathname.startsWith("/docs/templates");
   }
 
-  if (href === "/docs/guides/theming") {
-    return pathname.startsWith("/docs/guides");
+  if (href === "/blocks") {
+    return pathname === "/blocks" || pathname.startsWith("/docs/blocks");
   }
 
   if (href === "/docs") {
@@ -49,7 +47,7 @@ function isActive(pathname: string, href: string): boolean {
       pathname.startsWith("/docs") &&
       !pathname.startsWith("/docs/components") &&
       !pathname.startsWith("/docs/templates") &&
-      !pathname.startsWith("/docs/guides")
+      !pathname.startsWith("/docs/blocks")
     );
   }
 
@@ -63,6 +61,7 @@ export function Navbar() {
 
   const { resolvedTheme, setTheme } = useTheme();
 
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
 
@@ -73,6 +72,7 @@ export function Navbar() {
   );
 
   const isDark = mounted && resolvedTheme === "dark";
+  const isMac = mounted && navigator.platform.toUpperCase().includes("MAC");
 
   useEffect(() => {
     // Close mobile navigation after route changes.
@@ -88,7 +88,7 @@ export function Navbar() {
 
       if (modifier && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setCommandOpen(true);
+        setCommandOpen((current) => !current);
       }
 
       if (event.key === "Escape") {
@@ -124,7 +124,7 @@ export function Navbar() {
               <span className="relative flex size-[28px] shrink-0 items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
                 <Image
                   src="/logos/logo.png"
-                  alt="ElloraUI"
+                  alt=""
                   width={28}
                   height={28}
                   priority
@@ -159,13 +159,6 @@ export function Navbar() {
                       )}
                     >
                       {item.label}
-
-                      {active && (
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-x-3 -bottom-px h-px bg-gradient-to-r from-transparent via-blue-500/70 to-transparent"
-                        />
-                      )}
                     </Link>
                   );
                 })}
@@ -176,17 +169,21 @@ export function Navbar() {
             <div className="flex shrink-0 items-center gap-2">
               {/* Search */}
               <button
+                ref={searchButtonRef}
                 type="button"
                 onClick={() => setCommandOpen(true)}
-                aria-label="Search documentation"
-                className="group flex h-9 items-center gap-2 rounded-lg border border-line bg-surface px-2.5 text-muted shadow-sm transition-all duration-200 hover:border-line-strong hover:bg-soft hover:text-foreground sm:px-3"
+                aria-label="Search components and docs"
+                aria-haspopup="dialog"
+                aria-expanded={commandOpen}
+                aria-keyshortcuts="Meta+K Control+K"
+                className="group flex h-11 w-11 items-center justify-center gap-2 rounded-lg border border-line bg-surface px-0 text-muted shadow-sm transition-all duration-200 hover:border-line-strong hover:bg-soft hover:text-foreground md:w-auto md:justify-start md:px-3 lg:h-9"
               >
                 <Search className="size-3.5 shrink-0 transition-transform duration-200 group-hover:scale-105" />
 
                 <span className="hidden text-xs md:inline">Search</span>
 
-                <kbd className="hidden items-center gap-0.5 rounded border border-line bg-soft px-1.5 py-0.5 font-mono text-[10px] text-faint md:inline-flex">
-                  <span>⌘</span>
+                <kbd className="hidden min-w-[52px] items-center justify-center gap-0.5 rounded border border-line bg-soft px-1.5 py-0.5 font-mono text-[10px] text-muted lg:inline-flex">
+                  <span>{isMac ? "⌘" : "Ctrl"}</span>
                   <span>K</span>
                 </kbd>
               </button>
@@ -197,7 +194,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="ElloraUI on GitHub"
-                className="hidden size-9 items-center justify-center rounded-lg border border-transparent text-muted transition-all duration-200 hover:border-line hover:bg-surface hover:text-foreground sm:flex"
+                className="hidden size-11 items-center justify-center rounded-lg border border-transparent text-muted transition-all duration-200 hover:border-line hover:bg-surface hover:text-foreground md:flex lg:size-9"
               >
                 <GithubIcon size={18} />
               </a>
@@ -209,7 +206,7 @@ export function Navbar() {
                 aria-label={
                   isDark ? "Switch to light theme" : "Switch to dark theme"
                 }
-                className="flex size-9 items-center justify-center rounded-lg border border-transparent text-muted transition-all duration-200 hover:border-line hover:bg-surface hover:text-foreground"
+                className="flex size-11 items-center justify-center rounded-lg border border-transparent text-muted transition-all duration-200 hover:border-line hover:bg-surface hover:text-foreground lg:size-9"
               >
                 {isDark ? (
                   <Sun className="size-[17px]" />
@@ -219,7 +216,13 @@ export function Navbar() {
               </button>
 
               {/* Get started */}
-              {/* TODO; in future either add an arrow or something else */}
+              <Button
+                href={INSTALLATION_URL}
+                size="sm"
+                className="hidden h-11 md:inline-flex lg:h-9"
+              >
+                Get started
+              </Button>
 
               {/* Mobile menu toggle */}
               <button
@@ -228,7 +231,7 @@ export function Navbar() {
                 aria-expanded={menuOpen}
                 aria-controls="mobile-navigation"
                 onClick={() => setMenuOpen((current) => !current)}
-                className="flex size-9 items-center justify-center rounded-lg border border-line bg-surface text-foreground transition-colors hover:bg-soft lg:hidden"
+                className="flex size-11 items-center justify-center rounded-lg border border-line bg-surface text-foreground transition-colors hover:bg-soft lg:hidden"
               >
                 {menuOpen ? (
                   <X className="size-[18px]" />
@@ -244,6 +247,7 @@ export function Navbar() {
         <div
           id="mobile-navigation"
           aria-hidden={!menuOpen}
+          inert={!menuOpen}
           className={cn(
             "grid overflow-hidden border-t border-line bg-background transition-[grid-template-rows,opacity] duration-300 ease-out lg:hidden",
             menuOpen
@@ -275,15 +279,6 @@ export function Navbar() {
                       )}
                     >
                       <span>{item.label}</span>
-
-                      <ArrowRight
-                        className={cn(
-                          "size-4 transition-all duration-200",
-                          active
-                            ? "text-blue-500"
-                            : "translate-x-[-4px] text-faint opacity-0 group-hover:translate-x-0 group-hover:opacity-100",
-                        )}
-                      />
                     </Link>
                   );
                 })}
@@ -292,7 +287,7 @@ export function Navbar() {
                 <div className="mt-4 flex items-center gap-2 border-t border-line pt-4">
                   <Button
                     href={INSTALLATION_URL}
-                    className="flex-1"
+                    className="h-11 flex-1"
                     onClick={closeMenu}
                     arrow
                   >
@@ -304,7 +299,7 @@ export function Navbar() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="ElloraUI GitHub repository"
-                    className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:bg-soft hover:text-foreground"
+                    className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:bg-soft hover:text-foreground"
                   >
                     <GithubIcon size={18} />
                   </a>
@@ -315,7 +310,7 @@ export function Navbar() {
                     aria-label={
                       isDark ? "Switch to light theme" : "Switch to dark theme"
                     }
-                    className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:bg-soft hover:text-foreground"
+                    className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:bg-soft hover:text-foreground"
                   >
                     {isDark ? (
                       <Sun className="size-[17px]" />
@@ -324,11 +319,6 @@ export function Navbar() {
                     )}
                   </button>
                 </div>
-
-                <div className="mt-4 flex items-center justify-center gap-2 pb-2 text-[10px] text-faint">
-                  <span className="size-1.5 rounded-full bg-blue-500" />
-                  <span>Build beautiful interfaces with ElloraUI</span>
-                </div>
               </nav>
             </Container>
           </div>
@@ -336,7 +326,11 @@ export function Navbar() {
       </header>
 
       {/* Command menu */}
-      <CommandMenu open={commandOpen} onOpenChange={setCommandOpen} />
+      <CommandMenu
+        open={commandOpen}
+        onOpenChange={setCommandOpen}
+        returnFocusRef={searchButtonRef}
+      />
     </>
   );
 }
