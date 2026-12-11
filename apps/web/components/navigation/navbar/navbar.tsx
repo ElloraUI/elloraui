@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import { Menu, MoonStar, Search, Sun, X } from "lucide-react";
@@ -9,8 +8,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 
+import { Logo } from "@/components/brand";
 import { GithubIcon } from "@/components/icons";
 import { Container } from "@/components/layout";
+import { Announcement } from "@/components/marketing/announcement/announcement";
 import { Button } from "@/components/ui/button";
 
 import { cn } from "@/lib/cn";
@@ -111,6 +112,13 @@ export function Navbar() {
 
   return (
     <>
+      {/*
+       * The announcement sits above the sticky header in normal flow, so it
+       * scrolls away while the navbar stays pinned. Every docs and marketing
+       * route renders Navbar, which keeps the bar global without page imports.
+       */}
+      <Announcement />
+
       <header className="sticky top-0 z-50 w-full border-b border-line bg-background/90 shadow-[0_1px_3px_rgba(0,0,0,0.025)] backdrop-blur-2xl">
         <Container size="xl">
           <div className="flex h-[48px] items-center justify-between gap-4">
@@ -119,22 +127,9 @@ export function Navbar() {
               href="/"
               onClick={closeMenu}
               aria-label="ElloraUI home"
-              className="group flex shrink-0 items-center gap-2.5"
+              className="flex min-h-11 shrink-0 items-center"
             >
-              <span className="relative flex size-[28px] shrink-0 items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-105">
-                <Image
-                  src="/logos/logo.png"
-                  alt=""
-                  width={28}
-                  height={28}
-                  priority
-                  className="h-[28px] w-[28px] object-contain"
-                />
-              </span>
-
-              <span className="text-[20px] font-semibold tracking-[-0.055em] text-foreground">
-                Ellora<span className="text-muted">UI</span>
-              </span>
+              <Logo priority />
             </Link>
 
             {/* Desktop navigation */}

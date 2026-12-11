@@ -4,6 +4,16 @@ import withMDX from "@next/mdx";
 const nextConfig = {
   reactStrictMode: true,
   devIndicators: false,
+
+  async redirects() {
+    return [
+      {
+        source: "/docs/components/card",
+        destination: "/docs/cards/card",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 // MDX components are injected explicitly per page (see `lib/mdx.ts`), so we

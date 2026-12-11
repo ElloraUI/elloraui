@@ -4,6 +4,7 @@ import {
   Layers,
   MousePointerClick,
   PanelsTopLeft,
+  SquareStack,
   Table2,
   TextCursorInput,
   type LucideIcon,
@@ -18,6 +19,7 @@ export const categoryIcons: Record<ComponentCategory, LucideIcon> = {
   Navigation: Compass,
   Feedback: BellRing,
   "Data Display": Table2,
+  Cards: SquareStack,
   Layout: PanelsTopLeft,
   Overlays: Layers,
 };

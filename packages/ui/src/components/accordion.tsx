@@ -220,6 +220,7 @@ export function AccordionContent({
       role="region"
       aria-labelledby={`${idBase}-trigger`}
       data-state={isOpen ? "open" : "closed"}
+      inert={isOpen ? undefined : true}
       className={cn(
         "grid transition-[grid-template-rows] duration-base ease-standard",
         isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"

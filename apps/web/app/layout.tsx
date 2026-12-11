@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 
 import { siteMetadata } from "@/config/metadata";
 
+import { AnnouncementBootstrap } from "@/components/marketing/announcement/announcement-bootstrap";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 
 import { fontMono, fontSans } from "@/lib/fonts";
@@ -27,6 +28,8 @@ export default function RootLayout({
       <body
         className={`${fontSans.variable} ${fontMono.variable} bg-background font-sans text-foreground antialiased`}
       >
+        <AnnouncementBootstrap />
+
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

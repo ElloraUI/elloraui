@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .tile { fill: #0a0a0b; }
+    .line { stroke: #ffffff; }
+    .solid { fill: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #f7f7f8; }
+      .line { stroke: #0a0a0b; }
+      .solid { fill: #0a0a0b; }
+    }
+  </style>
+  <rect class="tile" width="64" height="64" rx="14"/>
+  <path class="line" d="M8 58V34A24 24 0 0 1 56 34V58" fill="none" stroke-width="5"/>
+  <path class="line" d="M19 58V36A13 13 0 0 1 45 36V58" fill="none" stroke-width="5"/>
+  <path class="solid" d="M27 58V38A5 5 0 0 1 37 38V58Z"/>
+</svg>

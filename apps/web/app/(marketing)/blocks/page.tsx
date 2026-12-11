@@ -317,7 +317,7 @@ export default function BlocksPage() {
             description="Three quiet stat cards for the top of a dashboard. Values are emphasized, labels recede, and the delta is the only place color carries meaning."
             filename="blocks/stats.tsx"
             components={[
-              { label: "Card", href: "/docs/components/card" },
+              { label: "Card", href: "/docs/cards/card" },
               { label: "Badge", href: "/docs/components/badge" },
             ]}
             code={statsCode}

@@ -5,17 +5,21 @@ import { cn } from "../lib/cn";
 import { focusRingInset } from "../lib/focus-ring";
 
 import { Flex } from "../primitives/flex";
-import { Text } from "../primitives/text";
 import { Heading } from "../primitives/heading";
+import { Text } from "../primitives/text";
 
 /**
  * Card — the surfaced group for a distinct unit of content. Compose the
- * header/body/footer slots for structure; stick to `Card` + padding for
+ * header/content/footer slots for structure; stick to `Card` + padding for
  * simple panels.
+ *
+ * The root owns the surface and the padding scale. Slots deliberately do not
+ * add horizontal padding, so full-bleed media and custom layouts can use
+ * `padding="none"` without fighting the component.
  */
 
 const cardVariants = cva(
-  ["rounded-xl border border-line bg-surface"],
+  "relative min-w-0 rounded-xl border border-line bg-surface text-foreground shadow-xs",
   {
     variants: {
       variant: {
@@ -40,6 +44,10 @@ const cardVariants = cva(
     },
   }
 );
+
+export type CardPadding = NonNullable<
+  VariantProps<typeof cardVariants>["padding"]
+>;
 
 export interface CardProps
   extends React.HTMLAttributes<HTMLDivElement>,
@@ -70,7 +78,7 @@ export function CardHeader({
   return (
     <div
       className={cn(
-        "mb-4 flex items-start justify-between gap-4",
+        "mb-4 flex min-w-0 items-start justify-between gap-4",
         bordered && "border-b border-line pb-4",
         className
       )}
@@ -79,7 +87,8 @@ export function CardHeader({
   );
 }
 
-export interface CardTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {
+export interface CardTitleProps
+  extends React.HTMLAttributes<HTMLHeadingElement> {
   level?: 1 | 2 | 3 | 4 | 5 | 6;
 }
 
@@ -103,16 +112,25 @@ export function CardDescription({
   ...props
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
-    <Text as="p" size="sm" tone="muted" className={cn("mt-1", className)} {...props} />
+    <Text
+      as="p"
+      size="sm"
+      tone="muted"
+      className={cn("mt-1", className)}
+      {...props}
+    />
   );
 }
 
-export function CardBody({
+export function CardContent({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("", className)} {...props} />;
+  return <div className={cn("min-w-0", className)} {...props} />;
 }
+
+/** @deprecated Use `CardContent` — `CardBody` remains as an alias. */
+export const CardBody = CardContent;
 
 export function CardFooter({
   className,
@@ -122,7 +140,7 @@ export function CardFooter({
     <Flex
       gap={3}
       align="center"
-      className={cn("mt-5 items-center", className)}
+      className={cn("mt-5 min-w-0 flex-wrap items-center", className)}
       {...props}
     />
   );

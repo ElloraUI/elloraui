@@ -10,9 +10,11 @@ import * as navigationDemos from "./navigation";
 import * as overlayDemos from "./overlays";
 import * as layoutDemos from "./layout";
 import * as tableDemos from "./tables";
+import * as cardDemos from "./cards";
 
 export const demos = {
   Button: buttonDemos,
+  Cards: cardDemos,
   Forms: formDemos,
   FeedbackDisplay: feedbackDisplayDemos,
   Navigation: navigationDemos,

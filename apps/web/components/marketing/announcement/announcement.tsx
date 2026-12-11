@@ -1,55 +1,133 @@
 "use client";
 
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 
 import { ArrowRight, X } from "lucide-react";
 import Link from "next/link";
 
 import { Container } from "@/components/layout";
 
-import { announcement } from "@/config/announcement";
+import {
+  announcement,
+  announcementStorageKey,
+} from "@/config/announcement";
+
+const DISMISS_EVENT = "ellora:announcement-dismissed";
+const DISMISSED_VALUE = "dismissed";
+
+// Fallback for private modes where localStorage throws. It keeps dismissal
+// working for the current page session even when persistence is unavailable.
+let dismissedThisSession = false;
+
+function subscribe(onStoreChange: () => void) {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener(DISMISS_EVENT, onStoreChange);
+
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener(DISMISS_EVENT, onStoreChange);
+  };
+}
+
+function getSnapshot(): boolean {
+  if (dismissedThisSession) return true;
+
+  try {
+    return (
+      window.localStorage.getItem(announcementStorageKey) === DISMISSED_VALUE
+    );
+  } catch {
+    return false;
+  }
+}
+
+// The server has no access to storage, so it always renders the announcement.
+// The bootstrap script in the root layout hides a dismissed bar before paint.
+function getServerSnapshot(): boolean {
+  return false;
+}
+
+function dismissAnnouncement() {
+  dismissedThisSession = true;
+
+  try {
+    window.localStorage.setItem(announcementStorageKey, DISMISSED_VALUE);
+  } catch {
+    // Storage can be unavailable in private modes. Session dismissal still works.
+  }
+
+  document.documentElement.dataset.announcementDismissed = "true";
+  window.dispatchEvent(new Event(DISMISS_EVENT));
+}
 
 export function Announcement() {
-  const [visible, setVisible] = useState(true);
+  const dismissed = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot,
+  );
 
-  if (!announcement.enabled || !visible) {
+  if (!announcement.enabled || dismissed) {
     return null;
   }
 
   return (
-    <div className="border-b border-indigo-500/30 bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-600 text-white">
+    <aside
+      aria-label="Announcement"
+      data-announcement
+      className="border-b border-blue-900/40 bg-blue-700 bg-gradient-to-r from-blue-700 via-blue-600 to-blue-700"
+    >
       <Container size="xl">
-        <div className="relative flex min-h-9 flex-wrap items-center justify-center gap-x-2 gap-y-1 py-1.5 pr-9 text-center text-[12px] sm:text-[13px]">
-          <span className="relative flex size-1.5 shrink-0" aria-hidden="true">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60" />
-            <span className="relative inline-flex size-1.5 rounded-full bg-success" />
-          </span>
+        <div className="flex min-h-9 items-center gap-1.5">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-center sm:gap-x-2.5">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/20 bg-white/10 px-1.5 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.14em] text-white sm:gap-1.5 sm:px-2 sm:text-[10px]">
+              <span
+                aria-hidden="true"
+                className="size-1.5 rounded-full bg-blue-200"
+              />
+              {announcement.badge}
+            </span>
 
-          <span className="text-white/90">
-            <span className="hidden sm:inline">{announcement.message}</span>
-            <span className="sm:hidden">{announcement.compactMessage}</span>
-          </span>
+            <p className="text-[11px] leading-4 text-blue-100 sm:text-xs">
+              <span className="hidden sm:inline">
+                <span className="font-medium text-white">
+                  {announcement.message}
+                </span>{" "}
+                <span className="hidden lg:inline">
+                  {announcement.detail}
+                </span>
+              </span>
 
-          <Link
-            href={announcement.href}
-            className="group inline-flex items-center gap-1 font-semibold text-white underline-offset-4 transition-opacity hover:opacity-80 hover:underline"
-          >
-            {announcement.linkLabel}
-            <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </Link>
+              <span className="sm:hidden">{announcement.compactMessage}</span>
+            </p>
+
+            <Link
+              href={announcement.href}
+              aria-label={announcement.linkLabel}
+              className="group inline-flex min-h-7 items-center gap-1 rounded-full bg-white px-2 text-[10.5px] font-medium text-blue-700 transition-colors duration-200 hover:bg-blue-50 focus-visible:outline-white sm:min-h-8 sm:px-2.5 sm:text-[11.5px]"
+            >
+              <span className="sm:hidden">{announcement.compactLinkLabel}</span>
+              <span className="hidden sm:inline">{announcement.linkLabel}</span>
+
+              <ArrowRight
+                aria-hidden="true"
+                className="size-3 transition-transform duration-200 motion-reduce:transform-none group-hover:translate-x-0.5"
+              />
+            </Link>
+          </div>
 
           {announcement.dismissible && (
             <button
               type="button"
-              onClick={() => setVisible(false)}
+              onClick={dismissAnnouncement}
               aria-label="Dismiss announcement"
-              className="absolute right-0 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+              className="flex size-9 shrink-0 items-center justify-center rounded-md text-blue-100 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-white"
             >
-              <X className="size-3.5" />
+              <X aria-hidden="true" className="size-3.5" />
             </button>
           )}
         </div>
       </Container>
-    </div>
+    </aside>
   );
 }

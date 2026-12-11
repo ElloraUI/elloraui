@@ -7,7 +7,8 @@ export type ComponentCategory =
   | "Navigation"
   | "Overlays"
   | "Layout"
-  | "Data Display";
+  | "Data Display"
+  | "Cards";
 
 export interface ComponentEntry {
   /** Stable unique id, also the docs slug. */
@@ -37,6 +38,7 @@ export const componentCategories: ComponentCategory[] = [
   "Navigation",
   "Feedback",
   "Data Display",
+  "Cards",
   "Layout",
   "Overlays",
 ];
@@ -353,12 +355,100 @@ export const components: ComponentEntry[] = [
     slug: "card",
     name: "Card",
     description:
-      "A surface group for a distinct unit of content.",
-    category: "Layout",
+      "A surface group for a distinct unit of content. Compose Card, CardHeader, CardTitle, CardDescription, CardContent and CardFooter.",
+    category: "Cards",
     tier: "free",
     keywords: ["surface", "container", "panel", "section"],
-    href: "/docs/components/card",
+    href: "/docs/cards/card",
     command: "pnpm dlx @elloraui/cli add card",
+  },
+  {
+    slug: "tilt-card",
+    name: "Tilt Card",
+    description:
+      "A pointer-reactive 3D card with tilt, spotlight and glare layers.",
+    category: "Cards",
+    tier: "free",
+    keywords: ["tilt", "3d", "pointer", "spotlight", "glare", "interactive"],
+    href: "/docs/components/tilt-card",
+    command: "pnpm dlx @elloraui/cli add tilt-card",
+  },
+  {
+    slug: "spotlight-card",
+    name: "Spotlight Card",
+    description:
+      "A cursor-reactive card with a radial spotlight and illuminated border.",
+    category: "Cards",
+    tier: "free",
+    keywords: ["spotlight", "cursor", "glow", "border", "interactive"],
+    href: "/docs/components/spotlight-card",
+    command: "pnpm dlx @elloraui/cli add spotlight-card",
+  },
+  {
+    slug: "image-card",
+    name: "Image Card",
+    description:
+      "A card with an image frame, hover zoom and a flexible top or side layout.",
+    category: "Cards",
+    tier: "free",
+    keywords: ["image", "media", "photo", "zoom", "aspect"],
+    href: "/docs/components/image-card",
+    command: "pnpm dlx @elloraui/cli add image-card",
+  },
+  {
+    slug: "feature-card",
+    name: "Feature Card",
+    description:
+      "A typography-led feature card with an optional visual, action and supporting content.",
+    category: "Cards",
+    tier: "free",
+    keywords: ["feature", "icon", "benefit", "capability"],
+    href: "/docs/components/feature-card",
+    command: "pnpm dlx @elloraui/cli add feature-card",
+  },
+  {
+    slug: "glass-card",
+    name: "Glass Card",
+    description:
+      "A translucent, backdrop-blurred card, readable in both themes.",
+    category: "Cards",
+    tier: "free",
+    keywords: ["glass", "blur", "translucent", "frosted"],
+    href: "/docs/components/glass-card",
+    command: "pnpm dlx @elloraui/cli add glass-card",
+  },
+  {
+    slug: "profile-card",
+    name: "Profile Card",
+    description:
+      "A person card with avatar, name, designation, status and social links.",
+    category: "Cards",
+    tier: "free",
+    keywords: ["profile", "avatar", "team", "directory", "portfolio"],
+    href: "/docs/components/profile-card",
+    command: "pnpm dlx @elloraui/cli add profile-card",
+  },
+  {
+    slug: "stats-card",
+    name: "Stats Card",
+    description:
+      "A metric card with label, value, change/trend and an optional sparkline.",
+    category: "Cards",
+    tier: "free",
+    keywords: ["stats", "metric", "value", "trend", "dashboard"],
+    href: "/docs/components/stats-card",
+    command: "pnpm dlx @elloraui/cli add stats-card",
+  },
+  {
+    slug: "product-card",
+    name: "Product Card",
+    description:
+      "A product card with image, name, price, category, badge and action.",
+    category: "Cards",
+    tier: "free",
+    keywords: ["product", "price", "commerce", "listing", "card"],
+    href: "/docs/components/product-card",
+    command: "pnpm dlx @elloraui/cli add product-card",
   },
   {
     slug: "accordion",

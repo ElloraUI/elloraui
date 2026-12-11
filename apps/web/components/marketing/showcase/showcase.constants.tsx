@@ -403,7 +403,7 @@ export const showcaseItems: ShowcaseItem[] = [
     id: "card",
     title: "Card",
     category: "Layout",
-    href: "/docs/components/card",
+    href: "/docs/cards/card",
     render: () => <CardPreview />,
   },
 ];

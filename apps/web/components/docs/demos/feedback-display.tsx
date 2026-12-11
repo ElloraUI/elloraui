@@ -208,7 +208,7 @@ export function AvatarFallback() {
   return (
     <Row>
       <Avatar
-        src="/logos/elloraui-logo.png"
+        src="/logos/logo.png"
         fallback="EL"
         aria-label="ElloraUI logo"
         className="bg-white"

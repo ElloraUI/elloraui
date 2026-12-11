@@ -45,6 +45,14 @@ body {
 }
 
 /*
+ * The bootstrap script sets this before paint so a dismissed announcement
+ * never flashes in while React hydrates.
+ */
+html[data-announcement-dismissed="true"] [data-announcement] {
+  display: none;
+}
+
+/*
  * Shiki — the theme lives in lib/code-theme.ts. The surface stays dark in
  * both site themes; do not force every token to one colour here.
  */
@@ -205,6 +213,59 @@ body {
 
   .marquee-track {
     animation: none;
+  }
+}
+
+/*
+ * MCP orbit — each item follows a circular path and counter-rotates so the
+ * badge stays upright. Items on the same ring share a duration so their
+ * spacing never changes.
+ */
+@keyframes mcp-orbit {
+  from {
+    transform: rotate(var(--mcp-angle));
+  }
+  to {
+    transform: rotate(calc(var(--mcp-angle) + 360deg));
+  }
+}
+
+@keyframes mcp-orbit-counter {
+  from {
+    transform: rotate(calc(-1 * var(--mcp-angle)));
+  }
+  to {
+    transform: rotate(calc(-360deg - var(--mcp-angle)));
+  }
+}
+
+.mcp-orbit-item {
+  animation: mcp-orbit var(--mcp-duration) linear infinite;
+}
+
+.mcp-orbit-counter {
+  animation: mcp-orbit-counter var(--mcp-duration) linear infinite;
+}
+
+.mcp-orbit-item[data-direction="reverse"],
+.mcp-orbit-counter[data-direction="reverse"] {
+  animation-direction: reverse;
+}
+
+.mcp-orbit-item:hover,
+.mcp-orbit-item:hover .mcp-orbit-counter {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcp-orbit-item {
+    animation: none;
+    transform: rotate(var(--mcp-angle));
+  }
+
+  .mcp-orbit-counter {
+    animation: none;
+    transform: rotate(calc(-1 * var(--mcp-angle)));
   }
 }
 
