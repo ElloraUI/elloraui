@@ -5,6 +5,7 @@ export * from "./playground";
 export * from "./showcase";
 export * from "./templates";
 export * from "./installation";
+export * from "./mcp";
+export * from "./faq";
 export * from "./docs";
 export * from "./craft";
-export * from "./cta";
