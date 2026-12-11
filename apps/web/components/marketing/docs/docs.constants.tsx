@@ -180,7 +180,7 @@ pnpm dlx @elloraui/cli remove table`,
       {
         id: "card",
         label: "Card",
-        href: "/docs/components/card",
+        href: "/docs/cards/card",
         kind: "component",
         title: "Card — elevation with intent",
         blurb:

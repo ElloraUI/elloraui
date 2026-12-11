@@ -1,0 +1,52 @@
+---
+title: Cards
+description: Surface, compose and highlight content with the Cards family — from the foundation Card to pointer-reactive, spotlight, glass, profile, stats and product cards.
+category: Cards
+---
+
+# Cards
+
+Cards group related content into a single unit with a quiet, premium surface.
+The family starts with the foundation `Card` and its slots
+(`CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`),
+then specialises for images, features, profiles, stats, products and more.
+
+Every card is copy-and-own source, typed in TypeScript, readable in light and
+dark themes, and respects `prefers-reduced-motion`.
+
+## The family
+
+| Component | Description |
+|-----------|-------------|
+| [Card](/docs/cards/card) | The foundation surface group. Compose header, content and footer slots. |
+| [Tilt Card](/docs/cards/tilt-card) | Pointer-reactive 3D tilt with spotlight and glare layers. |
+| [Spotlight Card](/docs/cards/spotlight-card) | Cursor-following radial spotlight with an illuminated border. |
+| [Image Card](/docs/cards/image-card) | Image frame with hover zoom and flexible top/side layout. |
+| [Feature Card](/docs/cards/feature-card) | Typography-led card with an optional visual and action. |
+| [Glass Card](/docs/cards/glass-card) | Translucent, backdrop-blurred surface. |
+| [Profile Card](/docs/cards/profile-card) | Avatar, name, designation, status and social links. |
+| [Stats Card](/docs/cards/stats-card) | Label, value, change/trend and an optional sparkline. |
+| [Product Card](/docs/cards/product-card) | Image, name, price, category, badge and action. |
+
+## Installation
+
+Add any card from the catalog with the CLI:
+
+```sh
+pnpm dlx @elloraui/cli add card
+pnpm dlx @elloraui/cli add tilt-card
+pnpm dlx @elloraui/cli add spotlight-card
+# …and so on for each component slug
+```
+
+Each component page lists its own install command.
+
+## Design language
+
+- Neutral surfaces (`--surface`), white where appropriate, soft shadows.
+- Dark mode uses neutral dark surfaces — no blue-tinted backgrounds, no
+  excessive gradients or neon glows.
+- Carefully designed borders, subtle shadows, meaningful hover, no
+  decorative excess.
+- Interactive cards fall back to a static layout under touch input and
+  `prefers-reduced-motion`.
