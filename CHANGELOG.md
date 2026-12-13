@@ -3,6 +3,44 @@
 All notable changes to the ElloraUI repository are recorded here. Package
 changelogs live next to each package.
 
+## [0.2.0] — 2026-12-13
+
+### Added
+
+- A **Cards** category with nine production components: Card, Tilt Card,
+  Spotlight Card, Image Card, Feature Card, Glass Card, Profile Card, Stats
+  Card and Product Card.
+- `CardContent` for the foundation card, with `CardBody` kept as a deprecated
+  alias.
+- Pointer-driven 3D tilt and spotlight cards with no Motion dependency,
+  reduced-motion fallbacks and touch-safe defaults.
+- Card documentation with live previews, usage, props, customisation,
+  dark-mode previews and manual registry access.
+- A homepage Cards showcase and a refreshed hero background using the
+  ElloraUI arch motif.
+
+### Changed
+
+- Component documentation now opens under `/components/[slug]` inside the
+  catalogue shell. Old `/docs/components/*` and `/docs/cards/*` URLs redirect.
+- The catalogue moved Card from Layout to Cards and now groups all nine card
+  components together.
+- The navbar no longer carries a “Get started” button, and the catalogue page
+  no longer renders the misplaced “Skip to components” control.
+- The global announcement is a narrow blue-to-indigo bar for the v0.2.0 Cards
+  release.
+
+### Fixed
+
+- Image Card and Product Card now apply their aspect-ratio and hover-zoom
+  classes correctly.
+- Image Card and Product Card actions keep their horizontal padding in the
+  footer.
+- Feature Card children are rendered explicitly when composing custom
+  content.
+
+[0.2.0]: https://github.com/shivamx64/elloraui/releases/tag/v0.2.0
+
 ## [0.1.0] — 2026-12-06
 
 ### Added

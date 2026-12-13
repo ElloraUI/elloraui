@@ -75,20 +75,20 @@ export function Announcement() {
     <aside
       aria-label="Announcement"
       data-announcement
-      className="border-b border-blue-900/40 bg-blue-700 bg-gradient-to-r from-blue-700 via-blue-600 to-blue-700"
+      className="border-b border-indigo-950/30 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 dark:from-blue-700 dark:via-indigo-700 dark:to-blue-800"
     >
       <Container size="xl">
-        <div className="flex min-h-9 items-center gap-1.5">
+        <div className="flex min-h-8 items-center gap-1.5">
           <div className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-center sm:gap-x-2.5">
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/20 bg-white/10 px-1.5 py-0.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.14em] text-white sm:gap-1.5 sm:px-2 sm:text-[10px]">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/20 bg-white/10 px-1.5 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-white sm:gap-1.5 sm:px-2 sm:text-[9.5px]">
               <span
                 aria-hidden="true"
-                className="size-1.5 rounded-full bg-blue-200"
+                className="size-1 rounded-full bg-indigo-200"
               />
               {announcement.badge}
             </span>
 
-            <p className="text-[11px] leading-4 text-blue-100 sm:text-xs">
+            <p className="text-[10.5px] leading-4 text-indigo-100 sm:text-[11px]">
               <span className="hidden sm:inline">
                 <span className="font-medium text-white">
                   {announcement.message}
@@ -104,7 +104,7 @@ export function Announcement() {
             <Link
               href={announcement.href}
               aria-label={announcement.linkLabel}
-              className="group inline-flex min-h-7 items-center gap-1 rounded-full bg-white px-2 text-[10.5px] font-medium text-blue-700 transition-colors duration-200 hover:bg-blue-50 focus-visible:outline-white sm:min-h-8 sm:px-2.5 sm:text-[11.5px]"
+              className="group inline-flex min-h-6 items-center gap-1 rounded-full bg-white px-2 text-[10px] font-medium text-blue-700 transition-colors duration-200 hover:bg-blue-50 focus-visible:outline-white sm:min-h-7 sm:px-2.5 sm:text-[11px]"
             >
               <span className="sm:hidden">{announcement.compactLinkLabel}</span>
               <span className="hidden sm:inline">{announcement.linkLabel}</span>
@@ -121,7 +121,7 @@ export function Announcement() {
               type="button"
               onClick={dismissAnnouncement}
               aria-label="Dismiss announcement"
-              className="flex size-9 shrink-0 items-center justify-center rounded-md text-blue-100 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-white"
+              className="flex size-8 shrink-0 items-center justify-center rounded-md text-indigo-100 transition-colors duration-200 hover:bg-white/10 hover:text-white focus-visible:outline-white"
             >
               <X aria-hidden="true" className="size-3.5" />
             </button>

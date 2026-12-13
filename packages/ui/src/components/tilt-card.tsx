@@ -74,7 +74,6 @@ export const TiltCard = React.forwardRef<HTMLDivElement, TiltCardProps>(
   ) {
     const reducedMotion = usePrefersReducedMotion();
 
-    const cardRef = React.useRef<HTMLDivElement>(null);
     const surfaceRef = React.useRef<HTMLDivElement>(null);
     const spotlightRef = React.useRef<HTMLSpanElement>(null);
     const glareRef = React.useRef<HTMLSpanElement>(null);

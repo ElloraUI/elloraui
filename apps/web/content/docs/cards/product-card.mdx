@@ -1,0 +1,209 @@
+---
+title: Product Card
+description: A product card with image, name, price, category, badge and action.
+category: Cards
+---
+
+`ProductCard` is a compact commerce surface: an optional image, product name,
+short description, category and price, plus an optional badge and action. The
+image slot is framework-agnostic, like `ImageCard`.
+
+The hierarchy is intentionally simple. The price is a first-class element,
+the category is quiet metadata, and the action stays in the footer.
+
+<ComponentPreview label="Default" code={`import Image from "next/image";
+import { Button, ProductCard } from "@elloraui/ui";
+
+export function TeamWorkspace() {
+  return (
+    <ProductCard
+      imageAspect="square"
+      image={
+        <Image
+          src="/product-workspace.svg"
+          alt="Team workspace preview"
+          fill
+          sizes="384px"
+          className="object-cover"
+        />
+      }
+      name="Team workspace"
+      description="Shared folders, real-time presence and granular permissions."
+      price="$49/mo"
+      category="Growth plan"
+      badge="Popular"
+      action={<Button size="sm">Choose plan</Button>}
+    />
+  );
+}`} filename="product-card-demo.tsx">
+
+<demos.Cards.ProductCardDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="product-card" />
+
+## Usage
+
+```tsx
+import Image from "next/image";
+import { ProductCard } from "@elloraui/ui";
+
+export function Course() {
+  return (
+    <ProductCard
+      imageAspect="video"
+      image={
+        <Image
+          src="/course.jpg"
+          alt="Course cover"
+          fill
+          sizes="(min-width: 768px) 360px, 100vw"
+          className="object-cover"
+        />
+      }
+      name="Design systems, end to end"
+      description="A practical course on tokens, components and docs."
+      price="$149"
+      category="Course"
+    />
+  );
+}
+```
+
+## Examples
+
+### Minimal
+
+The image, description, badge and action are all optional. A minimal product
+tile can render just the name, category and price.
+
+<ComponentPreview label="Minimal product" code={`import Image from "next/image";
+import { ProductCard } from "@elloraui/ui";
+
+export function StarterWorkspace() {
+  return (
+    <ProductCard
+      imageAspect="video"
+      image={
+        <Image
+          src="/product-workspace.svg"
+          alt="Starter workspace preview"
+          fill
+          sizes="384px"
+          className="object-cover"
+        />
+      }
+      name="Starter workspace"
+      description="A focused workspace for individuals and small projects."
+      price="$19/mo"
+      category="Starter plan"
+    />
+  );
+}`} filename="product-card-minimal.tsx">
+
+<demos.Cards.ProductCardMinimal />
+
+</ComponentPreview>
+
+### Image aspect
+
+`imageAspect` accepts `video`, `square`, `wide`, `portrait` or `auto`. Use
+`auto` when you pass an image with its own intrinsic sizing.
+
+## Dark mode
+
+<ComponentPreview label="Product Card in dark mode" code={`<div className="dark">
+  <ProductCard
+    image={<Image src="/product.jpg" alt="" fill className="object-cover" />}
+    name="Team workspace"
+    price="$49/mo"
+    category="Growth plan"
+  />
+</div>`} filename="product-card-dark.tsx">
+
+<div className="dark">
+  <demos.Cards.ProductCardDefault />
+</div>
+
+</ComponentPreview>
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "image",
+      type: "ReactNode",
+      description:
+        "Product image. Any React node works, including next/image.",
+    },
+    {
+      name: "imageAspect",
+      type: '"video" | "square" | "wide" | "portrait" | "auto"',
+      default: '"square"',
+      description: "Aspect ratio of the image frame.",
+    },
+    {
+      name: "name",
+      type: "string",
+      required: true,
+      description: "Product name, rendered as the card heading.",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "Short product description.",
+    },
+    {
+      name: "price",
+      type: "string",
+      description: "Formatted price, e.g. \"$49/mo\".",
+    },
+    {
+      name: "category",
+      type: "string",
+      description: "Quiet category or plan label.",
+    },
+    {
+      name: "badge",
+      type: "string",
+      description: "Optional soft badge above the name.",
+    },
+    {
+      name: "action",
+      type: "ReactNode",
+      description: "Footer action, usually a Button.",
+    },
+    {
+      name: "padding",
+      type: '"none" | "sm" | "md" | "lg"',
+      default: '"md"',
+      description: "Padding for the content area.",
+    },
+  ]}
+/>
+
+## Customisation
+
+- `price` and `category` are strings, not commerce primitives. Format currency
+  and billing periods before passing them in.
+- Use `badge` for a single merchandising signal such as “Popular” or “New”.
+  Multiple badges compete with the price.
+- The footer action is the only interactive element the card adds. If the
+  whole card should be a link, wrap it and omit `action`.
+- The image frame uses the same hover zoom as `ImageCard`; disable it in source
+  if your product photography should stay still.
+
+## Accessibility
+
+- Product images need an `alt` that names the product, not a file name.
+- Prices should include the currency and period in text, not only in an icon.
+- Keep one primary action per card. Do not nest a button inside a link.
+- `CardTitle` renders an `h3` by default; choose a level that fits the page.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

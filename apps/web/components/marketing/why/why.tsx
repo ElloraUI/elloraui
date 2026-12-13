@@ -31,7 +31,7 @@ const principles = [
     description:
       "Semantic markup, visible focus states, keyboard navigation and carefully implemented ARIA attributes. Accessibility is part of the implementation, not an afterthought.",
     detail: "Designed for everyone.",
-    href: "/docs/components/button",
+    href: "/components/button",
   },
   {
     title: "Type safety",
@@ -67,7 +67,7 @@ const principles = [
     description:
       "Small APIs, predictable component states and flexible composition. Build interfaces by combining independent pieces instead of fighting a rigid component architecture.",
     detail: "Small pieces. Unlimited possibilities.",
-    href: "/docs/components/tabs",
+    href: "/components/tabs",
   },
 ];
 
@@ -128,7 +128,7 @@ export function Why() {
               </div>
 
               <p className="mt-2 text-lg font-medium tracking-tight text-foreground">
-                v0.1.0 <span className="text-muted">/ Early access</span>
+                v0.2.0 <span className="text-muted">/ Early access</span>
               </p>
 
               <p className="mt-2 max-w-sm text-sm leading-6 text-muted">

@@ -8,8 +8,23 @@ const nextConfig = {
   async redirects() {
     return [
       {
-        source: "/docs/components/card",
-        destination: "/docs/cards/card",
+        source: "/docs/components",
+        destination: "/components",
+        permanent: true,
+      },
+      {
+        source: "/docs/components/:slug",
+        destination: "/components/:slug",
+        permanent: true,
+      },
+      {
+        source: "/docs/cards",
+        destination: "/components#category-cards",
+        permanent: true,
+      },
+      {
+        source: "/docs/cards/:slug",
+        destination: "/components/:slug",
         permanent: true,
       },
     ];

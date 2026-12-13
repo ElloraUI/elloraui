@@ -23,15 +23,16 @@ export interface AnnouncementConfig {
 }
 
 export const announcement = {
-  id: "pro-components-2026",
+  id: "cards-v0-2-0",
   enabled: true,
-  badge: "Pro",
-  message: "Introducing ElloraUI Pro Components.",
-  detail: "Premium components are coming soon.",
-  compactMessage: "Pro Components coming soon.",
-  linkLabel: "Explore what's coming",
+  badge: "v0.2.0",
+  message: "Cards are here — nine new surfaces for ElloraUI.",
+  detail:
+    "Tilt, spotlight, image, feature, glass, profile, stats and product cards.",
+  compactMessage: "v0.2.0 — Cards are here.",
+  linkLabel: "Explore cards",
   compactLinkLabel: "Explore",
-  href: "/roadmap",
+  href: "/components#category-cards",
   dismissible: true,
 } satisfies AnnouncementConfig;
 

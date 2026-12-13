@@ -148,7 +148,7 @@ function BadgePreview({
         variant={variant as BadgeProps["variant"]}
         size={size as BadgeProps["size"]}
       >
-        v0.1.0
+        v0.2.0
       </Badge>
     </div>
   );
@@ -256,7 +256,7 @@ export const playgroundEntries: PlaygroundEntry[] = [
     description:
       "Variants step down in emphasis so every screen has one clear primary action.",
     filename: "components/ui/button.tsx",
-    docsHref: "/docs/components/button",
+    docsHref: "/components/button",
     variants: buttonVariants,
     sizes: buttonSizes,
     defaultVariant: "primary",
@@ -299,7 +299,7 @@ export function Actions() {
     description:
       "A text field with consistent hit areas, visible focus and a clear invalid state.",
     filename: "components/ui/input.tsx",
-    docsHref: "/docs/components/input",
+    docsHref: "/components/input",
     variants: inputVariants,
     sizes: inputSizes,
     defaultVariant: "default",
@@ -329,7 +329,7 @@ export function WorkEmail() {
     description:
       "A binary toggle with role=\"switch\", full keyboard support and a controlled or uncontrolled API.",
     filename: "components/ui/switch.tsx",
-    docsHref: "/docs/components/switch",
+    docsHref: "/components/switch",
     variants: switchVariants,
     sizes: switchSizes,
     defaultVariant: "default",
@@ -362,7 +362,7 @@ export function Notifications() {
     description:
       "A compact status label. Monochrome by default, with a solid variant for the one tag that matters.",
     filename: "components/ui/badge.tsx",
-    docsHref: "/docs/components/badge",
+    docsHref: "/components/badge",
     variants: badgeVariants,
     sizes: badgeSizes,
     defaultVariant: "neutral",
@@ -393,7 +393,7 @@ export function Status() {
     description:
       "Switch between related panels with arrow-key navigation and correctly wired ARIA landmarks.",
     filename: "components/ui/tabs.tsx",
-    docsHref: "/docs/components/tabs",
+    docsHref: "/components/tabs",
     variants: tabsVariants,
     sizes: [],
     defaultVariant: "tabs",

@@ -24,13 +24,6 @@ export default function ComponentsPage() {
 
   return (
     <>
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-toast focus:rounded-md focus:bg-foreground focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-background"
-      >
-        Skip to components
-      </a>
-
       <Navbar />
 
       <main id="main-content" tabIndex={-1} className="outline-none">

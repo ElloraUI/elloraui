@@ -327,25 +327,30 @@ export function Hero() {
   return (
     <MotionConfig reducedMotion="user">
       <section className="relative isolate overflow-hidden">
-        {/* Background: neutral dot grid and a soft glow that follows the theme */}
+        {/*
+         * Background: a faint blueprint grid, two nested arch silhouettes and
+         * a neutral glow. The arch echoes the ElloraUI mark without becoming
+         * a decorative headline; it fades before it reaches the preview.
+         */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10"
+          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
         >
+          <div className="bg-grid mask-fade-edges absolute inset-0 opacity-[0.55]" />
+
           <div
-            className="absolute inset-0 opacity-[0.4]"
+            className="absolute left-1/2 top-[-220px] h-[620px] w-[min(1180px,140vw)] -translate-x-1/2 rounded-full opacity-80 blur-[120px]"
             style={{
-              backgroundImage:
-                "radial-gradient(circle, var(--color-line-strong) 1px, transparent 1px)",
-              backgroundSize: "28px 28px",
-              maskImage:
-                "radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent)",
-              WebkitMaskImage:
-                "radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent)",
+              background:
+                "radial-gradient(ellipse at center, var(--soft-strong) 0%, transparent 68%)",
             }}
           />
 
-          <div className="absolute left-1/2 top-[-200px] h-[480px] w-[820px] -translate-x-1/2 rounded-full bg-soft-strong/70 blur-[110px]" />
+          <div className="mask-fade-b absolute left-1/2 top-14 h-[620px] w-[min(92vw,880px)] -translate-x-1/2 rounded-t-[460px] border border-line/80" />
+
+          <div className="mask-fade-b absolute left-1/2 top-14 h-[620px] w-[min(82vw,740px)] -translate-x-1/2 rounded-t-[390px] border border-line/55" />
+
+          <div className="absolute left-1/2 top-14 h-px w-[min(82vw,740px)] -translate-x-1/2 bg-line" />
         </div>
 
         <Container size="xl">
@@ -353,14 +358,14 @@ export function Hero() {
             {/* Announcement */}
             <motion.div {...fadeUp(0)}>
               <Link
-                href="/docs/getting-started/installation"
+                href="/components#category-cards"
                 className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 py-1.5 pl-2 pr-3.5 text-xs font-medium text-muted backdrop-blur-md transition-colors duration-200 hover:border-line-strong hover:text-foreground"
               >
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-soft text-foreground">
                   <Sparkles className="h-3 w-3" aria-hidden="true" />
                 </span>
 
-                <span>Introducing the elloraUI CLI</span>
+                <span>New in v0.2.0 — the Cards family</span>
 
                 <ArrowRight
                   className="h-3.5 w-3.5 text-faint transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-foreground"
@@ -376,7 +381,7 @@ export function Hero() {
               {...fadeUp(0.5)}
               className="mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg"
             >
-              50+ accessible React components for Tailwind CSS and Motion. Like
+              40+ accessible React components for Tailwind CSS and Motion. Like
               the temples of Ellora, each one is cut from a single piece: one
               file you copy, own and shape.
             </motion.p>

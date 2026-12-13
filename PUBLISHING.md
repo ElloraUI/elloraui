@@ -39,7 +39,7 @@ pnpm build
 
 Expected:
 
-- UI tests: 48 passing across 10 files
+- UI tests: 63 passing across 12 files
 - CLI tests: 6 passing
 - Website production build succeeds
 
@@ -72,7 +72,7 @@ contain `dist`, `registry`, `README.md`, `LICENSE` and `package.json`.
 mkdir -p /tmp/ellora-consumer
 cd /tmp/ellora-consumer
 npm init -y
-npm install /path/to/elloraui-ui-0.1.0.tgz react@19 react-dom@19
+npm install /path/to/elloraui-ui-0.2.0.tgz react@19 react-dom@19
 ```
 
 Import both module formats and the stylesheet, then build a small Vite or
@@ -109,7 +109,7 @@ Install into a clean directory:
 mkdir -p /tmp/ellora-published
 cd /tmp/ellora-published
 npm init -y
-npm install @elloraui/ui@0.1.0 react@19 react-dom@19
+npm install @elloraui/ui@0.2.0 react@19 react-dom@19
 ```
 
 Then run the CLI against a scratch project:
@@ -124,8 +124,8 @@ pnpm dlx @elloraui/cli add button
 Only after the packages are live and verified:
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.2.0
+git push origin v0.2.0
 ```
 
 Create the GitHub release from `RELEASE_NOTES.md`. Do not push tags or create
@@ -137,7 +137,7 @@ npm does not allow republishing the same version. If a release is broken:
 
 1. Deprecate it:
    ```bash
-   npm deprecate @elloraui/ui@0.1.0 "Broken release; use 0.1.1"
+   npm deprecate @elloraui/ui@0.2.0 "Broken release; use 0.2.1"
    ```
 2. Publish a patch version with the fix.
 3. Update the changelog and release notes.

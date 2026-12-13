@@ -1,0 +1,182 @@
+---
+title: Tilt Card
+description: A pointer-reactive 3D card with tilt, spotlight and glare layers.
+category: Cards
+---
+
+`TiltCard` responds to the pointer with a 3D tilt, a cursor-following
+spotlight and a diagonal glare. Movement writes directly to DOM styles — no
+React state updates and no per-frame re-renders — and the card resets with a
+spring-like transition when the pointer leaves.
+
+Touch input and `prefers-reduced-motion` keep the card static, so it never
+fights the platform.
+
+<ComponentPreview label="Default" code={`import { CardContent, CardDescription, CardHeader, CardTitle, TiltCard } from "@elloraui/ui";
+
+export function TiltCardDemo() {
+  return (
+    <TiltCard className="w-full max-w-sm" maxTilt={8} hoverScale={1.02}>
+      <CardHeader>
+        <CardTitle>Insights dashboard</CardTitle>
+        <CardDescription>Pointer-reactive 3D surface.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p className="text-sm text-muted">
+          Tilt, spotlight and glare follow the pointer.
+        </p>
+      </CardContent>
+    </TiltCard>
+  );
+}`} filename="tilt-card-demo.tsx">
+
+<demos.Cards.TiltCardDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="tilt-card" />
+
+## Usage
+
+```tsx
+import {
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  TiltCard,
+} from "@elloraui/ui";
+
+export function ProjectCard() {
+  return (
+    <TiltCard maxTilt={10} perspective={1200} hoverScale={1.02}>
+      <CardHeader>
+        <CardTitle>Project velocity</CardTitle>
+        <CardDescription>Last 30 days</CardDescription>
+      </CardHeader>
+      <CardContent>42 merged pull requests.</CardContent>
+    </TiltCard>
+  );
+}
+```
+
+## Examples
+
+### Subtle tilt
+
+Disable the spotlight and glare and reduce the rotation for a quieter
+surface:
+
+<ComponentPreview label="Subtle tilt" code={`import { TiltCard } from "@elloraui/ui";
+
+export function QuietTilt() {
+  return (
+    <TiltCard
+      maxTilt={4}
+      hoverScale={1.005}
+      spotlight={false}
+      glare={false}
+    >
+      {/* content */}
+    </TiltCard>
+  );
+}`} filename="tilt-card-subtle.tsx">
+
+<demos.Cards.TiltCardSubtle />
+
+</ComponentPreview>
+
+## Dark mode
+
+<ComponentPreview label="Tilt Card in dark mode" code={`<TiltCard className="dark">
+  {/* content */}
+</TiltCard>`} filename="tilt-card-dark.tsx">
+
+<div className="dark">
+  <demos.Cards.TiltCardDefault />
+</div>
+
+</ComponentPreview>
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "maxTilt",
+      type: "number",
+      default: "8",
+      description: "Maximum rotation in degrees, clamped to 0–24.",
+    },
+    {
+      name: "perspective",
+      type: "number",
+      default: "1000",
+      description: "CSS perspective distance in pixels, clamped to 200–3000.",
+    },
+    {
+      name: "hoverScale",
+      type: "number",
+      default: "1.015",
+      description: "Scale while the pointer is inside, clamped to 1–1.08.",
+    },
+    {
+      name: "spotlight",
+      type: "boolean",
+      default: "true",
+      description: "Render the cursor-following spotlight layer.",
+    },
+    {
+      name: "spotlightColor",
+      type: "string",
+      default: '"var(--foreground)"',
+      description: "Spotlight colour; neutral by default.",
+    },
+    {
+      name: "spotlightRadius",
+      type: "number",
+      default: "280",
+      description: "Spotlight radius in pixels, clamped to 80–800.",
+    },
+    {
+      name: "spotlightOpacity",
+      type: "number",
+      default: "0.12",
+      description: "Maximum spotlight opacity, clamped to 0–0.6.",
+    },
+    {
+      name: "glare",
+      type: "boolean",
+      default: "true",
+      description: "Render the diagonal glare layer.",
+    },
+    {
+      name: "padding",
+      type: '"none" | "sm" | "md" | "lg"',
+      default: "md",
+      description: "Card padding scale.",
+    },
+  ]}
+/>
+
+## Customisation
+
+- Rotation, perspective and scale are clamped so a mistyped value cannot
+  flip or zoom the card off screen.
+- The spotlight colour defaults to the theme foreground. Pass any CSS colour
+  to tune it; keep opacity low for the restrained look.
+- The card is a visual wrapper only. Put one real link or button inside it so
+  keyboard and screen-reader users have a target.
+
+## Accessibility
+
+- `prefers-reduced-motion` disables the tilt, spotlight and glare entirely.
+- Touch pointers keep the static card; the effect is hover-only.
+- The animated layers are `aria-hidden` and pointer-events-none, so they
+  never intercept clicks or appear in the accessibility tree.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

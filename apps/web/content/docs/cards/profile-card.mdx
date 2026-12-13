@@ -1,0 +1,173 @@
+---
+title: Profile Card
+description: A centered person card with avatar, role, status, social links and action.
+category: Cards
+---
+
+`ProfileCard` is a quiet identity card for team directories, author pages and
+portfolios. It centers the avatar, name and role, with an optional status,
+short bio, social row and footer action.
+
+It is a presentation component: the avatar and social links are supplied by
+you, so the card works with your `Avatar`, icon set and routing.
+
+<ComponentPreview label="Default" code={`import { Avatar, Button, ProfileCard } from "@elloraui/ui";
+
+export function SamRivera() {
+  return (
+    <ProfileCard
+      avatar={<Avatar fallback="SR" aria-label="Sam Rivera" />}
+      name="Sam Rivera"
+      designation="Product Designer"
+      status="Available"
+      description="Designs interfaces that feel effortless. Based in Lisbon."
+      action={<Button size="sm" variant="outline">Message</Button>}
+    />
+  );
+}`} filename="profile-card-demo.tsx">
+
+<demos.Cards.ProfileCardDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="profile-card" />
+
+## Usage
+
+```tsx
+import { Avatar, ProfileCard } from "@elloraui/ui";
+
+export function TeamMember() {
+  return (
+    <ProfileCard
+      avatar={<Avatar src="/sam.jpg" alt="Sam Rivera" size="xl" />}
+      name="Sam Rivera"
+      designation="Product Designer"
+      status="Available"
+    />
+  );
+}
+```
+
+## Examples
+
+### Compact
+
+Drop the social row, description and action for a directory tile. The compact
+variant keeps the centered hierarchy and status dot.
+
+<ComponentPreview label="Compact profile" code={`import { Avatar, ProfileCard } from "@elloraui/ui";
+
+export function CompactProfile() {
+  return (
+    <ProfileCard
+      className="max-w-xs"
+      padding="sm"
+      avatar={<Avatar fallback="AM" aria-label="Avery Morgan" size="lg" />}
+      name="Avery Morgan"
+      designation="Staff Engineer"
+      status="On leave"
+    />
+  );
+}`} filename="profile-card-compact.tsx">
+
+<demos.Cards.ProfileCardCompact />
+
+</ComponentPreview>
+
+### Social row
+
+`social` accepts any node. Use real anchors with accessible labels; icon-only
+links need an `aria-label` or visible text.
+
+## Dark mode
+
+<ComponentPreview label="Profile Card in dark mode" code={`<div className="dark">
+  <ProfileCard
+    avatar={<Avatar fallback="SR" aria-label="Sam Rivera" />}
+    name="Sam Rivera"
+    designation="Product Designer"
+    status="Available"
+  />
+</div>`} filename="profile-card-dark.tsx">
+
+<div className="dark">
+  <demos.Cards.ProfileCardDefault />
+</div>
+
+</ComponentPreview>
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "avatar",
+      type: "ReactNode",
+      description: "Avatar element, usually the Avatar component.",
+    },
+    {
+      name: "name",
+      type: "string",
+      required: true,
+      description: "Person's name, rendered as the card heading.",
+    },
+    {
+      name: "designation",
+      type: "string",
+      required: true,
+      description: "Role or designation beneath the name.",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "Short bio or supporting copy.",
+    },
+    {
+      name: "status",
+      type: "string",
+      description: "Status label with a small decorative dot.",
+    },
+    {
+      name: "social",
+      type: "ReactNode",
+      description: "Social links row, usually icon buttons.",
+    },
+    {
+      name: "action",
+      type: "ReactNode",
+      description: "Optional footer action.",
+    },
+    {
+      name: "padding",
+      type: '"none" | "sm" | "md" | "lg"',
+      default: '"md"',
+      description: "Internal padding scale.",
+    },
+  ]}
+/>
+
+## Customisation
+
+- The avatar wrapper is 56px and clips its child. Pass an `Avatar` with a
+  matching size, or any element that fills the wrapper.
+- `status` is a decorative dot plus text. It does not encode availability in
+  ARIA; spell out the state in the label, which is already visible.
+- Keep social rows to three or four links. `ProfileCard` centers them, so a
+  long row wraps awkwardly.
+- The footer action is centered by `CardFooter`.
+
+## Accessibility
+
+- Give the avatar an accessible name (`aria-label` or `alt`) when it is the
+  only identity cue; otherwise it can be decorative.
+- Icon-only social links need `aria-label`. Never rely on `title` alone.
+- Status text is visible; the dot is not the only signal.
+- `CardTitle` renders an `h3` by default; use `level` for the correct page
+  outline.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

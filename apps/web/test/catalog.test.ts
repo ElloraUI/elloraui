@@ -20,13 +20,24 @@ import {
 } from "../lib/catalog";
 import { categoryIcons } from "../lib/category-icons";
 
-const docsDirectory = fileURLToPath(
-  new URL("../content/docs/components/", import.meta.url),
+const docsRoot = fileURLToPath(
+  new URL("../content/docs/", import.meta.url),
 );
 
 const byName = [...components].sort((a, b) =>
   a.name.localeCompare(b.name, "en"),
 );
+
+const newInThisRelease = [
+  "tilt-card",
+  "spotlight-card",
+  "image-card",
+  "feature-card",
+  "glass-card",
+  "profile-card",
+  "stats-card",
+  "product-card",
+];
 
 describe("component catalogue", () => {
   it("uses one entry per component and keeps slugs unique", () => {
@@ -70,9 +81,11 @@ describe("component catalogue", () => {
 
   it("points every entry at its documentation page", () => {
     for (const component of components) {
-      expect(component.href).toBe(`/docs/components/${component.slug}`);
+      const section = component.category === "Cards" ? "cards" : "components";
+
+      expect(component.href).toBe(`/components/${component.slug}`);
       expect(
-        existsSync(path.join(docsDirectory, `${component.slug}.mdx`)),
+        existsSync(path.join(docsRoot, section, `${component.slug}.mdx`)),
       ).toBe(true);
     }
   });
@@ -98,8 +111,14 @@ describe("component catalogue", () => {
   it("only marks components added after the first catalogue release", () => {
     const button = components[0];
 
-    expect(latestRelease).toBe("0.1.0");
-    expect(components.every((component) => !isNew(component))).toBe(true);
+    expect(latestRelease).toBe("0.2.0");
+    expect(
+      components
+        .filter((component) => isNew(component))
+        .map((component) => component.slug)
+        .sort(),
+    ).toEqual([...newInThisRelease].sort());
+    expect(isNew(button)).toBe(false);
 
     const nextRelease: ComponentEntry = { ...button, addedIn: "0.2.0" };
     expect(isNew(nextRelease, "0.2.0")).toBe(true);

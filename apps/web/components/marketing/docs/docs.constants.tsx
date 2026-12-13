@@ -111,7 +111,7 @@ pnpm dlx @elloraui/cli remove table`,
       {
         id: "button",
         label: "Button",
-        href: "/docs/components/button",
+        href: "/components/button",
         kind: "component",
         title: "Button — seven variants, no surprises",
         blurb:
@@ -144,7 +144,7 @@ pnpm dlx @elloraui/cli remove table`,
       {
         id: "input",
         label: "Input",
-        href: "/docs/components/input",
+        href: "/components/input",
         kind: "component",
         title: "Input — accessible by default",
         blurb:
@@ -180,7 +180,7 @@ pnpm dlx @elloraui/cli remove table`,
       {
         id: "card",
         label: "Card",
-        href: "/docs/cards/card",
+        href: "/components/card",
         kind: "component",
         title: "Card — elevation with intent",
         blurb:

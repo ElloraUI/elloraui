@@ -18,14 +18,14 @@ export const metadata: Metadata = {
 };
 
 const componentsUsed = [
-  { label: "Button", href: "/docs/components/button" },
-  { label: "Input", href: "/docs/components/input" },
-  { label: "Switch", href: "/docs/components/switch" },
-  { label: "Badge", href: "/docs/components/badge" },
-  { label: "Avatar", href: "/docs/components/avatar" },
-  { label: "Table", href: "/docs/components/table" },
-  { label: "Progress", href: "/docs/components/progress" },
-  { label: "Tabs", href: "/docs/components/tabs" },
+  { label: "Button", href: "/components/button" },
+  { label: "Input", href: "/components/input" },
+  { label: "Switch", href: "/components/switch" },
+  { label: "Badge", href: "/components/badge" },
+  { label: "Avatar", href: "/components/avatar" },
+  { label: "Table", href: "/components/table" },
+  { label: "Progress", href: "/components/progress" },
+  { label: "Tabs", href: "/components/tabs" },
 ];
 
 export default function TemplatesPage() {

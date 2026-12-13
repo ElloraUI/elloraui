@@ -1,4 +1,5 @@
 export * from "./announcement";
+export * from "./cards";
 export * from "./hero";
 export * from "./why";
 export * from "./playground";

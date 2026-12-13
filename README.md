@@ -3,7 +3,7 @@
 Monochrome, accessible React components for Tailwind CSS v4. Use them as a
 package, or copy the source into your repository and own every line.
 
-> **Status:** `0.1.0` release candidate. The packages are built, packed and
+> **Status:** `0.2.0` release candidate. The packages are built, packed and
 > tested locally; publishing to npm is a separate, explicit step. See
 > [PUBLISHING.md](./PUBLISHING.md).
 

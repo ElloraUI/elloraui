@@ -1,0 +1,162 @@
+---
+title: Spotlight Card
+description: A cursor-reactive card with a radial spotlight and illuminated border.
+category: Cards
+---
+
+`SpotlightCard` tracks the pointer and paints a soft radial spotlight inside
+the card, with a faint halo and an illuminated border. It is restrained in
+both themes: the default colour is the theme foreground, so there is no neon
+or blue tint.
+
+Movement writes to DOM styles via refs — no React state and no per-frame
+re-renders. `prefers-reduced-motion` and touch pointers keep the static card.
+
+<ComponentPreview label="Default" code={`import { CardContent, CardDescription, CardHeader, CardTitle, SpotlightCard } from "@elloraui/ui";
+
+export function SpotlightDemo() {
+  return (
+    <SpotlightCard className="w-full max-w-sm" spotlightRadius={340}>
+      <CardHeader>
+        <CardTitle>Analytics overview</CardTitle>
+        <CardDescription>Move the pointer to illuminate the surface.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p className="text-sm text-muted">
+          A cursor-following radial spotlight with a softly illuminated border.
+        </p>
+      </CardContent>
+    </SpotlightCard>
+  );
+}`} filename="spotlight-card-demo.tsx">
+
+<demos.Cards.SpotlightCardDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="spotlight-card" />
+
+## Usage
+
+```tsx
+import { CardContent, SpotlightCard } from "@elloraui/ui";
+
+export function FeatureSpotlight() {
+  return (
+    <SpotlightCard spotlightRadius={360} spotlightIntensity={0.12}>
+      <CardContent>
+        Move the pointer across this surface.
+      </CardContent>
+    </SpotlightCard>
+  );
+}
+```
+
+## Examples
+
+### Flat spotlight
+
+Set `glow={false}` when the card already sits on a textured or layered
+surface. The spotlight stays inside the border, with a tighter radius and a
+slightly higher intensity in this example.
+
+<ComponentPreview label="Flat spotlight" code={`import { CardContent, CardDescription, CardHeader, CardTitle, SpotlightCard } from "@elloraui/ui";
+
+export function QuietFocus() {
+  return (
+    <SpotlightCard
+      glow={false}
+      spotlightIntensity={0.16}
+      spotlightRadius={240}
+    >
+      <CardHeader>
+        <CardTitle>Quiet focus</CardTitle>
+        <CardDescription>
+          A tighter spotlight without the outer halo.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        Keep the light on the surface itself when the surrounding layout
+        is already busy.
+      </CardContent>
+    </SpotlightCard>
+  );
+}`} filename="spotlight-card-flat.tsx">
+
+<demos.Cards.SpotlightCardFlat />
+
+</ComponentPreview>
+
+## Customisation
+
+- `spotlightIntensity` controls the peak opacity (0–0.6). Keep it low for a
+  premium, restrained effect.
+- `spotlightRadius` sets the spotlight size in pixels (clamped to 120–900).
+- `glow` renders the soft outer halo. Set it to `false` for a flat spotlight
+  that only affects the surface.
+- `spotlightColor` defaults to `var(--foreground)`. Any CSS colour works, but
+  neutral tones sit best with the design system.
+
+## Dark mode
+
+<ComponentPreview label="Spotlight Card in dark mode" code={`<SpotlightCard className="dark">
+  {/* content */}
+</SpotlightCard>`} filename="spotlight-card-dark.tsx">
+
+<div className="dark">
+  <demos.Cards.SpotlightCardDefault />
+</div>
+
+</ComponentPreview>
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "spotlightColor",
+      type: "string",
+      default: '"var(--foreground)"',
+      description: "Spotlight colour; neutral by default.",
+    },
+    {
+      name: "spotlightIntensity",
+      type: "number",
+      default: "0.10",
+      description: "Peak spotlight opacity, clamped to 0–0.6.",
+    },
+    {
+      name: "spotlightRadius",
+      type: "number",
+      default: "300",
+      description: "Spotlight radius in pixels, clamped to 120–900.",
+    },
+    {
+      name: "glow",
+      type: "boolean",
+      default: "true",
+      description: "Render the soft outer halo layer.",
+    },
+    {
+      name: "padding",
+      type: '"none" | "sm" | "md" | "lg"',
+      default: "md",
+      description: "Card padding scale.",
+    },
+  ]}
+/>
+
+## Accessibility
+
+- The spotlight and halo layers are decorative, `aria-hidden`, and
+  pointer-events-none.
+- The effect is hover-only and disabled under `prefers-reduced-motion` and on
+  touch pointers.
+- Keep real content and focus styles on the card; the spotlight never
+  replaces a focus ring.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

@@ -52,7 +52,7 @@ export const components: ComponentEntry[] = [
     category: "Actions",
     tier: "free",
     keywords: ["action", "cta", "submit", "click", "variant"],
-    href: "/docs/components/button",
+    href: "/components/button",
     command: "pnpm dlx @elloraui/cli add button",
   },
   {
@@ -63,7 +63,7 @@ export const components: ComponentEntry[] = [
     category: "Actions",
     tier: "free",
     keywords: ["icon", "action", "close", "more", "search"],
-    href: "/docs/components/icon-button",
+    href: "/components/icon-button",
     command: "pnpm dlx @elloraui/cli add icon-button",
   },
   {
@@ -74,7 +74,7 @@ export const components: ComponentEntry[] = [
     category: "Actions",
     tier: "free",
     keywords: ["group", "segment", "toolbar", "attached", "split"],
-    href: "/docs/components/button-group",
+    href: "/components/button-group",
     command: "pnpm dlx @elloraui/cli add button-group",
   },
   {
@@ -84,7 +84,7 @@ export const components: ComponentEntry[] = [
     category: "Data Display",
     tier: "free",
     keywords: ["label", "status", "pill", "chip", "count"],
-    href: "/docs/components/badge",
+    href: "/components/badge",
     command: "pnpm dlx @elloraui/cli add badge",
   },
   {
@@ -95,7 +95,7 @@ export const components: ComponentEntry[] = [
     category: "Forms",
     tier: "free",
     keywords: ["field", "text", "form", "label", "password"],
-    href: "/docs/components/input",
+    href: "/components/input",
     command: "pnpm dlx @elloraui/cli add input",
   },
   {
@@ -106,7 +106,7 @@ export const components: ComponentEntry[] = [
     category: "Forms",
     tier: "free",
     keywords: ["toggle", "boolean", "checkbox", "on", "off"],
-    href: "/docs/components/switch",
+    href: "/components/switch",
     command: "pnpm dlx @elloraui/cli add switch",
   },
   {
@@ -117,7 +117,7 @@ export const components: ComponentEntry[] = [
     category: "Forms",
     tier: "free",
     keywords: ["check", "toggle", "form", "multi"],
-    href: "/docs/components/checkbox",
+    href: "/components/checkbox",
     command: "pnpm dlx @elloraui/cli add checkbox",
   },
   {
@@ -128,7 +128,7 @@ export const components: ComponentEntry[] = [
     category: "Forms",
     tier: "free",
     keywords: ["dropdown", "option", "form", "menu"],
-    href: "/docs/components/select",
+    href: "/components/select",
     command: "pnpm dlx @elloraui/cli add select",
   },
   {
@@ -139,7 +139,7 @@ export const components: ComponentEntry[] = [
     category: "Forms",
     tier: "free",
     keywords: ["multiline", "paragraph", "message", "form", "notes"],
-    href: "/docs/components/textarea",
+    href: "/components/textarea",
     command: "pnpm dlx @elloraui/cli add textarea",
   },
   {
@@ -150,7 +150,7 @@ export const components: ComponentEntry[] = [
     category: "Forms",
     tier: "free",
     keywords: ["field", "form", "caption", "legend"],
-    href: "/docs/components/label",
+    href: "/components/label",
     command: "pnpm dlx @elloraui/cli add label",
   },
   {
@@ -161,7 +161,7 @@ export const components: ComponentEntry[] = [
     category: "Forms",
     tier: "free",
     keywords: ["option", "choice", "one-of-many", "form"],
-    href: "/docs/components/radio",
+    href: "/components/radio",
     command: "pnpm dlx @elloraui/cli add radio",
   },
   {
@@ -172,7 +172,7 @@ export const components: ComponentEntry[] = [
     category: "Navigation",
     tier: "free",
     keywords: ["tab", "panel", "nav", "segment"],
-    href: "/docs/components/tabs",
+    href: "/components/tabs",
     command: "pnpm dlx @elloraui/cli add tabs",
   },
   {
@@ -183,7 +183,7 @@ export const components: ComponentEntry[] = [
     category: "Navigation",
     tier: "free",
     keywords: ["trail", "path", "history", "hierarchy", "links"],
-    href: "/docs/components/breadcrumb",
+    href: "/components/breadcrumb",
     command: "pnpm dlx @elloraui/cli add breadcrumb",
   },
   {
@@ -194,7 +194,7 @@ export const components: ComponentEntry[] = [
     category: "Navigation",
     tier: "free",
     keywords: ["pages", "prev", "next", "browse", "ellipsis"],
-    href: "/docs/components/pagination",
+    href: "/components/pagination",
     command: "pnpm dlx @elloraui/cli add pagination",
   },
   {
@@ -205,7 +205,7 @@ export const components: ComponentEntry[] = [
     category: "Navigation",
     tier: "free",
     keywords: ["menu", "actions", "popover", "context", "items"],
-    href: "/docs/components/dropdown-menu",
+    href: "/components/dropdown-menu",
     command: "pnpm dlx @elloraui/cli add dropdown-menu",
   },
   {
@@ -216,7 +216,7 @@ export const components: ComponentEntry[] = [
     category: "Navigation",
     tier: "free",
     keywords: ["menu", "toolbar", "navigation", "bar", "file-edit-view"],
-    href: "/docs/components/menubar",
+    href: "/components/menubar",
     command: "pnpm dlx @elloraui/cli add menubar",
   },
   {
@@ -227,7 +227,7 @@ export const components: ComponentEntry[] = [
     category: "Overlays",
     tier: "free",
     keywords: ["hover", "hint", "tip", "aria"],
-    href: "/docs/components/tooltip",
+    href: "/components/tooltip",
     command: "pnpm dlx @elloraui/cli add tooltip",
   },
   {
@@ -238,7 +238,7 @@ export const components: ComponentEntry[] = [
     category: "Overlays",
     tier: "free",
     keywords: ["modal", "alert", "popover", "focus"],
-    href: "/docs/components/dialog",
+    href: "/components/dialog",
     command: "pnpm dlx @elloraui/cli add dialog",
   },
   {
@@ -249,7 +249,7 @@ export const components: ComponentEntry[] = [
     category: "Overlays",
     tier: "free",
     keywords: ["sheet", "bottom", "modal", "mobile", "actions"],
-    href: "/docs/components/drawer",
+    href: "/components/drawer",
     command: "pnpm dlx @elloraui/cli add drawer",
   },
   {
@@ -260,7 +260,7 @@ export const components: ComponentEntry[] = [
     category: "Overlays",
     tier: "free",
     keywords: ["panel", "side", "sidebar", "slide", "modal"],
-    href: "/docs/components/sheet",
+    href: "/components/sheet",
     command: "pnpm dlx @elloraui/cli add sheet",
   },
   {
@@ -271,7 +271,7 @@ export const components: ComponentEntry[] = [
     category: "Overlays",
     tier: "free",
     keywords: ["floating", "anchor", "dropdown", "card", "menu"],
-    href: "/docs/components/popover",
+    href: "/components/popover",
     command: "pnpm dlx @elloraui/cli add popover",
   },
   {
@@ -282,7 +282,7 @@ export const components: ComponentEntry[] = [
     category: "Overlays",
     tier: "free",
     keywords: ["preview", "hover", "card", "rich", "tooltip"],
-    href: "/docs/components/hover-card",
+    href: "/components/hover-card",
     command: "pnpm dlx @elloraui/cli add hover-card",
   },
   {
@@ -293,7 +293,7 @@ export const components: ComponentEntry[] = [
     category: "Feedback",
     tier: "free",
     keywords: ["loading", "bar", "percent", "status"],
-    href: "/docs/components/progress",
+    href: "/components/progress",
     command: "pnpm dlx @elloraui/cli add progress",
   },
 {
@@ -304,7 +304,7 @@ export const components: ComponentEntry[] = [
     category: "Feedback",
     tier: "free",
     keywords: ["notification", "snackbar", "alert", "toast"],
-    href: "/docs/components/toast",
+    href: "/components/toast",
     command: "pnpm dlx @elloraui/cli add toast",
   },
   {
@@ -315,7 +315,7 @@ export const components: ComponentEntry[] = [
     category: "Feedback",
     tier: "free",
     keywords: ["banner", "notice", "warning", "error", "success"],
-    href: "/docs/components/alert",
+    href: "/components/alert",
     command: "pnpm dlx @elloraui/cli add alert",
   },
   {
@@ -326,7 +326,7 @@ export const components: ComponentEntry[] = [
     category: "Feedback",
     tier: "free",
     keywords: ["loading", "loader", "busy", "progress"],
-    href: "/docs/components/spinner",
+    href: "/components/spinner",
     command: "pnpm dlx @elloraui/cli add spinner",
   },
   {
@@ -337,7 +337,7 @@ export const components: ComponentEntry[] = [
     category: "Layout",
     tier: "free",
     keywords: ["divider", "rule", "hr", "line"],
-    href: "/docs/components/separator",
+    href: "/components/separator",
     command: "pnpm dlx @elloraui/cli add separator",
   },
   {
@@ -348,7 +348,7 @@ export const components: ComponentEntry[] = [
     category: "Data Display",
     tier: "free",
     keywords: ["profile", "user", "image", "initials", "face"],
-    href: "/docs/components/avatar",
+    href: "/components/avatar",
     command: "pnpm dlx @elloraui/cli add avatar",
   },
   {
@@ -359,7 +359,7 @@ export const components: ComponentEntry[] = [
     category: "Cards",
     tier: "free",
     keywords: ["surface", "container", "panel", "section"],
-    href: "/docs/cards/card",
+    href: "/components/card",
     command: "pnpm dlx @elloraui/cli add card",
   },
   {
@@ -369,8 +369,9 @@ export const components: ComponentEntry[] = [
       "A pointer-reactive 3D card with tilt, spotlight and glare layers.",
     category: "Cards",
     tier: "free",
+    addedIn: "0.2.0",
     keywords: ["tilt", "3d", "pointer", "spotlight", "glare", "interactive"],
-    href: "/docs/components/tilt-card",
+    href: "/components/tilt-card",
     command: "pnpm dlx @elloraui/cli add tilt-card",
   },
   {
@@ -380,8 +381,9 @@ export const components: ComponentEntry[] = [
       "A cursor-reactive card with a radial spotlight and illuminated border.",
     category: "Cards",
     tier: "free",
+    addedIn: "0.2.0",
     keywords: ["spotlight", "cursor", "glow", "border", "interactive"],
-    href: "/docs/components/spotlight-card",
+    href: "/components/spotlight-card",
     command: "pnpm dlx @elloraui/cli add spotlight-card",
   },
   {
@@ -391,8 +393,9 @@ export const components: ComponentEntry[] = [
       "A card with an image frame, hover zoom and a flexible top or side layout.",
     category: "Cards",
     tier: "free",
+    addedIn: "0.2.0",
     keywords: ["image", "media", "photo", "zoom", "aspect"],
-    href: "/docs/components/image-card",
+    href: "/components/image-card",
     command: "pnpm dlx @elloraui/cli add image-card",
   },
   {
@@ -402,8 +405,9 @@ export const components: ComponentEntry[] = [
       "A typography-led feature card with an optional visual, action and supporting content.",
     category: "Cards",
     tier: "free",
+    addedIn: "0.2.0",
     keywords: ["feature", "icon", "benefit", "capability"],
-    href: "/docs/components/feature-card",
+    href: "/components/feature-card",
     command: "pnpm dlx @elloraui/cli add feature-card",
   },
   {
@@ -413,8 +417,9 @@ export const components: ComponentEntry[] = [
       "A translucent, backdrop-blurred card, readable in both themes.",
     category: "Cards",
     tier: "free",
+    addedIn: "0.2.0",
     keywords: ["glass", "blur", "translucent", "frosted"],
-    href: "/docs/components/glass-card",
+    href: "/components/glass-card",
     command: "pnpm dlx @elloraui/cli add glass-card",
   },
   {
@@ -424,8 +429,9 @@ export const components: ComponentEntry[] = [
       "A person card with avatar, name, designation, status and social links.",
     category: "Cards",
     tier: "free",
+    addedIn: "0.2.0",
     keywords: ["profile", "avatar", "team", "directory", "portfolio"],
-    href: "/docs/components/profile-card",
+    href: "/components/profile-card",
     command: "pnpm dlx @elloraui/cli add profile-card",
   },
   {
@@ -435,8 +441,9 @@ export const components: ComponentEntry[] = [
       "A metric card with label, value, change/trend and an optional sparkline.",
     category: "Cards",
     tier: "free",
+    addedIn: "0.2.0",
     keywords: ["stats", "metric", "value", "trend", "dashboard"],
-    href: "/docs/components/stats-card",
+    href: "/components/stats-card",
     command: "pnpm dlx @elloraui/cli add stats-card",
   },
   {
@@ -446,8 +453,9 @@ export const components: ComponentEntry[] = [
       "A product card with image, name, price, category, badge and action.",
     category: "Cards",
     tier: "free",
+    addedIn: "0.2.0",
     keywords: ["product", "price", "commerce", "listing", "card"],
-    href: "/docs/components/product-card",
+    href: "/components/product-card",
     command: "pnpm dlx @elloraui/cli add product-card",
   },
   {
@@ -458,7 +466,7 @@ export const components: ComponentEntry[] = [
     category: "Layout",
     tier: "free",
     keywords: ["expand", "collapse", "faq", "sections", "disclosure"],
-    href: "/docs/components/accordion",
+    href: "/components/accordion",
     command: "pnpm dlx @elloraui/cli add accordion",
   },
   {
@@ -469,7 +477,7 @@ export const components: ComponentEntry[] = [
     category: "Layout",
     tier: "free",
     keywords: ["expand", "collapse", "details", "disclosure", "read-more"],
-    href: "/docs/components/collapsible",
+    href: "/components/collapsible",
     command: "pnpm dlx @elloraui/cli add collapsible",
   },
   {
@@ -480,7 +488,7 @@ export const components: ComponentEntry[] = [
     category: "Layout",
     tier: "free",
     keywords: ["scroll", "viewport", "scrollbar", "overflow", "thumbs"],
-    href: "/docs/components/scroll-area",
+    href: "/components/scroll-area",
     command: "pnpm dlx @elloraui/cli add scroll-area",
   },
   {
@@ -491,7 +499,7 @@ export const components: ComponentEntry[] = [
     category: "Data Display",
     tier: "free",
     keywords: ["rows", "columns", "grid", "thead", "density"],
-    href: "/docs/components/table",
+    href: "/components/table",
     command: "pnpm dlx @elloraui/cli add table",
   },
   {
@@ -502,7 +510,7 @@ export const components: ComponentEntry[] = [
     category: "Data Display",
     tier: "free",
     keywords: ["sort", "search", "select", "pagination", "rows"],
-    href: "/docs/components/data-table",
+    href: "/components/data-table",
     command: "pnpm dlx @elloraui/cli add data-table",
   },
   {
@@ -513,7 +521,7 @@ export const components: ComponentEntry[] = [
     category: "Feedback",
     tier: "free",
     keywords: ["loading", "placeholder", "shimmer", "fallback"],
-    href: "/docs/components/skeleton",
+    href: "/components/skeleton",
     command: "pnpm dlx @elloraui/cli add skeleton",
   },
 ];

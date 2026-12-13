@@ -51,6 +51,48 @@ pnpm --filter web posters
 Run against the dev server (the poster route returns 404 in production). Commit
 the files in `apps/web/public/posters/`.
 
+## Component detail pages
+
+- **One shell.** Component docs render at `/components/[slug]` with the same
+  catalogue header, category sidebar, install rail and reading width as the
+  `/components` grid. The old `/docs/components/*` and `/docs/cards/*` URLs
+  redirect permanently, so links do not fork the experience.
+- **Catalogue order drives pagination.** Previous/next follows the same
+  category-then-name order as the grid, not the content directory. The docs
+  sidebar hides catalogue sections, and docs pagination ignores them.
+- **Docs remain MDX.** The page body is the existing component MDX, including
+  live previews, source tabs, props tables and accessibility notes. Moving the
+  route did not create a second documentation source.
+
+## Cards
+
+- **Nine surfaces, one language.** Card owns the surface and padding scale.
+  Specialised cards compose it rather than reimplementing borders, shadows or
+  tokens. `CardContent` slots do not add horizontal padding, so media can run
+  full bleed.
+- **No Motion dependency.** Tilt Card and Spotlight Card write pointer
+  movement directly to DOM styles through refs. There is no per-frame React
+  state, no global provider and no extra runtime. Touch and reduced motion
+  keep the static card.
+- **Neutral effects.** Spotlight colour defaults to the foreground token;
+  glare, halo and borders stay low-contrast. Dark mode uses neutral dark
+  surfaces, not blue-tinted glass.
+- **Consumer-owned media.** Image Card and Product Card accept any React node
+  for the image, so `next/image` stays a consumer choice. The cards supply the
+  frame, aspect ratio, clipping and hover zoom through one shared helper.
+- **Restrained homepage showcase.** The homepage shows six card types in a
+  bento row, not all nine. The catalogue carries the full family; the
+  homepage only needs to establish the surface language.
+
+### Rejected
+
+- Importing a motion library just for tilt. CSS transitions and pointer refs
+  cover the interaction without growing the package.
+- A card-specific image wrapper tied to Next.js. It would break non-Next
+  consumers and duplicate image optimisation concerns.
+- Using system blue for the spotlight. It would reintroduce the exact
+  blue-tinted look the design system avoids.
+
 ## Announcement bar
 
 - **One config, versioned dismissal.** `config/announcement.ts` owns the copy,
@@ -68,6 +110,10 @@ the files in `apps/web/public/posters/`.
   no hydration mismatch and no layout shift on reload.
 - **Storage failure still dismisses.** Dismissal is written to localStorage and
   mirrored in memory for the current session when storage is unavailable.
+- **One narrow gradient line.** The v0.2.0 bar uses a blue-to-indigo gradient,
+  a monospace version badge and a direct link to the Cards category. It stays
+  a single quiet strip above the navbar rather than a second hero, and the
+  dismiss control remains a real button with a visible focus ring.
 
 ## Brand
 

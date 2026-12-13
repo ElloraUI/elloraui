@@ -32,14 +32,14 @@ const columns: {
       {
         title: "Component registry",
         description:
-          "35 free components with typed props, variants and accessible interaction patterns.",
-        meta: "35 components",
+          "43 free components with typed props, variants and accessible interaction patterns.",
+        meta: "43 components",
       },
       {
         title: "Documentation",
         description:
           "Installation, usage, variants, props and accessibility notes for every component.",
-        meta: "43 pages",
+        meta: "52 pages",
       },
       {
         title: "Copy-and-own CLI",
@@ -60,7 +60,7 @@ const columns: {
         meta: "Preview",
       },
       {
-        title: "npm package 0.1.0",
+        title: "npm package 0.2.0",
         description:
           "ESM and CommonJS builds, TypeScript declarations and a Tailwind v4 stylesheet for teams that prefer a dependency.",
         meta: "@elloraui/ui",

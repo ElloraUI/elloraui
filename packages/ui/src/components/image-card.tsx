@@ -7,13 +7,21 @@ import {
   cardMediaZoom,
 } from "../lib/card-media";
 import { Badge } from "./badge";
-import { Button } from "./button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, type CardPadding } from "./card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  cardPaddingClass,
+  type CardPadding,
+} from "./card";
 
 /**
  * ImageCard — a card that owns an image slot.
  *
- * The consumer supplies the image element (`next/image`, `` or a
+ * The consumer supplies the image element (`next/image`, `<img>` or a
  * component), so ImageCard stays framework-agnostic. It only supplies the
  * frame, aspect ratio, hover zoom and layout.
  *
@@ -23,7 +31,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, 
 
 export interface ImageCardProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
-  /** The image element — `next/image`, `` or a component. */
+  /** The image element — `next/image`, `<img>` or a component. */
   image?: React.ReactNode;
   /** Aspect ratio of the image frame. */
   aspect?: keyof typeof cardMediaAspect;
@@ -79,12 +87,17 @@ export function ImageCard({
         style={style}
         {...props}
       >
-        <div className="col-span-12 md:col-span-5 relative overflow-hidden min-h-[260px]">
-          <div className="size-full {cardMediaImage} {cardMediaZoom}">
+        <div className="group relative col-span-12 min-h-[260px] overflow-hidden md:col-span-5">
+          <div className={cn("size-full", cardMediaImage, cardMediaZoom)}>
             {image}
           </div>
         </div>
-        <div className="col-span-12 md:col-span-7 flex flex-col justify-between p-6">
+        <div
+          className={cn(
+            "col-span-12 flex flex-col justify-between md:col-span-7",
+            cardPaddingClass[padding]
+          )}
+        >
           {header}
           {action && <CardFooter className="mt-auto">{action}</CardFooter>}
         </div>
@@ -99,15 +112,15 @@ export function ImageCard({
       style={style}
       {...props}
     >
-      <div className="relative overflow-hidden {aspectClass} group">
-        <div className="size-full {cardMediaImage} {cardMediaZoom}">
+      <div className={cn("group relative overflow-hidden", aspectClass)}>
+        <div className={cn("size-full", cardMediaImage, cardMediaZoom)}>
           {image}
         </div>
       </div>
-      <CardContent className="p-6">{header}</CardContent>
-      {action && (
-        <CardFooter className="mt-0">{action}</CardFooter>
-      )}
+      <CardContent className={cardPaddingClass[padding]}>
+        {header}
+        {action && <CardFooter className="mt-4">{action}</CardFooter>}
+      </CardContent>
     </Card>
   );
 }

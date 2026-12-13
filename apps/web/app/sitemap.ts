@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { components } from "@/config/registry";
 import { siteConfig } from "@/config/site";
 import { getPages } from "@/lib/source";
 
@@ -51,12 +52,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const docsRoutes: MetadataRoute.Sitemap = getPages().map((page) => ({
-    url: `${siteConfig.url}${page.url}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
+  const docsRoutes: MetadataRoute.Sitemap = getPages()
+    .filter((page) => page.slug[0] !== "components" && page.slug[0] !== "cards")
+    .map((page) => ({
+      url: `${siteConfig.url}${page.url}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    }));
 
-  return [...marketingRoutes, ...docsRoutes];
+  const componentRoutes: MetadataRoute.Sitemap = components.map(
+    (component) => ({
+      url: `${siteConfig.url}${component.href}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    })
+  );
+
+  return [...marketingRoutes, ...docsRoutes, ...componentRoutes];
 }

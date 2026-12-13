@@ -282,10 +282,10 @@ export default function BlocksPage() {
             description="A focused sign-in screen with validation-ready fields, a persistent session option and a clear primary action. The layout leaves room for an onboarding panel on the left."
             filename="blocks/authentication.tsx"
             components={[
-              { label: "Button", href: "/docs/components/button" },
-              { label: "Input", href: "/docs/components/input" },
-              { label: "Checkbox", href: "/docs/components/checkbox" },
-              { label: "Separator", href: "/docs/components/separator" },
+              { label: "Button", href: "/components/button" },
+              { label: "Input", href: "/components/input" },
+              { label: "Checkbox", href: "/components/checkbox" },
+              { label: "Separator", href: "/components/separator" },
             ]}
             code={authCode}
           >
@@ -300,10 +300,10 @@ export default function BlocksPage() {
             description="Toggles, fields and save actions arranged for a settings page. Every row has a visible label and an accessible name, so the block works with a keyboard and a screen reader."
             filename="blocks/settings.tsx"
             components={[
-              { label: "Switch", href: "/docs/components/switch" },
-              { label: "Input", href: "/docs/components/input" },
-              { label: "Separator", href: "/docs/components/separator" },
-              { label: "Button", href: "/docs/components/button" },
+              { label: "Switch", href: "/components/switch" },
+              { label: "Input", href: "/components/input" },
+              { label: "Separator", href: "/components/separator" },
+              { label: "Button", href: "/components/button" },
             ]}
             code={settingsCode}
           >
@@ -317,8 +317,8 @@ export default function BlocksPage() {
             description="Three quiet stat cards for the top of a dashboard. Values are emphasized, labels recede, and the delta is the only place color carries meaning."
             filename="blocks/stats.tsx"
             components={[
-              { label: "Card", href: "/docs/cards/card" },
-              { label: "Badge", href: "/docs/components/badge" },
+              { label: "Card", href: "/components/card" },
+              { label: "Badge", href: "/components/badge" },
             ]}
             code={statsCode}
           >
@@ -333,8 +333,8 @@ export default function BlocksPage() {
             description="A search field with a keyboard hint and a compact result list. The same pattern powers the site-wide command menu in the navigation."
             filename="blocks/search.tsx"
             components={[
-              { label: "Input", href: "/docs/components/input" },
-              { label: "Separator", href: "/docs/components/separator" },
+              { label: "Input", href: "/components/input" },
+              { label: "Separator", href: "/components/separator" },
             ]}
             code={searchCode}
           >

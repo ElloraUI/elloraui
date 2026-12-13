@@ -1,0 +1,173 @@
+---
+title: Feature Card
+description: A typography-led card with an optional visual, supporting content and action.
+category: Cards
+---
+
+`FeatureCard` is for capabilities, benefits and product features. It leads
+with type: a restrained icon or illustration, a title, a short explanation and
+an optional footer action. A quiet hover lift keeps a grid of features
+scannable without turning every tile into a button.
+
+<ComponentPreview label="Default" code={`import { Aperture } from "lucide-react";
+import { FeatureCard } from "@elloraui/ui";
+
+export function ShipFaster() {
+  return (
+    <FeatureCard
+      visual={<Aperture className="size-5" aria-hidden="true" />}
+      title="Ship faster"
+      description="Compose production cards in minutes, not days. Copy-and-own source with no build step required."
+    />
+  );
+}`} filename="feature-card-demo.tsx">
+
+<demos.Cards.FeatureCardDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="feature-card" />
+
+## Usage
+
+```tsx
+import { Code2 } from "lucide-react";
+import { FeatureCard } from "@elloraui/ui";
+
+export function OpenSource() {
+  return (
+    <FeatureCard
+      visual={<Code2 className="size-5" aria-hidden="true" />}
+      title="Open source"
+      description="MIT-licensed. Use it in commercial and personal projects."
+    />
+  );
+}
+```
+
+## Examples
+
+### Supporting content and an action
+
+`supporting` renders quiet metadata below the description. `action` renders in
+the card footer, after the content.
+
+<ComponentPreview label="With supporting content" code={`import { Code2, Link2 } from "lucide-react";
+import { Button, FeatureCard } from "@elloraui/ui";
+
+export function LicenseCard() {
+  return (
+    <FeatureCard
+      visual={<Code2 className="size-5" aria-hidden="true" />}
+      title="Open source"
+      description="MIT-licensed. Use it in commercial and personal projects."
+      supporting={
+        <>
+          <Link2 className="size-4" aria-hidden="true" />
+          <span>MIT license</span>
+        </>
+      }
+      action={
+        <Button size="sm" variant="outline">
+          Read the license
+        </Button>
+      }
+    />
+  );
+}`} filename="feature-card-action.tsx">
+
+<demos.Cards.FeatureCardWithAction />
+
+</ComponentPreview>
+
+### Composition
+
+Every content prop is optional. Pass `children` instead when you need a custom
+layout inside the card; the card still owns the surface and padding.
+
+## Dark mode
+
+<ComponentPreview label="Feature Card in dark mode" code={`<div className="dark">
+  <FeatureCard
+    visual={<Code2 className="size-5" />}
+    title="Open source"
+    description="MIT-licensed."
+  />
+</div>`} filename="feature-card-dark.tsx">
+
+<div className="dark">
+  <demos.Cards.FeatureCardDefault />
+</div>
+
+</ComponentPreview>
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "visual",
+      type: "ReactNode",
+      description: "Icon or illustration shown above the title.",
+    },
+    {
+      name: "title",
+      type: "string",
+      description: "Card title, rendered as a heading.",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "Short explanation beneath the title.",
+    },
+    {
+      name: "supporting",
+      type: "ReactNode",
+      description: "Quiet metadata or secondary content.",
+    },
+    {
+      name: "action",
+      type: "ReactNode",
+      description: "Footer action, usually a Button or link.",
+    },
+    {
+      name: "padding",
+      type: '"none" | "sm" | "md" | "lg"',
+      default: '"md"',
+      description: "Internal padding scale.",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description:
+        "Custom card content. Use this instead of the content props when needed.",
+    },
+  ]}
+/>
+
+## Customisation
+
+- The visual wrapper is 40px square with a soft background. Use a single icon
+  or a small illustration that reads at that size.
+- `FeatureCard` is deliberately flat at rest; it lifts only on hover and
+  focus-within. Remove the hover classes in source if the grid should stay
+  completely static.
+- Keep descriptions to two or three lines. The card is a summary, not a
+  documentation page.
+- Use `action` for one clear next step. If the whole card should be
+  clickable, wrap it in a link and do not also render an action.
+
+## Accessibility
+
+- Decorative icons and illustrations should be `aria-hidden="true"`.
+- `CardTitle` renders an `h3` by default. Set `level` when the page outline
+  requires a different rank.
+- `supporting` is plain content; add visible text for anything conveyed only
+  by an icon.
+- Focus-within styling keeps keyboard focus visible inside the card.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

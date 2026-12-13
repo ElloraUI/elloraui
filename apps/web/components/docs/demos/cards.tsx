@@ -2,6 +2,8 @@
 
 import * as React from "react";
 
+import Image from "next/image";
+
 import {
   Avatar,
   Badge,
@@ -22,7 +24,7 @@ import {
   ProductCard,
 } from "@elloraui/ui";
 
-import { Aperture, Code2, Link } from "lucide-react";
+import { Aperture, Code2, Link2 } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
 /* Card (foundation)                                                  */
@@ -39,7 +41,7 @@ export function CardDefault() {
         <Badge variant="soft">+12%</Badge>
       </CardHeader>
 
-      <CardContent className="p-6">
+      <CardContent>
         <div className="flex items-end gap-2">
           <span className="text-3xl font-medium tracking-[-0.03em] text-foreground">
             $1,248
@@ -62,7 +64,7 @@ export function CardDefault() {
 
 export function CardInteractive() {
   return (
-    <Card variant="interactive" className="w-full max-w-xs p-6">
+    <Card variant="interactive" className="w-full max-w-xs">
       <CardTitle>Read the docs</CardTitle>
       <CardDescription>
         Everything from tokens to the full component API.
@@ -101,7 +103,7 @@ export function TiltCardDefault() {
         <CardDescription>Pointer-reactive 3D surface.</CardDescription>
       </CardHeader>
 
-      <CardContent className="p-6">
+      <CardContent>
         <p className="text-sm text-muted">
           Tilt, spotlight and glare follow the pointer. Disables under
           touch and reduced motion.
@@ -127,7 +129,7 @@ export function TiltCardSubtle() {
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="p-6">
+      <CardContent>
         <p className="text-sm text-muted">
           A gentle 3D surface without the spotlight or glare layers.
         </p>
@@ -150,10 +152,35 @@ export function SpotlightCardDefault() {
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="p-6">
+      <CardContent>
         <p className="text-sm text-muted">
           A cursor-following radial spotlight with a softly illuminated
           border. Restrained in both themes.
+        </p>
+      </CardContent>
+    </SpotlightCard>
+  );
+}
+
+export function SpotlightCardFlat() {
+  return (
+    <SpotlightCard
+      className="w-full max-w-sm"
+      glow={false}
+      spotlightIntensity={0.16}
+      spotlightRadius={240}
+    >
+      <CardHeader>
+        <CardTitle>Quiet focus</CardTitle>
+        <CardDescription>
+          A tighter spotlight without the outer halo.
+        </CardDescription>
+      </CardHeader>
+
+      <CardContent>
+        <p className="text-sm text-muted">
+          Keep the light on the surface itself when the surrounding layout is
+          already busy.
         </p>
       </CardContent>
     </SpotlightCard>
@@ -171,14 +198,13 @@ export function ImageCardTop() {
       aspect="wide"
       imagePosition="top"
       image={
-        <img
-          src="/logos/logo.png"
-          alt="ElloraUI"
-          className="size-full object-cover"
-          width={720}
-          height={450}
-          loading="lazy"
-          decoding="async"
+        <Image
+          src="/images/cards/brand-kit.svg"
+          alt="ElloraUI brand kit cover"
+          fill
+          unoptimized
+          sizes="(min-width: 640px) 384px, 100vw"
+          className="object-cover"
         />
       }
       title="Brand kit"
@@ -193,17 +219,15 @@ export function ImageCardSide() {
   return (
     <ImageCard
       className="w-full max-w-[640px]"
-      aspect="portrait"
       imagePosition="side"
       image={
-        <img
-          src="/logos/logo.png"
-          alt="Product"
-          className="size-full object-cover"
-          width={400}
-          height={600}
-          loading="lazy"
-          decoding="async"
+        <Image
+          src="/images/cards/launch-dashboard.svg"
+          alt="Launch dashboard preview"
+          fill
+          unoptimized
+          sizes="(min-width: 768px) 240px, 100vw"
+          className="object-cover"
         />
       }
       title="Launch dashboard"
@@ -220,41 +244,35 @@ export function ImageCardSide() {
 
 export function FeatureCardDefault() {
   return (
-    <FeatureCard className="w-full max-w-sm" padding="md">
-      <Aperture className="size-5" aria-hidden="true" />
-
-      <CardTitle>Ship faster</CardTitle>
-
-      <CardDescription>
-        Compose production cards in minutes, not days. Copy-and-own source
-        with no build step required.
-      </CardDescription>
-    </FeatureCard>
+    <FeatureCard
+      className="w-full max-w-sm"
+      padding="md"
+      visual={<Aperture className="size-5" aria-hidden="true" />}
+      title="Ship faster"
+      description="Compose production cards in minutes, not days. Copy-and-own source with no build step required."
+    />
   );
 }
 
 export function FeatureCardWithAction() {
   return (
-    <FeatureCard className="w-full max-w-sm">
-      <Code2 className="size-5 text-muted" aria-hidden="true" />
-
-      <CardTitle>Open source</CardTitle>
-
-      <CardDescription>
-        MIT-licensed. Use it in commercial and personal projects.
-      </CardDescription>
-
-      <div className="mt-4 flex items-center gap-2 text-sm text-muted">
-        <Link className="size-4" aria-hidden="true" />
-        <span>MIT license</span>
-      </div>
-
-      <CardFooter className="mt-6">
+    <FeatureCard
+      className="w-full max-w-sm"
+      visual={<Code2 className="size-5" aria-hidden="true" />}
+      title="Open source"
+      description="MIT-licensed. Use it in commercial and personal projects."
+      supporting={
+        <>
+          <Link2 className="size-4" aria-hidden="true" />
+          <span>MIT license</span>
+        </>
+      }
+      action={
         <Button size="sm" variant="outline">
           Read the license
         </Button>
-      </CardFooter>
-    </FeatureCard>
+      }
+    />
   );
 }
 
@@ -314,7 +332,7 @@ export function ProfileCardDefault() {
             className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-foreground"
             aria-label="GitHub"
           >
-            <Link className="size-4" aria-hidden="true" />
+            <Link2 className="size-4" aria-hidden="true" />
           </a>
 
           <a
@@ -323,7 +341,7 @@ export function ProfileCardDefault() {
             className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-foreground"
             aria-label="LinkedIn"
           >
-            <Link className="size-4" aria-hidden="true" />
+            <Link2 className="size-4" aria-hidden="true" />
           </a>
         </>
       }
@@ -332,6 +350,19 @@ export function ProfileCardDefault() {
           Message
         </Button>
       }
+    />
+  );
+}
+
+export function ProfileCardCompact() {
+  return (
+    <ProfileCard
+      className="w-full max-w-xs"
+      padding="sm"
+      avatar={<Avatar fallback="AM" aria-label="Avery Morgan" size="lg" />}
+      name="Avery Morgan"
+      designation="Staff Engineer"
+      status="On leave"
     />
   );
 }
@@ -395,14 +426,13 @@ export function ProductCardDefault() {
       className="w-full max-w-sm"
       imageAspect="square"
       image={
-        <img
-          src="/logos/logo.png"
-          alt="Product"
-          className="size-full object-cover"
-          width={400}
-          height={400}
-          loading="lazy"
-          decoding="async"
+        <Image
+          src="/images/cards/product-workspace.svg"
+          alt="Team workspace product preview"
+          fill
+          unoptimized
+          sizes="(min-width: 640px) 384px, 100vw"
+          className="object-cover"
         />
       }
       name="Team workspace"
@@ -411,6 +441,29 @@ export function ProductCardDefault() {
       category="Growth plan"
       badge="Popular"
       action={<Button size="sm">Choose plan</Button>}
+    />
+  );
+}
+
+export function ProductCardMinimal() {
+  return (
+    <ProductCard
+      className="w-full max-w-sm"
+      imageAspect="video"
+      image={
+        <Image
+          src="/images/cards/product-workspace.svg"
+          alt="Starter workspace product preview"
+          fill
+          unoptimized
+          sizes="(min-width: 640px) 384px, 100vw"
+          className="object-cover"
+        />
+      }
+      name="Starter workspace"
+      description="A focused workspace for individuals and small projects."
+      price="$19/mo"
+      category="Starter plan"
     />
   );
 }

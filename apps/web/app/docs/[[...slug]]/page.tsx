@@ -22,9 +22,15 @@ const defaultSlug = ["getting-started", "introduction"];
 export const dynamicParams = true;
 
 export function generateStaticParams() {
-  return getPages().map((page) => ({
-    slug: page.slug,
-  }));
+  // Component and card docs render under `/components/[slug]`; the old
+  // `/docs/...` routes redirect there.
+  return getPages()
+    .filter(
+      (page) => page.slug[0] !== "components" && page.slug[0] !== "cards"
+    )
+    .map((page) => ({
+      slug: page.slug,
+    }));
 }
 
 export async function generateMetadata({

@@ -55,13 +55,15 @@ export function InviteForm() {
 | Navigation | Tabs, Breadcrumb, Pagination, Menubar |
 | Feedback | Alert, Progress, Toast, Spinner, Skeleton |
 | Data display | Badge, Avatar, Table, DataTable |
-| Layout | Card, Separator, ScrollArea, Accordion, Collapsible |
+| Cards | Card, TiltCard, SpotlightCard, ImageCard, FeatureCard, GlassCard, ProfileCard, StatsCard, ProductCard |
+| Layout | Separator, ScrollArea, Accordion, Collapsible |
 | Overlays | Dialog, Drawer, Sheet, Popover, HoverCard, Tooltip, DropdownMenu |
 
-The `0.1.0` release is validated around ten core components: Button, Input,
-Textarea, Checkbox, Switch, Badge, Avatar, Separator, Tabs and Toast. The
-remaining catalog entries are available and documented, with further
-hardening tracked on the roadmap.
+The `0.2.0` release adds the complete Cards family. The original ten core
+components — Button, Input, Textarea, Checkbox, Switch, Badge, Avatar,
+Separator, Tabs and Toast — remain the validated baseline. The remaining
+catalog entries are available and documented, with further hardening tracked
+on the roadmap.
 
 ## Theming
 

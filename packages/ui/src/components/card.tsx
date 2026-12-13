@@ -18,6 +18,19 @@ import { Text } from "../primitives/text";
  * `padding="none"` without fighting the component.
  */
 
+export type CardPadding = "none" | "sm" | "md" | "lg";
+
+/**
+ * Content padding for cards that set `padding="none"` on the surface so media
+ * can run full bleed. Kept next to the card variants so the scale cannot drift.
+ */
+export const cardPaddingClass: Record<CardPadding, string> = {
+  none: "",
+  sm: "p-4",
+  md: "p-6",
+  lg: "p-8",
+};
+
 const cardVariants = cva(
   "relative min-w-0 rounded-xl border border-line bg-surface text-foreground shadow-xs",
   {
@@ -31,12 +44,7 @@ const cardVariants = cva(
           focusRingInset
         ),
       },
-      padding: {
-        none: "",
-        sm: "p-4",
-        md: "p-6",
-        lg: "p-8",
-      },
+      padding: cardPaddingClass,
     },
     defaultVariants: {
       variant: "static",
@@ -44,10 +52,6 @@ const cardVariants = cva(
     },
   }
 );
-
-export type CardPadding = NonNullable<
-  VariantProps<typeof cardVariants>["padding"]
->;
 
 export interface CardProps
   extends React.HTMLAttributes<HTMLDivElement>,

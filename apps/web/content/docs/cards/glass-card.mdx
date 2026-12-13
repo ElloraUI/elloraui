@@ -1,0 +1,156 @@
+---
+title: Glass Card
+description: A translucent, backdrop-blurred surface that stays readable in both themes.
+category: Cards
+---
+
+`GlassCard` is a neutral translucent surface: a semi-transparent background,
+a theme-aware border and a controlled backdrop blur. It is meant to sit over
+imagery or a layered background, not to replace every card on the page.
+
+There are no gradients and no neon. The blur and opacity are tuned so text
+keeps its contrast in light and dark mode.
+
+<ComponentPreview label="Default" code={`import { GlassCard } from "@elloraui/ui";
+
+export function FrostedCard() {
+  return (
+    <GlassCard blur="md">
+      <h3 className="text-lg font-medium tracking-tight">Frosted surface</h3>
+      <p className="mt-1 text-sm text-muted">
+        Translucent backdrop-blur card with a subtle border.
+      </p>
+    </GlassCard>
+  );
+}`} filename="glass-card-demo.tsx">
+
+<demos.Cards.GlassCardDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="glass-card" />
+
+## Usage
+
+```tsx
+import { GlassCard } from "@elloraui/ui";
+
+export function OverlayPanel() {
+  return (
+    <GlassCard blur="lg" highlight>
+      <p className="text-sm">
+        This panel sits above the page background.
+      </p>
+    </GlassCard>
+  );
+}
+```
+
+## Examples
+
+### Highlighted surface
+
+`highlight` adds a faint top edge and a slightly stronger shadow, useful for a
+primary panel over media. It is still a glass surface, not an elevated
+opaque card.
+
+<ComponentPreview label="Highlighted" code={`import { Button, CardFooter, GlassCard } from "@elloraui/ui";
+
+export function HighlightedGlass() {
+  return (
+    <GlassCard blur="lg" highlight>
+      <h3 className="text-lg font-medium tracking-tight">
+        Highlighted surface
+      </h3>
+      <p className="mt-1 text-sm text-muted">
+        Stronger blur with a faint top edge and slightly deeper shadow.
+      </p>
+      <CardFooter>
+        <Button size="sm" variant="outline">
+          Explore
+        </Button>
+      </CardFooter>
+    </GlassCard>
+  );
+}`} filename="glass-card-highlight.tsx">
+
+<demos.Cards.GlassCardHighlight />
+
+</ComponentPreview>
+
+### Blur scale
+
+`blur` accepts `none`, `sm`, `md` (default) or `lg`. Use `none` when the card
+is layered over a flat token background and the blur adds nothing.
+
+## Dark mode
+
+<ComponentPreview label="Glass Card in dark mode" code={`<div className="dark">
+  <GlassCard blur="md">
+    <h3 className="text-lg font-medium">Frosted surface</h3>
+    <p className="mt-1 text-sm text-muted">Translucent and readable.</p>
+  </GlassCard>
+</div>`} filename="glass-card-dark.tsx">
+
+<div className="dark">
+  <demos.Cards.GlassCardDefault />
+</div>
+
+</ComponentPreview>
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "blur",
+      type: '"none" | "sm" | "md" | "lg"',
+      default: '"md"',
+      description: "Backdrop-blur strength.",
+    },
+    {
+      name: "highlight",
+      type: "boolean",
+      default: "false",
+      description:
+        "Adds a faint top edge and a slightly stronger shadow.",
+    },
+    {
+      name: "padding",
+      type: '"none" | "sm" | "md" | "lg"',
+      default: '"md"',
+      description: "Internal padding scale.",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      required: true,
+      description: "Card content.",
+    },
+  ]}
+/>
+
+## Customisation
+
+- Glass needs something underneath it. Place it over imagery, a patterned
+  section or a layered gradient; on a flat background it reads as a normal
+  card.
+- Increase `blur` for busier backgrounds and decrease it when the content
+  needs sharper separation.
+- `highlight` is a visual hint only. Do not use it to imply clickability.
+- If you need a fully opaque surface, use the foundation `Card` instead.
+
+## Accessibility
+
+- Backdrop blur can reduce contrast. Check text against the busiest part of
+  the underlying background in both themes.
+- Keep body text on a sufficiently opaque area, or add a subtle inner surface
+  behind long copy.
+- The glass treatment is decorative; it does not change focus or semantics.
+  Use real links and buttons inside the card.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

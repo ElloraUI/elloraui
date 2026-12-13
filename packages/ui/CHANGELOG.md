@@ -4,6 +4,32 @@ All notable changes to `@elloraui/ui` are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project
 uses [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] — 2026-12-13
+
+### Added
+
+- A Cards family: `Card`, `TiltCard`, `SpotlightCard`, `ImageCard`,
+  `FeatureCard`, `GlassCard`, `ProfileCard`, `StatsCard` and `ProductCard`.
+- `CardContent` with `CardBody` as a deprecated alias.
+- Dependency-free pointer interactions for `TiltCard` and `SpotlightCard`,
+  with touch and `prefers-reduced-motion` fallbacks.
+- Shared card media classes for consistent image frames and hover zoom.
+- `StatsCard` trend indicators using the semantic success and danger tokens.
+
+### Changed
+
+- `Card` is now documented and grouped under Cards instead of Layout.
+- Card surfaces use the shared neutral tokens in both themes, with no
+  blue-tinted dark backgrounds.
+
+### Fixed
+
+- Image Card and Product Card aspect-ratio and hover-zoom classes.
+- Image Card and Product Card footer action padding.
+- Feature Card custom children composition.
+
+[0.2.0]: https://github.com/shivamx64/elloraui/releases/tag/v0.2.0
+
 ## [0.1.0] — 2026-12-06
 
 ### Added

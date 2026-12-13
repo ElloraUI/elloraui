@@ -1,75 +1,71 @@
-# ElloraUI 0.1.0 — Release Notes
+# ElloraUI 0.2.0 — Release Notes
 
-**Status:** release candidate, prepared 2026-12-06. Not yet published.
+**Status:** release candidate, prepared 2026-12-13. Not yet published.
 
 ## Highlights
 
-ElloraUI now has two supported distribution paths that share the same
-components, tokens and accessibility behavior:
+ElloraUI 0.2.0 adds the **Cards** family: nine production surfaces for
+dashboards, marketing pages, directories and commerce. The release also moves
+component documentation into the catalogue shell and refreshes the site
+chrome.
 
-1. **`@elloraui/ui`** — install it as a normal dependency.
-2. **`@elloraui/cli`** — copy the source into your repository and own it.
+## `@elloraui/ui` 0.2.0
 
-## `@elloraui/ui` 0.1.0
+### Cards
 
-- ESM and CommonJS builds
-- TypeScript declarations for both module formats
-- A single `styles.css` with tokens, theme mapping, typography, animations
-  and utilities
-- React 19 peer dependency; no provider or proprietary runtime
-- Tailwind CSS v4 support via `@theme inline` and `@source`
-
-### Validated core
-
-The initial release is tested around ten components:
-
-| Area | Components |
+| Component | What it is |
 | --- | --- |
-| Actions | Button |
-| Forms | Input, Textarea, Checkbox, Switch |
-| Data | Badge, Avatar |
-| Layout | Separator |
-| Navigation | Tabs |
-| Feedback | Toast |
+| `Card` | The foundation surface, with `CardHeader`, `CardTitle`, `CardDescription`, `CardContent` and `CardFooter`. |
+| `TiltCard` | Pointer-reactive 3D tilt, spotlight and glare, with a spring-like reset. |
+| `SpotlightCard` | Cursor-following radial spotlight with an illuminated border. |
+| `ImageCard` | Framework-agnostic image frame with hover zoom and top/side layouts. |
+| `FeatureCard` | Typography-led feature card with a visual, supporting content and action. |
+| `GlassCard` | Translucent backdrop-blurred surface that stays readable in both themes. |
+| `ProfileCard` | Avatar, name, role, status, social links and action. |
+| `StatsCard` | Metric, trend and consumer-supplied sparkline. |
+| `ProductCard` | Product image, name, price, category, badge and action. |
 
-The package also exports the wider catalog. Those components are documented
-and usable; further hardening is tracked on the roadmap rather than presented
-as complete.
+All nine are dependency-free except `StatsCard`, which uses `lucide-react` for
+its trend icons. `TiltCard` and `SpotlightCard` write pointer movement directly
+to DOM styles and do not import Motion or update React state per frame.
 
-## `@elloraui/cli` 0.1.0
+### Also changed
 
-- `ellora add <component...>` and `--all`
-- `ellora list`
-- `ellora remove <component...>`
-- `--overwrite`, `--force`, `--cwd`, `--dir`, `--registry`, `--no-install`
-- Bundled registry for offline installs
-- `.ellora/manifest.json` with SHA-256 hashes
-- Dependency detection for npm, pnpm, yarn and bun
+- `CardContent` is the new content slot. `CardBody` remains as a deprecated
+  alias for existing installs.
+- Card media frames share one helper, so Image Card and Product Card zoom and
+  clip identically.
+- Card docs moved under the `/components` catalogue shell with live previews,
+  props, customisation and source access.
+
+## `@elloraui/cli` 0.2.0
+
+- Registry includes all nine card components and their local helpers.
+- Stats Card installs `lucide-react` automatically when needed.
+- Copy-and-own installs continue to write one self-contained source tree with
+  a hash-tracked manifest.
 
 ## Website
 
-- Rebuilt homepage with announcement, navigation, hero workbench, why,
-  playground, showcase, templates, installation, docs and CTA sections
-- Real `/blocks`, `/templates`, `/roadmap` and `/changelog` pages
-- Command-menu search, light/dark themes and keyboard-accessible navigation
-- Documentation rewritten for both install paths
+- New homepage Cards showcase with live Spotlight, Stats, Profile, Tilt,
+  Product and Glass cards.
+- Hero background now uses the ElloraUI arch motif over a faint blueprint
+  grid.
+- Component detail pages render inside the catalogue shell at
+  `/components/[slug]`; old docs URLs redirect permanently.
+- The navbar no longer has a “Get started” button, the catalogue no longer
+  shows the misplaced “Skip to components” control, and the global
+  announcement is a narrow blue-to-indigo bar for this release.
 
 ## Upgrade notes
 
-This is the first release; there is no migration path from a previous npm
-version.
+This is a minor release; existing component APIs remain compatible.
 
-If you used the old copy-only command syntax, replace:
-
-```bash
-npx ellora add button
-```
-
-with:
-
-```bash
-pnpm dlx @elloraui/cli add button
-```
+- If you import `CardBody`, it still works. Prefer `CardContent` in new code.
+- If you link to `/docs/components/card` or any old component docs URL, the
+  site redirects to the new catalogue page.
+- If you installed Card from the old Layout category, re-run
+  `pnpm dlx @elloraui/cli add card` to pick up the refreshed source.
 
 ## Known limitations
 
@@ -77,6 +73,7 @@ pnpm dlx @elloraui/cli add button
   as copyable source in this release.
 - The npm packages are packed and tested locally; publishing requires the
   approval step described in `PUBLISHING.md`.
-- The core test suite covers ten components. The remaining catalog entries
-  are typechecked and build-tested but do not yet have dedicated interaction
-  tests.
+- The dedicated test suite covers the original ten core components, the card
+  family rendering contract and the CLI. Pointer movement itself is verified
+  manually in the browser; the automated tests cover markup, props and
+  content composition.

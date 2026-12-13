@@ -34,6 +34,13 @@ function titleCase(value: string): string {
     .join(" ");
 }
 
+/** Component and card docs render inside the `/components` catalog shell. */
+const CATALOG_SECTIONS = new Set(["components", "cards"]);
+
+export function isCatalogPage(page: DocPage): boolean {
+  return Boolean(page.slug[0] && CATALOG_SECTIONS.has(page.slug[0]));
+}
+
 /**
  * Derives the sidebar groups directly from the generated manifest.
  * Pages are already section-ordered and alphabetically sorted inside
@@ -45,6 +52,9 @@ export function getSidebarTree(): SidebarGroup[] {
 
   for (const page of pages) {
     const [section] = page.slug;
+
+    if (section && CATALOG_SECTIONS.has(section)) continue;
+
     const current = groups[groups.length - 1];
 
     if (!current || current.title !== titleCase(section)) {
@@ -71,10 +81,16 @@ export interface PageNeighbors {
 export function getNeighbors(slug: string[]): PageNeighbors {
   const key = slug.join("/");
 
-  const index = pages.findIndex((page) => page.slug.join("/") === key);
+  // Component and card docs live in the catalog shell; keep the docs
+  // pagination inside the docs tree instead of linking through redirects.
+  const docsPages = pages.filter((page) => !isCatalogPage(page));
+  const index = docsPages.findIndex((page) => page.slug.join("/") === key);
 
   return {
-    previous: index > 0 ? pages[index - 1] : null,
-    next: index < pages.length - 1 ? pages[index + 1] : null,
+    previous: index > 0 ? docsPages[index - 1] : null,
+    next:
+      index >= 0 && index < docsPages.length - 1
+        ? docsPages[index + 1]
+        : null,
   };
 }

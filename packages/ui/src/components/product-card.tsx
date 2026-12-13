@@ -13,6 +13,7 @@ import {
   CardDescription,
   CardFooter,
   CardTitle,
+  cardPaddingClass,
   type CardPadding,
 } from "./card";
 
@@ -24,7 +25,7 @@ import {
 
 export interface ProductCardProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
-  /** Product image element (`next/image`, `` or a component). */
+  /** Product image element (`next/image`, `<img>` or a component). */
   image?: React.ReactNode;
   /** Aspect ratio of the image frame. */
   imageAspect?: keyof typeof cardMediaAspect;
@@ -72,28 +73,28 @@ export function ProductCard({
       {...props}
     >
       {image && (
-        <div className="relative overflow-hidden {aspectClass} group">
-          <div className="size-full {cardMediaImage} {cardMediaZoom}">
+        <div className={cn("group relative overflow-hidden", aspectClass)}>
+          <div className={cn("size-full", cardMediaImage, cardMediaZoom)}>
             {image}
           </div>
         </div>
       )}
-      <CardContent className="p-6">
+      <CardContent className={cardPaddingClass[padding]}>
         {badge && (
           <Badge variant="soft" className="mb-2 w-fit">
             {badge}
           </Badge>
         )}
         <CardTitle className="mb-1">{name}</CardTitle>
-        <div className="flex flex-wrap items-center gap-2 mb-3">
+        <div className="mb-3 flex flex-wrap items-center gap-2">
           {category && (
             <span className="text-xs font-medium text-muted">{category}</span>
           )}
           {price && <span className="text-base font-medium">{price}</span>}
         </div>
         {description && <CardDescription>{description}</CardDescription>}
+        {action && <CardFooter>{action}</CardFooter>}
       </CardContent>
-      {action && <CardFooter className="mt-5">{action}</CardFooter>}
     </Card>
   );
 }

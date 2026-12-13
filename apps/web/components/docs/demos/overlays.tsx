@@ -244,7 +244,7 @@ export function HoverCardBasic() {
               October 12.
             </p>
             <Link
-              href="/docs/components"
+              href="/components"
               className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-foreground hover:underline"
             >
               Manage plan <ArrowRight className="size-3" />

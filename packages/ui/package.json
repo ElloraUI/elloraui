@@ -1,6 +1,6 @@
 {
   "name": "@elloraui/ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Monochrome, accessible React components for Tailwind CSS v4. Copy the source or install the package.",
   "license": "MIT",
   "author": "ElloraUI",

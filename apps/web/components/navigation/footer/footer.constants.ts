@@ -18,7 +18,7 @@ export const footerSections: FooterSection[] = [
       { title: "Installation", href: "/docs/getting-started/installation" },
       { title: "CLI", href: "/docs/getting-started/cli" },
       { title: "Theming", href: "/docs/guides/theming" },
-      { title: "Button reference", href: "/docs/components/button" },
+      { title: "Button reference", href: "/components/button" },
     ],
   },
   {

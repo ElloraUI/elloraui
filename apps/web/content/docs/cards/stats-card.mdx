@@ -1,0 +1,173 @@
+---
+title: Stats Card
+description: A metric card with a large value, trend indicator and optional consumer-supplied chart.
+category: Cards
+---
+
+`StatsCard` presents one metric clearly: a label, a large value, an optional
+trend, a short description and an optional visual. It does not bundle a
+charting library — pass an inline SVG sparkline or any small visual.
+
+The trend colour comes from the semantic success and danger tokens, so the
+card stays neutral in both themes.
+
+<ComponentPreview label="Default" code={`import { StatsCard } from "@elloraui/ui";
+
+const sparkline = (
+  <svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true">
+    <polyline
+      points="0,20 24,14 48,26 72,10 96,18 120,8"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    />
+  </svg>
+);
+
+export function ActiveUsers() {
+  return (
+    <StatsCard
+      label="Monthly active users"
+      value="12,480"
+      change={{ value: "+12%", label: "vs last month", positive: true }}
+      description="Active users across all workspaces in the last 30 days."
+      chart={sparkline}
+    />
+  );
+}`} filename="stats-card-demo.tsx">
+
+<demos.Cards.StatsCardDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="stats-card" />
+
+## Usage
+
+```tsx
+import { StatsCard } from "@elloraui/ui";
+
+export function Failures() {
+  return (
+    <StatsCard
+      label="Deploy failures"
+      value="3"
+      change={{ value: "-2", label: "vs last week", positive: false }}
+    />
+  );
+}
+```
+
+## Examples
+
+### Declining metric
+
+Set `change.positive` to `false` for the danger trend. Omit it for a neutral
+change. The value and label are rendered as text, so the meaning does not
+depend on colour alone.
+
+<ComponentPreview label="Declining metric" code={`import { StatsCard } from "@elloraui/ui";
+
+export function DeployFailures() {
+  return (
+    <StatsCard
+      label="Deploy failures"
+      value="3"
+      change={{ value: "-2", label: "vs last week", positive: false }}
+      description="Failed deployments in the production environment."
+    />
+  );
+}`} filename="stats-card-declining.tsx">
+
+<demos.Cards.StatsCardDeclining />
+
+</ComponentPreview>
+
+### Charts without a dependency
+
+The `chart` slot is deliberately unopinionated. Provide a small SVG, a bar
+strip or a progress element. Keep the viewBox and `preserveAspectRatio` set so
+the visual fills the slot without layout shifts.
+
+## Dark mode
+
+<ComponentPreview label="Stats Card in dark mode" code={`<div className="dark">
+  <StatsCard
+    label="Monthly active users"
+    value="12,480"
+    change={{ value: "+12%", label: "vs last month", positive: true }}
+  />
+</div>`} filename="stats-card-dark.tsx">
+
+<div className="dark">
+  <demos.Cards.StatsCardDefault />
+</div>
+
+</ComponentPreview>
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "label",
+      type: "string",
+      required: true,
+      description: "Metric label shown above the value.",
+    },
+    {
+      name: "value",
+      type: "string | number",
+      required: true,
+      description: "Primary metric value, rendered large.",
+    },
+    {
+      name: "change",
+      type: "{ value: string; label?: string; positive?: boolean }",
+      description:
+        "Trend indicator. true is success, false is danger, omitted is neutral.",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "Supporting explanation beneath the value.",
+    },
+    {
+      name: "chart",
+      type: "ReactNode",
+      description: "Optional inline visual, such as an SVG sparkline.",
+    },
+    {
+      name: "padding",
+      type: '"none" | "sm" | "md" | "lg"',
+      default: '"md"',
+      description: "Internal padding scale.",
+    },
+  ]}
+/>
+
+## Customisation
+
+- Format the value yourself (currency, compact notation, units). The component
+  does not guess locale or precision.
+- Keep trend labels short. The label sits beside the value and wraps on narrow
+  cards.
+- The chart slot is 24px tall in the card footer area. For a larger chart,
+  compose your own card with the foundation `Card`.
+- Use `change.positive` only when the direction is genuinely good. A rising
+  error count should not be green.
+
+## Accessibility
+
+- The trend icon is decorative; the change value and label carry the meaning.
+- Do not rely on red or green alone. Include a sign or word in the value.
+- If the chart contains meaningful data, give it an accessible name and
+  description, or pair it with a table elsewhere.
+- `label` is a span, not a heading. Add a heading outside the card when the
+  metric needs to appear in the page outline.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

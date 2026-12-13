@@ -16,6 +16,24 @@ export const metadata: Metadata = {
 
 const entries = [
   {
+    version: "0.2.0",
+    date: "December 2026",
+    status: "Cards",
+    summary:
+      "The Cards family arrives: nine production surfaces, dependency-free pointer interactions and a catalogue that keeps documentation in one place.",
+    added: [
+      "`Card`, `TiltCard`, `SpotlightCard`, `ImageCard`, `FeatureCard`, `GlassCard`, `ProfileCard`, `StatsCard` and `ProductCard`.",
+      "`CardContent` with `CardBody` kept as a deprecated alias for existing installs.",
+      "Pointer-driven 3D tilt and spotlight effects with touch and reduced-motion fallbacks.",
+      "A homepage Cards showcase, a refreshed hero background and a v0.2.0 announcement bar.",
+      "Card documentation with live previews, props, customisation and manual registry access.",
+    ],
+    notes: [
+      "Component docs now open under `/components/[slug]`; old `/docs/components/*` and `/docs/cards/*` links redirect permanently.",
+      "The npm packages remain prepared locally. Publishing is still a separate, explicit step.",
+    ],
+  },
+  {
     version: "0.1.0",
     date: "December 2026",
     status: "Initial release",

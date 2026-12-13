@@ -1,0 +1,206 @@
+---
+title: Image Card
+description: An image-led card with hover zoom, badge and flexible top or side layouts.
+category: Cards
+---
+
+`ImageCard` owns the image frame, not the image itself. Pass any React node —
+`next/image`, a plain `<img>`, or a composed visual — and the card supplies the
+aspect ratio, rounded clipping, hover zoom and content layout.
+
+<ComponentPreview label="Image on top" code={`import Image from "next/image";
+import { Button, ImageCard } from "@elloraui/ui";
+
+export function BrandCard() {
+  return (
+    <ImageCard
+      aspect="wide"
+      image={
+        <Image
+          src="/brand-kit.svg"
+          alt="Brand kit cover"
+          fill
+          sizes="384px"
+          className="object-cover"
+        />
+      }
+      title="Brand kit"
+      description="Logos, marks and usage guidelines for the ElloraUI brand."
+      badge="Design"
+      action={<Button size="sm">View guidelines</Button>}
+    />
+  );
+}`} filename="image-card-demo.tsx">
+
+<demos.Cards.ImageCardTop />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="image-card" />
+
+## Usage
+
+```tsx
+import Image from "next/image";
+import { ImageCard } from "@elloraui/ui";
+
+export function ArticleCard() {
+  return (
+    <ImageCard
+      image={
+        <Image
+          src="/cover.jpg"
+          alt="A quiet studio desk"
+          fill
+          sizes="(min-width: 768px) 420px, 100vw"
+          className="object-cover"
+        />
+      }
+      title="The quiet studio"
+      description="How constraints improve the work."
+      badge="Design"
+    />
+  );
+}
+```
+
+## Examples
+
+### Side arrangement
+
+Use `imagePosition="side"` to put the image in a media rail beside the
+content. The layout stacks on small screens and becomes a two-column card on
+`md` and up. The media rail keeps a useful minimum height while the content
+column sizes to its copy.
+
+<ComponentPreview label="Image on the side" code={`import Image from "next/image";
+import { Button, ImageCard } from "@elloraui/ui";
+
+export function LaunchCard() {
+  return (
+    <ImageCard
+      className="max-w-[640px]"
+      imagePosition="side"
+      image={
+        <Image
+          src="/launch-dashboard.svg"
+          alt="Launch dashboard preview"
+          fill
+          sizes="240px"
+          className="object-cover"
+        />
+      }
+      title="Launch dashboard"
+      description="The fastest way to ship your next feature, from idea to deploy."
+      badge="New"
+      action={<Button size="sm">Get started</Button>}
+    />
+  );
+}`} filename="image-card-side.tsx">
+
+<demos.Cards.ImageCardSide />
+
+</ComponentPreview>
+
+### Bring your own image
+
+The `image` slot is a `ReactNode` on purpose. ElloraUI does not import
+`next/image`, so the component works in any React setup and you keep control
+of sizing, formats and optimisation. For a local image, `fill` plus a sized
+parent is usually the cleanest fit.
+
+Hover zoom runs through the shared `group` class and is disabled under
+`prefers-reduced-motion`.
+
+## Dark mode
+
+<ComponentPreview label="Image Card in dark mode" code={`<div className="dark">
+  <ImageCard
+    image={<Image src="/cover.jpg" alt="" fill className="object-cover" />}
+    title="Brand kit"
+    description="Logos, marks and usage guidelines."
+  />
+</div>`} filename="image-card-dark.tsx">
+
+<div className="dark">
+  <demos.Cards.ImageCardTop />
+</div>
+
+</ComponentPreview>
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "image",
+      type: "ReactNode",
+      description:
+        "The image element. Any React node works, including next/image.",
+    },
+    {
+      name: "aspect",
+      type: '"video" | "square" | "wide" | "portrait" | "auto"',
+      default: '"wide"',
+      description: "Aspect ratio of the image frame in the top layout.",
+    },
+    {
+      name: "imagePosition",
+      type: '"top" | "side"',
+      default: '"top"',
+      description: "Image above the content or in a side media rail.",
+    },
+    {
+      name: "title",
+      type: "string",
+      description: "Card title, rendered as a heading.",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "Supporting copy beneath the title.",
+    },
+    {
+      name: "badge",
+      type: "string",
+      description: "Optional soft badge above the title.",
+    },
+    {
+      name: "action",
+      type: "ReactNode",
+      description: "Optional footer action, usually a Button.",
+    },
+    {
+      name: "padding",
+      type: '"none" | "sm" | "md" | "lg"',
+      default: '"md"',
+      description: "Padding for the content area.",
+    },
+  ]}
+/>
+
+## Customisation
+
+- Use `aspect="auto"` when the consumer image already defines its own
+  intrinsic height.
+- `imagePosition="side"` is designed for editorial and product cards; it
+  stacks below `md` so the copy keeps a readable width.
+- Put a single primary action in the footer. The card is intentionally not a
+  link wrapper, so inner buttons and links keep their own semantics.
+- The hover zoom is subtle by design (1.04). Change it in the component source
+  if your media needs a stronger response.
+
+## Accessibility
+
+- The image needs a meaningful `alt` unless it is purely decorative.
+- The card does not add a heading level. `CardTitle` renders an `h3` by
+  default; adjust `level` when the surrounding page needs a different rank.
+- Do not place a button and a full-card link in the same card. Choose one
+  primary target.
+- Hover zoom, but not the content, is disabled for reduced-motion users.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

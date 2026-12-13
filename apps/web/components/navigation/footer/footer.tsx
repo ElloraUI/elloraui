@@ -29,7 +29,7 @@ export function Footer() {
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60" />
                 <span className="relative inline-flex size-1.5 rounded-full bg-success" />
               </span>
-              v0.1.0 — early access
+              v0.2.0 — early access
             </div>
 
             <p className="mt-4 font-mono text-[11px] text-muted">

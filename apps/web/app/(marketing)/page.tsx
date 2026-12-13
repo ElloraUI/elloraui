@@ -1,4 +1,10 @@
-import { FAQ, Hero, Installation, MCP } from "@/components/marketing";
+import {
+  CardsShowcase,
+  FAQ,
+  Hero,
+  Installation,
+  MCP,
+} from "@/components/marketing";
 
 import { Footer, Navbar } from "@/components/navigation";
 
@@ -9,6 +15,7 @@ export default function MarketingPage() {
       <main>
         <Hero />
         <Installation />
+        <CardsShowcase />
         <MCP />
         <FAQ />
       </main>

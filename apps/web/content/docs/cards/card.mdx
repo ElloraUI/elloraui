@@ -26,7 +26,7 @@ export function CardDemo() {
         </div>
         <Badge variant="soft">+12%</Badge>
       </CardHeader>
-      <CardContent className="p-6">
+      <CardContent>
         <div className="flex items-end gap-2">
           <span className="text-3xl font-medium tracking-[-0.03em] text-foreground">
             $1,248
@@ -76,7 +76,7 @@ export function PlanCard() {
           </CardDescription>
         </div>
       </CardHeader>
-      <CardContent className="p-6">Billed monthly. Cancel any time.</CardContent>
+      <CardContent>Billed monthly. Cancel any time.</CardContent>
     </Card>
   );
 }
@@ -96,7 +96,7 @@ navigation cards:
 
 export function ResourceCard() {
   return (
-    <Card variant="interactive" className="w-full max-w-xs p-6">
+    <Card variant="interactive" className="w-full max-w-xs">
       <CardTitle>Read the docs</CardTitle>
       <CardDescription>
         Everything from tokens to the full component API.
@@ -152,7 +152,7 @@ dark mode, no blue tint.
     <CardTitle>Usage this month</CardTitle>
     <CardDescription>Across all your workspaces.</CardDescription>
   </CardHeader>
-  <CardContent className="p-6">$1,248</CardContent>
+  <CardContent>$1,248</CardContent>
 </Card>`} filename="card-dark.tsx">
 
 <div className="dark">

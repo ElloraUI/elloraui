@@ -61,7 +61,6 @@ export const SpotlightCard = React.forwardRef<
   ) {
     const reducedMotion = usePrefersReducedMotion();
 
-    const cardRef = React.useRef<HTMLDivElement>(null);
     const spotlightRef = React.useRef<HTMLSpanElement>(null);
     const haloRef = React.useRef<HTMLSpanElement>(null);
 

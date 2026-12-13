@@ -12,7 +12,6 @@ import { Logo } from "@/components/brand";
 import { GithubIcon } from "@/components/icons";
 import { Container } from "@/components/layout";
 import { Announcement } from "@/components/marketing/announcement/announcement";
-import { Button } from "@/components/ui/button";
 
 import { cn } from "@/lib/cn";
 
@@ -26,12 +25,13 @@ const navItems = [
 ];
 
 const GITHUB_URL = "https://github.com/shivamx64/elloraui";
-const INSTALLATION_URL = "/docs/getting-started/installation";
 
 function isActive(pathname: string, href: string): boolean {
   if (href === "/components") {
     return (
-      pathname === "/components" || pathname.startsWith("/docs/components")
+      pathname === "/components" ||
+      pathname.startsWith("/components/") ||
+      pathname.startsWith("/docs/components")
     );
   }
 
@@ -210,15 +210,6 @@ export function Navbar() {
                 )}
               </button>
 
-              {/* Get started */}
-              <Button
-                href={INSTALLATION_URL}
-                size="sm"
-                className="hidden h-11 md:inline-flex lg:h-9"
-              >
-                Get started
-              </Button>
-
               {/* Mobile menu toggle */}
               <button
                 type="button"
@@ -280,15 +271,6 @@ export function Navbar() {
 
                 {/* Mobile actions */}
                 <div className="mt-4 flex items-center gap-2 border-t border-line pt-4">
-                  <Button
-                    href={INSTALLATION_URL}
-                    className="h-11 flex-1"
-                    onClick={closeMenu}
-                    arrow
-                  >
-                    Get started
-                  </Button>
-
                   <a
                     href={GITHUB_URL}
                     target="_blank"

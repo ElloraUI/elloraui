@@ -99,7 +99,7 @@ export function RegistryWorkbench() {
         <div className="flex shrink-0 items-center gap-3">
 
           <span className="hidden rounded-md border border-line bg-raised px-2 py-1 font-mono text-[10px] text-muted sm:inline-flex">
-            v0.1.0
+            v0.2.0
           </span>
 
           <div className="flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/[0.06] px-2.5 py-1">

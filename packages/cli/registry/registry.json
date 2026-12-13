@@ -1,8 +1,8 @@
 {
   "name": "elloraui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "homepage": "https://elloraui.com",
-  "generatedAt": "2026-12-11T03:21:31.388Z",
+  "generatedAt": "2026-12-13T04:07:48.441Z",
   "styles": "styles",
   "items": [
     {
@@ -575,8 +575,8 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "A surface group for a distinct unit of content.",
-      "category": "Layout",
+      "description": "A surface group for a distinct unit of content. Compose Card, CardHeader, CardTitle, CardDescription, CardContent and CardFooter.",
+      "category": "Cards",
       "dependencies": [
         "class-variance-authority",
         "clsx",
@@ -585,6 +585,223 @@
       "registryDependencies": [],
       "files": [
         "components/ui/card.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/variants.ts",
+        "components/ui/ellora/primitives/flex.tsx",
+        "components/ui/ellora/primitives/heading.tsx",
+        "components/ui/ellora/primitives/stack.tsx",
+        "components/ui/ellora/primitives/text.tsx"
+      ]
+    },
+    {
+      "name": "tilt-card",
+      "type": "registry:ui",
+      "title": "Tilt Card",
+      "description": "A pointer-reactive 3D card with tilt, spotlight and glare layers.",
+      "category": "Cards",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        "components/ui/card.tsx",
+        "components/ui/tilt-card.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/variants.ts",
+        "components/ui/ellora/primitives/flex.tsx",
+        "components/ui/ellora/primitives/heading.tsx",
+        "components/ui/ellora/primitives/stack.tsx",
+        "components/ui/ellora/primitives/text.tsx"
+      ]
+    },
+    {
+      "name": "spotlight-card",
+      "type": "registry:ui",
+      "title": "Spotlight Card",
+      "description": "A cursor-reactive card with a radial spotlight and illuminated border.",
+      "category": "Cards",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        "components/ui/card.tsx",
+        "components/ui/spotlight-card.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/variants.ts",
+        "components/ui/ellora/primitives/flex.tsx",
+        "components/ui/ellora/primitives/heading.tsx",
+        "components/ui/ellora/primitives/stack.tsx",
+        "components/ui/ellora/primitives/text.tsx"
+      ]
+    },
+    {
+      "name": "image-card",
+      "type": "registry:ui",
+      "title": "Image Card",
+      "description": "A card with an image frame, hover zoom and a flexible top or side layout.",
+      "category": "Cards",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "card"
+      ],
+      "files": [
+        "components/ui/badge.tsx",
+        "components/ui/card.tsx",
+        "components/ui/image-card.tsx",
+        "components/ui/ellora/lib/card-media.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/variants.ts",
+        "components/ui/ellora/primitives/flex.tsx",
+        "components/ui/ellora/primitives/heading.tsx",
+        "components/ui/ellora/primitives/stack.tsx",
+        "components/ui/ellora/primitives/text.tsx"
+      ]
+    },
+    {
+      "name": "feature-card",
+      "type": "registry:ui",
+      "title": "Feature Card",
+      "description": "A typography-led feature card with an optional visual, action and supporting content.",
+      "category": "Cards",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        "components/ui/card.tsx",
+        "components/ui/feature-card.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/variants.ts",
+        "components/ui/ellora/primitives/flex.tsx",
+        "components/ui/ellora/primitives/heading.tsx",
+        "components/ui/ellora/primitives/stack.tsx",
+        "components/ui/ellora/primitives/text.tsx"
+      ]
+    },
+    {
+      "name": "glass-card",
+      "type": "registry:ui",
+      "title": "Glass Card",
+      "description": "A translucent, backdrop-blurred card, readable in both themes.",
+      "category": "Cards",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        "components/ui/card.tsx",
+        "components/ui/glass-card.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/variants.ts",
+        "components/ui/ellora/primitives/flex.tsx",
+        "components/ui/ellora/primitives/heading.tsx",
+        "components/ui/ellora/primitives/stack.tsx",
+        "components/ui/ellora/primitives/text.tsx"
+      ]
+    },
+    {
+      "name": "profile-card",
+      "type": "registry:ui",
+      "title": "Profile Card",
+      "description": "A person card with avatar, name, designation, status and social links.",
+      "category": "Cards",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        "components/ui/card.tsx",
+        "components/ui/profile-card.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/variants.ts",
+        "components/ui/ellora/primitives/flex.tsx",
+        "components/ui/ellora/primitives/heading.tsx",
+        "components/ui/ellora/primitives/stack.tsx",
+        "components/ui/ellora/primitives/text.tsx"
+      ]
+    },
+    {
+      "name": "stats-card",
+      "type": "registry:ui",
+      "title": "Stats Card",
+      "description": "A metric card with label, value, change/trend and an optional sparkline.",
+      "category": "Cards",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "card"
+      ],
+      "files": [
+        "components/ui/card.tsx",
+        "components/ui/stats-card.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/variants.ts",
+        "components/ui/ellora/primitives/flex.tsx",
+        "components/ui/ellora/primitives/heading.tsx",
+        "components/ui/ellora/primitives/stack.tsx",
+        "components/ui/ellora/primitives/text.tsx"
+      ]
+    },
+    {
+      "name": "product-card",
+      "type": "registry:ui",
+      "title": "Product Card",
+      "description": "A product card with image, name, price, category, badge and action.",
+      "category": "Cards",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "badge",
+        "card"
+      ],
+      "files": [
+        "components/ui/badge.tsx",
+        "components/ui/card.tsx",
+        "components/ui/product-card.tsx",
+        "components/ui/ellora/lib/card-media.ts",
         "components/ui/ellora/lib/cn.ts",
         "components/ui/ellora/lib/focus-ring.ts",
         "components/ui/ellora/lib/variants.ts",

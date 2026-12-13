@@ -30,6 +30,8 @@ export interface FeatureCardProps
   supporting?: React.ReactNode;
   /** Footer action (e.g. a `Button` or link). */
   action?: React.ReactNode;
+  /** Custom content rendered inside the card. */
+  children?: React.ReactNode;
   /** Card padding scale. */
   padding?: CardPadding;
 }
@@ -42,6 +44,7 @@ export function FeatureCard({
   description,
   supporting,
   action,
+  children,
   padding = "md",
   ...props
 }: FeatureCardProps) {
@@ -69,6 +72,8 @@ export function FeatureCard({
         </div>
       )}
       {action && <CardFooter className="mt-6">{action}</CardFooter>}
+
+      {children}
     </Card>
   );
 }

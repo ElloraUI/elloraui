@@ -219,7 +219,7 @@ function BadgePreview() {
         Production
       </Badge>
       <Badge variant="outline">Preview</Badge>
-      <Badge variant="neutral">v0.1.0</Badge>
+      <Badge variant="neutral">v0.2.0</Badge>
     </div>
   );
 }
@@ -312,98 +312,98 @@ export const showcaseItems: ShowcaseItem[] = [
     id: "button",
     title: "Button",
     category: "Actions",
-    href: "/docs/components/button",
+    href: "/components/button",
     render: () => <ButtonPreview />,
   },
   {
     id: "icon-button",
     title: "Icon Button",
     category: "Actions",
-    href: "/docs/components/icon-button",
+    href: "/components/icon-button",
     render: () => <IconButtonPreview />,
   },
   {
     id: "button-group",
     title: "Button Group",
     category: "Actions",
-    href: "/docs/components/button-group",
+    href: "/components/button-group",
     render: () => <ButtonGroupPreview />,
   },
   {
     id: "input",
     title: "Input",
     category: "Forms",
-    href: "/docs/components/input",
+    href: "/components/input",
     render: () => <InputPreview />,
   },
   {
     id: "switch",
     title: "Switch",
     category: "Forms",
-    href: "/docs/components/switch",
+    href: "/components/switch",
     render: () => <SwitchPreview />,
   },
   {
     id: "checkbox",
     title: "Checkbox",
     category: "Forms",
-    href: "/docs/components/checkbox",
+    href: "/components/checkbox",
     render: () => <CheckboxPreview />,
   },
   {
     id: "tabs",
     title: "Tabs",
     category: "Navigation",
-    href: "/docs/components/tabs",
+    href: "/components/tabs",
     render: () => <TabsPreview />,
   },
   {
     id: "breadcrumb",
     title: "Breadcrumb",
     category: "Navigation",
-    href: "/docs/components/breadcrumb",
+    href: "/components/breadcrumb",
     render: () => <BreadcrumbPreview />,
   },
   {
     id: "badge",
     title: "Badge",
     category: "Data Display",
-    href: "/docs/components/badge",
+    href: "/components/badge",
     render: () => <BadgePreview />,
   },
   {
     id: "avatar",
     title: "Avatar",
     category: "Data Display",
-    href: "/docs/components/avatar",
+    href: "/components/avatar",
     render: () => <AvatarPreview />,
   },
   {
     id: "alert",
     title: "Alert",
     category: "Feedback",
-    href: "/docs/components/alert",
+    href: "/components/alert",
     render: () => <AlertPreview />,
   },
   {
     id: "progress",
     title: "Progress",
     category: "Feedback",
-    href: "/docs/components/progress",
+    href: "/components/progress",
     render: () => <ProgressPreview />,
   },
   {
     id: "separator",
     title: "Separator",
     category: "Layout",
-    href: "/docs/components/separator",
+    href: "/components/separator",
     render: () => <SeparatorPreview />,
   },
   {
     id: "card",
     title: "Card",
     category: "Layout",
-    href: "/docs/cards/card",
+    href: "/components/card",
     render: () => <CardPreview />,
   },
 ];
