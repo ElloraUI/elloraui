@@ -1,15 +1,27 @@
 import type { Highlighter } from "shiki";
 import { createHighlighter } from "shiki";
 
-import { codeTheme } from "@/lib/code-theme";
+import { darkCodeTheme, lightCodeTheme } from "@/lib/code-theme";
 
 let highlighterPromise: Promise<Highlighter> | null = null;
 
 function getHighlighter(): Promise<Highlighter> {
   if (!highlighterPromise) {
     highlighterPromise = createHighlighter({
-      langs: ["tsx", "ts", "jsx", "js", "bash", "sh", "css", "json", "html", "mdx", "md"],
-      themes: [codeTheme],
+      langs: [
+        "tsx",
+        "ts",
+        "jsx",
+        "js",
+        "bash",
+        "sh",
+        "css",
+        "json",
+        "html",
+        "mdx",
+        "md",
+      ],
+      themes: [lightCodeTheme, darkCodeTheme],
     });
   }
 
@@ -34,7 +46,11 @@ export async function highlightCode(
 
   const html = highlighter.codeToHtml(code, {
     lang,
-    theme: codeTheme,
+    themes: {
+      light: lightCodeTheme,
+      dark: darkCodeTheme,
+    },
+    defaultColor: false,
   });
 
   return {

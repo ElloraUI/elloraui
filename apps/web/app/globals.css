@@ -269,7 +269,18 @@ html[data-announcement-dismissed="true"] [data-announcement] {
   }
 }
 
-/* Code block line numbers (Shiki emits <span class="line">) */
+/* Shiki syntax highlighting */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+}
+
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+
+/* Code block line numbers */
 .shiki code {
   counter-reset: line;
 }
@@ -281,10 +292,96 @@ html[data-announcement-dismissed="true"] [data-announcement] {
   width: 2rem;
   margin-right: 1rem;
   text-align: right;
-  color: rgb(255 255 255 / 0.28);
+  color: rgb(31 35 40 / 0.35);
   user-select: none;
 }
 
+.dark .shiki code .line::before {
+  color: rgb(230 237 243 / 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root {
+  --code: #f8fafc;
+  --code-foreground: #24292f;
+  --code-header: #f1f5f9;
+  --code-border: #e2e8f0;
+  --code-line-number: #94a3b8;
+}
+
+.dark {
+  --code: #111318;
+  --code-foreground: #e6edf3;
+  --code-header: #171a21;
+  --code-border: #292e38;
+  --code-line-number: #626d7c;
+}
+
+@theme inline {
+  --color-code: var(--code);
+  --color-code-foreground: var(--code-foreground);
+  --color-code-header: var(--code-header);
+  --color-code-border: var(--code-border);
+  --color-code-line-number: var(--code-line-number);
+}
+
+/* ========================================
+   ElloraUI Code Blocks
+======================================== */
+
+/* Shiki dual-theme syntax highlighting */
+.shiki {
+  background: transparent !important;
+  color: var(--shiki-light) !important;
+}
+
+.shiki span {
+  color: var(--shiki-light);
+}
+
+.dark .shiki {
+  color: var(--shiki-dark) !important;
+}
+
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+
+/* Keep Shiki's pre element transparent */
+.shiki pre {
+  background: transparent !important;
+}
+
+/* Code typography */
+.shiki code {
+  counter-reset: line;
+  font-family: var(--font-mono), monospace;
+  font-variant-ligatures: none;
+}
+
+/* Line numbers */
+.shiki code .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 2rem;
+  margin-right: 1.25rem;
+  text-align: right;
+  color: var(--code-line-number);
+  user-select: none;
+}
+
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

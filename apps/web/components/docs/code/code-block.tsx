@@ -28,29 +28,26 @@ export async function CodeBlock({
 
   const { html, language: resolvedLanguage } = await highlightCode(
     raw,
-    inferred ?? "tsx"
+    inferred ?? "tsx",
   );
 
-  const headerLabel =
-    filename ?? title ?? resolvedLanguage.toUpperCase();
+  const headerLabel = filename ?? title ?? resolvedLanguage.toUpperCase();
 
   return (
-    <figure className="group/code relative my-6 overflow-hidden rounded-xl border border-line bg-code shadow-sm">
-      <div className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-2.5">
-        <div className="flex min-w-0 items-center gap-2 font-mono text-xs text-code-foreground/50">
+    <figure className="group/code relative my-6 overflow-hidden rounded-xl border border-code-border bg-code shadow-sm">
+      <div className="flex items-center justify-between gap-4 border-b border-code-border bg-code-header px-4 py-3">
+        <div className="flex min-w-0 items-center gap-2 font-mono text-xs text-code-foreground/70">
           <FileCode2
-            className="h-3.5 w-3.5 shrink-0 text-code-foreground/40"
+            className="h-3.5 w-3.5 shrink-0 text-code-foreground/50"
             aria-hidden="true"
           />
-          <span className="truncate text-code-foreground/75">
-            {headerLabel}
-          </span>
+          <span className="truncate">{headerLabel}</span>
         </div>
 
         <CodeCopyButton value={raw} />
       </div>
 
-      <div className="overflow-x-auto p-4 text-[13px] leading-6 sm:text-[13.5px]">
+      <div className="overflow-x-auto p-5 text-[13px] leading-6 sm:text-[13.5px]">
         <div
           className="shiki"
           dangerouslySetInnerHTML={{ __html: html }}

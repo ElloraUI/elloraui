@@ -1,16 +1,71 @@
 import type { ThemeRegistration } from "shiki";
 
-/**
- * Two-tone code theme for the docs. The surface stays dark in both site
- * themes (like Magic UI's code view), so a single colored palette is enough.
- * Palette is a restrained GitHub-dark set rather than a rainbow.
- */
-export const codeTheme: ThemeRegistration = {
-  name: "ellora-code",
+export const lightCodeTheme: ThemeRegistration = {
+  name: "ellora-code-light",
+  type: "light",
+  colors: {
+    "editor.background": "#ffffff",
+    "editor.foreground": "#1f2328",
+  },
+  tokenColors: [
+    {
+      scope: ["comment", "punctuation.definition.comment"],
+      settings: { foreground: "#6e7781", fontStyle: "italic" },
+    },
+    {
+      scope: [
+        "keyword",
+        "keyword.control",
+        "storage.type",
+        "storage.modifier",
+      ],
+      settings: { foreground: "#cf222e" },
+    },
+    {
+      scope: ["string", "string.quoted", "markup.inline.raw"],
+      settings: { foreground: "#0a3069" },
+    },
+    {
+      scope: ["constant", "constant.numeric", "number", "boolean"],
+      settings: { foreground: "#0550ae" },
+    },
+    {
+      scope: ["variable", "variable.other", "variable.parameter"],
+      settings: { foreground: "#953800" },
+    },
+    {
+      scope: [
+        "entity.name.function",
+        "support.function",
+        "meta.function-call",
+      ],
+      settings: { foreground: "#8250df" },
+    },
+    {
+      scope: ["entity.name.tag", "support.class", "support.type"],
+      settings: { foreground: "#116329" },
+    },
+    {
+      scope: ["entity.other.attribute-name", "attr-name"],
+      settings: { foreground: "#0550ae" },
+    },
+    {
+      scope: ["punctuation", "punctuation.definition", "meta.delimiter"],
+      settings: { foreground: "#57606a" },
+    },
+    {
+      scope: ["variable.other.property", "meta.object-literal.key"],
+      settings: { foreground: "#1f2328" },
+    },
+  ],
+};
+
+export const darkCodeTheme: ThemeRegistration = {
+  name: "ellora-code-dark",
   type: "dark",
   colors: {
-    background: "transparent",
-    foreground: "#e6edf3",
+    "editor.background": "#0d1117",
+    "editor.foreground": "#e6edf3",
   },
   tokenColors: [
     {
