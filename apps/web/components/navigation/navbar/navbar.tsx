@@ -59,10 +59,10 @@ const emptySnapshot = () => () => {};
 
 export function Navbar() {
   const pathname = usePathname();
-
   const { resolvedTheme, setTheme } = useTheme();
 
   const searchButtonRef = useRef<HTMLButtonElement>(null);
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
 
@@ -112,11 +112,6 @@ export function Navbar() {
 
   return (
     <>
-      {/*
-       * The announcement sits above the sticky header in normal flow, so it
-       * scrolls away while the navbar stays pinned. Every docs and marketing
-       * route renders Navbar, which keeps the bar global without page imports.
-       */}
       <Announcement />
 
       <header className="sticky top-0 z-50 w-full border-b border-line bg-background/90 shadow-[0_1px_3px_rgba(0,0,0,0.025)] backdrop-blur-2xl">
@@ -127,9 +122,11 @@ export function Navbar() {
               href="/"
               onClick={closeMenu}
               aria-label="ElloraUI home"
-              className="flex min-h-11 shrink-0 items-center"
+              className="group flex h-11 shrink-0 items-center"
             >
-              <Logo priority />
+              <span className="flex h-full items-center justify-center">
+                <Logo priority />
+              </span>
             </Link>
 
             {/* Desktop navigation */}

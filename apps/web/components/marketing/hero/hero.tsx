@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import {MagneticButton} from "@/components/ui/magnetic-button";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { ArrowRight, ArrowUpRight, Check, Copy, Sparkles } from "lucide-react";
@@ -15,7 +14,7 @@ import {
 
 import { Container } from "@/components/layout";
 import { RegistryWorkbench } from "@/components/marketing/hero/registry-workbench";
-import { Button } from "@/components/ui/button";
+import { MagneticButton } from "@/components/ui/magnetic-button";
 
 import { MOTION } from "@/lib/motion";
 
@@ -193,6 +192,99 @@ function AnimatedHeadline() {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Border beam                                                                */
+/* -------------------------------------------------------------------------- */
+
+interface BorderBeamProps {
+  /** Length of the travelling beam, in px. */
+  size?: number;
+  /** Seconds for one full lap around the border. */
+  duration?: number;
+  /** Corner radius of the host element, in px (keeps the path aligned). */
+  radius?: number;
+  className?: string;
+}
+
+/**
+ * A thin light that travels along the border of its parent. The parent must
+ * be `relative` and have its own border radius equal to `radius`.
+ * The beam is masked to the 1px border box, so only the edge glows.
+ */
+function BorderBeam({
+  size = 56,
+  duration = 4.5,
+  radius = 4,
+  className = "",
+}: BorderBeamProps) {
+  const reduceMotion = useReducedMotion();
+
+  if (reduceMotion) {
+    return null;
+  }
+
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 rounded-[inherit] border border-transparent [mask-clip:padding-box,border-box] [mask-composite:intersect] [mask-image:linear-gradient(transparent,transparent),linear-gradient(#000,#000)]"
+    >
+      <motion.span
+        className={`absolute aspect-square bg-gradient-to-l from-blue-500 via-blue-500/50 to-transparent ${className}`}
+        style={{
+          width: size,
+          offsetPath: `rect(0 auto auto 0 round ${radius}px)`,
+        }}
+        initial={{ offsetDistance: "0%" }}
+        animate={{ offsetDistance: "100%" }}
+        transition={{
+          duration,
+          ease: "linear",
+          repeat: Infinity,
+        }}
+      />
+    </span>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Call-to-action buttons                                                     */
+/* -------------------------------------------------------------------------- */
+
+/** Shared geometry so both buttons always sit on the same baseline. */
+const CTA_BASE =
+  "relative inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-[4px] text-sm font-medium leading-none outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-blue-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+
+function PrimaryCta() {
+  return (
+    <Link
+      href="/docs/getting-started/installation"
+      className={`${CTA_BASE} group min-w-[11rem] border border-blue-400/30 bg-gradient-to-b from-blue-500 to-blue-700 px-9 text-white shadow-[0_3px_0_0_#1e40af,0_5px_12px_rgba(37,99,235,0.18)] hover:-translate-y-0.5 hover:from-blue-500 hover:to-blue-600 hover:shadow-[0_4px_0_0_#1e40af,0_7px_16px_rgba(37,99,235,0.24)] active:translate-y-[2px] active:shadow-none`}
+    >
+      Get started
+      <ArrowRight
+        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+        aria-hidden="true"
+      />
+    </Link>
+  );
+}
+
+function SecondaryCta() {
+  return (
+    <Link
+      href="#components"
+      className={`${CTA_BASE} group min-w-[11rem] border border-line bg-surface px-7 text-foreground hover:border-line-strong hover:bg-soft`}
+    >
+      <BorderBeam radius={4} />
+      Browse components
+      <ArrowUpRight
+        className="h-4 w-4 text-muted transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
+        aria-hidden="true"
+      />
+    </Link>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
 /* Install command chip                                                       */
 /* -------------------------------------------------------------------------- */
 
@@ -301,12 +393,6 @@ function ProductPreview() {
       className="relative mx-auto mt-16 w-full max-w-6xl scroll-mt-24 px-4 sm:mt-20"
       style={{ perspective: "1400px" }}
     >
-      {/* Soft neutral shadow under the frame */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-10 -bottom-6 top-1/2 -z-10 rounded-[40px] bg-soft-strong/70 blur-3xl"
-      />
-
       <motion.div
         style={{ rotateX, scale, transformOrigin: "50% 0%" }}
         className="will-change-transform"
@@ -326,40 +412,15 @@ function ProductPreview() {
 export function Hero() {
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative isolate overflow-hidden">
-        {/*
-         * Background: a faint blueprint grid, two nested arch silhouettes and
-         * a neutral glow. The arch echoes the ElloraUI mark without becoming
-         * a decorative headline; it fades before it reaches the preview.
-         */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-        >
-          <div className="bg-grid mask-fade-edges absolute inset-0 opacity-[0.55]" />
-
-          <div
-            className="absolute left-1/2 top-[-220px] h-[620px] w-[min(1180px,140vw)] -translate-x-1/2 rounded-full opacity-80 blur-[120px]"
-            style={{
-              background:
-                "radial-gradient(ellipse at center, var(--soft-strong) 0%, transparent 68%)",
-            }}
-          />
-
-          <div className="mask-fade-b absolute left-1/2 top-14 h-[620px] w-[min(92vw,880px)] -translate-x-1/2 rounded-t-[460px] border border-line/80" />
-
-          <div className="mask-fade-b absolute left-1/2 top-14 h-[620px] w-[min(82vw,740px)] -translate-x-1/2 rounded-t-[390px] border border-line/55" />
-
-          <div className="absolute left-1/2 top-14 h-px w-[min(82vw,740px)] -translate-x-1/2 bg-line" />
-        </div>
-
+      {/* Plain surface: white in light mode, dark in dark mode. */}
+      <section className="relative isolate overflow-hidden bg-background">
         <Container size="xl">
           <div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 pt-20 text-center sm:pt-28 lg:pt-32">
             {/* Announcement */}
             <motion.div {...fadeUp(0)}>
               <Link
                 href="/components#category-cards"
-                className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 py-1.5 pl-2 pr-3.5 text-xs font-medium text-muted backdrop-blur-md transition-colors duration-200 hover:border-line-strong hover:text-foreground"
+                className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 pl-2 pr-3.5 text-xs font-medium text-muted transition-colors duration-200 hover:border-line-strong hover:text-foreground"
               >
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-soft text-foreground">
                   <Sparkles className="h-3 w-3" aria-hidden="true" />
@@ -389,24 +450,13 @@ export function Hero() {
             {/* CTA buttons */}
             <motion.div
               {...fadeUp(0.6)}
-              className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
+              className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4"
             >
               <MagneticButton>
-                <Button
-                  href="/docs/getting-started/installation"
-                  arrow
-                  className="bg-gradient-to-b from-blue-500 to-blue-700 text-white border border-blue-400/30 rounded-md shadow-[0_3px_0_0_#1e40af,0_5px_12px_rgba(37,99,235,0.18)] hover:from-blue-500 hover:to-blue-600 hover:shadow-[0_4px_0_0_#1e40af,0_7px_16px_rgba(37,99,235,0.24)] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-none transition-all duration-200">
-                  Get started
-                </Button>
+                <PrimaryCta />
               </MagneticButton>
 
-              <Button href="#components" variant="secondary" className="group">
-                Browse components
-                <ArrowUpRight
-                  className="ml-1 h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </Button>
+              <SecondaryCta />
             </motion.div>
 
             {/* Install command */}
