@@ -5,6 +5,15 @@ const nextConfig = {
   reactStrictMode: true,
   devIndicators: false,
 
+  // Placeholder images for the homepage showcase section.
+  // Remove these once the real assets live in /public.
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "picsum.photos" },
+      { protocol: "https", hostname: "fastly.picsum.photos" },
+    ],
+  },
+
   async redirects() {
     return [
       {
