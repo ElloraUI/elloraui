@@ -1,347 +1,314 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { ArrowUpRight } from "lucide-react";
+
 import { Container } from "@/components/layout";
-import { CodePane } from "@/components/marketing/shared";
 import {
-  AuthPreview,
-  SearchBlockPreview,
-  SettingsPreview,
-  StatsBlockPreview,
-} from "@/components/marketing/templates/previews";
+  BlockDetail,
+  BlockPreview,
+  LazyPreview,
+} from "@/components/marketing/blocks";
 import { Footer, Navbar } from "@/components/navigation";
+import {
+  blockCategoryOrder,
+  blocks,
+  categorySlug,
+  type BlockEntry,
+  type BlockCategory,
+} from "@/config/blocks";
+import { getBlockCode } from "@/lib/blocks";
+import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Blocks",
   description:
-    "Composed interface patterns built with ElloraUI components — authentication, settings, stats and search.",
+    "Composed interface sections built with ElloraUI — animated hero openings, authentication, settings, stats and search. Preview the block, inspect the source, install it with the CLI.",
+  keywords: [
+    "React blocks",
+    "animated hero",
+    "Next.js sections",
+    "Tailwind blocks",
+    "ElloraUI blocks",
+  ],
+  alternates: {
+    canonical: "/blocks",
+  },
+  openGraph: {
+    type: "website",
+    url: `${siteConfig.url}/blocks`,
+    title: "Blocks — ElloraUI",
+    description:
+      "Composed interface sections built with ElloraUI. Four animated hero openings, plus authentication, settings, stats and search.",
+    siteName: siteConfig.name,
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "ElloraUI blocks — composed sections you can own.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blocks — ElloraUI",
+    description:
+      "Composed interface sections built with ElloraUI. Preview, inspect and install.",
+    images: [siteConfig.ogImage],
+  },
 };
 
-interface BlockSectionProps {
-  id: string;
-  index: string;
-  title: string;
-  description: string;
-  components: { label: string; href: string }[];
-  code: string;
-  filename: string;
-  children: React.ReactNode;
-  reversed?: boolean;
+interface BlocksPageProps {
+  searchParams: Promise<{
+    category?: string | string[];
+    block?: string | string[];
+  }>;
 }
 
-function BlockSection({
-  id,
-  index,
-  title,
-  description,
-  components,
-  code,
-  filename,
+function first(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+interface BlockCardProps {
+  block: BlockEntry;
+  href: string;
+}
+
+function BlockCard({ block, href }: BlockCardProps) {
+  return (
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-[border-color,box-shadow] duration-300 hover:border-line-strong hover:shadow-[0_20px_48px_-32px_rgba(10,10,11,0.22)] focus-within:border-line-strong focus-within:ring-2 focus-within:ring-foreground focus-within:ring-offset-2 focus-within:ring-offset-background">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative h-80 overflow-hidden border-b border-line bg-background"
+      >
+        <LazyPreview className="h-full">
+          <BlockPreview slug={block.slug} compact />
+        </LazyPreview>
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-surface to-transparent" />
+      </div>
+
+      <div className="flex flex-1 flex-col p-5">
+        <div className="flex items-center justify-between gap-3">
+          <span className="rounded-full border border-line bg-soft px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-muted">
+            {block.category}
+          </span>
+          <span className="font-mono text-[10px] text-faint">
+            v{block.addedIn}
+          </span>
+        </div>
+
+        <h3 className="mt-4 text-lg font-medium tracking-[-0.02em] text-foreground">
+          <Link
+            href={href}
+            className="rounded-sm outline-none after:absolute after:inset-0 after:rounded-2xl"
+          >
+            {block.name}
+          </Link>
+        </h3>
+
+        <p className="mt-2 text-sm leading-6 text-muted">{block.description}</p>
+
+        <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors group-hover:text-foreground">
+          Open block
+          <ArrowUpRight
+            aria-hidden="true"
+            className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
+        </span>
+      </div>
+    </article>
+  );
+}
+
+function CategoryPill({
+  href,
+  active,
   children,
-  reversed,
-}: BlockSectionProps) {
+}: {
+  href: string;
+  active: boolean;
+  children: React.ReactNode;
+}) {
   return (
-    <section id={id} className="scroll-mt-24 border-t border-line py-16 lg:py-20">
-      <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
-        <div
-          className={
-            reversed
-              ? "lg:order-2 lg:col-span-7"
-              : "lg:order-1 lg:col-span-7"
-          }
-        >
-          <div className="overflow-hidden rounded-xl border border-line bg-surface shadow-[0_1px_2px_rgba(10,10,11,0.04),0_24px_64px_-48px_rgba(10,10,11,0.2)]">
-            <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
-                Preview
-              </span>
-              <span className="font-mono text-[10px] text-faint">
-                {filename}
-              </span>
-            </div>
-            <div className="pointer-events-none">{children}</div>
-          </div>
-        </div>
-
-        <div
-          className={
-            reversed
-              ? "lg:order-1 lg:col-span-5"
-              : "lg:order-2 lg:col-span-5"
-          }
-        >
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-[11px] text-faint">{index}</span>
-            <span className="h-px w-8 bg-line-strong" />
-          </div>
-
-          <h2 className="mt-5 text-display-sm font-medium tracking-[-0.03em] text-foreground">
-            {title}
-          </h2>
-
-          <p className="mt-3 max-w-md text-[15px] leading-7 text-muted">
-            {description}
-          </p>
-
-          <div className="mt-5 flex flex-wrap gap-2">
-            {components.map((component) => (
-              <Link
-                key={component.href}
-                href={component.href}
-                className="rounded-full border border-line bg-surface px-2.5 py-1 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-foreground"
-              >
-                {component.label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="mt-6 overflow-hidden rounded-xl border border-line bg-code text-code-foreground">
-            <CodePane
-              title={filename}
-              code={code}
-              bodyClassName="max-h-[300px] overflow-y-auto"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
+    <Link
+      href={href}
+      aria-current={active ? "page" : undefined}
+      className={[
+        "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
+        active
+          ? "border-foreground bg-foreground text-background"
+          : "border-line bg-surface text-muted hover:border-line-strong hover:text-foreground",
+      ].join(" ")}
+    >
+      {children}
+    </Link>
   );
 }
 
-const authCode = `import { Button, Checkbox, Input, Separator } from "@/components/ui";
+export default async function BlocksPage({ searchParams }: BlocksPageProps) {
+  const params = await searchParams;
+  const rawCategory = first(params.category)?.toLowerCase();
+  const selectedSlug = first(params.block);
 
-export function SignInBlock() {
-  return (
-    <form className="w-full max-w-sm space-y-4">
-      <div className="space-y-1.5">
-        <label htmlFor="email" className="text-sm font-medium">
-          Email
-        </label>
-        <Input id="email" type="email" placeholder="you@company.com" />
-      </div>
+  const categories = blockCategoryOrder
+    .map((category: BlockCategory) => ({
+      category,
+      count: blocks.filter((block) => block.category === category).length,
+    }))
+    .filter((item) => item.count > 0);
 
-      <div className="space-y-1.5">
-        <label htmlFor="password" className="text-sm font-medium">
-          Password
-        </label>
-        <Input id="password" type="password" placeholder="••••••••" />
-      </div>
+  const activeCategory =
+    categories.find((item) => categorySlug(item.category) === rawCategory)
+      ?.category ?? null;
+  const hasUnknownCategory = Boolean(rawCategory && !activeCategory);
 
-      <Checkbox defaultChecked>Remember this device</Checkbox>
+  const visibleBlocks = hasUnknownCategory
+    ? []
+    : activeCategory
+      ? blocks.filter((block) => block.category === activeCategory)
+      : blocks;
 
-      <Button className="w-full">Sign in</Button>
+  const selectedBlock =
+    !hasUnknownCategory && selectedSlug
+      ? blocks.find(
+          (block) =>
+            block.slug === selectedSlug &&
+            (!activeCategory || block.category === activeCategory)
+        )
+      : undefined;
 
-      <div className="flex items-center gap-3">
-        <Separator className="flex-1" />
-        <span className="text-xs text-faint">or</span>
-        <Separator className="flex-1" />
-      </div>
+  const heroCount = blocks.filter((block) => block.category === "Hero").length;
+  const categoryQuery = activeCategory
+    ? `category=${categorySlug(activeCategory)}&`
+    : "";
+  const allHref = activeCategory
+    ? `/blocks?category=${categorySlug(activeCategory)}#blocks-grid`
+    : "/blocks#blocks-grid";
 
-      <Button variant="outline" className="w-full">
-        Continue with GitHub
-      </Button>
-    </form>
-  );
-}`;
-
-const settingsCode = `import { Button, Input, Separator, Switch } from "@/components/ui";
-
-export function SettingsBlock() {
-  return (
-    <div className="max-w-lg space-y-5">
-      <div className="rounded-xl border border-line p-4">
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <p className="text-sm font-medium">Product updates</p>
-            <p className="text-xs text-muted">A short note when something ships.</p>
-          </div>
-          <Switch defaultChecked aria-label="Product updates" />
-        </div>
-
-        <Separator className="my-4" />
-
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <p className="text-sm font-medium">Weekly digest</p>
-            <p className="text-xs text-muted">A Monday summary of activity.</p>
-          </div>
-          <Switch aria-label="Weekly digest" />
-        </div>
-      </div>
-
-      <div className="rounded-xl border border-line p-4">
-        <label htmlFor="workspace" className="text-sm font-medium">
-          Workspace name
-        </label>
-        <Input id="workspace" defaultValue="Atlas" className="mt-2" />
-      </div>
-
-      <div className="flex justify-end gap-2">
-        <Button variant="ghost">Cancel</Button>
-        <Button>Save changes</Button>
-      </div>
-    </div>
-  );
-}`;
-
-const statsCode = `import { ArrowUpRight } from "lucide-react";
-
-const stats = [
-  { label: "Monthly revenue", value: "$48,200", delta: "+12.4%" },
-  { label: "Active users", value: "2,841", delta: "+3.1%" },
-  { label: "Churn", value: "1.2%", delta: "-0.4%" },
-];
-
-export function StatsBlock() {
-  return (
-    <div className="grid gap-3 sm:grid-cols-3">
-      {stats.map((stat) => (
-        <div key={stat.label} className="rounded-xl border border-line p-4">
-          <p className="text-xs text-faint">{stat.label}</p>
-          <p className="mt-2 text-lg font-medium">{stat.value}</p>
-          <p className="mt-1 flex items-center gap-1 text-xs text-success">
-            <ArrowUpRight className="size-3" />
-            {stat.delta}
-          </p>
-        </div>
-      ))}
-    </div>
-  );
-}`;
-
-const searchCode = `import { Search } from "lucide-react";
-import { Input } from "@/components/ui";
-
-export function SearchBlock() {
-  return (
-    <div className="mx-auto w-full max-w-sm">
-      <div className="flex items-center gap-2 rounded-lg border border-line px-3">
-        <Search className="size-4 text-faint" />
-        <Input
-          placeholder="Search projects, people, docs…"
-          className="border-0 bg-transparent px-0"
-          aria-label="Search workspace"
-        />
-        <kbd className="rounded border px-1.5 py-0.5 font-mono text-xs">
-          ⌘K
-        </kbd>
-      </div>
-    </div>
-  );
-}`;
-
-export default function BlocksPage() {
   return (
     <>
       <Navbar />
-      <main>
+
+      <main id="main-content" tabIndex={-1} className="outline-none">
         <section className="border-b border-line">
           <Container size="xl">
             <div className="py-20 lg:py-28">
-              <p className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-faint">
-                <span className="h-px w-8 bg-line-strong" />
-                Blocks
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-faint">
+                  <span className="h-px w-8 bg-line-strong" />
+                  Blocks
+                </p>
+                <p className="font-mono text-[11px] text-faint">
+                  {blocks.length} blocks · {heroCount} hero
+                </p>
+              </div>
 
-              <h1 className="mt-6 max-w-2xl text-balance text-display-hero font-medium tracking-[-0.05em] text-foreground">
+              <h1 className="mt-6 max-w-3xl text-balance text-display-hero font-medium tracking-[-0.05em] text-foreground">
                 The patterns you build{" "}
                 <span className="italic">twice.</span>
               </h1>
 
-              <p className="mt-6 max-w-xl text-lg leading-[1.75] text-muted">
-                Composed interface sections built from the same primitives as
-                the rest of the registry. Copy the composition, then make it
-                yours.
+              <p className="mt-6 max-w-2xl text-lg leading-[1.75] text-muted">
+                Composed interface sections built from the same tokens as the
+                rest of ElloraUI. Preview the motion, read the source, then
+                copy the composition and make it yours.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-2">
-                {[
-                  { label: "Authentication", href: "#authentication" },
-                  { label: "Settings", href: "#settings" },
-                  { label: "Stats", href: "#stats" },
-                  { label: "Search", href: "#search" },
-                ].map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    className="rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-foreground"
-                  >
-                    {item.label}
-                  </a>
-                ))}
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/docs/blocks"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-foreground"
+                >
+                  Block docs
+                  <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                </Link>
+                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-soft px-3 py-1.5 text-xs font-medium text-muted">
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 rounded-full bg-foreground/70"
+                  />
+                  Four new hero blocks
+                </span>
               </div>
             </div>
           </Container>
         </section>
 
         <Container size="xl">
-          <BlockSection
-            id="authentication"
-            index="01"
-            title="Authentication"
-            description="A focused sign-in screen with validation-ready fields, a persistent session option and a clear primary action. The layout leaves room for an onboarding panel on the left."
-            filename="blocks/authentication.tsx"
-            components={[
-              { label: "Button", href: "/components/button" },
-              { label: "Input", href: "/components/input" },
-              { label: "Checkbox", href: "/components/checkbox" },
-              { label: "Separator", href: "/components/separator" },
-            ]}
-            code={authCode}
-          >
-            <AuthPreview />
-          </BlockSection>
+          <nav aria-label="Filter blocks by category" className="border-b border-line py-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <CategoryPill href="/blocks#blocks-grid" active={!rawCategory}>
+                All
+                <span className="font-mono text-[10px] opacity-70">
+                  {blocks.length}
+                </span>
+              </CategoryPill>
 
-          <BlockSection
-            reversed
-            id="settings"
-            index="02"
-            title="Workspace settings"
-            description="Toggles, fields and save actions arranged for a settings page. Every row has a visible label and an accessible name, so the block works with a keyboard and a screen reader."
-            filename="blocks/settings.tsx"
-            components={[
-              { label: "Switch", href: "/components/switch" },
-              { label: "Input", href: "/components/input" },
-              { label: "Separator", href: "/components/separator" },
-              { label: "Button", href: "/components/button" },
-            ]}
-            code={settingsCode}
-          >
-            <SettingsPreview />
-          </BlockSection>
+              {categories.map(({ category, count }) => (
+                <CategoryPill
+                  key={category}
+                  href={`/blocks?category=${categorySlug(category)}#blocks-grid`}
+                  active={activeCategory === category}
+                >
+                  {category}
+                  <span className="font-mono text-[10px] opacity-70">
+                    {count}
+                  </span>
+                </CategoryPill>
+              ))}
+            </div>
+          </nav>
 
-          <BlockSection
-            id="stats"
-            index="03"
-            title="Metric row"
-            description="Three quiet stat cards for the top of a dashboard. Values are emphasized, labels recede, and the delta is the only place color carries meaning."
-            filename="blocks/stats.tsx"
-            components={[
-              { label: "Card", href: "/components/card" },
-              { label: "Badge", href: "/components/badge" },
-            ]}
-            code={statsCode}
-          >
-            <StatsBlockPreview />
-          </BlockSection>
+          {selectedBlock && (
+            <BlockDetail
+              block={selectedBlock}
+              code={getBlockCode(selectedBlock)}
+              closeHref={allHref}
+            />
+          )}
 
-          <BlockSection
-            reversed
-            id="search"
-            index="04"
-            title="Command search"
-            description="A search field with a keyboard hint and a compact result list. The same pattern powers the site-wide command menu in the navigation."
-            filename="blocks/search.tsx"
-            components={[
-              { label: "Input", href: "/components/input" },
-              { label: "Separator", href: "/components/separator" },
-            ]}
-            code={searchCode}
+          <section
+            id="blocks-grid"
+            aria-labelledby="blocks-grid-heading"
+            className="scroll-mt-24 py-10 lg:py-12"
           >
-            <SearchBlockPreview />
-          </BlockSection>
+            <h2 id="blocks-grid-heading" className="sr-only">
+              {activeCategory ? `${activeCategory} blocks` : "All blocks"}
+            </h2>
+
+            {visibleBlocks.length > 0 ? (
+              <div className="grid gap-5 md:grid-cols-2">
+                {visibleBlocks.map((block) => (
+                  <BlockCard
+                    key={block.slug}
+                    block={block}
+                    href={`/blocks?${categoryQuery}block=${block.slug}#block-detail`}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-line-strong bg-soft/40 px-6 py-20 text-center">
+                <p className="text-sm font-medium text-foreground">
+                  No blocks in this category yet.
+                </p>
+                <p className="mt-2 max-w-sm text-sm leading-6 text-muted">
+                  New compositions land here first. In the meantime, browse
+                  every block that already ships.
+                </p>
+                <Link
+                  href="/blocks#blocks-grid"
+                  className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-line-strong hover:text-foreground"
+                >
+                  View all blocks
+                  <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                </Link>
+              </div>
+            )}
+          </section>
         </Container>
       </main>
+
       <Footer />
     </>
   );

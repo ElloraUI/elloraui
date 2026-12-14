@@ -1,0 +1,100 @@
+---
+title: Hero blocks
+description: Four animated hero openings, their props, motion rules and install commands.
+category: Blocks
+---
+
+Hero blocks are full-width openings composed from the same tokens as the
+component library. Each one is a single source file: copy it, pass your own
+copy and keep the motion.
+
+Browse all blocks with live previews at [`/blocks`](/blocks).
+
+## Available blocks
+
+| Block | Character | Install |
+| --- | --- | --- |
+| `hero-arch` | Concentric temple arches draw in, then breathe. | `pnpm dlx @elloraui/cli add hero-arch` |
+| `hero-beams` | Thin beams travel down hairline columns. | `pnpm dlx @elloraui/cli add hero-beams` |
+| `hero-dot-field` | A canvas dot grid follows the pointer, then settles. | `pnpm dlx @elloraui/cli add hero-dot-field` |
+| `hero-aurora` | Soft drifting light with film grain. | `pnpm dlx @elloraui/cli add hero-aurora` |
+
+## Install
+
+```bash
+pnpm dlx @elloraui/cli add hero-arch
+```
+
+The CLI writes `components/ui/blocks/hero-arch.tsx`. The block imports
+`Button` from `@elloraui/ui`, so it works with either installation path. It
+also declares `framer-motion` and `lucide-react`; the CLI installs them when
+they are missing.
+
+The source uses `next/link` for client-side navigation. In another React
+framework, replace those imports with plain anchors.
+
+Prefer manual installs? The same source is published at
+`https://elloraui.com/r/hero-arch.json`.
+
+## Use it
+
+```tsx
+import { HeroArch } from "@/components/ui/blocks/hero-arch";
+
+export default function HomePage() {
+  return (
+    <HeroArch
+      title={
+        <>
+          Your next product.
+          <span className="block text-muted">Your opening line.</span>
+        </>
+      }
+      description="One sentence about what the product changes."
+      primaryAction={{ label: "Start building", href: "/docs" }}
+      secondaryAction={{ label: "See pricing", href: "/pricing" }}
+      installCommand="pnpm dlx @elloraui/cli add hero-arch"
+    />
+  );
+}
+```
+
+## Props
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `announcement` | `{ label: string; href?: string }` or `null` | A link to the blocks page |
+| `title` | `ReactNode` | Block-specific headline |
+| `description` | `string` | Block-specific description |
+| `primaryAction` | `{ label: string; href: string }` | Block-specific CTA |
+| `secondaryAction` | `{ label: string; href: string }` | Block-specific CTA |
+| `installCommand` | `string` or `null` | The block's CLI command |
+| `headingLevel` | `1` or `2` | `1` |
+| `compact` | `boolean` | `false` |
+| `className` | `string` | `""` |
+
+Use `headingLevel={2}` when the page already has an `h1`. Use `compact` inside
+cards, galleries or narrow previews.
+
+## Motion and accessibility
+
+- Animation is transform and opacity only. The dot field writes to canvas and
+  reads pointer movement through a single `requestAnimationFrame` loop; React
+  state does not update per frame.
+- Every block pauses when it leaves the viewport and cleans up its listeners,
+  observers and animation frame on unmount. Canvas dots cap device pixel ratio
+  at 2.
+- `prefers-reduced-motion` renders the final, static composition. The dot field
+  becomes a still grid on touch devices.
+- Background layers are `aria-hidden`, headings are real headings, and the
+  CTAs are real links with visible focus states. Text uses `foreground`,
+  `muted`, `line` and `surface`, so both themes keep AA contrast.
+- Layout responds from 320px to 1920px with no horizontal overflow. Long
+  install commands truncate inside their own row.
+
+<Callout type="info">
+
+The blocks use the site's monochrome tokens by default. To add a brand accent,
+override one token in your own theme — do not add per-block colour props.
+
+</Callout>

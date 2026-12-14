@@ -16,6 +16,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { registryBlocks } from "../../../apps/web/config/blocks";
 import { components } from "../../../apps/web/config/registry";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -222,6 +223,62 @@ for (const component of components) {
   );
 }
 
+// Blocks are composed sections that live in the website. They import from the
+// package root, so one file is enough for the CLI to write a working block.
+for (const block of registryBlocks) {
+  const source = block.sourcePath
+    ? readFileSync(join(repoRoot, "apps/web", block.sourcePath), "utf8")
+    : block.code;
+
+  if (!source) {
+    console.warn(`[registry] Skipping ${block.slug}: no source found`);
+    continue;
+  }
+
+  const dependencies = new Set<string>();
+
+  for (const specifier of collectImports(source)) {
+    const dependency = packageNameFor(specifier);
+    if (dependency) dependencies.add(dependency);
+  }
+
+  const path = `components/ui/blocks/${block.slug}.tsx`;
+
+  const item = {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: block.slug,
+    type: "registry:block",
+    title: block.name,
+    description: block.description,
+    category: block.category,
+    dependencies: [...dependencies].sort(),
+    registryDependencies: [],
+    files: [
+      {
+        path,
+        type: "registry:block",
+        content: source,
+      },
+    ],
+  };
+
+  items.push({
+    name: item.name,
+    type: item.type,
+    title: item.title,
+    description: item.description,
+    category: item.category,
+    dependencies: item.dependencies,
+    registryDependencies: item.registryDependencies,
+    files: [path],
+  });
+
+  writeFileSync(
+    join(cliRegistryDir, `${block.slug}.json`),
+    `${JSON.stringify(item, null, 2)}\n`
+  );
+}
+
 const stylesItem = {
   $schema: "https://ui.shadcn.com/schema/registry-item.json",
   name: "styles",
@@ -273,7 +330,7 @@ const fileCount = items.reduce(
 );
 
 console.log(
-  `[registry] ${items.length} components · ${fileCount} files · ` +
+  `[registry] ${items.length} items · ${fileCount} files · ` +
     `${styleFiles.length} style files → packages/cli/registry`
 );
 

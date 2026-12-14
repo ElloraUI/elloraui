@@ -8,14 +8,23 @@ const CatalogPreview = lazy(() =>
   })),
 );
 
-export function LivePreview({ slug }: { slug: string }) {
+interface LivePreviewProps {
+  slug: string;
+  /**
+   * Card compositions are always available so the Cards category has a real
+   * thumbnail even before hover. Other previews stay hover-only.
+   */
+  persistent?: boolean;
+}
+
+export function LivePreview({ slug, persistent = false }: LivePreviewProps) {
   return (
     <Suspense fallback={null}>
       <div
-        aria-hidden="true"
-        inert
+        inert={persistent ? undefined : true}
+        aria-hidden={persistent ? undefined : true}
         data-slot="live-preview"
-        className="pointer-events-none absolute inset-0 overflow-hidden bg-background"
+        className="pointer-events-none absolute inset-0 z-20 overflow-hidden bg-background"
       >
         {/* Posters are captured at 360×225. Render the live demo on the same
             canvas, then scale it to the card so nothing reflows on hover. */}

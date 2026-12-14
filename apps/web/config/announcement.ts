@@ -23,16 +23,16 @@ export interface AnnouncementConfig {
 }
 
 export const announcement = {
-  id: "cards-v0-2-0",
+  id: "hero-blocks-v0-3-0",
   enabled: true,
-  badge: "v0.2.0",
-  message: "Cards are here — nine new surfaces for ElloraUI.",
+  badge: "v0.3.0",
+  message: "Hero blocks are here — four animated openings.",
   detail:
-    "Tilt, spotlight, image, feature, glass, profile, stats and product cards.",
-  compactMessage: "v0.2.0 — Cards are here.",
-  linkLabel: "Explore cards",
+    "Arch, beams, dot field and aurora. Real source, light and dark, reduced motion included.",
+  compactMessage: "v0.3.0 — Hero blocks are here.",
+  linkLabel: "Explore blocks",
   compactLinkLabel: "Explore",
-  href: "/components#category-cards",
+  href: "/blocks",
   dismissible: true,
 } satisfies AnnouncementConfig;
 

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "authentication",
+  "type": "registry:block",
+  "title": "Authentication",
+  "description": "A focused sign-in screen with validation-ready fields, a persistent session option and a clear primary action.",
+  "category": "Authentication",
+  "dependencies": [
+    "@elloraui/ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/blocks/authentication.tsx",
+      "type": "registry:block",
+      "content": "import { Button, Checkbox, Input, Separator } from \"@elloraui/ui\";\n\nexport function SignInBlock() {\n  return (\n    <form className=\"w-full max-w-sm space-y-4\">\n      <div className=\"space-y-1.5\">\n        <label htmlFor=\"email\" className=\"text-sm font-medium\">\n          Email\n        </label>\n        <Input id=\"email\" type=\"email\" placeholder=\"you@company.com\" />\n      </div>\n\n      <div className=\"space-y-1.5\">\n        <label htmlFor=\"password\" className=\"text-sm font-medium\">\n          Password\n        </label>\n        <Input id=\"password\" type=\"password\" placeholder=\"••••••••\" />\n      </div>\n\n      <Checkbox defaultChecked>Remember this device</Checkbox>\n\n      <Button className=\"w-full\">Sign in</Button>\n\n      <div className=\"flex items-center gap-3\">\n        <Separator className=\"flex-1\" />\n        <span className=\"text-xs text-faint\">or</span>\n        <Separator className=\"flex-1\" />\n      </div>\n\n      <Button variant=\"outline\" className=\"w-full\">\n        Continue with GitHub\n      </Button>\n    </form>\n  );\n}"
+    }
+  ]
+}

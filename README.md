@@ -71,6 +71,20 @@ into `components/ui`, installs missing npm dependencies and records hashes in
 Read the [CLI documentation](https://elloraui.com/docs/getting-started/cli)
 for commands and flags.
 
+## Blocks
+
+Blocks are composed sections that go beyond a single component. The Hero
+family ships four animated openings: `hero-arch`, `hero-beams`,
+`hero-dot-field` and `hero-aurora`.
+
+```bash
+pnpm dlx @elloraui/cli add hero-arch
+```
+
+The CLI writes `components/ui/blocks/hero-arch.tsx`. Blocks can be previewed
+at [elloraui.com/blocks](https://elloraui.com/blocks) or read in the
+[block docs](https://elloraui.com/docs/blocks).
+
 ## Documentation
 
 - [Introduction](https://elloraui.com/docs/getting-started/introduction)

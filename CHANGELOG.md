@@ -3,6 +3,35 @@
 All notable changes to the ElloraUI repository are recorded here. Package
 changelogs live next to each package.
 
+## [0.3.0] — Unreleased
+
+### Added
+
+- Four animated hero blocks in a new **Hero** block category: `hero-arch`,
+  `hero-beams`, `hero-dot-field` and `hero-aurora`.
+- A block registry type (`registry:block`). Blocks ship as single source
+  files, are published under `/r/<name>.json` and install with
+  `pnpm dlx @elloraui/cli add <block>`.
+- A browser-style Blocks page with URL-backed category filters, lazy live
+  previews, Preview/Code tabs, desktop/tablet/mobile viewports and copyable
+  install commands.
+- Block documentation at `/docs/blocks`, plus install notes in the README and
+  the installation guide.
+
+### Changed
+
+- The Blocks page now uses the same data and source as the registry instead
+  of inline page markup.
+- The site announcement points at the Hero blocks release.
+- The docs section order places Blocks before Templates.
+
+### Removed
+
+- The unused playground and the old hero registry workbench, both superseded
+  by the component catalogue and the new block previews.
+
+[0.3.0]: https://github.com/shivamx64/elloraui/releases/tag/v0.3.0
+
 ## [0.2.0] — 2026-12-13
 
 ### Added

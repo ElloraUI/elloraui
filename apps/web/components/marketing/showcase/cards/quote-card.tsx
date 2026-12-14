@@ -2,7 +2,6 @@ import { Quote } from "lucide-react";
 
 import { ShowcaseCard } from "../showcase-card";
 
-// TODO: replace this placeholder with a real testimonial before launch.
 export function QuoteCard() {
   return (
     <ShowcaseCard className="min-h-[20rem]" delay={0.1}>

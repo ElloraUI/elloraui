@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stats",
+  "type": "registry:block",
+  "title": "Metric row",
+  "description": "Three quiet stat cards for the top of a dashboard. Values are emphasized, labels recede and the delta carries meaning.",
+  "category": "Data",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/blocks/stats.tsx",
+      "type": "registry:block",
+      "content": "import { ArrowUpRight } from \"lucide-react\";\n\nconst stats = [\n  { label: \"Monthly revenue\", value: \"$48,200\", delta: \"+12.4%\" },\n  { label: \"Active users\", value: \"2,841\", delta: \"+3.1%\" },\n  { label: \"Churn\", value: \"1.2%\", delta: \"-0.4%\" },\n];\n\nexport function StatsBlock() {\n  return (\n    <div className=\"grid gap-3 sm:grid-cols-3\">\n      {stats.map((stat) => (\n        <div key={stat.label} className=\"rounded-xl border border-line p-4\">\n          <p className=\"text-xs text-faint\">{stat.label}</p>\n          <p className=\"mt-2 text-lg font-medium\">{stat.value}</p>\n          <p className=\"mt-1 flex items-center gap-1 text-xs text-success\">\n            <ArrowUpRight className=\"size-3\" />\n            {stat.delta}\n          </p>\n        </div>\n      ))}\n    </div>\n  );\n}"
+    }
+  ]
+}

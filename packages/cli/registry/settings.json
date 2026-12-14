@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "settings",
+  "type": "registry:block",
+  "title": "Workspace settings",
+  "description": "Toggles, fields and save actions arranged for a settings page, with a visible label and accessible name on every row.",
+  "category": "Settings",
+  "dependencies": [
+    "@elloraui/ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/blocks/settings.tsx",
+      "type": "registry:block",
+      "content": "import { Button, Input, Separator, Switch } from \"@elloraui/ui\";\n\nexport function SettingsBlock() {\n  return (\n    <div className=\"max-w-lg space-y-5\">\n      <div className=\"rounded-xl border border-line p-4\">\n        <div className=\"flex items-center justify-between gap-4\">\n          <div>\n            <p className=\"text-sm font-medium\">Product updates</p>\n            <p className=\"text-xs text-muted\">A short note when something ships.</p>\n          </div>\n          <Switch defaultChecked aria-label=\"Product updates\" />\n        </div>\n\n        <Separator className=\"my-4\" />\n\n        <div className=\"flex items-center justify-between gap-4\">\n          <div>\n            <p className=\"text-sm font-medium\">Weekly digest</p>\n            <p className=\"text-xs text-muted\">A Monday summary of activity.</p>\n          </div>\n          <Switch aria-label=\"Weekly digest\" />\n        </div>\n      </div>\n\n      <div className=\"rounded-xl border border-line p-4\">\n        <label htmlFor=\"workspace\" className=\"text-sm font-medium\">\n          Workspace name\n        </label>\n        <Input id=\"workspace\" defaultValue=\"Atlas\" className=\"mt-2\" />\n      </div>\n\n      <div className=\"flex justify-end gap-2\">\n        <Button variant=\"ghost\">Cancel</Button>\n        <Button>Save changes</Button>\n      </div>\n    </div>\n  );\n}"
+    }
+  ]
+}

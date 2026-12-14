@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import type { ComponentEntry } from "@/config/registry";
 import { isNew } from "@/lib/catalog";
 
+import { cardPreviewSlugs } from "./card-preview-slugs";
 import { LivePreview } from "./live-preview";
 import { PosterImage } from "./poster-image";
 import { usePreview } from "./preview-provider";
@@ -19,12 +20,35 @@ export function ComponentCard({
   component,
   priority = false,
 }: ComponentCardProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
   const linkRef = useRef<HTMLAnchorElement>(null);
   const { activeSlug, activate, deactivate, canPreview } = usePreview();
   const active = activeSlug === component.slug;
+  const alwaysLive = cardPreviewSlugs.has(component.slug);
 
   const titleId = `component-${component.slug}-title`;
   const descriptionId = `component-${component.slug}-description`;
+
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+
+    function onPointerEnter() {
+      activate(component.slug);
+    }
+
+    function onPointerLeave() {
+      deactivate(component.slug);
+    }
+
+    card.addEventListener("pointerenter", onPointerEnter);
+    card.addEventListener("pointerleave", onPointerLeave);
+
+    return () => {
+      card.removeEventListener("pointerenter", onPointerEnter);
+      card.removeEventListener("pointerleave", onPointerLeave);
+    };
+  }, [activate, component.slug, deactivate]);
 
   useEffect(() => {
     if (!active || !linkRef.current) return;
@@ -45,21 +69,28 @@ export function ComponentCard({
 
   return (
     <div
+      ref={cardRef}
       data-slot="component-card"
       data-preview={active ? "live" : "poster"}
-      className="relative flex h-full flex-col rounded-xl border border-line bg-surface transition-colors duration-150 hover:border-line-strong"
+      className="group relative flex h-full flex-col rounded-xl border border-line bg-surface transition-colors duration-150 hover:border-line-strong"
     >
       <div
-        aria-hidden="true"
+        aria-hidden={alwaysLive ? undefined : true}
         className="relative aspect-[16/10] overflow-hidden rounded-t-xl border-b border-line bg-soft @container"
       >
-        <PosterImage
-          slug={component.slug}
-          category={component.category}
-          priority={priority}
-        />
+        {!alwaysLive && (
+          <PosterImage
+            slug={component.slug}
+            category={component.category}
+            priority={priority}
+          />
+        )}
 
-        {canPreview && active && <LivePreview slug={component.slug} />}
+        {alwaysLive ? (
+          <LivePreview slug={component.slug} persistent />
+        ) : (
+          canPreview && active && <LivePreview slug={component.slug} />
+        )}
       </div>
 
       <div className="pointer-events-none relative z-20 flex flex-1 flex-col p-4">
@@ -91,8 +122,6 @@ export function ComponentCard({
         href={component.href}
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
-        onPointerEnter={() => activate(component.slug)}
-        onPointerLeave={() => deactivate(component.slug)}
         onFocus={() => activate(component.slug)}
         onBlur={() => deactivate(component.slug)}
         className="absolute inset-0 z-10 rounded-xl"

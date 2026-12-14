@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "search",
+  "type": "registry:block",
+  "title": "Command search",
+  "description": "A search field with a keyboard hint and a compact result list, matching the site-wide command menu.",
+  "category": "Search",
+  "dependencies": [
+    "@elloraui/ui",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/blocks/search.tsx",
+      "type": "registry:block",
+      "content": "import { Search } from \"lucide-react\";\nimport { Input } from \"@elloraui/ui\";\n\nexport function SearchBlock() {\n  return (\n    <div className=\"mx-auto w-full max-w-sm\">\n      <div className=\"flex items-center gap-2 rounded-lg border border-line px-3\">\n        <Search className=\"size-4 text-faint\" />\n        <Input\n          placeholder=\"Search projects, people, docs…\"\n          className=\"border-0 bg-transparent px-0\"\n          aria-label=\"Search workspace\"\n        />\n        <kbd className=\"rounded border px-1.5 py-0.5 font-mono text-xs\">\n          ⌘K\n        </kbd>\n      </div>\n    </div>\n  );\n}"
+    }
+  ]
+}

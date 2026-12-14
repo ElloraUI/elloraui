@@ -2,7 +2,7 @@ export * from "./announcement";
 export * from "./cards";
 export * from "./hero";
 export * from "./why";
-export * from "./playground";
+export * from "./blocks";
 export * from "./showcase";
 export * from "./templates";
 export * from "./mcp";

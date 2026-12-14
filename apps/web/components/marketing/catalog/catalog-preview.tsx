@@ -95,6 +95,17 @@ import {
   Sun,
 } from "lucide-react";
 
+import {
+  FeatureCardPreview,
+  GlassCardPreview,
+  ImageCardPreview,
+  ProductCardPreview,
+  ProfileCardPreview,
+  SpotlightCardPreview,
+  StatsCardPreview,
+  TiltCardPreview,
+} from "./card-previews";
+
 function Center({
   children,
   className = "",
@@ -559,6 +570,14 @@ const previews: Record<string, () => React.ReactElement> = {
       </Card>
     </Center>
   ),
+  "feature-card": () => <FeatureCardPreview />,
+  "glass-card": () => <GlassCardPreview />,
+  "image-card": () => <ImageCardPreview />,
+  "product-card": () => <ProductCardPreview />,
+  "profile-card": () => <ProfileCardPreview />,
+  "spotlight-card": () => <SpotlightCardPreview />,
+  "stats-card": () => <StatsCardPreview />,
+  "tilt-card": () => <TiltCardPreview />,
   separator: () => (
     <Center>
       <div className="flex w-full max-w-[260px] items-center justify-between">

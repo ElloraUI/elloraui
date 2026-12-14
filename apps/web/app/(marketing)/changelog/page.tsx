@@ -44,7 +44,7 @@ const entries = [
       "`@elloraui/cli` with `add`, `list` and `remove`, a bundled registry and a hash-tracked manifest.",
       "35 components in the registry, including the ten core release components: Button, Input, Textarea, Checkbox, Switch, Badge, Avatar, Separator, Tabs and Toast.",
       "Light and dark token sets, reduced-motion handling and keyboard interaction across the catalog.",
-      "Documentation for every component, plus blocks, template previews, a live playground and search.",
+      "Documentation for every component, plus block previews, template previews, live component demos and search.",
     ],
     notes: [
       "The package and CLI are prepared for their first public publish. Until that step is approved, install commands describe the release candidate rather than a live registry entry.",

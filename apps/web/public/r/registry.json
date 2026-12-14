@@ -2,7 +2,7 @@
   "name": "elloraui",
   "version": "0.2.0",
   "homepage": "https://elloraui.com",
-  "generatedAt": "2026-12-14T04:41:13.634Z",
+  "generatedAt": "2026-12-14T11:56:35.179Z",
   "styles": "styles",
   "items": [
     {
@@ -925,6 +925,131 @@
         "components/ui/skeleton.tsx",
         "components/ui/ellora/lib/cn.ts",
         "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "hero-arch",
+      "type": "registry:block",
+      "title": "Arch hero",
+      "description": "Concentric arches draw themselves in, then breathe. A temple-quiet opening for considered products.",
+      "category": "Hero",
+      "dependencies": [
+        "@elloraui/ui",
+        "framer-motion",
+        "lucide-react",
+        "next"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/blocks/hero-arch.tsx"
+      ]
+    },
+    {
+      "name": "hero-beams",
+      "type": "registry:block",
+      "title": "Beam hero",
+      "description": "Thin beams travel down hairline columns at different speeds. Calm, technical and almost still.",
+      "category": "Hero",
+      "dependencies": [
+        "@elloraui/ui",
+        "framer-motion",
+        "lucide-react",
+        "next"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/blocks/hero-beams.tsx"
+      ]
+    },
+    {
+      "name": "hero-dot-field",
+      "type": "registry:block",
+      "title": "Dot field hero",
+      "description": "A dot grid that leans toward the pointer and settles back. The background responds; the message stays still.",
+      "category": "Hero",
+      "dependencies": [
+        "@elloraui/ui",
+        "framer-motion",
+        "lucide-react",
+        "next"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/blocks/hero-dot-field.tsx"
+      ]
+    },
+    {
+      "name": "hero-aurora",
+      "type": "registry:block",
+      "title": "Aurora hero",
+      "description": "A restrained field of light with film grain. Two shapes drift slowly enough to be felt, not seen.",
+      "category": "Hero",
+      "dependencies": [
+        "@elloraui/ui",
+        "framer-motion",
+        "lucide-react",
+        "next"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/blocks/hero-aurora.tsx"
+      ]
+    },
+    {
+      "name": "authentication",
+      "type": "registry:block",
+      "title": "Authentication",
+      "description": "A focused sign-in screen with validation-ready fields, a persistent session option and a clear primary action.",
+      "category": "Authentication",
+      "dependencies": [
+        "@elloraui/ui"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/blocks/authentication.tsx"
+      ]
+    },
+    {
+      "name": "settings",
+      "type": "registry:block",
+      "title": "Workspace settings",
+      "description": "Toggles, fields and save actions arranged for a settings page, with a visible label and accessible name on every row.",
+      "category": "Settings",
+      "dependencies": [
+        "@elloraui/ui"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/blocks/settings.tsx"
+      ]
+    },
+    {
+      "name": "stats",
+      "type": "registry:block",
+      "title": "Metric row",
+      "description": "Three quiet stat cards for the top of a dashboard. Values are emphasized, labels recede and the delta carries meaning.",
+      "category": "Data",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/blocks/stats.tsx"
+      ]
+    },
+    {
+      "name": "search",
+      "type": "registry:block",
+      "title": "Command search",
+      "description": "A search field with a keyboard hint and a compact result list, matching the site-wide command menu.",
+      "category": "Search",
+      "dependencies": [
+        "@elloraui/ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/blocks/search.tsx"
       ]
     }
   ]
