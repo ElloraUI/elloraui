@@ -1,0 +1,12 @@
+cat > .vercelignore << 'EOF'
+node_modules
+**/node_modules
+.next
+**/.next
+.turbo
+**/.turbo
+**/dist
+.git
+*.log
+.env.local
+EOF

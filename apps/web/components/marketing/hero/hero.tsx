@@ -1,19 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 
 import { ArrowRight, ArrowUpRight, Check, Copy, Sparkles } from "lucide-react";
-import {
-  MotionConfig,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { MotionConfig, motion, useReducedMotion } from "framer-motion";
 
 import { Container } from "@/components/layout";
-import { RegistryWorkbench } from "@/components/marketing/hero/registry-workbench";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 
 import { MOTION } from "@/lib/motion";
@@ -271,7 +264,7 @@ function PrimaryCta() {
 function SecondaryCta() {
   return (
     <Link
-      href="#components"
+      href="/components"
       className={`${CTA_BASE} group min-w-[11rem] border border-line bg-surface px-7 text-foreground hover:border-line-strong hover:bg-soft`}
     >
       <BorderBeam radius={4} />
@@ -334,74 +327,6 @@ function InstallCommand() {
         />
       )}
     </button>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/* Product preview frame                                                      */
-/* -------------------------------------------------------------------------- */
-
-function BrowserFrame({ children }: { children: ReactNode }) {
-  return (
-    <div className="relative rounded-2xl border border-line bg-surface shadow-xl">
-      <div
-        aria-hidden="true"
-        className="flex items-center gap-3 border-b border-line px-4 py-3"
-      >
-        <div className="flex gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
-          <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
-          <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
-        </div>
-
-        <div className="mx-auto flex h-6 w-full max-w-xs items-center justify-center rounded-md bg-soft text-[11px] text-faint">
-          elloraui.com/components
-        </div>
-
-        <div className="w-[42px]" />
-      </div>
-
-      <div className="p-2 sm:p-3">{children}</div>
-    </div>
-  );
-}
-
-function ProductPreview() {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "start 0.35"],
-  });
-
-  const rotateX = useTransform(
-    scrollYProgress,
-    [0, 1],
-    reduceMotion ? [0, 0] : [12, 0],
-  );
-  const scale = useTransform(
-    scrollYProgress,
-    [0, 1],
-    reduceMotion ? [1, 1] : [0.94, 1],
-  );
-
-  return (
-    <div
-      id="components"
-      ref={ref}
-      className="relative mx-auto mt-16 w-full max-w-6xl scroll-mt-24 px-4 sm:mt-20"
-      style={{ perspective: "1400px" }}
-    >
-      <motion.div
-        style={{ rotateX, scale, transformOrigin: "50% 0%" }}
-        className="will-change-transform"
-      >
-        <BrowserFrame>
-          <RegistryWorkbench />
-        </BrowserFrame>
-      </motion.div>
-    </div>
   );
 }
 
@@ -482,11 +407,9 @@ export function Hero() {
               ))}
             </motion.ul>
           </div>
-
-          <ProductPreview />
         </Container>
 
-        <div className="h-20 sm:h-28" />
+        <div className="h-16 sm:h-24" />
       </section>
     </MotionConfig>
   );

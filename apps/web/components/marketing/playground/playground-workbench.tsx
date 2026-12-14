@@ -13,7 +13,7 @@ import {
   getPlaygroundEntry,
   playgroundEntries,
   type PlaygroundId,
-} from "./playground.constants";
+} from "./playground-constants";
 
 interface WorkbenchProps {
   compact?: boolean;
