@@ -1,9 +1,23 @@
 "use client";
 
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  type MotionValue,
+} from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import type { ComponentGroup } from "@/lib/catalog";
 import { isNew } from "@/lib/catalog";
@@ -13,11 +27,90 @@ import { CategoryIcon } from "./category-icon";
 
 const STORAGE_KEY = "ellora:components-sidebar:v1";
 
+const POSITION_SPRING = { stiffness: 380, damping: 34, mass: 0.7 };
+const HEIGHT_SPRING = { stiffness: 300, damping: 33, mass: 0.8 };
+const OPACITY_SPRING = { stiffness: 320, damping: 36, mass: 0.8 };
+
+const MotionLink = motion.create(Link);
+
+const lastActiveFrames: Partial<Record<"desktop" | "drawer", Position>> = {};
+
 interface CatalogSidebarProps {
   groups: ComponentGroup[];
   total: number;
   variant?: "desktop" | "drawer";
   onNavigate?: () => void;
+}
+
+interface Position {
+  y: number;
+  height: number;
+}
+
+interface Glide {
+  y: MotionValue<number>;
+  height: MotionValue<number>;
+  opacity: MotionValue<number>;
+  move: (position: Position, visible: boolean) => void;
+  snap: (position: Position, visible: boolean) => void;
+  fade: () => void;
+}
+
+function useGlide(
+  reduced: boolean,
+  initial: Position | null,
+  initiallyVisible: boolean,
+): Glide {
+  const yTarget = useMotionValue(initial?.y ?? 0);
+  const heightTarget = useMotionValue(initial?.height ?? 0);
+  const opacityTarget = useMotionValue(initiallyVisible ? 1 : 0);
+
+  const y = useSpring(yTarget, POSITION_SPRING);
+  const height = useSpring(heightTarget, HEIGHT_SPRING);
+  const opacity = useSpring(opacityTarget, OPACITY_SPRING);
+
+  const snap = useCallback(
+    (position: Position, visible: boolean) => {
+      // Set the source targets, then jump the springs so the first frame
+      // lands exactly on the item without a slide from the origin.
+      yTarget.set(position.y);
+      heightTarget.set(position.height);
+      opacityTarget.set(visible ? 1 : 0);
+      y.jump(position.y);
+      height.jump(position.height);
+      opacity.jump(visible ? 1 : 0);
+    },
+    [height, heightTarget, opacity, opacityTarget, y, yTarget],
+  );
+
+  const move = useCallback(
+    (position: Position, visible: boolean) => {
+      if (reduced) {
+        snap(position, visible);
+        return;
+      }
+
+      yTarget.set(position.y);
+      heightTarget.set(position.height);
+      opacityTarget.set(visible ? 1 : 0);
+    },
+    [heightTarget, opacityTarget, reduced, snap, yTarget],
+  );
+
+  const fade = useCallback(() => {
+    if (reduced) {
+      opacityTarget.set(0);
+      opacity.jump(0);
+      return;
+    }
+
+    opacityTarget.set(0);
+  }, [opacity, opacityTarget, reduced]);
+
+  return useMemo(
+    () => ({ y, height, opacity, move, snap, fade }),
+    [fade, height, move, opacity, snap, y],
+  );
 }
 
 function categorySlug(category: string): string {
@@ -60,14 +153,157 @@ export function CatalogSidebar({
 }: CatalogSidebarProps) {
   const pathname = usePathname();
   const baseId = useId();
+  const reducedMotion = useReducedMotion() === true;
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const [animateGroups, setAnimateGroups] = useState(false);
+
+  const navRef = useRef<HTMLElement>(null);
+  const hoveredRef = useRef<HTMLElement | null>(null);
+  const focusedRef = useRef<HTMLElement | null>(null);
+  const hoverCapableRef = useRef(false);
+  const activeReadyRef = useRef(false);
+  const [initialActiveFrame] = useState<Position | null>(
+    () => lastActiveFrames[variant] ?? null,
+  );
+
+  const hover = useGlide(reducedMotion, null, false);
+  const active = useGlide(
+    reducedMotion,
+    initialActiveFrame,
+    initialActiveFrame !== null,
+  );
 
   const rowHeight = variant === "drawer" ? "h-11" : "h-8";
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setCollapsed(readCollapsedGroups());
+
+    const frame = window.requestAnimationFrame(() => setAnimateGroups(true));
+    return () => window.cancelAnimationFrame(frame);
   }, []);
+
+  useEffect(() => {
+    const query = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const update = () => {
+      hoverCapableRef.current = query.matches;
+    };
+
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  const itemPosition = useCallback((element: HTMLElement): Position | null => {
+    const nav = navRef.current;
+    if (!nav || !nav.contains(element)) return null;
+
+    let node: HTMLElement | null = element;
+    while (node && node !== nav) {
+      if (node.dataset.sidebarPanel === "collapsed") return null;
+      node = node.parentElement;
+    }
+
+    return { y: element.offsetTop, height: element.offsetHeight };
+  }, []);
+
+  const activeItem = useCallback(
+    () =>
+      navRef.current?.querySelector<HTMLElement>(
+        '[data-sidebar-active="true"]',
+      ) ?? null,
+    [],
+  );
+
+  const syncActive = useCallback(
+    (instant = false) => {
+      const element = activeItem();
+      const position = element ? itemPosition(element) : null;
+
+      if (!position) {
+        active.fade();
+        return;
+      }
+
+      if (instant) {
+        active.snap(position, true);
+      } else {
+        active.move(position, true);
+      }
+    },
+    [active, activeItem, itemPosition],
+  );
+
+  const syncHovered = useCallback(() => {
+    if (hoveredRef.current) {
+      const position = itemPosition(hoveredRef.current);
+      if (position) {
+        hover.move(position, true);
+        return;
+      }
+
+      hoveredRef.current = null;
+    }
+
+    if (focusedRef.current) {
+      const position = itemPosition(focusedRef.current);
+      if (position) {
+        hover.move(position, true);
+        return;
+      }
+
+      focusedRef.current = null;
+    }
+
+    hover.fade();
+  }, [hover, itemPosition]);
+
+  const settleHover = useCallback(() => {
+    const element = activeItem();
+    const position = element ? itemPosition(element) : null;
+
+    if (position) {
+      hover.move(position, false);
+    } else {
+      hover.fade();
+    }
+  }, [activeItem, hover, itemPosition]);
+
+  useEffect(() => {
+    syncActive(!activeReadyRef.current && initialActiveFrame === null);
+    activeReadyRef.current = true;
+  }, [pathname, collapsed, syncActive, initialActiveFrame]);
+
+  useEffect(() => {
+    const update = () => {
+      lastActiveFrames[variant] = {
+        y: active.y.get(),
+        height: active.height.get(),
+      };
+    };
+
+    update();
+    const stopY = active.y.on("change", update);
+    const stopHeight = active.height.on("change", update);
+
+    return () => {
+      stopY();
+      stopHeight();
+    };
+  }, [active, variant]);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+
+    const observer = new ResizeObserver(() => {
+      syncActive(false);
+      syncHovered();
+    });
+
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, [syncActive, syncHovered]);
 
   function toggleGroup(category: string) {
     setCollapsed((current) => {
@@ -77,25 +313,127 @@ export function CatalogSidebar({
     });
   }
 
+  function showHighlight(element: HTMLElement) {
+    const position = itemPosition(element);
+    if (position) hover.move(position, true);
+  }
+
+  function handlePointerMove(event: React.PointerEvent<HTMLElement>) {
+    if (!hoverCapableRef.current) return;
+
+    const target = (event.target as Element).closest<HTMLElement>(
+      "[data-sidebar-item]",
+    );
+    if (!target || target === hoveredRef.current) return;
+
+    hoveredRef.current = target;
+    showHighlight(target);
+  }
+
+  function handlePointerLeave() {
+    if (!hoveredRef.current) return;
+    hoveredRef.current = null;
+
+    if (focusedRef.current) {
+      const position = itemPosition(focusedRef.current);
+      if (position) {
+        hover.move(position, true);
+        return;
+      }
+    }
+
+    settleHover();
+  }
+
+  function handleFocus(event: React.FocusEvent<HTMLElement>) {
+    const target = (event.target as Element).closest<HTMLElement>(
+      "[data-sidebar-item]",
+    );
+    if (!target) return;
+
+    focusedRef.current = null;
+    if (!target.matches(":focus-visible")) return;
+
+    focusedRef.current = target;
+    showHighlight(target);
+  }
+
+  function handleBlur(event: React.FocusEvent<HTMLElement>) {
+    const next = event.relatedTarget;
+    if (next instanceof Node && event.currentTarget.contains(next)) return;
+
+    focusedRef.current = null;
+    if (hoveredRef.current) return;
+
+    settleHover();
+  }
+
+  const panelTransition =
+    animateGroups && !reducedMotion
+      ? {
+          height: { type: "spring" as const, ...HEIGHT_SPRING },
+          opacity: { duration: 0.18, ease: "easeOut" as const },
+        }
+      : { duration: 0 };
+
+  let entryIndex = 0;
+  const nextEntry = () => entryIndex++;
+  const entry = (index: number) => ({
+    initial: { opacity: 0, y: 5 },
+    animate: { opacity: 1, y: 0 },
+    transition: reducedMotion
+      ? { duration: 0 }
+      : {
+          type: "spring" as const,
+          ...POSITION_SPRING,
+          delay: 0.02 + Math.min(index, 16) * 0.025,
+        },
+  });
+
   return (
-    <nav aria-label="Component categories">
-      <Link
+    <nav
+      ref={navRef}
+      aria-label="Component categories"
+      className="relative isolate"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
+    >
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 rounded-md border border-line/70 bg-soft/60"
+        style={{ y: hover.y, height: hover.height, opacity: hover.opacity }}
+      />
+
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] rounded-md border border-line bg-soft"
+        style={{ y: active.y, height: active.height, opacity: active.opacity }}
+      />
+
+      <MotionLink
         href="/components"
         onClick={onNavigate}
         aria-current={pathname === "/components" ? "page" : undefined}
+        data-sidebar-item
+        data-sidebar-active={
+          pathname === "/components" ? "true" : undefined
+        }
+        {...entry(nextEntry())}
         className={cn(
-          "flex items-center justify-between gap-2 rounded-md px-2 text-[13px] font-medium transition-colors",
+          "relative z-10 flex items-center justify-between gap-2 rounded-md px-2 text-[13px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground active:bg-soft/60",
           rowHeight,
           pathname === "/components"
-            ? "bg-soft text-foreground"
-            : "text-muted hover:bg-soft/60 hover:text-foreground",
+            ? "text-foreground"
+            : "text-muted hover:text-foreground",
         )}
       >
         <span>All components</span>
         <span className="font-mono text-[10px] tabular-nums text-muted">
           {total}
         </span>
-      </Link>
+      </MotionLink>
 
       <div className="mt-4 space-y-1">
         {groups.map((group) => {
@@ -104,13 +442,15 @@ export function CatalogSidebar({
 
           return (
             <div key={group.category}>
-              <button
+              <motion.button
                 type="button"
                 onClick={() => toggleGroup(group.category)}
                 aria-expanded={!isCollapsed}
                 aria-controls={panelId}
+                data-sidebar-item
+                {...entry(nextEntry())}
                 className={cn(
-                  "group flex w-full items-center gap-2 rounded-md px-2 text-left text-[13px] font-medium text-foreground transition-colors hover:bg-soft/60",
+                  "group relative z-10 flex w-full items-center gap-2 rounded-md px-2 text-left text-[13px] font-medium text-foreground outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground active:bg-soft/60",
                   rowHeight,
                 )}
               >
@@ -130,32 +470,42 @@ export function CatalogSidebar({
                 <ChevronRight
                   aria-hidden="true"
                   className={cn(
-                    "size-3.5 text-faint transition-transform duration-150",
+                    "size-3.5 text-faint transition-transform duration-200 ease-out motion-reduce:transition-none",
                     !isCollapsed && "rotate-90",
                   )}
                 />
-              </button>
+              </motion.button>
 
-              <div
+              <motion.div
                 id={panelId}
-                hidden={isCollapsed}
-                className="ms-4 border-s border-line ps-2"
+                data-sidebar-panel={isCollapsed ? "collapsed" : "open"}
+                initial={false}
+                animate={{
+                  height: isCollapsed ? 0 : "auto",
+                  opacity: isCollapsed ? 0 : 1,
+                }}
+                transition={panelTransition}
+                inert={isCollapsed || undefined}
+                className="ms-4 overflow-hidden border-s border-line ps-2"
               >
                 {group.items.map((component) => {
-                  const active = pathname === component.href;
+                  const isCurrent = pathname === component.href;
 
                   return (
-                    <Link
+                    <MotionLink
                       key={component.slug}
                       href={component.href}
                       onClick={onNavigate}
-                      aria-current={active ? "page" : undefined}
+                      aria-current={isCurrent ? "page" : undefined}
+                      data-sidebar-item
+                      data-sidebar-active={isCurrent ? "true" : undefined}
+                      {...entry(nextEntry())}
                       className={cn(
-                        "flex items-center justify-between gap-2 rounded-md px-2 text-[13px] transition-colors",
+                        "relative z-10 flex items-center justify-between gap-2 rounded-md px-2 text-[13px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground active:bg-soft/60",
                         rowHeight,
-                        active
-                          ? "bg-soft font-medium text-foreground"
-                          : "text-muted hover:bg-soft/60 hover:text-foreground",
+                        isCurrent
+                          ? "font-medium text-foreground"
+                          : "text-muted hover:text-foreground",
                       )}
                     >
                       <span className="truncate">{component.name}</span>
@@ -165,10 +515,10 @@ export function CatalogSidebar({
                           New
                         </span>
                       )}
-                    </Link>
+                    </MotionLink>
                   );
                 })}
-              </div>
+              </motion.div>
             </div>
           );
         })}

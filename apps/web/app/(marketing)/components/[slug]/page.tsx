@@ -127,7 +127,7 @@ export default async function ComponentPage({ params }: ComponentPageProps) {
           <div className="flex items-start gap-6 pb-24 pt-8 xl:gap-8">
             <aside
               aria-label="Component navigation"
-              className="sticky top-12 hidden h-[calc(100dvh-3rem)] w-[216px] shrink-0 overflow-y-auto pb-10 no-scrollbar lg:block"
+              className="sticky top-12 hidden h-[calc(100dvh-3rem)] w-[216px] shrink-0 overflow-y-auto overscroll-contain scroll-area scroll-py-4 pb-10 [-webkit-overflow-scrolling:touch] lg:block"
             >
               <CatalogSidebar groups={groups} total={totalComponents} />
             </aside>

@@ -14,13 +14,13 @@ function categoryId(category: string): string {
 export function CatalogGrid({ groups }: CatalogGridProps) {
   return (
     <PreviewProvider>
-      <div className="space-y-10">
+      <div className="space-y-12">
         {groups.map((group, groupIndex) => (
           <section
             key={group.category}
             aria-labelledby={categoryId(group.category)}
           >
-            <div className="flex items-baseline justify-between gap-4 border-b border-line pb-2.5">
+            <div className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
               <h2
                 id={categoryId(group.category)}
                 className="text-sm font-medium text-foreground"
@@ -33,7 +33,7 @@ export function CatalogGrid({ groups }: CatalogGridProps) {
               </span>
             </div>
 
-            <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <ul className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
               {group.items.map((component, itemIndex) => (
                 <li key={component.slug} className="min-w-0">
                   <ComponentCard

@@ -34,7 +34,7 @@ export async function CodeBlock({
   const headerLabel = filename ?? title ?? resolvedLanguage.toUpperCase();
 
   return (
-    <figure className="group/code relative my-6 overflow-hidden rounded-xl border border-code-border bg-code shadow-sm">
+    <figure className="group/code relative my-6 overflow-hidden rounded-lg border border-code-border bg-code shadow-sm">
       <div className="flex items-center justify-between gap-4 border-b border-code-border bg-code-header px-4 py-3">
         <div className="flex min-w-0 items-center gap-2 font-mono text-xs text-code-foreground/70">
           <FileCode2

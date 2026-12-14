@@ -100,7 +100,7 @@ export function CatalogMobileNav({ groups, total }: CatalogMobileNavProps) {
             </button>
           </div>
 
-          <div className="min-h-0 flex-1 overflow-y-auto p-3">
+          <div className="scroll-area min-h-0 flex-1 overflow-y-auto overscroll-contain scroll-py-2 p-3 [-webkit-overflow-scrolling:touch]">
             <CatalogSidebar
               groups={groups}
               total={total}

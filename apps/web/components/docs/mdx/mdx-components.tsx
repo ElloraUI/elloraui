@@ -64,7 +64,7 @@ export function DocsH2(props: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h2
       id={id}
-      className="group mt-14 scroll-mt-28 text-[28px] font-semibold leading-tight tracking-[-0.025em] text-foreground md:text-[30px]"
+      className="group mt-16 scroll-mt-28 text-[28px] font-semibold leading-tight tracking-[-0.025em] text-foreground md:text-[30px]"
       {...props}
     >
       <a href={`#${id}`} className="inline-flex items-center gap-2 outline-none">

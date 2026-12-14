@@ -53,13 +53,16 @@ export function PreviewTabs({
     document.getElementById(`${uid}-${tabs[next].id}-tab`)?.focus();
   }
 
+  const panelHeight =
+    "min-h-[20rem] sm:min-h-[26rem] xl:min-h-[28rem]";
+
   return (
-    <div className={cn("my-8", className)}>
+    <div className={cn("my-10", className)}>
       {hasCode && (
         <div
           role="tablist"
           aria-label="Preview or code"
-          className="mb-3 inline-flex items-center gap-1 rounded-lg border border-line bg-soft/60 p-1"
+          className="mb-4 inline-flex items-center gap-1 rounded-lg border border-line bg-soft/60 p-1"
         >
           {tabs.map((item) => {
             const selected = tab === item.id;
@@ -96,30 +99,35 @@ export function PreviewTabs({
         aria-labelledby={hasCode ? `${uid}-preview-tab` : undefined}
         aria-label={!hasCode ? (label ?? "Live component preview") : undefined}
         hidden={hasCode && tab !== "preview"}
-        className="relative overflow-hidden rounded-xl border border-line bg-surface"
+        className="rounded-xl border border-line bg-soft/50 p-2 sm:p-2.5"
       >
-        <div
-          aria-hidden="true"
-          className="dot-grid pointer-events-none absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]"
-          style={{ backgroundSize: "24px 24px" }}
-        />
+        <div className="relative overflow-hidden rounded-lg border border-line bg-background">
+          <div
+            aria-hidden="true"
+            className="dot-grid pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_78%)]"
+            style={{ backgroundSize: "24px 24px" }}
+          />
 
-        <div className="absolute right-3 top-3 z-raised flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setReplayKey((key) => key + 1)}
-            aria-label="Replay preview"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted transition-colors hover:bg-soft hover:text-foreground focus-visible:ring-2 focus-visible:ring-foreground"
+          <div className="absolute right-2.5 top-2.5 z-raised">
+            <button
+              type="button"
+              onClick={() => setReplayKey((key) => key + 1)}
+              aria-label="Replay preview"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-soft hover:text-foreground focus-visible:ring-2 focus-visible:ring-foreground"
+            >
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div
+            key={replayKey}
+            className={cn(
+              "relative flex w-full items-center justify-center px-8 py-12 sm:px-12 sm:py-16",
+              panelHeight
+            )}
           >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
-
-        <div
-          key={replayKey}
-          className="relative flex min-h-[320px] w-full items-center justify-center px-6 py-16 sm:px-10"
-        >
-          {preview}
+            {preview}
+          </div>
         </div>
       </div>
 
@@ -129,9 +137,18 @@ export function PreviewTabs({
           role="tabpanel"
           aria-labelledby={`${uid}-code-tab`}
           hidden={tab !== "code"}
-          className="[&_figure]:my-0"
+          className="rounded-xl border border-line bg-soft/50 p-2 sm:p-2.5"
         >
-          {code}
+          <div
+            className={cn(
+              "relative overflow-hidden rounded-lg border border-line bg-surface",
+              panelHeight
+            )}
+          >
+            <div className="[&_figure]:my-0 [&_figure]:rounded-none [&_figure]:border-0 [&_figure]:shadow-none">
+              {code}
+            </div>
+          </div>
         </div>
       )}
     </div>

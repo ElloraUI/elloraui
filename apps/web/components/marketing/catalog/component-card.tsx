@@ -72,28 +72,27 @@ export function ComponentCard({
       ref={cardRef}
       data-slot="component-card"
       data-preview={active ? "live" : "poster"}
-      className="group relative flex h-full flex-col rounded-xl border border-line bg-surface transition-colors duration-150 hover:border-line-strong"
+      className="group relative flex h-full flex-col rounded-xl border border-line bg-surface transition-[border-color,transform] duration-200 ease-standard hover:-translate-y-0.5 hover:border-line-strong motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
-      <div
-        aria-hidden={alwaysLive ? undefined : true}
-        className="relative aspect-[16/10] overflow-hidden rounded-t-xl border-b border-line bg-soft @container"
-      >
-        {!alwaysLive && (
-          <PosterImage
-            slug={component.slug}
-            category={component.category}
-            priority={priority}
-          />
-        )}
+      <div aria-hidden={alwaysLive ? undefined : true} className="p-3 sm:p-3.5">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line bg-soft @container">
+          {!alwaysLive && (
+            <PosterImage
+              slug={component.slug}
+              category={component.category}
+              priority={priority}
+            />
+          )}
 
-        {alwaysLive ? (
-          <LivePreview slug={component.slug} persistent />
-        ) : (
-          canPreview && active && <LivePreview slug={component.slug} />
-        )}
+          {alwaysLive ? (
+            <LivePreview slug={component.slug} persistent />
+          ) : (
+            canPreview && active && <LivePreview slug={component.slug} />
+          )}
+        </div>
       </div>
 
-      <div className="pointer-events-none relative z-20 flex flex-1 flex-col p-4">
+      <div className="pointer-events-none relative z-20 flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
           <h3
             id={titleId}
@@ -111,7 +110,7 @@ export function ComponentCard({
 
         <p
           id={descriptionId}
-          className="mt-1.5 line-clamp-2 min-h-10 text-[13px] leading-5 text-muted"
+          className="mt-2 line-clamp-2 min-h-10 text-[13px] leading-[1.55] text-muted"
         >
           {component.description}
         </p>
