@@ -122,7 +122,7 @@ export function PreviewTabs({
           <div
             key={replayKey}
             className={cn(
-              "relative flex w-full items-center justify-center px-8 py-12 sm:px-12 sm:py-16",
+              "relative flex w-full items-center justify-center px-4 py-10 [&>*]:min-w-0 [&>*]:max-w-full sm:px-12 sm:py-16",
               panelHeight
             )}
           >

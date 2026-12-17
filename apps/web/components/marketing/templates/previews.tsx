@@ -252,8 +252,8 @@ export function DashboardPreview() {
 
 export function AuthPreview() {
   return (
-    <div className="grid min-h-[420px] grid-cols-1 bg-background sm:grid-cols-[1fr_1.1fr]">
-      <div className="hidden flex-col justify-between border-r border-line bg-soft/60 p-7 sm:flex">
+    <div className="grid min-h-[420px] grid-cols-1 bg-background @sm:grid-cols-[1fr_1.1fr]">
+      <div className="hidden flex-col justify-between border-r border-line bg-soft/60 p-7 @sm:flex">
         <div className="flex items-center gap-2">
           <span className="flex size-6 items-center justify-center rounded-md bg-foreground text-[10px] font-semibold text-background">
             E
@@ -281,7 +281,7 @@ export function AuthPreview() {
         </p>
       </div>
 
-      <div className="flex items-center justify-center p-6 sm:p-8">
+      <div className="flex items-center justify-center p-6 @sm:p-8">
         <div className="w-full max-w-[280px]">
           <h3 className="text-lg font-medium tracking-[-0.02em] text-foreground">
             Welcome back

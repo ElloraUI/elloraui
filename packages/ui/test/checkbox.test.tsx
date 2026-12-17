@@ -32,6 +32,14 @@ describe("Checkbox", () => {
     );
   });
 
+  it("starts checked when uncontrolled with defaultChecked", () => {
+    render(<Checkbox defaultChecked>Remember this device</Checkbox>);
+
+    expect(
+      screen.getByRole("checkbox", { name: "Remember this device" }),
+    ).toBeChecked();
+  });
+
   it("supports controlled state", async () => {
     const user = userEvent.setup();
     const onChange = vi.fn();

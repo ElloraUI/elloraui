@@ -131,7 +131,7 @@ export function Pagination({
   return (
     <nav
       aria-label={ariaLabel}
-      className={cn("flex items-center justify-center gap-1.5", className)}
+      className={cn("flex max-w-full flex-wrap items-center justify-center gap-1.5", className)}
       {...props}
     >
       {withDirectional && (

@@ -9,7 +9,7 @@ const EXAMPLE_COMMAND = "pnpm dlx @elloraui/cli add button";
 
 export function CatalogRail() {
   return (
-    <div className="rounded-xl border border-line bg-surface p-4">
+    <div className="border border-line bg-surface p-4">
       <h2 className="text-sm font-medium text-foreground">
         Add your first component
       </h2>
@@ -19,7 +19,7 @@ export function CatalogRail() {
         dependencies.
       </p>
 
-      <pre className="mt-3 whitespace-pre-wrap break-all rounded-lg bg-soft px-2.5 py-2 font-mono text-[10px] leading-5 text-foreground">
+      <pre className="mt-3 whitespace-pre-wrap break-all border border-line bg-soft px-2.5 py-2 font-mono text-[10px] leading-5 text-foreground">
         <code>{EXAMPLE_COMMAND}</code>
       </pre>
 
@@ -28,23 +28,29 @@ export function CatalogRail() {
       <div className="mt-4 flex flex-col border-t border-line pt-2">
         <Link
           href={CLI_DOCS_URL}
-          className="flex min-h-9 items-center justify-between gap-2 rounded-md px-1 text-xs font-medium text-foreground transition-colors hover:text-muted"
+          className="catalog-row catalog-pressable -mx-2 flex min-h-11 items-center justify-between gap-2 px-2 text-xs font-medium text-foreground hover:bg-soft/50 active:bg-soft-strong"
         >
           Read the CLI docs
-          <ArrowUpRight aria-hidden="true" className="size-3.5 text-muted" />
+          <ArrowUpRight
+            aria-hidden="true"
+            className="catalog-row-arrow size-3.5 text-muted"
+          />
         </Link>
 
         <a
           href={GITHUB_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-9 items-center justify-between gap-2 rounded-md px-1 text-xs font-medium text-foreground transition-colors hover:text-muted"
+          className="catalog-row catalog-pressable -mx-2 flex min-h-11 items-center justify-between gap-2 px-2 text-xs font-medium text-foreground hover:bg-soft/50 active:bg-soft-strong"
         >
           <span className="flex items-center gap-2">
             <Star aria-hidden="true" className="size-3.5 text-muted" />
             Star on GitHub
           </span>
-          <ArrowUpRight aria-hidden="true" className="size-3.5 text-muted" />
+          <ArrowUpRight
+            aria-hidden="true"
+            className="catalog-row-arrow size-3.5 text-muted"
+          />
         </a>
       </div>
     </div>

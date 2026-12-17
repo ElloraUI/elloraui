@@ -289,7 +289,7 @@ export function SeparatorHorizontal() {
 
 export function SeparatorVertical() {
   return (
-    <div className="flex h-36 items-stretch gap-6 text-sm text-muted">
+    <div className="flex h-36 items-stretch justify-center gap-4 text-sm text-muted sm:gap-6">
       <span className="flex items-center">Files</span>
       <Separator orientation="vertical" />
       <span className="flex items-center">Activity</span>

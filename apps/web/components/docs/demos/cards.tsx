@@ -51,7 +51,7 @@ export function CardDefault() {
           </span>
         </div>
 
-        <div className="mt-6 flex gap-2">
+        <div className="mt-6 flex flex-wrap gap-2">
           <Button size="sm" variant="outline">
             View invoice
           </Button>

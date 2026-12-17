@@ -17,10 +17,16 @@ import {
   useMemo,
   useRef,
   useState,
+  type ElementType,
 } from "react";
 
+import type { CatalogView } from "@/lib/catalog-view";
 import type { ComponentGroup } from "@/lib/catalog";
-import { isNew } from "@/lib/catalog";
+import {
+  getCategoryAnchorId,
+  getCategorySlug,
+  isNew,
+} from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 
 import { CategoryIcon } from "./category-icon";
@@ -39,6 +45,7 @@ interface CatalogSidebarProps {
   groups: ComponentGroup[];
   total: number;
   variant?: "desktop" | "drawer";
+  activeView?: CatalogView;
   onNavigate?: () => void;
 }
 
@@ -113,9 +120,7 @@ function useGlide(
   );
 }
 
-function categorySlug(category: string): string {
-  return category.toLowerCase().replace(/\s+/g, "-");
-}
+
 
 function readCollapsedGroups(): Record<string, boolean> {
   try {
@@ -149,13 +154,16 @@ export function CatalogSidebar({
   groups,
   total,
   variant = "desktop",
+  activeView,
   onNavigate,
 }: CatalogSidebarProps) {
   const pathname = usePathname();
+  const isComponentsPage = pathname === "/components";
   const baseId = useId();
   const reducedMotion = useReducedMotion() === true;
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [animateGroups, setAnimateGroups] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
   const navRef = useRef<HTMLElement>(null);
   const hoveredRef = useRef<HTMLElement | null>(null);
@@ -270,9 +278,122 @@ export function CatalogSidebar({
   }, [activeItem, hover, itemPosition]);
 
   useEffect(() => {
+    if (!isComponentsPage) {
+      const frame = window.requestAnimationFrame(() =>
+        setActiveCategory(null),
+      );
+      return () => window.cancelAnimationFrame(frame);
+    }
+
+    const sections = groups.flatMap((group) => {
+      const slug = getCategorySlug(group.category);
+      const anchor = document.getElementById(
+        getCategoryAnchorId(group.category),
+      );
+      if (!anchor) return [];
+
+      const element =
+        anchor.closest<HTMLElement>("[data-catalog-category]") ??
+        anchor.closest<HTMLElement>("section") ??
+        anchor;
+
+      return [{ slug, element }];
+    });
+
+    if (sections.length === 0) {
+      const frame = window.requestAnimationFrame(() =>
+        setActiveCategory(null),
+      );
+      return () => window.cancelAnimationFrame(frame);
+    }
+
+    let frame = 0;
+
+    const update = () => {
+      const threshold = 120;
+      const rawHash = window.location.hash.slice(1);
+      let hashTarget: HTMLElement | null = null;
+
+      if (rawHash) {
+        let id = rawHash;
+        try {
+          id = decodeURIComponent(rawHash);
+        } catch {
+          id = rawHash;
+        }
+        hashTarget = document.getElementById(id);
+      }
+
+      if (hashTarget) {
+        const match = sections.find((section) =>
+          section.element.contains(hashTarget),
+        );
+
+        if (match) {
+          const sectionRect = match.element.getBoundingClientRect();
+          const targetRect = hashTarget.getBoundingClientRect();
+
+          if (
+            sectionRect.top <= threshold &&
+            sectionRect.bottom > threshold &&
+            targetRect.top <= threshold + 80 &&
+            targetRect.bottom > 0
+          ) {
+            setActiveCategory(match.slug);
+            return;
+          }
+        }
+      }
+
+      let current: string | null = null;
+      let currentTop = -Infinity;
+
+      for (const section of sections) {
+        const top = section.element.getBoundingClientRect().top;
+
+        if (top <= threshold && top > currentTop) {
+          current = section.slug;
+          currentTop = top;
+        }
+      }
+
+      setActiveCategory(current);
+    };
+
+    const schedule = () => {
+      if (frame) return;
+
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        update();
+      });
+    };
+
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", schedule);
+    window.addEventListener("popstate", schedule);
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("hashchange", schedule);
+      window.removeEventListener("popstate", schedule);
+    };
+  }, [activeView, groups, isComponentsPage]);
+
+  useEffect(() => {
     syncActive(!activeReadyRef.current && initialActiveFrame === null);
     activeReadyRef.current = true;
-  }, [pathname, collapsed, syncActive, initialActiveFrame]);
+  }, [
+    activeCategory,
+    pathname,
+    collapsed,
+    syncActive,
+    initialActiveFrame,
+  ]);
 
   useEffect(() => {
     const update = () => {
@@ -370,11 +491,15 @@ export function CatalogSidebar({
 
   const panelTransition =
     animateGroups && !reducedMotion
-      ? {
-          height: { type: "spring" as const, ...HEIGHT_SPRING },
-          opacity: { duration: 0.18, ease: "easeOut" as const },
-        }
+      ? { duration: 0.14, ease: "easeOut" as const }
       : { duration: 0 };
+
+  const allComponentsActive =
+    isComponentsPage && activeCategory === null;
+  const samePageHash =
+    isComponentsPage &&
+    (activeView === "catalog" || activeView === "previews");
+  const CategoryAnchor: ElementType = samePageHash ? "a" : Link;
 
   let entryIndex = 0;
   const nextEntry = () => entryIndex++;
@@ -402,29 +527,27 @@ export function CatalogSidebar({
     >
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 rounded-md border border-line/70 bg-soft/60"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 bg-soft/40"
         style={{ y: hover.y, height: hover.height, opacity: hover.opacity }}
       />
 
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-[1] rounded-md border border-line bg-soft"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[1] border-l-2 border-l-foreground bg-soft"
         style={{ y: active.y, height: active.height, opacity: active.opacity }}
       />
 
       <MotionLink
         href="/components"
         onClick={onNavigate}
-        aria-current={pathname === "/components" ? "page" : undefined}
+        aria-current={allComponentsActive ? "page" : undefined}
         data-sidebar-item
-        data-sidebar-active={
-          pathname === "/components" ? "true" : undefined
-        }
+        data-sidebar-active={allComponentsActive ? "true" : undefined}
         {...entry(nextEntry())}
         className={cn(
-          "relative z-10 flex items-center justify-between gap-2 rounded-md px-2 text-[13px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground active:bg-soft/60",
+          "catalog-pressable relative z-10 flex items-center justify-between gap-2 px-2 text-[13px] font-medium active:bg-soft/60",
           rowHeight,
-          pathname === "/components"
+          allComponentsActive
             ? "text-foreground"
             : "text-muted hover:text-foreground",
         )}
@@ -438,43 +561,72 @@ export function CatalogSidebar({
       <div className="mt-4 space-y-1">
         {groups.map((group) => {
           const isCollapsed = collapsed[group.category] === true;
-          const panelId = `${baseId}-${categorySlug(group.category)}`;
+          const slug = getCategorySlug(group.category);
+          const anchorId = getCategoryAnchorId(group.category);
+          const panelId = `${baseId}-${slug}`;
+          const categoryHref = samePageHash
+            ? `#${anchorId}`
+            : `/components#${anchorId}`;
+          const categoryActive = isComponentsPage && activeCategory === slug;
 
           return (
             <div key={group.category}>
-              <motion.button
-                type="button"
-                onClick={() => toggleGroup(group.category)}
-                aria-expanded={!isCollapsed}
-                aria-controls={panelId}
-                data-sidebar-item
+              <motion.div
                 {...entry(nextEntry())}
-                className={cn(
-                  "group relative z-10 flex w-full items-center gap-2 rounded-md px-2 text-left text-[13px] font-medium text-foreground outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground active:bg-soft/60",
-                  rowHeight,
-                )}
+                className="flex items-center"
               >
-                <CategoryIcon
-                  category={group.category}
-                  className="text-faint transition-colors group-hover:text-foreground"
-                />
-
-                <span className="min-w-0 flex-1 truncate">
-                  {group.category}
-                </span>
-
-                <span className="font-mono text-[10px] tabular-nums text-muted">
-                  {group.items.length}
-                </span>
-
-                <ChevronRight
-                  aria-hidden="true"
+                <CategoryAnchor
+                  href={categoryHref}
+                  onClick={() => {
+                    if (isComponentsPage) setActiveCategory(slug);
+                    onNavigate?.();
+                  }}
+                  aria-current={categoryActive ? "location" : undefined}
+                  data-sidebar-item
+                  data-sidebar-active={categoryActive ? "true" : undefined}
                   className={cn(
-                    "size-3.5 text-faint transition-transform duration-200 ease-out motion-reduce:transition-none",
-                    !isCollapsed && "rotate-90",
+                    "catalog-pressable group flex min-w-0 flex-1 items-center gap-2 px-2 text-[13px] font-medium active:bg-soft/60",
+                    rowHeight,
+                    categoryActive
+                      ? "text-foreground"
+                      : "text-foreground/90 hover:text-foreground",
                   )}
-                />
-              </motion.button>
+                >
+                  <CategoryIcon
+                    category={group.category}
+                    className="text-faint transition-colors duration-fast ease-out group-hover:text-foreground"
+                  />
+
+                  <span className="min-w-0 flex-1 truncate">
+                    {group.category}
+                  </span>
+
+                  <span className="font-mono text-[10px] tabular-nums text-muted">
+                    {group.items.length}
+                  </span>
+                </CategoryAnchor>
+
+                <button
+                  type="button"
+                  onClick={() => toggleGroup(group.category)}
+                  aria-expanded={!isCollapsed}
+                  aria-controls={panelId}
+                  aria-label={`${isCollapsed ? "Show" : "Hide"} ${group.category} components`}
+                  data-sidebar-item
+                  className={cn(
+                    "catalog-pressable catalog-icon-control relative z-10 flex shrink-0 items-center justify-center text-faint hover:bg-soft/60 hover:text-foreground active:bg-soft/60",
+                    variant === "drawer" ? "size-11" : "size-8",
+                  )}
+                >
+                  <ChevronRight
+                    aria-hidden="true"
+                    className={cn(
+                      "size-3.5 transition-transform duration-200 ease-out motion-reduce:transition-none",
+                      !isCollapsed && "rotate-90",
+                    )}
+                  />
+                </button>
+              </motion.div>
 
               <motion.div
                 id={panelId}
@@ -501,7 +653,7 @@ export function CatalogSidebar({
                       data-sidebar-active={isCurrent ? "true" : undefined}
                       {...entry(nextEntry())}
                       className={cn(
-                        "relative z-10 flex items-center justify-between gap-2 rounded-md px-2 text-[13px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground active:bg-soft/60",
+                        "catalog-pressable relative z-10 flex items-center justify-between gap-2 px-2 text-[13px] active:bg-soft/60",
                         rowHeight,
                         isCurrent
                           ? "font-medium text-foreground"
@@ -511,7 +663,7 @@ export function CatalogSidebar({
                       <span className="truncate">{component.name}</span>
 
                       {isNew(component) && (
-                        <span className="shrink-0 rounded-full border border-line bg-surface px-1.5 py-px text-[10px] font-medium text-foreground">
+                        <span className="shrink-0 border border-line bg-surface px-1.5 py-px text-[10px] font-medium text-foreground">
                           New
                         </span>
                       )}

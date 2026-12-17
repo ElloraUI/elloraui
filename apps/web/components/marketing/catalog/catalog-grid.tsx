@@ -23,7 +23,7 @@ export function CatalogGrid({ groups }: CatalogGridProps) {
             <div className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
               <h2
                 id={categoryId(group.category)}
-                className="text-sm font-medium text-foreground"
+                className="scroll-mt-24 text-sm font-medium text-foreground"
               >
                 {group.category}
               </h2>

@@ -115,7 +115,7 @@ export default function TemplatesPage() {
             </div>
 
             <div className="mt-4 grid gap-4 md:grid-cols-2">
-              <div className="overflow-hidden rounded-xl border border-line bg-surface">
+              <div className="@container overflow-hidden rounded-xl border border-line bg-surface">
                 <div className="border-b border-line px-4 py-2.5">
                   <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
                     Template · 002

@@ -123,7 +123,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
           }}
           type="checkbox"
           className="peer sr-only"
-          checked={resolvedChecked}
+          checked={isControlled ? resolvedChecked : undefined}
           defaultChecked={isControlled ? undefined : defaultChecked}
           onChange={(event) => {
             if (!isControlled) {

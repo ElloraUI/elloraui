@@ -169,7 +169,7 @@ function SizeCheckbox({
 
 export function CheckboxSizes() {
   return (
-    <div className="flex items-center gap-6">
+    <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
       <SizeCheckbox size="sm">Small</SizeCheckbox>
       <SizeCheckbox size="md">Medium</SizeCheckbox>
       <SizeCheckbox size="lg">Large</SizeCheckbox>
@@ -214,7 +214,11 @@ export function RadioRowDemo() {
   const [value, setValue] = React.useState("a");
 
   return (
-    <div role="radiogroup" aria-label="Options" className="flex items-center gap-6">
+    <div
+      role="radiogroup"
+      aria-label="Options"
+      className="flex flex-wrap items-center justify-center gap-4 sm:gap-6"
+    >
       <Radio
         name="row-demo"
         value="a"

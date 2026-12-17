@@ -208,7 +208,7 @@ export function PopoverBasic() {
 
 export function TooltipBasic() {
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex flex-wrap items-center justify-center gap-4">
       <Tooltip content="Add a new note to this space">
         <Button variant="outline">Hover me</Button>
       </Tooltip>

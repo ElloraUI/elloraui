@@ -3,6 +3,7 @@
 import { LayoutGrid, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 
+import type { CatalogView } from "@/lib/catalog-view";
 import type { ComponentGroup } from "@/lib/catalog";
 
 import { CatalogSidebar } from "./catalog-sidebar";
@@ -10,9 +11,14 @@ import { CatalogSidebar } from "./catalog-sidebar";
 interface CatalogMobileNavProps {
   groups: ComponentGroup[];
   total: number;
+  activeView?: CatalogView;
 }
 
-export function CatalogMobileNav({ groups, total }: CatalogMobileNavProps) {
+export function CatalogMobileNav({
+  groups,
+  total,
+  activeView,
+}: CatalogMobileNavProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const dialogId = useId();
@@ -56,7 +62,7 @@ export function CatalogMobileNav({ groups, total }: CatalogMobileNavProps) {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? dialogId : undefined}
-        className="flex h-11 w-full items-center justify-between gap-3 rounded-lg border border-line bg-surface px-3 text-left text-sm font-medium text-foreground transition-colors hover:border-line-strong"
+        className="catalog-pressable flex h-11 w-full items-center justify-between gap-3 border border-line bg-surface px-3 text-left text-sm font-medium text-foreground hover:border-line-strong active:bg-soft"
       >
         <span className="flex items-center gap-2">
           <LayoutGrid aria-hidden="true" className="size-4 text-muted" />
@@ -94,7 +100,7 @@ export function CatalogMobileNav({ groups, total }: CatalogMobileNavProps) {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close component browser"
-              className="flex size-11 items-center justify-center rounded-lg text-muted transition-colors hover:bg-soft hover:text-foreground"
+              className="catalog-pressable flex size-11 items-center justify-center text-muted hover:bg-soft hover:text-foreground active:bg-soft-strong"
             >
               <X aria-hidden="true" className="size-[18px]" />
             </button>
@@ -105,6 +111,7 @@ export function CatalogMobileNav({ groups, total }: CatalogMobileNavProps) {
               groups={groups}
               total={total}
               variant="drawer"
+              activeView={activeView}
               onNavigate={() => setOpen(false)}
             />
           </div>
