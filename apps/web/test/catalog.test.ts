@@ -10,14 +10,23 @@ import {
   type ComponentEntry,
 } from "../config/registry";
 import {
+  getAlphabeticalGroups,
+  getCategoryAnchorId,
+  getCategorySlug,
   getComponentGroups,
+  getNewCount,
   getSearchText,
+  getStarterComponent,
   isNew,
   latestRelease,
   searchScore,
   totalCategories,
   totalComponents,
 } from "../lib/catalog";
+import {
+  defaultCatalogView,
+  parseCatalogView,
+} from "../lib/catalog-view";
 import { categoryIcons } from "../lib/category-icons";
 
 const docsRoot = fileURLToPath(
@@ -124,6 +133,60 @@ describe("component catalogue", () => {
     expect(isNew(nextRelease, "0.2.0")).toBe(true);
     expect(isNew(nextRelease, "0.3.0")).toBe(false);
     expect(isNew(nextRelease, "0.1.0")).toBe(false);
+  });
+});
+
+describe("catalog views and index", () => {
+  it("parses supported views and falls back to the catalog", () => {
+    expect(parseCatalogView("catalog")).toBe("catalog");
+    expect(parseCatalogView("index")).toBe("index");
+    expect(parseCatalogView("previews")).toBe("previews");
+    expect(parseCatalogView(["index"])).toBe("index");
+    expect(parseCatalogView(undefined)).toBe("catalog");
+    expect(parseCatalogView(null)).toBe("catalog");
+    expect(parseCatalogView("")).toBe("catalog");
+    expect(parseCatalogView("gallery")).toBe("catalog");
+    expect(defaultCatalogView).toBe("catalog");
+  });
+
+  it("builds the A to Z index grouped by first letter", () => {
+    const groups = getAlphabeticalGroups();
+    const indexed = groups.flatMap((group) => group.items);
+
+    expect(indexed).toHaveLength(components.length);
+    expect(new Set(indexed.map((component) => component.slug)).size).toBe(
+      components.length,
+    );
+
+    for (const group of groups) {
+      expect(
+        group.items.every(
+          (component) =>
+            component.name.trim().charAt(0).toUpperCase() === group.letter,
+        ),
+      ).toBe(true);
+
+      const names = group.items.map((component) => component.name);
+      expect(names).toEqual(
+        [...names].sort((a, b) => a.localeCompare(b, "en")),
+      );
+    }
+
+    for (let index = 1; index < groups.length; index += 1) {
+      expect(
+        groups[index - 1].letter.localeCompare(groups[index].letter, "en"),
+      ).toBeLessThan(0);
+    }
+  });
+
+  it("derives release counts, starter link and category anchors", () => {
+    expect(getNewCount()).toBe(newInThisRelease.length);
+    expect(getNewCount("0.1.0")).toBe(0);
+    expect(getStarterComponent().slug).toBe("button");
+    expect(getCategorySlug("Data Display")).toBe("data-display");
+    expect(getCategoryAnchorId("Data Display")).toBe(
+      "category-data-display",
+    );
   });
 });
 

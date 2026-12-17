@@ -70,12 +70,13 @@ export function ComponentCard({
   return (
     <div
       ref={cardRef}
+      id={component.slug}
       data-slot="component-card"
       data-preview={active ? "live" : "poster"}
-      className="group relative flex h-full flex-col rounded-xl border border-line bg-surface transition-[border-color,transform] duration-200 ease-standard hover:-translate-y-0.5 hover:border-line-strong motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      className="catalog-preview-card group relative flex h-full scroll-mt-24 flex-col border border-line bg-surface"
     >
       <div aria-hidden={alwaysLive ? undefined : true} className="p-3 sm:p-3.5">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-line bg-soft @container">
+        <div className="relative aspect-[4/3] overflow-hidden border border-line bg-soft @container">
           {!alwaysLive && (
             <PosterImage
               slug={component.slug}
@@ -102,7 +103,7 @@ export function ComponentCard({
           </h3>
 
           {isNew(component) && (
-            <span className="shrink-0 rounded-full border border-line px-1.5 py-px text-[10px] font-medium text-muted">
+            <span className="shrink-0 border border-line px-1.5 py-px text-[10px] font-medium text-muted">
               New
             </span>
           )}
@@ -123,7 +124,7 @@ export function ComponentCard({
         aria-describedby={descriptionId}
         onFocus={() => activate(component.slug)}
         onBlur={() => deactivate(component.slug)}
-        className="absolute inset-0 z-10 rounded-xl"
+        className="absolute inset-0 z-10"
       />
     </div>
   );

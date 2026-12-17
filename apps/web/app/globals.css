@@ -28,6 +28,255 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Catalog list filtering and "View all" toggle rows imperatively. */
+[data-catalog-root] [hidden] {
+  display: none !important;
+}
+
+/*
+ * The catalog page is a sharp-corner surface. Override the shared radius
+ * tokens and any literal radii inside this scope only; other pages keep the
+ * design system's default radii.
+ */
+[data-catalog-page] {
+  --radius: 0px;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-full: 0px;
+  --catalog-row-height: 68px;
+  --catalog-visible-rows: 5;
+}
+
+[data-catalog-page] *,
+[data-catalog-page] *::before,
+[data-catalog-page] *::after {
+  border-radius: 0;
+}
+
+/* Meaningful status dots stay circular. */
+[data-catalog-page] [data-catalog-dot] {
+  border-radius: 9999px;
+}
+
+/* Hidden native radios/checkboxes keep square geometry too. */
+[data-catalog-page] input[type="radio"],
+[data-catalog-page] input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+}
+
+/* Catalog scrollbars: thin, square thumb. */
+[data-catalog-page] .scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+[data-catalog-page] .scroll-area::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+[data-catalog-page] .scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+[data-catalog-page] .scroll-area::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 0;
+  background-clip: content-box;
+  background-color: var(--line-strong);
+}
+
+[data-catalog-page] .scroll-area::-webkit-scrollbar-thumb:hover {
+  background-color: var(--faint);
+}
+
+/* Square keyboard focus outlines; inset where containers clip or frame. */
+[data-catalog-page] :where(a, button, input, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+[data-catalog-root] :where(a, button):focus-visible,
+[data-catalog-page] aside :where(a, button):focus-visible,
+[data-catalog-page]
+  nav[aria-label="Component categories"]
+  :where(a, button):focus-visible {
+  outline-offset: -2px;
+}
+
+[data-catalog-switcher] input[type="radio"]:focus-visible {
+  outline: none;
+}
+
+/* Shared catalog interaction feedback. Colors stay on reduced-motion. */
+[data-catalog-page]
+  :where(a, button, input, label, summary, [role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-catalog-page] .catalog-pressable,
+[data-catalog-page] .catalog-field,
+[data-catalog-page] [data-catalog-switcher] label {
+  touch-action: manipulation;
+}
+
+[data-catalog-page] .catalog-pressable {
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+[data-catalog-page] .catalog-pressable:not(:disabled) {
+  cursor: pointer;
+}
+
+[data-catalog-page]
+  .catalog-pressable:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: translateY(1px);
+  scale: none;
+}
+
+[data-catalog-page] .catalog-field {
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+[data-catalog-page] .catalog-row-arrow {
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+[data-catalog-page] .catalog-row:hover .catalog-row-arrow,
+[data-catalog-page] .catalog-row:focus-visible .catalog-row-arrow {
+  color: var(--foreground);
+  transform: translateX(3px);
+}
+
+/* Category cards: equal-height rows, fixed visible rows, internal scroll. */
+[data-catalog-page] [data-catalog-cards] {
+  grid-auto-rows: 1fr;
+}
+
+[data-catalog-root][data-filtering="true"] [data-catalog-cards] {
+  grid-auto-rows: auto;
+}
+
+[data-catalog-page]
+  [data-catalog-category][data-expanded="true"]
+  [data-catalog-list] {
+  max-height: calc(
+    var(--catalog-row-height) * var(--catalog-visible-rows) + 1px
+  );
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* View switcher indicator tracks the checked segment without JS measurement. */
+[data-catalog-switcher] [data-catalog-switcher-indicator] {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+[data-catalog-switcher]:has(input[value="index"]:checked)
+  [data-catalog-switcher-indicator] {
+  transform: translateX(100%);
+}
+
+[data-catalog-switcher]:has(input[value="previews"]:checked)
+  [data-catalog-switcher-indicator] {
+  transform: translateX(200%);
+}
+
+[data-catalog-switcher] [data-catalog-switcher-segment] {
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+[data-catalog-switcher] label:active [data-catalog-switcher-segment] {
+  background-color: var(--soft-strong);
+}
+
+/* Preview cards keep their press feedback on the card surface. */
+[data-catalog-page] .catalog-preview-card {
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+[data-catalog-page] .catalog-preview-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+[data-catalog-page] .catalog-preview-card:has(a:active) {
+  background-color: var(--soft);
+  transform: translateY(1px);
+}
+
+/* Category row dividers only between visible rows, without changing row height. */
+[data-catalog-list] > li:not([hidden]) ~ li:not([hidden]) > .catalog-row {
+  border-top: 1px solid var(--line);
+}
+
+@media (pointer: coarse) {
+  [data-catalog-page] .catalog-pressable {
+    min-height: 44px;
+  }
+
+  [data-catalog-page] .catalog-icon-control {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  [data-catalog-switcher] [data-catalog-switcher-list] {
+    height: auto;
+  }
+
+  [data-catalog-switcher] [data-catalog-switcher-segment] {
+    height: auto;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-catalog-page]
+    .catalog-pressable:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: none;
+  }
+
+  [data-catalog-page] .catalog-row:hover .catalog-row-arrow,
+  [data-catalog-page] .catalog-row:focus-visible .catalog-row-arrow {
+    transform: none;
+  }
+
+  [data-catalog-page] .catalog-preview-card:hover,
+  [data-catalog-page] .catalog-preview-card:has(a:active) {
+    transform: none;
+  }
+
+  [data-catalog-switcher] [data-catalog-switcher-indicator] {
+    transition: none;
+  }
+}
+
 ::selection {
   background: var(--foreground);
   color: var(--background);

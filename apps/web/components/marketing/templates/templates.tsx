@@ -19,7 +19,7 @@ function BlockCard({ title, description, href, children }: BlockCardProps) {
       href={href}
       className="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-[border-color,box-shadow] duration-300 hover:border-line-strong hover:shadow-[0_20px_48px_-32px_rgba(10,10,11,0.2)]"
     >
-      <div className="overflow-hidden border-b border-line bg-soft">
+      <div className="@container overflow-hidden border-b border-line bg-soft">
         <div className="pointer-events-none origin-top scale-[0.92]">{children}</div>
       </div>
 

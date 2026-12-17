@@ -61,12 +61,12 @@ export function DocsPageHeader({
 }: DocsPageHeaderProps) {
   return (
     <header className="mb-8">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <h1 className="min-w-0 text-display-md font-semibold text-foreground">
           {title}
         </h1>
 
-        <div className="flex shrink-0 items-center gap-2 pt-1.5">
+        <div className="flex shrink-0 items-center gap-2 sm:pt-1.5">
           <CopyPageButton />
           <NavArrow link={previous} direction="previous" />
           <NavArrow link={next} direction="next" />

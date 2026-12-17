@@ -27,11 +27,10 @@ export function CopyCommand({ command }: CopyCommandProps) {
     try {
       await navigator.clipboard.writeText(command);
       setStatus("copied");
+      resetTimer.current = window.setTimeout(() => setStatus("idle"), 1500);
     } catch {
       setStatus("error");
     }
-
-    resetTimer.current = window.setTimeout(() => setStatus("idle"), 2500);
   }
 
   return (
@@ -42,18 +41,24 @@ export function CopyCommand({ command }: CopyCommandProps) {
         size="md"
         onClick={copyCommand}
         aria-label={`Copy install command: ${command}`}
-        className="h-11 w-full"
+        className="catalog-pressable h-11 w-full active:bg-soft"
       >
-        {status === "copied" ? (
-          <Check aria-hidden="true" className="size-3.5" />
-        ) : (
-          <Copy aria-hidden="true" className="size-3.5" />
-        )}
-        <span>{status === "copied" ? "Copied" : "Copy command"}</span>
+        <span className="inline-flex items-center gap-2">
+          {status === "copied" ? (
+            <Check aria-hidden="true" className="size-3.5" />
+          ) : (
+            <Copy aria-hidden="true" className="size-3.5" />
+          )}
+          <span>{status === "copied" ? "Copied" : "Copy command"}</span>
+        </span>
       </Button>
 
       <p aria-live="polite" className="sr-only">
-        {status === "copied" ? "Install command copied to clipboard." : ""}
+        {status === "copied"
+          ? "Install command copied to clipboard."
+          : status === "error"
+            ? "Copy failed. Select the command above and copy it manually."
+            : ""}
       </p>
 
       {status === "error" && (

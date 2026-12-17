@@ -23,6 +23,19 @@ export interface ComponentGroup {
   items: ComponentEntry[];
 }
 
+export interface AlphabeticalGroup {
+  letter: string;
+  items: ComponentEntry[];
+}
+
+export function getCategorySlug(category: string): string {
+  return category.toLowerCase().replace(/\s+/g, "-");
+}
+
+export function getCategoryAnchorId(category: string): string {
+  return `category-${getCategorySlug(category)}`;
+}
+
 export function getComponentGroups(): ComponentGroup[] {
   return componentCategories
     .map((category) => ({
@@ -85,6 +98,34 @@ export function isNew(
   }
 
   return component.addedIn === release;
+}
+
+export function getNewCount(release: string = latestRelease): number {
+  return components.filter((component) => isNew(component, release)).length;
+}
+
+export function getAlphabeticalGroups(): AlphabeticalGroup[] {
+  const sorted = [...components].sort((a, b) =>
+    a.name.localeCompare(b.name, "en"),
+  );
+  const groups: AlphabeticalGroup[] = [];
+
+  for (const component of sorted) {
+    const letter = component.name.trim().charAt(0).toUpperCase();
+    const current = groups[groups.length - 1];
+
+    if (current && current.letter === letter) {
+      current.items.push(component);
+    } else {
+      groups.push({ letter, items: [component] });
+    }
+  }
+
+  return groups;
+}
+
+export function getStarterComponent(): ComponentEntry {
+  return components[0];
 }
 
 export const totalComponents = components.length;
