@@ -4,6 +4,7 @@ import * as React from "react";
 import { Menu, X } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
+import { useLabelId } from "../lib/a11y";
 import { cn } from "../lib/cn";
 import { focusRing } from "../lib/focus-ring";
 import { usePrefersReducedMotion } from "../lib/motion";
@@ -55,6 +56,7 @@ export const FloatingNavbar = React.forwardRef<
   ref
 ) {
   const reduced = usePrefersReducedMotion();
+  const mobileMenuId = `${useLabelId()}-mobile-menu`;
   const shellRef = React.useRef<HTMLElement | null>(null);
   const rootRef = React.useRef<HTMLDivElement | null>(null);
   const trackRef = React.useRef<HTMLDivElement | null>(null);
@@ -206,7 +208,7 @@ export const FloatingNavbar = React.forwardRef<
 
           <div
             ref={trackRef}
-            className="relative hidden min-w-0 flex-1 items-center gap-0.5 sm:flex"
+            className="relative hidden min-w-0 flex-1 items-center gap-0.5 md:flex"
           >
             <span
               ref={indicatorRef}
@@ -241,18 +243,18 @@ export const FloatingNavbar = React.forwardRef<
             })}
           </div>
 
-          <div className="ml-auto hidden items-center gap-1.5 sm:flex">
+          <div className="ml-auto hidden items-center gap-1.5 md:flex">
             {actions}
           </div>
 
           <button
             type="button"
             className={cn(
-              "ml-auto inline-flex size-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-soft hover:text-foreground sm:hidden",
+              "ml-auto inline-flex size-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-soft hover:text-foreground md:hidden",
               focusRing
             )}
             aria-expanded={mobileOpen}
-            aria-controls="floating-navbar-mobile-menu"
+            aria-controls={mobileMenuId}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             onClick={() => setMobileOpen((open) => !open)}
           >
@@ -265,10 +267,10 @@ export const FloatingNavbar = React.forwardRef<
         </nav>
 
         <div
-          id="floating-navbar-mobile-menu"
+          id={mobileMenuId}
           hidden={!mobileOpen}
           className={cn(
-            "absolute inset-x-0 top-[calc(100%+8px)] overflow-hidden rounded-2xl border border-line bg-surface p-2 shadow-lg sm:hidden",
+            "absolute inset-x-0 top-[calc(100%+8px)] overflow-hidden rounded-2xl border border-line bg-surface p-2 shadow-lg md:hidden",
             mobileOpen &&
               "origin-top animate-[scale-in_var(--duration-base)_var(--ease-out)_both]"
           )}

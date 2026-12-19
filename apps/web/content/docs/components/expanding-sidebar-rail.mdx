@@ -1,0 +1,150 @@
+---
+title: Expanding Sidebar Rail
+description: An icon rail that expands on hover, focus or toggle to show labels and nested groups, with tooltips while collapsed.
+category: Components
+---
+
+A compact workspace rail that stays out of the way until you need it. A short hover-intent pause shows a collapsed icon’s tooltip before the rail opens; focus expands it immediately and the header button pins it open. Labels arrive with a short stagger and nested groups reveal in place.
+
+<ComponentPreview stage="center" label="Expanding Sidebar Rail" code={`"use client";
+
+import * as React from "react";
+import { ExpandingSidebarRail } from "@elloraui/ui";
+import { Activity, LayoutDashboard, Rocket, Settings } from "lucide-react";
+
+const items = [
+  { id: "overview", label: "Overview", icon: LayoutDashboard },
+  {
+    id: "deployments",
+    label: "Deployments",
+    icon: Rocket,
+    children: [
+      { id: "production", label: "Production" },
+      { id: "preview", label: "Preview" },
+    ],
+  },
+  { id: "analytics", label: "Analytics", icon: Activity },
+  { id: "settings", label: "Settings", icon: Settings },
+];
+
+export function WorkspaceRail() {
+  return (
+    <ExpandingSidebarRail
+      items={items}
+      activeId="overview"
+      heading="Aperture"
+      persistKey="aperture-rail"
+    />
+  );
+}`} filename="expanding-sidebar-rail-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Navigation.ExpandingSidebarRailDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="expanding-sidebar-rail" />
+
+## Usage
+
+```tsx
+import { ExpandingSidebarRail } from "@elloraui/ui";
+
+<ExpandingSidebarRail
+  items={items}
+  activeId={activeId}
+  heading="Workspace"
+  persistKey="workspace-rail"
+  defaultExpanded={false}
+  onExpandedChange={setExpanded}
+/>
+```
+
+The rail is uncontrolled by default. Pass `expanded` and `onExpandedChange` to own the pinned state; `persistKey` stores only the pinned preference in `localStorage` and never touches the temporary hover state.
+
+## Motion
+
+The rail eases its width over 320ms with `--ease-spring-soft`; labels use the same duration with a 26ms stagger capped at six items. Nested groups use 200ms `--ease-out`. Tooltips use 120ms. Reduced motion removes the stagger and translation, leaving the labels to fade in place.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Tab | Move through items, group toggles and the pin control. |
+| Enter / Space | Follow a link, toggle a nested group or pin the rail. |
+| Esc | Collapse a temporarily expanded rail and return focus to it. |
+
+## Accessibility
+
+- The rail is a labelled `<aside>`; the inner navigation is a labelled `<nav>` landmark.
+- The pin control exposes `aria-expanded`; nested group buttons expose their own expanded state only while the rail is open.
+- Collapsed items keep their accessible labels and show a tooltip while hovered before the rail expands; keyboard focus expands the rail immediately.
+- Active items use `aria-current="page"`; icons are decorative.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "items",
+      type: "SidebarRailItem[]",
+      description: "Navigation items with an id, label and optional icon, href or children.",
+    },
+    {
+      name: "activeId",
+      type: "string",
+      description: "Active item id.",
+    },
+    {
+      name: "activeHref",
+      type: "string",
+      description: "Active URL, matched against item hrefs.",
+    },
+    {
+      name: "expanded",
+      type: "boolean",
+      description: "Controlled pinned expansion state.",
+    },
+    {
+      name: "defaultExpanded",
+      type: "boolean",
+      default: "false",
+      description: "Initial pinned state when uncontrolled.",
+    },
+    {
+      name: "onExpandedChange",
+      type: "(expanded: boolean) => void",
+      description: "Called when the pinned state changes.",
+    },
+    {
+      name: "persistKey",
+      type: "string",
+      description: "localStorage key used to persist the pinned state.",
+    },
+    {
+      name: "heading",
+      type: "string",
+      default: "Workspace",
+      description: "Small heading shown at the top when expanded.",
+    },
+    {
+      name: "label",
+      type: "string",
+      default: "Sidebar",
+      description: "Accessible label for the sidebar landmark.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

@@ -22,12 +22,10 @@ import {
 import {
   Activity,
   Bell,
-  BookOpen,
   Calendar,
   Compass,
   FileText,
   Folder,
-  GitBranch,
   Home,
   LayoutDashboard,
   MessageSquare,
@@ -46,7 +44,7 @@ const navItems: NavItem[] = [
 
 export function FloatingNavbarDemo() {
   return (
-    <div className="relative h-64 w-full max-w-2xl overflow-hidden rounded-xl border border-line bg-background [transform:translateZ(0)]">
+    <div className="relative h-64 w-full max-w-3xl overflow-hidden rounded-xl border border-line bg-background [transform:translateZ(0)]">
       <div aria-hidden="true" className="dot-grid absolute inset-0 opacity-60" />
       <FloatingNavbar
         items={navItems}
@@ -69,8 +67,8 @@ export function FloatingNavbarDemo() {
       <div className="absolute inset-x-0 bottom-5 px-6 text-center">
         <p className="text-sm font-medium text-foreground">Deployments</p>
         <p className="mt-1 text-xs text-faint">
-          Drag this preview scroller or trigger scroll in a page to see the bar
-          hide and return.
+          Anchored here for the preview; on a scrollable page it tucks away and
+          returns on scroll up.
         </p>
       </div>
     </div>
@@ -194,7 +192,7 @@ export function BottomTabBarDemo() {
   const [tab, setTab] = React.useState("orders");
   return (
     <div className="mx-auto w-full max-w-[320px] rounded-[28px] border border-line bg-surface p-2 shadow-sm">
-      <div className="relative h-[430px] overflow-hidden rounded-[22px] border border-line bg-background">
+      <div className="relative h-[430px] overflow-hidden rounded-[22px] border border-line bg-background [transform:translateZ(0)]">
         <div className="p-4">
           <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-faint">
             {tab}
@@ -234,7 +232,7 @@ export function BottomTabBarDemo() {
           label="Shop navigation"
           value={tab}
           onValueChange={setTab}
-          className="absolute inset-x-0 bottom-0 mx-0 max-w-none"
+          className="mx-0 max-w-none"
           items={[
             { id: "home", label: "Home", icon: Home },
             { id: "orders", label: "Orders", icon: Package },
@@ -277,16 +275,27 @@ const railItems: SidebarRailItem[] = [
   { id: "settings", label: "Settings", icon: Settings, href: "#settings" },
 ];
 
+function withRailSelection(
+  items: SidebarRailItem[],
+  setActive: (id: string) => void
+): SidebarRailItem[] {
+  return items.map((item) => {
+    const { href: _href, children, ...rest } = item;
+    void _href;
+    return {
+      ...rest,
+      onClick: () => setActive(item.id),
+      children: children ? withRailSelection(children, setActive) : undefined,
+    };
+  });
+}
+
 export function ExpandingSidebarRailDemo() {
   const [active, setActive] = React.useState("overview");
   return (
     <div className="flex h-80 w-full max-w-xl overflow-hidden rounded-xl border border-line bg-background">
       <ExpandingSidebarRail
-        items={railItems.map((item) =>
-          item.id === "overview"
-            ? { ...item, onClick: () => setActive("overview") }
-            : item
-        )}
+        items={withRailSelection(railItems, setActive)}
         activeId={active}
         heading="Aperture"
       />
@@ -298,9 +307,8 @@ export function ExpandingSidebarRailDemo() {
           Deployment overview
         </p>
         <p className="mt-2 max-w-xs text-xs leading-5 text-muted">
-          Hover or focus the rail to reveal labels and nested links. Pin it open
-          with the chevron button; collapsed items show tooltips only while
-          collapsed.
+          Hover an icon for its tooltip; hold briefly or focus the rail to
+          reveal labels and nested links. Pin it open with the header button.
         </p>
       </div>
     </div>
@@ -409,4 +417,3 @@ export function TocScrollSpyDemo() {
   );
 }
 
-export const navigationDemoIcons = { GitBranch, BookOpen, Terminal };

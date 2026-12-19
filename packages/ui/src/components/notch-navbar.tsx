@@ -2,9 +2,9 @@
 
 import * as React from "react";
 
+import { useLabelId } from "../lib/a11y";
 import { cn } from "../lib/cn";
 import { focusRing } from "../lib/focus-ring";
-import { usePrefersReducedMotion } from "../lib/motion";
 import type { NavItem } from "./floating-navbar";
 
 export interface NotchNavbarProps
@@ -40,17 +40,23 @@ export const NotchNavbar = React.forwardRef<HTMLDivElement, NotchNavbarProps>(
       open,
       defaultOpen = false,
       onOpenChange,
+      onMouseEnter,
+      onMouseLeave,
+      onFocus,
+      onBlur,
       ...props
     },
     ref
   ) {
-    const reduced = usePrefersReducedMotion();
+    const trayId = `${useLabelId()}-tray`;
     const rootRef = React.useRef<HTMLDivElement | null>(null);
+    const dismissedRef = React.useRef(false);
     const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen);
     const [hovered, setHovered] = React.useState(false);
     const [focused, setFocused] = React.useState(false);
     const isControlled = open !== undefined;
     const pinned = isControlled ? open : uncontrolledOpen;
+    const expanded = pinned || hovered || focused;
 
     const setPinned = React.useCallback(
       (next: boolean) => {
@@ -60,7 +66,20 @@ export const NotchNavbar = React.forwardRef<HTMLDivElement, NotchNavbarProps>(
       [isControlled, onOpenChange]
     );
 
-    const expanded = pinned || hovered || focused;
+    const collapse = React.useCallback(
+      (focusTrigger = false) => {
+        dismissedRef.current = true;
+        setPinned(false);
+        setHovered(false);
+        setFocused(false);
+        if (focusTrigger) {
+          rootRef.current
+            ?.querySelector<HTMLElement>("[data-notch-trigger]")
+            ?.focus();
+        }
+      },
+      [setPinned]
+    );
 
     const setRootRef = React.useCallback(
       (node: HTMLDivElement | null) => {
@@ -72,19 +91,15 @@ export const NotchNavbar = React.forwardRef<HTMLDivElement, NotchNavbarProps>(
     );
 
     React.useEffect(() => {
-      if (!pinned) return;
+      if (!expanded) return;
       const onKeyDown = (event: KeyboardEvent) => {
         if (event.key === "Escape") {
-          setPinned(false);
-          setHovered(false);
-          setFocused(false);
-          rootRef.current?.querySelector<HTMLElement>("[data-notch-trigger]")?.focus();
+          collapse(true);
         }
       };
       const onPointerDown = (event: PointerEvent) => {
         if (!rootRef.current?.contains(event.target as Node)) {
-          setPinned(false);
-          setHovered(false);
+          collapse();
         }
       };
       document.addEventListener("keydown", onKeyDown);
@@ -93,21 +108,51 @@ export const NotchNavbar = React.forwardRef<HTMLDivElement, NotchNavbarProps>(
         document.removeEventListener("keydown", onKeyDown);
         document.removeEventListener("pointerdown", onPointerDown, true);
       };
-    }, [pinned, setPinned]);
+    }, [expanded, collapse]);
+
+    const handleTriggerClick = () => {
+      if (pinned) {
+        collapse();
+      } else {
+        dismissedRef.current = false;
+        setPinned(true);
+      }
+    };
+
+    const handleMouseEnter = (event: React.MouseEvent<HTMLDivElement>) => {
+      onMouseEnter?.(event);
+      dismissedRef.current = false;
+      setHovered(true);
+    };
+
+    const handleMouseLeave = (event: React.MouseEvent<HTMLDivElement>) => {
+      onMouseLeave?.(event);
+      dismissedRef.current = false;
+      setHovered(false);
+    };
+
+    const handleFocus = (event: React.FocusEvent<HTMLDivElement>) => {
+      onFocus?.(event);
+      if (dismissedRef.current) return;
+      setFocused(true);
+    };
+
+    const handleBlur = (event: React.FocusEvent<HTMLDivElement>) => {
+      onBlur?.(event);
+      if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+      dismissedRef.current = false;
+      setFocused(false);
+      if (!isControlled) setUncontrolledOpen(false);
+    };
 
     return (
       <div className="pointer-events-none fixed inset-x-0 top-0 z-sticky flex justify-center px-4 pt-0">
         <div
           ref={setRootRef}
-          onMouseEnter={() => !reduced && setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
-          onFocus={() => setFocused(true)}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-              setFocused(false);
-              if (!isControlled) setUncontrolledOpen(false);
-            }
-          }}
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
           className={cn(
             "pointer-events-auto group relative w-full max-w-[440px]",
             className
@@ -116,7 +161,7 @@ export const NotchNavbar = React.forwardRef<HTMLDivElement, NotchNavbarProps>(
         >
           <div
             className={cn(
-              "relative h-[66px] pt-0 transition-[height] duration-slow ease-spring-soft motion-reduce:transition-none",
+              "relative pt-0 transition-[height] duration-slow ease-spring-soft motion-reduce:transition-none",
               expanded ? "h-[66px]" : "h-[62px]"
             )}
           >
@@ -143,8 +188,8 @@ export const NotchNavbar = React.forwardRef<HTMLDivElement, NotchNavbarProps>(
                 type="button"
                 data-notch-trigger
                 aria-expanded={expanded}
-                aria-controls="notch-navbar-tray"
-                onClick={() => setPinned(!pinned)}
+                aria-controls={trayId}
+                onClick={handleTriggerClick}
                 className={cn(
                   "inline-flex max-w-[220px] items-center gap-1.5 truncate rounded-full px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-soft",
                   focusRing
@@ -185,7 +230,7 @@ export const NotchNavbar = React.forwardRef<HTMLDivElement, NotchNavbarProps>(
           </div>
 
           <div
-            id="notch-navbar-tray"
+            id={trayId}
             aria-hidden={!expanded}
             className={cn(
               "absolute inset-x-3 top-[64px] origin-top rounded-b-2xl border-x border-b border-line bg-surface px-3 pb-3 pt-2 shadow-lg",

@@ -26,6 +26,23 @@ export interface TocScrollSpyProps
   offset?: number;
 }
 
+
+/** Find the nearest scrollable ancestor, if the outline lives in a pane. */
+function findScrollRoot(start: HTMLElement | null): HTMLElement | null {
+  let parent = start?.parentElement ?? null;
+  while (parent) {
+    const style = window.getComputedStyle(parent);
+    if (
+      /(auto|scroll|overlay)/.test(style.overflowY) &&
+      parent.scrollHeight > parent.clientHeight + 1
+    ) {
+      return parent;
+    }
+    parent = parent.parentElement;
+  }
+  return null;
+}
+
 /**
  * TocScrollSpy — an "On this page" outline with IntersectionObserver
  * scroll-spy, a vertical indicator that follows the active heading, and a
@@ -60,12 +77,17 @@ export const TocScrollSpy = React.forwardRef<HTMLElement, TocScrollSpyProps>(
     );
 
     // Observe heading visibility and choose the top-most visible heading.
+    // The root is the nearest scroll pane when nested, otherwise the viewport.
     React.useEffect(() => {
       if (headings.length === 0) return;
       const elements = headings
         .map((heading) => document.getElementById(heading.id))
         .filter((node): node is HTMLElement => Boolean(node));
       if (elements.length === 0) return;
+
+      const scrollRoot = findScrollRoot(rootRef.current);
+      const viewportHeight = scrollRoot?.clientHeight ?? window.innerHeight;
+      const rootTop = scrollRoot?.getBoundingClientRect().top ?? 0;
 
       for (const element of elements) {
         element.style.scrollMarginTop = `${offset}px`;
@@ -83,7 +105,7 @@ export const TocScrollSpy = React.forwardRef<HTMLElement, TocScrollSpyProps>(
       if (typeof IntersectionObserver === "undefined") {
         const onScroll = () => {
           visible.clear();
-          const threshold = window.innerHeight * 0.34;
+          const threshold = rootTop + viewportHeight * 0.34;
           for (const element of elements) {
             if (element.getBoundingClientRect().top <= threshold) {
               visible.add(element.id);
@@ -91,9 +113,10 @@ export const TocScrollSpy = React.forwardRef<HTMLElement, TocScrollSpyProps>(
           }
           pickActive();
         };
-        window.addEventListener("scroll", onScroll, { passive: true });
+        const target: HTMLElement | Window = scrollRoot ?? window;
+        target.addEventListener("scroll", onScroll, { passive: true });
         onScroll();
-        return () => window.removeEventListener("scroll", onScroll);
+        return () => target.removeEventListener("scroll", onScroll);
       }
 
       const observer = new IntersectionObserver(
@@ -106,6 +129,7 @@ export const TocScrollSpy = React.forwardRef<HTMLElement, TocScrollSpyProps>(
           pickActive();
         },
         {
+          root: scrollRoot,
           rootMargin: `-${offset}px 0px -62% 0px`,
           threshold: 0,
         }
@@ -152,13 +176,18 @@ export const TocScrollSpy = React.forwardRef<HTMLElement, TocScrollSpyProps>(
     React.useEffect(() => {
       const progress = progressRef.current;
       if (!progress) return;
+      const scrollRoot = findScrollRoot(rootRef.current);
+      const scrollTarget: HTMLElement | Window = scrollRoot ?? window;
       let frame = 0;
       let ticking = false;
 
       const update = () => {
         ticking = false;
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+        const max = scrollRoot
+          ? scrollRoot.scrollHeight - scrollRoot.clientHeight
+          : document.documentElement.scrollHeight - window.innerHeight;
+        const position = scrollRoot ? scrollRoot.scrollTop : window.scrollY;
+        const ratio = max > 0 ? Math.min(Math.max(position / max, 0), 1) : 0;
         progress.style.transform = `scaleY(${Math.max(ratio, 0.02).toFixed(4)})`;
       };
 
@@ -169,10 +198,10 @@ export const TocScrollSpy = React.forwardRef<HTMLElement, TocScrollSpyProps>(
       };
 
       update();
-      window.addEventListener("scroll", onScroll, { passive: true });
+      scrollTarget.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll);
       return () => {
-        window.removeEventListener("scroll", onScroll);
+        scrollTarget.removeEventListener("scroll", onScroll);
         window.removeEventListener("resize", onScroll);
         window.cancelAnimationFrame(frame);
       };

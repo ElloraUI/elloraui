@@ -1,0 +1,144 @@
+---
+title: Speed Dial Fab
+description: A floating action button that fans actions out with staggered motion, rotating plus to close and restoring focus on Escape.
+category: Components
+---
+
+A floating action button for a small set of related actions. The secondary buttons fan out along an arc or a straight line with a short stagger, the plus rotates into a close glyph, and Escape or an outside press closes the dial with focus back on the main button.
+
+<ComponentPreview stage="center" label="Speed Dial Fab" code={`"use client";
+
+import { SpeedDialFab } from "@elloraui/ui";
+import { CalendarPlus, Rocket, Upload, UserPlus } from "lucide-react";
+
+export function ProjectActions() {
+  return (
+    <SpeedDialFab
+      label="Project actions"
+      direction="arc"
+      position="bottom-right"
+      actions={[
+        { id: "deploy", label: "New deployment", icon: Rocket },
+        { id: "upload", label: "Upload build", icon: Upload },
+        { id: "invite", label: "Invite teammate", icon: UserPlus },
+        { id: "schedule", label: "Schedule release", icon: CalendarPlus },
+      ]}
+    />
+  );
+}`} filename="speed-dial-fab-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Actions.SpeedDialFabDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="speed-dial-fab" />
+
+## Usage
+
+```tsx
+import { SpeedDialFab } from "@elloraui/ui";
+
+<SpeedDialFab
+  fixed={false}
+  direction="up"
+  scrim
+  label="Project actions"
+  actions={actions}
+  onOpenChange={setOpen}
+/>
+```
+
+Set `fixed={false}` for an inline demo or a contained panel. `direction` accepts `up`, `down`, `left`, `right` or `arc`; `position` chooses the viewport corner when fixed. The optional scrim dims the page behind an open dial.
+
+## Motion
+
+Actions fan out with 320ms `--ease-spring-soft` and a 28ms stagger capped at five items; closing reverses with a shorter 20ms stagger. The plus rotates 320ms. Reduced motion removes the fan and scale, leaving the buttons in place with a short opacity change.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Tab | Move from the main FAB into the open actions. |
+| Enter / Space | Open the dial, run the focused action, or close the dial. |
+| Arrow keys | Move focus between actions while the menu is open. |
+| Home / End | Move to the first or last action. |
+| Esc | Close the dial and return focus to the main FAB. |
+
+## Accessibility
+
+- The main control is a button with `aria-haspopup="menu"`, `aria-expanded` and `aria-controls`.
+- Actions are `role="menuitem"` buttons with explicit labels; tooltips are `aria-hidden` duplicates.
+- The menu container is `aria-hidden` when closed and its buttons leave the tab order.
+- Escape and outside presses close the dial; Escape and action selection restore focus to the FAB.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "actions",
+      type: "SpeedDialAction[]",
+      description: "Secondary actions with an id, label and icon.",
+    },
+    {
+      name: "direction",
+      type: "\"up\" | \"down\" | \"left\" | \"right\" | \"arc\"",
+      default: "up",
+      description: "Layout direction of the action fan.",
+    },
+    {
+      name: "position",
+      type: "\"bottom-right\" | \"bottom-left\" | \"top-right\" | \"top-left\"",
+      default: "bottom-right",
+      description: "Viewport corner when fixed.",
+    },
+    {
+      name: "scrim",
+      type: "boolean",
+      default: "false",
+      description: "Dim the page behind an open fixed dial.",
+    },
+    {
+      name: "fixed",
+      type: "boolean",
+      default: "true",
+      description: "Position the dial fixed to a viewport corner.",
+    },
+    {
+      name: "label",
+      type: "string",
+      default: "Actions",
+      description: "Accessible label for the main FAB.",
+    },
+    {
+      name: "open",
+      type: "boolean",
+      description: "Controlled open state.",
+    },
+    {
+      name: "defaultOpen",
+      type: "boolean",
+      default: "false",
+      description: "Initial open state when uncontrolled.",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      description: "Called when the open state changes.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

@@ -1,0 +1,118 @@
+---
+title: Shimmer Border Button
+description: A hairline button with a conic-gradient border sweep driven by a registered angle property and graceful fallback.
+category: Components
+---
+
+A quiet way to make one action feel alive. A one-pixel conic border sweeps around the button using a registered `@property` angle; browsers without support keep a static hairline gradient. The inner surface stays flat, so the label is always legible.
+
+<ComponentPreview stage="center" label="Shimmer Border Button" code={`"use client";
+
+import { ShimmerBorderButton } from "@elloraui/ui";
+
+export function SyncActions() {
+  return (
+    <div className="flex items-center gap-3">
+      <ShimmerBorderButton>Generate report</ShimmerBorderButton>
+      <ShimmerBorderButton
+        variant="primary"
+        trigger="always"
+        speed={2.2}
+      >
+        Sync workspace
+      </ShimmerBorderButton>
+    </div>
+  );
+}`} filename="shimmer-border-button-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Actions.ShimmerBorderButtonDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="shimmer-border-button" />
+
+## Usage
+
+```tsx
+import { ShimmerBorderButton } from "@elloraui/ui";
+
+<ShimmerBorderButton
+  trigger="hover"
+  speed={3.2}
+  colorFrom="var(--foreground)"
+  colorTo="var(--muted)"
+>
+  Generate report
+</ShimmerBorderButton>
+```
+
+`trigger="hover"` pauses the sweep until hover or keyboard focus; `trigger="always"` keeps it running. Colors accept any CSS color, including theme tokens.
+
+## Motion
+
+The border angle animates over `speed` seconds with a linear timing function because it is a continuous sweep. The button press uses 120ms `--ease-out`; color and border changes use 120ms. With reduced motion the sweep stops and the static gradient remains. Browsers without `@property` keep the static fallback.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Tab | Focus the button; the sweep starts when `trigger="hover"`. |
+| Enter / Space | Activate the button. |
+
+## Accessibility
+
+- The component is a native button and forwards `type`, `disabled`, `aria-*` and other button attributes.
+- The animated border layer is `aria-hidden`; it does not add to the accessible name.
+- The focus ring is drawn outside the animated border so it remains visible in both themes.
+- Reduced motion removes the sweep without removing the button affordance.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "variant",
+      type: "\"default\" | \"primary\"",
+      default: "default",
+      description: "Visual surface behind the animated border.",
+    },
+    {
+      name: "speed",
+      type: "number",
+      default: "3.2",
+      description: "Seconds for one full rotation of the border shimmer.",
+    },
+    {
+      name: "colorFrom",
+      type: "string",
+      default: "var(--foreground)",
+      description: "Bright leading color of the conic sweep.",
+    },
+    {
+      name: "colorTo",
+      type: "string",
+      default: "var(--muted)",
+      description: "Secondary color of the conic sweep.",
+    },
+    {
+      name: "trigger",
+      type: "\"hover\" | \"always\"",
+      default: "hover",
+      description: "Pause the sweep until hover or keyboard focus.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

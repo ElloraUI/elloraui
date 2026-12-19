@@ -95,7 +95,7 @@ export const FullscreenMenu = React.forwardRef<HTMLDivElement, FullscreenMenuPro
       [ref]
     );
 
-    useScrollLock(isOpen && mounted);
+    useScrollLock(mounted);
     useEscapeKey(isOpen, setOpen);
     useReturnFocus(isOpen);
     useFocusTrap(panelRef, isOpen && mounted);
@@ -109,11 +109,11 @@ export const FullscreenMenu = React.forwardRef<HTMLDivElement, FullscreenMenuPro
 
       setVisible(false);
       if (!mounted) return;
-      if (reduced) {
-        setMounted(false);
-        return;
-      }
-      const timer = window.setTimeout(() => setMounted(false), 340);
+      // Match the panel's exit transition (opacity fade when reduced).
+      const timer = window.setTimeout(
+        () => setMounted(false),
+        reduced ? 120 : 480
+      );
       return () => window.clearTimeout(timer);
     }, [isOpen, mounted, reduced]);
 
@@ -170,7 +170,8 @@ export const FullscreenMenu = React.forwardRef<HTMLDivElement, FullscreenMenuPro
               onClick={() => setOpen(false)}
               className={cn(
                 "fixed inset-0 z-[55] bg-foreground/20 transition-opacity duration-slow ease-out motion-reduce:transition-none",
-                showPanel ? "opacity-100" : "opacity-0"
+                showPanel ? "opacity-100" : "opacity-0",
+                !isOpen && "pointer-events-none"
               )}
             />
             <div
@@ -186,7 +187,8 @@ export const FullscreenMenu = React.forwardRef<HTMLDivElement, FullscreenMenuPro
                 reduced
                   ? "transition-opacity duration-fast ease-out"
                   : "transition-[clip-path] duration-slower ease-spring-soft",
-                showPanel ? "opacity-100" : "opacity-0"
+                showPanel ? "opacity-100" : "opacity-0",
+                !isOpen && "pointer-events-none"
               )}
               style={
                 reduced

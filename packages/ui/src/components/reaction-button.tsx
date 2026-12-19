@@ -56,7 +56,7 @@ function RollingNumber({
               !reduced &&
                 "transition-transform duration-slow ease-spring-soft will-change-transform"
             )}
-            style={{ transform: `translate3d(0, -${Number(digit)}em, 0)` }}
+            style={{ transform: `translate3d(0, -${(Number(digit) * 1.1).toFixed(1)}em, 0)` }}
           >
             {Array.from({ length: 10 }, (_, number) => (
               <span
@@ -88,6 +88,7 @@ export const ReactionButton = React.forwardRef<
     active,
     defaultActive = false,
     onChange,
+    onClick,
     label = "Like",
     disabled,
     type = "button",
@@ -117,7 +118,7 @@ export const ReactionButton = React.forwardRef<
     []
   );
 
-  const handleClick = () => {
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (disabled) return;
     const nextActive = !isActive;
     const nextCount = Math.max(0, displayCount + (nextActive ? 1 : -1));
@@ -133,6 +134,7 @@ export const ReactionButton = React.forwardRef<
       }, 680);
     }
     onChange?.({ active: nextActive, count: nextCount });
+    onClick?.(event);
   };
 
   return (

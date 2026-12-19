@@ -1,0 +1,126 @@
+---
+title: Floating Navbar
+description: A centered floating pill navbar with a sliding active indicator, scroll-aware hiding and a compact mobile menu.
+category: Components
+---
+
+A navigation bar that floats just below the top edge instead of pinning a full-width bar to it. The compact footprint keeps the page content close, while the sliding active pill and scroll-aware reveal make the current section obvious without adding visual noise.
+
+<ComponentPreview stage="fill" label="Floating Navbar" code={`"use client";
+
+import { FloatingNavbar } from "@elloraui/ui";
+import { Activity, Compass, FileText, Rocket } from "lucide-react";
+
+const items = [
+  { label: "Overview", href: "#overview", icon: Compass },
+  { label: "Deployments", href: "#deployments", icon: Rocket },
+  { label: "Usage", href: "#usage", icon: Activity },
+  { label: "Changelog", href: "#changelog", icon: FileText },
+];
+
+export function WorkspaceNav() {
+  return (
+    <FloatingNavbar
+      items={items}
+      activeHref="#deployments"
+      logo={<span className="font-semibold">Aperture</span>}
+      actions={<a href="#new">New project</a>}
+    />
+  );
+}`} filename="floating-navbar-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Navigation.FloatingNavbarDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="floating-navbar" />
+
+## Usage
+
+```tsx
+import { FloatingNavbar } from "@elloraui/ui";
+
+<FloatingNavbar
+  items={[
+    { label: "Overview", href: "/overview" },
+    { label: "Deployments", href: "/deployments" },
+  ]}
+  activeHref="/deployments"
+  logo={<Logo />}
+  actions={<Button size="xs">New project</Button>}
+/>
+```
+
+The bar is `position: fixed` by default. Give a parent `transform` (for example `[transform:translateZ(0)]`) when you need to contain it inside a demo frame or a scrolling panel. Set `hideOnScroll={false}` for embedded navigation.
+
+## Motion
+
+The indicator uses `--duration-slow` (320ms) and `--ease-spring-soft` for a short lead-and-follow settle. The hide/reveal transform is 320ms `--ease-out`; color changes use 120ms. With reduced motion the bar fades without translating and the indicator jumps directly to the active item.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Tab | Move through links, actions and the mobile menu button. |
+| Enter | Follow the focused link. |
+| Esc | Close the compact mobile menu. |
+
+## Accessibility
+
+- The bar is a labelled `<nav>` landmark; the active link carries `aria-current="page"`.
+- The mobile menu button exposes `aria-expanded` and `aria-controls`; links remain in the DOM but hidden when closed.
+- Scroll hiding is decorative: focus always reveals the bar, and the page never loses keyboard access to navigation.
+- The sliding pill is `aria-hidden`; it is a visual duplicate of the active link.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "items",
+      type: "NavItem[]",
+      description: "Navigation destinations; each item has a label, href and optional icon.",
+    },
+    {
+      name: "activeHref",
+      type: "string",
+      description: "URL of the current page; receives `aria-current=\"page\"`.",
+    },
+    {
+      name: "logo",
+      type: "ReactNode",
+      description: "Brand mark rendered at the start of the bar.",
+    },
+    {
+      name: "actions",
+      type: "ReactNode",
+      description: "Trailing actions; also shown inside the compact menu.",
+    },
+    {
+      name: "hideOnScroll",
+      type: "boolean",
+      default: "true",
+      description: "Hide when scrolling down and reveal on the next upward scroll.",
+    },
+    {
+      name: "offset",
+      type: "number",
+      default: "16",
+      description: "Distance from the top of the viewport in pixels.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

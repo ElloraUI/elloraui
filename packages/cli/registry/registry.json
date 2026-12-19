@@ -2,7 +2,7 @@
   "name": "elloraui",
   "version": "0.2.0",
   "homepage": "https://elloraui.com",
-  "generatedAt": "2026-12-19T10:18:56.461Z",
+  "generatedAt": "2026-12-19T15:02:10.581Z",
   "styles": "styles",
   "items": [
     {
@@ -1232,6 +1232,7 @@
       ],
       "files": [
         "components/ui/floating-navbar.tsx",
+        "components/ui/ellora/lib/a11y.ts",
         "components/ui/ellora/lib/cn.ts",
         "components/ui/ellora/lib/focus-ring.ts",
         "components/ui/ellora/lib/motion.ts"
@@ -1256,6 +1257,7 @@
       "files": [
         "components/ui/floating-navbar.tsx",
         "components/ui/notch-navbar.tsx",
+        "components/ui/ellora/lib/a11y.ts",
         "components/ui/ellora/lib/cn.ts",
         "components/ui/ellora/lib/focus-ring.ts",
         "components/ui/ellora/lib/motion.ts"
@@ -1502,7 +1504,8 @@
         "components/ui/ellora/lib/a11y.ts",
         "components/ui/ellora/lib/cn.ts",
         "components/ui/ellora/lib/focus-ring.ts",
-        "components/ui/ellora/lib/motion-engine.ts"
+        "components/ui/ellora/lib/motion-engine.ts",
+        "components/ui/ellora/lib/motion.ts"
       ]
     },
     {

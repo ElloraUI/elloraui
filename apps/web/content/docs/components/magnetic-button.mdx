@@ -1,0 +1,101 @@
+---
+title: Magnetic Button
+description: A Button that leans toward the pointer within a radius and springs back, with a slightly stronger inner label.
+category: Components
+---
+
+A restrained pointer affordance for high-emphasis actions. Within a small radius the button follows the cursor by a few pixels, while the label travels slightly farther to create depth. Outside the radius, or on touch and reduced motion, it behaves like an ordinary button.
+
+<ComponentPreview stage="center" label="Magnetic Button" code={`"use client";
+
+import { MagneticButton } from "@elloraui/ui";
+
+export function DeployActions() {
+  return (
+    <div className="flex items-center gap-3">
+      <MagneticButton>Deploy changes</MagneticButton>
+      <MagneticButton variant="outline" strength={0.18}>
+        Preview
+      </MagneticButton>
+    </div>
+  );
+}`} filename="magnetic-button-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Actions.MagneticButtonDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="magnetic-button" />
+
+## Usage
+
+```tsx
+import { MagneticButton } from "@elloraui/ui";
+
+<MagneticButton strength={0.28} radius={96} labelStrength={1.45}>
+  Deploy changes
+</MagneticButton>
+```
+
+`MagneticButton` accepts every `Button` prop, including `variant`, `size` and `loading`. It intentionally does not enable the Button's own `effect="magnetic"`; use one magnetic system at a time.
+
+## Button props
+
+All `Button` props are forwarded, including `variant`, `size`, `loading`, `disabled` and `type`.
+
+## Motion
+
+A rAF loop eases the button toward the pointer with an 18ms damp and clamps the offset to 11px horizontally and 8px vertically. The label uses a 1.45 multiplier for depth. Reduced motion, touch pointers and disabled/loading states skip the effect entirely.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Tab | Focus the button; focus is unaffected by the pointer offset. |
+| Enter / Space | Activate the button. |
+
+## Accessibility
+
+- The component renders the same accessible button as `Button`; it does not replace the native element.
+- Pointer movement is decorative and never changes the accessible name or focus target.
+- On touch and with `prefers-reduced-motion`, the magnetic transform is disabled and the label does not move.
+- Disabled and loading states cannot be magnetized.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "strength",
+      type: "number",
+      default: "0.28",
+      description: "How strongly the button follows the pointer (0\u20131).",
+    },
+    {
+      name: "radius",
+      type: "number",
+      default: "96",
+      description: "Distance in pixels around the button where the magnetic field applies.",
+    },
+    {
+      name: "labelStrength",
+      type: "number",
+      default: "1.45",
+      description: "Multiplier for the inner label follow distance.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

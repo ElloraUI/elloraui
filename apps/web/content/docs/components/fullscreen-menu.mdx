@@ -1,0 +1,132 @@
+---
+title: Fullscreen Menu
+description: A full-page menu revealed with a clip-path circle, staggered large links, focus trap and scroll lock.
+category: Components
+---
+
+A full-page navigation overlay for small screens or editorial sites. It opens from the exact position of the toggle with a circular clip-path reveal, presents large numbered destinations with a quiet hover offset, and closes with a proper focus trap and scroll lock.
+
+<ComponentPreview stage="center" label="Fullscreen Menu" code={`"use client";
+
+import { FullscreenMenu } from "@elloraui/ui";
+
+export function SiteMenu() {
+  return (
+    <FullscreenMenu
+      eyebrow="ElloraUI"
+      items={[
+        { label: "Overview", href: "#overview", description: "Components, blocks and templates" },
+        { label: "Deployments", href: "#deployments", description: "Environments and release history" },
+        { label: "Changelog", href: "#changelog", description: "What shipped this week" },
+        { label: "Settings", href: "#settings", description: "Workspace preferences" },
+      ]}
+      footer={<span>Monochrome components for Tailwind CSS</span>}
+    />
+  );
+}`} filename="fullscreen-menu-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Navigation.FullscreenMenuDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="fullscreen-menu" />
+
+## Usage
+
+```tsx
+import { FullscreenMenu } from "@elloraui/ui";
+
+<FullscreenMenu
+  items={links}
+  eyebrow="Navigate"
+  open={open}
+  onOpenChange={setOpen}
+  footer={<span>v0.2.0</span>}
+/>
+```
+
+The trigger is built in. Use the controlled pair when the menu is opened from another control; otherwise `defaultOpen` and the trigger are enough. The overlay renders through a portal after mount, so it is safe in server-rendered pages.
+
+## Motion
+
+The circle reveal uses 480ms `--ease-spring-soft` on open and `--ease-in-out` on close, so exits are calmer than entries. Link rows stagger by 32ms (capped at six) and the footer arrives after 320ms. Reduced motion replaces the clip-path with a 120ms opacity fade.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Tab | Cycle through the close button and menu links; focus is trapped. |
+| Enter / Space | Open the menu from the trigger or follow a link. |
+| Esc | Close the menu and restore focus to the trigger. |
+
+## Accessibility
+
+- The overlay is a modal `role="dialog"` with `aria-modal="true"` and a label; the trigger exposes `aria-expanded` and `aria-controls`.
+- Body scroll is locked while the overlay is open, and focus returns to the previously focused element on close.
+- Large link rows remain ordinary anchors; the numeric index and arrow are decorative.
+- The backdrop is `aria-hidden` and click-to-close; the close button has an explicit label.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "items",
+      type: "FullscreenMenuItem[]",
+      description: "Menu destinations with a label, href and optional description.",
+    },
+    {
+      name: "open",
+      type: "boolean",
+      description: "Controlled open state.",
+    },
+    {
+      name: "defaultOpen",
+      type: "boolean",
+      default: "false",
+      description: "Initial open state when uncontrolled.",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      description: "Called when the open state changes.",
+    },
+    {
+      name: "eyebrow",
+      type: "string",
+      default: "Navigate",
+      description: "Small eyebrow above the links.",
+    },
+    {
+      name: "footer",
+      type: "ReactNode",
+      description: "Content rendered at the bottom of the overlay.",
+    },
+    {
+      name: "openLabel",
+      type: "string",
+      default: "Open menu",
+      description: "Accessible label for the trigger when closed.",
+    },
+    {
+      name: "closeLabel",
+      type: "string",
+      default: "Close menu",
+      description: "Accessible label for the close controls.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

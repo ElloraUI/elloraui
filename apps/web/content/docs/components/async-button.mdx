@@ -1,0 +1,117 @@
+---
+title: Async Button
+description: A promise-aware button moving through idle, loading, success and error with cross-faded content and eased width.
+category: Components
+---
+
+A button that tells the truth about a request. It moves through idle, loading, success and error states, cross-fades the content in place, and eases the container to the new width so the surrounding layout does not jump. Double submits are blocked while the promise is pending.
+
+<ComponentPreview stage="center" label="Async Button" code={`"use client";
+
+import { AsyncButton } from "@elloraui/ui";
+
+export function SaveChanges() {
+  return (
+    <AsyncButton
+      loadingLabel="Saving…"
+      successLabel="Saved"
+      onClick={async () => {
+        await saveWorkspace();
+      }}
+    >
+      Save changes
+    </AsyncButton>
+  );
+}`} filename="async-button-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Actions.AsyncButtonDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="async-button" />
+
+## Usage
+
+```tsx
+import { AsyncButton } from "@elloraui/ui";
+
+<AsyncButton
+  loadingLabel="Saving…"
+  successLabel="Saved"
+  errorLabel="Try again"
+  resetDelay={1800}
+  onClick={() => saveWorkspace()}
+>
+  Save changes
+</AsyncButton>
+```
+
+Return a promise from `onClick` to enter the loading state. Resolve for success, reject for error. The button returns to idle after `resetDelay`; the promise is never left unhandled.
+
+## Motion
+
+Content cross-fades with a 2px blur over 200ms `--ease-out`; the width tween is 320ms `--ease-out` from the previous measured width. The spinner uses the existing linear rotation. Reduced motion removes the width tween and blur, keeping the opacity swap.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Tab | Focus the button. |
+| Enter / Space | Start the request; repeated presses are ignored until it settles. |
+
+## Accessibility
+
+- The button sets `aria-busy` while loading and announces each state through a polite live region.
+- The visible label changes are accompanied by the live announcement, so success and failure are not color-only.
+- The button is not disabled while loading; instead the handler guards against double submits, keeping focus and `aria-busy` semantics intact.
+- All `Button` props are forwarded, including `variant` and `size`.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "onClick",
+      type: "(event) => void | Promise<unknown>",
+      description: "Promise-returning click handler; resolve for success, reject for error.",
+    },
+    {
+      name: "loadingLabel",
+      type: "string",
+      default: "Saving\u2026",
+      description: "Label shown while the promise is pending.",
+    },
+    {
+      name: "successLabel",
+      type: "string",
+      default: "Saved",
+      description: "Label shown briefly after the promise resolves.",
+    },
+    {
+      name: "errorLabel",
+      type: "string",
+      default: "Try again",
+      description: "Label shown briefly after the promise rejects.",
+    },
+    {
+      name: "resetDelay",
+      type: "number",
+      default: "1800",
+      description: "How long success or error stays visible before returning to idle.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

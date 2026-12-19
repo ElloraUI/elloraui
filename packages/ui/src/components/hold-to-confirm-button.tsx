@@ -41,6 +41,12 @@ export const HoldToConfirmButton = React.forwardRef<
     variant = "danger",
     resetDelay = 1800,
     disabled,
+    onPointerDown: onPointerDownProp,
+    onPointerUp: onPointerUpProp,
+    onPointerCancel: onPointerCancelProp,
+    onKeyDown: onKeyDownProp,
+    onKeyUp: onKeyUpProp,
+    onBlur: onBlurProp,
     ...props
   },
   ref
@@ -198,24 +204,37 @@ export const HoldToConfirmButton = React.forwardRef<
         disabled={disabled}
         aria-describedby={undefined}
         onPointerDown={(event) => {
-          if (event.button !== 0) return;
+          onPointerDownProp?.(event);
+          if (event.defaultPrevented || event.button !== 0) return;
           event.currentTarget.setPointerCapture?.(event.pointerId);
           startHold();
         }}
-        onPointerUp={releaseHold}
-        onPointerCancel={releaseHold}
+        onPointerUp={(event) => {
+          releaseHold();
+          onPointerUpProp?.(event);
+        }}
+        onPointerCancel={(event) => {
+          releaseHold();
+          onPointerCancelProp?.(event);
+        }}
         onKeyDown={(event) => {
+          onKeyDownProp?.(event);
+          if (event.defaultPrevented) return;
           if (event.key !== " " && event.key !== "Enter") return;
           event.preventDefault();
           if (event.repeat) return;
           startHold();
         }}
         onKeyUp={(event) => {
+          onKeyUpProp?.(event);
           if (event.key !== " " && event.key !== "Enter") return;
           event.preventDefault();
           releaseHold();
         }}
-        onBlur={releaseHold}
+        onBlur={(event) => {
+          releaseHold();
+          onBlurProp?.(event);
+        }}
         onClick={(event) => event.preventDefault()}
         className={cn(
           "group relative inline-flex h-10 select-none items-center justify-center gap-2 overflow-hidden rounded-lg border px-4 text-sm font-medium",

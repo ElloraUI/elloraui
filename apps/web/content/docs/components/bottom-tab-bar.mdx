@@ -1,0 +1,124 @@
+---
+title: Bottom Tab Bar
+description: A mobile bottom navigation bar with a gliding pill, grid-column label expansion, badges and safe-area support.
+category: Components
+---
+
+A thumb-friendly navigation surface for narrow screens. The active icon gets a soft pill that glides between positions, while its label expands in place using animated grid columns instead of a width transition. Badges stay compact, and the bar respects the device safe area.
+
+<ComponentPreview stage="center" label="Bottom Tab Bar" code={`"use client";
+
+import * as React from "react";
+import { BottomTabBar } from "@elloraui/ui";
+import { Bell, Home, Package, User } from "lucide-react";
+
+export function ShopTabs() {
+  const [tab, setTab] = React.useState("orders");
+
+  return (
+    <BottomTabBar
+      label="Shop navigation"
+      value={tab}
+      onValueChange={setTab}
+      items={[
+        { id: "home", label: "Home", icon: Home },
+        { id: "orders", label: "Orders", icon: Package },
+        { id: "inbox", label: "Inbox", icon: Bell, badge: 3 },
+        { id: "account", label: "Account", icon: User },
+      ]}
+    />
+  );
+}`} filename="bottom-tab-bar-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Navigation.BottomTabBarDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="bottom-tab-bar" />
+
+## Usage
+
+```tsx
+import { BottomTabBar } from "@elloraui/ui";
+
+<BottomTabBar
+  label="Shop navigation"
+  value={tab}
+  onValueChange={setTab}
+  items={[
+    { id: "home", label: "Home", icon: Home },
+    { id: "orders", label: "Orders", icon: Package },
+    { id: "inbox", label: "Inbox", icon: Bell, badge: 3 },
+  ]}
+/>
+```
+
+The bar is fixed to the bottom of the viewport by default and adds `env(safe-area-inset-bottom)` padding. In a contained demo or a desktop preview, give an ancestor a `transform` to create a containing block, or override positioning with `className`.
+
+## Motion
+
+The active pill uses 320ms `--ease-spring-soft`; the label grid track and fade use the same curve. Badge and color changes use 120ms. Reduced motion removes the pill and label movement, leaving a short opacity change.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Tab | Move to the active tab; inactive tabs use a roving tabindex. |
+| Arrow Left / Right | Select and focus the previous or next tab. |
+| Home / End | Select the first or last tab. |
+| Enter / Space | Activate the focused tab. |
+
+## Accessibility
+
+- The root is a labelled `<nav>` landmark; each tab carries `aria-current="page"` when active.
+- Badges expose a readable label ("3 unread" or "New") instead of relying on the dot alone.
+- The active label remains in the accessibility tree while visually collapsed, so every tab has a name.
+- Safe-area padding keeps targets clear of the home indicator.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "items",
+      type: "BottomTabItem[]",
+      description: "Destinations, typically three to five; each has an id, label and icon.",
+    },
+    {
+      name: "value",
+      type: "string",
+      description: "Controlled active item id.",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      default: "first item",
+      description: "Initial active item id when uncontrolled.",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "Called when the active item changes.",
+    },
+    {
+      name: "label",
+      type: "string",
+      default: "Bottom navigation",
+      description: "Accessible name for the navigation landmark.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

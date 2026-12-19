@@ -49,6 +49,7 @@ export const BottomTabBar = React.forwardRef<HTMLElement, BottomTabBarProps>(
       defaultValue,
       onValueChange,
       label = "Bottom navigation",
+      onKeyDown: onKeyDownProp,
       ...props
     },
     ref
@@ -122,6 +123,8 @@ export const BottomTabBar = React.forwardRef<HTMLElement, BottomTabBarProps>(
     };
 
     const onKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+      onKeyDownProp?.(event);
+      if (event.defaultPrevented) return;
       if (event.key === "ArrowRight") {
         event.preventDefault();
         move(1);

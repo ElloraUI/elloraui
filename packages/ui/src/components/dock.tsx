@@ -112,7 +112,7 @@ export const Dock = React.forwardRef<HTMLDivElement, DockProps>(
         });
 
         applyTransforms();
-        if (moving || pointerXRef.current !== null) {
+        if (moving) {
           rafRef.current = window.requestAnimationFrame(loop);
         }
       },
@@ -192,7 +192,7 @@ export const Dock = React.forwardRef<HTMLDivElement, DockProps>(
           role="toolbar"
           aria-label="Dock"
           className={cn(
-            "inline-flex items-end gap-2 rounded-2xl border border-line bg-surface/85 px-3 pb-2 pt-3 shadow-[0_1px_2px_rgb(0_0_0/0.05),0_16px_36px_-18px_rgb(0_0_0/0.35)] backdrop-blur-xl",
+            "relative inline-flex items-end gap-2 rounded-2xl border border-line bg-surface/85 px-3 pb-2 pt-3 shadow-[0_1px_2px_rgb(0_0_0/0.05),0_16px_36px_-18px_rgb(0_0_0/0.35)] backdrop-blur-xl",
             className
           )}
           {...props}

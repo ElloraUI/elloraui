@@ -1,0 +1,140 @@
+---
+title: Dynamic Island Nav
+description: A compact pill navigation that morphs between section title, full links and a transient notification with progress ring.
+category: Components
+---
+
+A navigation control built around a single changing surface. Idle shows where you are, expanded reveals the full link row, and an imperative `notify()` call briefly turns the island into a status pill with a progress ring. The container is measured with ResizeObserver and eased with a transform-based FLIP, so switching states never causes layout shift.
+
+<ComponentPreview stage="center" label="Dynamic Island Nav" code={`"use client";
+
+import * as React from "react";
+import {
+  DynamicIslandNav,
+  type DynamicIslandNavHandle,
+} from "@elloraui/ui";
+import { Activity, Compass, FileText } from "lucide-react";
+
+export function IslandNav() {
+  const island = React.useRef<DynamicIslandNavHandle>(null);
+
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <DynamicIslandNav
+        ref={island}
+        activeHref="#usage"
+        items={[
+          { label: "Overview", href: "#overview", icon: Compass },
+          { label: "Usage", href: "#usage", icon: Activity },
+          { label: "Changelog", href: "#changelog", icon: FileText },
+        ]}
+      />
+      <button onClick={() => island.current?.notify("Deploy finished")}>
+        Notify
+      </button>
+    </div>
+  );
+}`} filename="dynamic-island-nav-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Navigation.DynamicIslandNavDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="dynamic-island-nav" />
+
+## Usage
+
+```tsx
+import * as React from "react";
+import {
+  DynamicIslandNav,
+  type DynamicIslandNavHandle,
+} from "@elloraui/ui";
+
+const island = React.useRef<DynamicIslandNavHandle>(null);
+
+<DynamicIslandNav ref={island} items={items} activeHref="/usage" />
+<button onClick={() => island.current?.notify("Deploy finished")}>
+  Notify
+</button>
+```
+
+Pass `state` and `onStateChange` to own the state machine, or use `defaultState` and the ref for an uncontrolled island. `notify()` returns to the state that was active before the notification.
+
+## Motion
+
+State changes use a 320ms transform FLIP with `--ease-out`, while content cross-fades over 320ms with a 2px blur. The progress ring is a 2.2s linear stroke (it is a timer, not decorative motion). Reduced motion skips the FLIP and blur and keeps the content swap as a short opacity change.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Tab | Move between the idle trigger, links and the collapse button. |
+| Enter / Space | Open the island from the idle state or follow the focused link. |
+| Esc | Collapse the expanded link row back to the current section. |
+
+## Accessibility
+
+- The idle control is a button labelled with the current section; the expanded state is a labelled `<nav>` landmark.
+- The active link receives `aria-current="page"`; the notification is a polite `role="status"` region.
+- The progress ring is `aria-hidden`; the message carries the meaning.
+- All states keep a visible focus ring and can be reached without a pointer.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "items",
+      type: "NavItem[]",
+      description: "Destinations shown in the expanded state.",
+    },
+    {
+      name: "activeHref",
+      type: "string",
+      description: "Current page URL.",
+    },
+    {
+      name: "state",
+      type: "DynamicIslandState",
+      description: "Controlled state: idle, expanded or action.",
+    },
+    {
+      name: "defaultState",
+      type: "DynamicIslandState",
+      default: "idle",
+      description: "Initial state when uncontrolled.",
+    },
+    {
+      name: "onStateChange",
+      type: "(state: DynamicIslandState) => void",
+      description: "Called when the requested state changes.",
+    },
+    {
+      name: "notifyLabel",
+      type: "string",
+      default: "Deploy finished",
+      description: "Default message used by `notify()`.",
+    },
+    {
+      name: "notifyDuration",
+      type: "number",
+      default: "2200",
+      description: "How long the action state stays visible, in milliseconds.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

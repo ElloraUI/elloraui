@@ -128,9 +128,14 @@ export function AsyncButtonDemo() {
           errorLabel="Retry publish"
           onClick={async () => {
             setResult("Publishing");
-            await new Promise((_, reject) =>
-              window.setTimeout(() => reject(new Error("Offline")), 1100)
-            );
+            try {
+              await new Promise((_, reject) =>
+                window.setTimeout(() => reject(new Error("Offline")), 1100)
+              );
+            } catch (error) {
+              setResult("Publish failed");
+              throw error;
+            }
           }}
         >
           Publish

@@ -53,10 +53,21 @@ const positionClasses: Record<
   "top-left": "top-6 left-6",
 };
 
+const arcStartAngle: Record<
+  NonNullable<SpeedDialFabProps["position"]>,
+  number
+> = {
+  "bottom-right": Math.PI,
+  "bottom-left": -Math.PI / 2,
+  "top-right": Math.PI / 2,
+  "top-left": 0,
+};
+
 function actionOffset(
   index: number,
   total: number,
-  direction: NonNullable<SpeedDialFabProps["direction"]>
+  direction: NonNullable<SpeedDialFabProps["direction"]>,
+  position: NonNullable<SpeedDialFabProps["position"]>
 ): { x: number; y: number } {
   if (direction === "up") return { x: 0, y: -(index + 1) * 56 };
   if (direction === "down") return { x: 0, y: (index + 1) * 56 };
@@ -65,7 +76,8 @@ function actionOffset(
 
   const radius = 68 + Math.max(0, total - 2) * 7;
   const angle =
-    Math.PI + (Math.PI / 2) * (index / Math.max(total - 1, 1));
+    arcStartAngle[position] +
+    (Math.PI / 2) * (index / Math.max(total - 1, 1));
   return {
     x: Math.cos(angle) * radius,
     y: Math.sin(angle) * radius,
@@ -117,7 +129,10 @@ export const SpeedDialFab = React.forwardRef<HTMLButtonElement, SpeedDialFabProp
     React.useEffect(() => {
       if (!isOpen) return;
       const onPointerDown = (event: PointerEvent) => {
-        if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+        if (!rootRef.current?.contains(event.target as Node)) {
+          setOpen(false);
+          fabRef.current?.focus();
+        }
       };
       const onKeyDown = (event: KeyboardEvent) => {
         if (event.key === "Escape") {
@@ -175,11 +190,31 @@ export const SpeedDialFab = React.forwardRef<HTMLButtonElement, SpeedDialFabProp
             role="menu"
             aria-label={label}
             aria-hidden={!isOpen}
+            onKeyDown={(event) => {
+              if (!isOpen || actions.length === 0) return;
+              const currentIndex = actionRefs.current.findIndex(
+                (node) => node === document.activeElement
+              );
+              let nextIndex: number | null = null;
+              if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+                nextIndex = (currentIndex + 1 + actions.length) % actions.length;
+              } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+                nextIndex =
+                  (currentIndex - 1 + actions.length) % actions.length;
+              } else if (event.key === "Home") {
+                nextIndex = 0;
+              } else if (event.key === "End") {
+                nextIndex = actions.length - 1;
+              }
+              if (nextIndex === null) return;
+              event.preventDefault();
+              actionRefs.current[nextIndex]?.focus();
+            }}
             className="pointer-events-none absolute inset-0"
           >
             {actions.map((action, index) => {
               const Icon = action.icon;
-              const offset = actionOffset(index, actions.length, direction);
+              const offset = actionOffset(index, actions.length, direction, position);
               const delay = isOpen
                 ? Math.min(index, 5) * 28
                 : Math.max(0, actions.length - 1 - index) * 20;

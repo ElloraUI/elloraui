@@ -1,0 +1,117 @@
+---
+title: Reaction Button
+description: A reaction toggle with rolling odometer digits, an icon pop and a self-cleaning radial particle burst on activation.
+category: Components
+---
+
+A small, satisfying reaction control. The count rolls vertically like an odometer, the heart settles with a quick scale-and-rotate pop, and a burst of eight particles fires only when switching into the active state. Everything cleans itself up, so long-lived feeds do not accumulate timers.
+
+<ComponentPreview stage="center" label="Reaction Button" code={`"use client";
+
+import * as React from "react";
+import { ReactionButton, type ReactionChange } from "@elloraui/ui";
+
+export function PostReactions() {
+  const [reaction, setReaction] = React.useState<ReactionChange>({
+    active: false,
+    count: 128,
+  });
+
+  return (
+    <ReactionButton
+      count={reaction.count}
+      active={reaction.active}
+      onChange={setReaction}
+      label="Like"
+    />
+  );
+}`} filename="reaction-button-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Actions.ReactionButtonDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="reaction-button" />
+
+## Usage
+
+```tsx
+import { ReactionButton } from "@elloraui/ui";
+
+<ReactionButton
+  count={count}
+  active={active}
+  onChange={({ active, count }) => {
+    setActive(active);
+    setCount(count);
+  }}
+/>
+```
+
+`onChange` receives the optimistic next state. Leave `active` uncontrolled with `defaultActive` when the parent does not need to own the toggle.
+
+## Motion
+
+Digits roll over 320ms `--ease-spring-soft`; the icon pop is 420ms with the same curve. Particles use 560–640ms `--ease-out` with a small per-particle delay, then unmount after 680ms. Reduced motion stops the digit roll and particle animation and keeps the count change instant.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Tab | Focus the reaction button. |
+| Enter / Space | Toggle the reaction and update the count optimistically. |
+
+## Accessibility
+
+- The control is a toggle button with `aria-pressed` and an `aria-label` that includes the action and count.
+- The rolling digits are `aria-hidden`; the accessible count comes from the button label and the polite live region.
+- The particle burst is decorative, fires only on activation and removes itself from the DOM.
+- Controlled and uncontrolled modes both support optimistic updates through `onChange`.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "count",
+      type: "number",
+      description: "Current reaction count.",
+    },
+    {
+      name: "active",
+      type: "boolean",
+      description: "Controlled active state.",
+    },
+    {
+      name: "defaultActive",
+      type: "boolean",
+      default: "false",
+      description: "Initial active state when uncontrolled.",
+    },
+    {
+      name: "onChange",
+      type: "(next: ReactionChange) => void",
+      description: "Called optimistically when the reaction toggles.",
+    },
+    {
+      name: "label",
+      type: "string",
+      default: "Like",
+      description: "Accessible action label, for example \"Like\".",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

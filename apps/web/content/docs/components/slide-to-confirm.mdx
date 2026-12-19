@@ -1,0 +1,123 @@
+---
+title: Slide to Confirm
+description: A draggable confirmation slider with end resistance, spring snap-back, label fade and a keyboard alternative.
+category: Components
+---
+
+A confirmation pattern borrowed from mobile OS gestures, rebuilt for the web. The thumb follows the pointer with end resistance, the label fades as it passes, and an early release springs back to the start. Keyboard users can move the thumb with arrows and confirm with Enter.
+
+<ComponentPreview stage="center" label="Slide to Confirm" code={`"use client";
+
+import * as React from "react";
+import { SlideToConfirm } from "@elloraui/ui";
+
+export function DeploySlider() {
+  const [deployed, setDeployed] = React.useState(false);
+
+  return (
+    <SlideToConfirm
+      label="Slide to deploy"
+      confirmedLabel="Deployment started"
+      threshold={0.85}
+      onConfirm={() => setDeployed(true)}
+    />
+  );
+}`} filename="slide-to-confirm-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Actions.SlideToConfirmDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="slide-to-confirm" />
+
+## Usage
+
+```tsx
+import { SlideToConfirm } from "@elloraui/ui";
+
+<SlideToConfirm
+  label="Slide to deploy"
+  confirmedLabel="Deployment started"
+  threshold={0.85}
+  resetDelay={2200}
+  onConfirm={deploy}
+/>
+```
+
+Set `resetDelay={0}` to keep the completed state. The thumb is a `role="slider"` with `aria-valuemin`, `aria-valuemax` and a live `aria-valuetext`.
+
+## Motion
+
+The thumb follows the pointer with a 28ms damp and applies resistance past 90% of the track. An early release uses a critically damped spring (stiffness 260, damping 28) to return to zero; completion uses 320ms `--ease-out`. Reduced motion snaps back immediately and follows the pointer directly.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Arrow Right / Up | Move the thumb 10% toward confirmation. |
+| Arrow Left / Down | Move the thumb 10% back. |
+| Home / End | Move to the start or the end of the track. |
+| Enter | Confirm when the thumb is past the threshold; otherwise announce that more travel is needed. |
+
+## Accessibility
+
+- The thumb is a `role="slider"` with a label, value range and an updated `aria-valuetext`.
+- Pointer drag uses `setPointerCapture` and `touch-action: none`, so it works with mouse, pen and touch without scrolling the page.
+- The completed state is announced through a polite live region; the visual label is `aria-hidden`.
+- The component is fully operable with the keyboard, including confirmation.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "onConfirm",
+      type: "() => void",
+      description: "Called once the thumb passes the threshold and is released.",
+    },
+    {
+      name: "threshold",
+      type: "number",
+      default: "0.85",
+      description: "Fraction of the track (0\u20131) that must be reached to confirm.",
+    },
+    {
+      name: "label",
+      type: "string",
+      default: "Slide to deploy",
+      description: "Resting label inside the track.",
+    },
+    {
+      name: "confirmedLabel",
+      type: "string",
+      default: "Deployed",
+      description: "Label shown after confirmation.",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      default: "false",
+      description: "Disabled state.",
+    },
+    {
+      name: "resetDelay",
+      type: "number",
+      default: "2200",
+      description: "Time in milliseconds before the completed state resets; 0 keeps it completed.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

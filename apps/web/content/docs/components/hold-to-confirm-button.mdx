@@ -1,0 +1,121 @@
+---
+title: Hold to Confirm Button
+description: Press and hold on pointer or keyboard to confirm a destructive action, with linear progress, fast reverse and success state.
+category: Components
+---
+
+A deliberate speed bump for irreversible actions. The fill and ring advance linearly while the press is held, reverse quickly when it is released early, and settle into a short success state. Keyboard users hold Space or Enter with the same timing.
+
+<ComponentPreview stage="center" label="Hold to Confirm Button" code={`"use client";
+
+import * as React from "react";
+import { HoldToConfirmButton } from "@elloraui/ui";
+
+export function DeleteProject() {
+  const [deleted, setDeleted] = React.useState(false);
+
+  return (
+    <HoldToConfirmButton
+      label={deleted ? "Project deleted" : "Hold to delete project"}
+      duration={1500}
+      onConfirm={() => setDeleted(true)}
+    />
+  );
+}`} filename="hold-to-confirm-button-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Actions.HoldToConfirmButtonDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="hold-to-confirm-button" />
+
+## Usage
+
+```tsx
+import { HoldToConfirmButton } from "@elloraui/ui";
+
+<HoldToConfirmButton
+  duration={1500}
+  label="Hold to delete project"
+  confirmedLabel="Project deleted"
+  resetDelay={1800}
+  onConfirm={deleteProject}
+/>
+```
+
+`onConfirm` may return a promise. The button completes the hold immediately and leaves error handling to your action; the success state resets after `resetDelay`.
+
+## Motion
+
+Progress is linear in time and driven by a rAF clock, because it communicates elapsed hold time rather than easing. An early release reverses with an exponential decay (about 200ms). The success state cross-fades over 200ms `--ease-out`. Reduced motion does not change the hold timing, but the progress fill can jump between frames safely.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Space / Enter (hold) | Start the hold while focused; keep holding until the ring completes. |
+| Release | Cancel before completion and reverse the progress quickly. |
+| Esc | Cancel an in-progress hold. |
+
+## Accessibility
+
+- The control is a native button with the action label; progress is announced through a polite live region ("Keep holding", "Confirmation cancelled", and the confirmed label).
+- The ring and fill are `aria-hidden`; the live region carries the state change.
+- Pointer capture keeps the hold stable if the pointer moves outside the button; window blur and pointer cancel release it.
+- The confirmed state is visible for `resetDelay` before returning to idle, so it can be perceived without a screen reader.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "duration",
+      type: "number",
+      default: "1500",
+      description: "Milliseconds the press must be held before confirming.",
+    },
+    {
+      name: "onConfirm",
+      type: "() => void | Promise<void>",
+      description: "Called once the hold completes.",
+    },
+    {
+      name: "label",
+      type: "string",
+      default: "Hold to delete",
+      description: "Resting button label.",
+    },
+    {
+      name: "confirmedLabel",
+      type: "string",
+      default: "Deleted",
+      description: "Success label shown briefly after confirming.",
+    },
+    {
+      name: "variant",
+      type: "\"danger\" | \"primary\"",
+      default: "danger",
+      description: "Color treatment of the action.",
+    },
+    {
+      name: "resetDelay",
+      type: "number",
+      default: "1800",
+      description: "How long the success state stays visible before resetting.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

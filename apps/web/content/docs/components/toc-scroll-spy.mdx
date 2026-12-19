@@ -1,0 +1,101 @@
+---
+title: Toc Scroll Spy
+description: An On this page outline with IntersectionObserver scroll-spy, moving indicator and reading progress fill.
+category: Components
+---
+
+A table of contents that keeps up with the document. It observes headings with IntersectionObserver, moves a hairline marker to the active entry, and fills a second rail to show reading progress. Nested level-three headings indent beneath their parent.
+
+<ComponentPreview stage="scroll" label="Toc Scroll Spy" code={`"use client";
+
+import { TocScrollSpy } from "@elloraui/ui";
+
+const headings = [
+  { id: "overview", label: "Overview", level: 2 },
+  { id: "installation", label: "Installation", level: 2 },
+  { id: "cli", label: "CLI", level: 3 },
+  { id: "manual", label: "Manual", level: 3 },
+  { id: "usage", label: "Usage", level: 2 },
+  { id: "accessibility", label: "Accessibility", level: 2 },
+];
+
+export function PageOutline() {
+  return <TocScrollSpy headings={headings} title="On this page" offset={96} />;
+}`} filename="toc-scroll-spy-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Navigation.TocScrollSpyDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="toc-scroll-spy" />
+
+## Usage
+
+```tsx
+import { TocScrollSpy } from "@elloraui/ui";
+
+<TocScrollSpy
+  headings={headings}
+  title="On this page"
+  offset={96}
+  className="sticky top-24 hidden lg:block"
+/>
+```
+
+The component observes the heading ids you pass, so the headings must already exist in the document. It also finds the nearest scrollable ancestor, which makes it work inside a preview pane as well as on the page viewport.
+
+## Motion
+
+The active marker moves with 320ms `--ease-spring-soft`; the reading progress rail uses 200ms `--ease-out`. Link color changes use 120ms. Clicking a heading respects reduced motion by using an instant jump instead of smooth scrolling. The marker and progress fill are decorative.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Tab | Move through the outline links. |
+| Enter | Scroll to the focused heading; `scroll-margin-top` keeps it below fixed chrome. |
+
+## Accessibility
+
+- The outline is a labelled `<nav>` landmark with an ordered list; the active link carries `aria-current="location"`.
+- Each link points at a real heading id, so it also works without JavaScript.
+- The vertical marker and progress fill are `aria-hidden`; they duplicate the active state visually.
+- Headings receive a temporary `scroll-margin-top` matching `offset`, then the style is cleaned up on unmount.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "headings",
+      type: "TocHeading[]",
+      description: "Headings to observe, in document order; each has an id, label and optional level.",
+    },
+    {
+      name: "title",
+      type: "string",
+      default: "On this page",
+      description: "Small label shown above the list.",
+    },
+    {
+      name: "offset",
+      type: "number",
+      default: "96",
+      description: "Offset from the top of the viewport for scroll-spy and clicks.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

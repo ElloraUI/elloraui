@@ -13,7 +13,7 @@ import { usePrefersReducedMotion } from "../lib/motion";
 export interface SidebarRailItem {
   /** Stable unique id. */
   id: string;
-  /** Visible label (shown when expanded and in tooltips). */
+  /** Visible label (shown when expanded and in the collapsed tooltip). */
   label: string;
   /** Optional leading icon. */
   icon?: LucideIcon;
@@ -49,8 +49,9 @@ export interface ExpandingSidebarRailProps
 
 /**
  * ExpandingSidebarRail — an icon rail that expands on hover, focus or toggle
- * to reveal labels and nested groups. Labels fade and slide in with a short
- * stagger; tooltips only appear while collapsed.
+ * to reveal labels and nested groups. A short hover-intent pause lets a
+ * collapsed tooltip appear before the rail opens; labels fade and slide in
+ * with a short stagger.
  */
 export const ExpandingSidebarRail = React.forwardRef<
   HTMLElement,
@@ -67,6 +68,10 @@ export const ExpandingSidebarRail = React.forwardRef<
     persistKey,
     heading = "Workspace",
     label = "Sidebar",
+    onMouseEnter,
+    onMouseLeave,
+    onFocus,
+    onBlur,
     ...props
   },
   ref
@@ -79,10 +84,25 @@ export const ExpandingSidebarRail = React.forwardRef<
     onChange: onExpandedChange,
     name: "ExpandingSidebarRail",
   });
-  const [temporary, setTemporary] = React.useState(false);
+  const [hovered, setHovered] = React.useState(false);
+  const [focused, setFocused] = React.useState(false);
   const [openGroups, setOpenGroups] = React.useState<Record<string, boolean>>({});
   const railRef = React.useRef<HTMLElement | null>(null);
+  const restoredKeyRef = React.useRef<string | null>(null);
+  const dismissedRef = React.useRef(false);
+  const hoverTimerRef = React.useRef<number | null>(null);
+  const groupClickExpandedRef = React.useRef<string | null>(null);
+  const temporary = hovered || focused;
   const isExpanded = pinned || temporary;
+
+  const clearHoverTimer = React.useCallback(() => {
+    if (hoverTimerRef.current !== null) {
+      window.clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+  }, []);
+
+  React.useEffect(() => clearHoverTimer, [clearHoverTimer]);
 
   const setRailRef = React.useCallback(
     (node: HTMLElement | null) => {
@@ -95,7 +115,8 @@ export const ExpandingSidebarRail = React.forwardRef<
 
   // Restore and persist the pinned state only on the client.
   React.useEffect(() => {
-    if (!persistKey) return;
+    if (!persistKey || restoredKeyRef.current === persistKey) return;
+    restoredKeyRef.current = persistKey;
     try {
       const stored = window.localStorage.getItem(persistKey);
       if (stored === "1") setPinned(true);
@@ -109,26 +130,84 @@ export const ExpandingSidebarRail = React.forwardRef<
     const rail = railRef.current;
     if (!rail) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && temporary) {
-        setTemporary(false);
-        rail.focus();
+      if (event.key === "Escape" && !pinned && temporary) {
+        event.stopPropagation();
+        dismissedRef.current = true;
+        clearHoverTimer();
+        setHovered(false);
+        setFocused(false);
+        rail.focus({ preventScroll: true });
       }
     };
     rail.addEventListener("keydown", onKeyDown);
     return () => rail.removeEventListener("keydown", onKeyDown);
-  }, [temporary]);
+  }, [temporary, pinned, clearHoverTimer]);
+
+  const handleMouseEnter = (event: React.MouseEvent<HTMLElement>) => {
+    onMouseEnter?.(event);
+    if (!pinned) dismissedRef.current = false;
+    clearHoverTimer();
+    hoverTimerRef.current = window.setTimeout(() => {
+      hoverTimerRef.current = null;
+      setHovered(true);
+    }, 180);
+  };
+
+  const handleMouseLeave = (event: React.MouseEvent<HTMLElement>) => {
+    onMouseLeave?.(event);
+    clearHoverTimer();
+    dismissedRef.current = false;
+    setHovered(false);
+  };
+
+  const handleFocus = (event: React.FocusEvent<HTMLElement>) => {
+    onFocus?.(event);
+    clearHoverTimer();
+    if (dismissedRef.current) {
+      if (event.target === event.currentTarget) return;
+      dismissedRef.current = false;
+    }
+    setFocused(true);
+  };
+
+  const handleBlur = (event: React.FocusEvent<HTMLElement>) => {
+    onBlur?.(event);
+    if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+    dismissedRef.current = false;
+    setFocused(false);
+  };
+
+  const handlePinToggle = () => {
+    const next = !pinned;
+    if (!next) {
+      clearHoverTimer();
+      dismissedRef.current = true;
+      setHovered(false);
+      setFocused(false);
+    } else {
+      dismissedRef.current = false;
+    }
+    setPinned(next);
+    if (persistKey) {
+      try {
+        window.localStorage.setItem(persistKey, next ? "1" : "0");
+      } catch {
+        // Ignore blocked storage.
+      }
+    }
+  };
 
   const isActive = (item: SidebarRailItem) =>
     item.id === activeId || (item.href !== undefined && item.href === activeHref);
 
   const renderLabel = (text: string, index: number, extra?: React.ReactNode) => (
     <span
+      aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute left-12 top-1/2 z-[2] flex -translate-y-1/2 items-center gap-1.5 whitespace-nowrap text-sm font-medium transition-[opacity,transform] duration-slow ease-spring-soft motion-reduce:transition-none",
+        "pointer-events-none absolute left-12 top-1/2 z-[2] flex max-w-[calc(100%-3rem)] -translate-y-1/2 items-center gap-1.5 overflow-hidden whitespace-nowrap text-sm font-medium transition-[opacity,transform] duration-slow ease-spring-soft motion-reduce:transition-none",
         isExpanded
           ? "translate-x-0 opacity-100"
-          : "-translate-x-1.5 opacity-0",
-        !isExpanded && "pointer-events-none"
+          : "-translate-x-1.5 opacity-0"
       )}
       style={{
         transitionDelay: isExpanded && !reduced ? `${Math.min(index, 6) * 26}ms` : "0ms",
@@ -151,7 +230,11 @@ export const ExpandingSidebarRail = React.forwardRef<
 
     const rowClasses = cn(
       "group/rail-item relative flex h-10 items-center rounded-lg transition-colors duration-fast",
-      nested ? "pl-11 pr-3" : "pl-2.5 pr-3",
+      nested
+        ? "pl-11 pr-3"
+        : isExpanded
+          ? "pl-2.5 pr-3"
+          : "justify-center",
       active
         ? "bg-soft text-foreground"
         : "text-muted hover:bg-soft/70 hover:text-foreground"
@@ -164,8 +247,8 @@ export const ExpandingSidebarRail = React.forwardRef<
 
     const tooltip = !isExpanded ? (
       <span
-        role="tooltip"
-        className="pointer-events-none absolute left-[calc(100%+8px)] top-1/2 z-popover -translate-y-1/2 whitespace-nowrap rounded-md border border-line bg-surface px-2 py-1 text-xs font-medium text-foreground opacity-0 shadow-sm transition-opacity duration-fast group-hover/rail-item:opacity-100 group-focus-within/rail-item:opacity-100"
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[calc(100%+8px)] top-1/2 z-popover hidden -translate-y-1/2 whitespace-nowrap rounded-md border border-line bg-surface px-2 py-1 text-xs font-medium text-foreground shadow-sm group-hover/rail-item:block"
       >
         {item.label}
       </span>
@@ -177,19 +260,28 @@ export const ExpandingSidebarRail = React.forwardRef<
           <div className={rowClasses}>
             <button
               type="button"
-              aria-expanded={isExpanded ? groupOpen : undefined}
-              aria-controls={`${contentId}-group-${item.id}`}
-              onClick={() => {
-                if (!isExpanded) {
-                  setTemporary(true);
-                } else {
-                  setOpenGroups((prev) => ({
-                    ...prev,
-                    [item.id]: !(prev[item.id] ?? true),
-                  }));
-                }
+              aria-expanded={isExpanded ? groupOpen : false}
+              aria-controls={
+                isExpanded ? `${contentId}-group-${item.id}` : undefined
+              }
+              onPointerDown={() => {
+                if (!isExpanded) groupClickExpandedRef.current = item.id;
               }}
-              onFocus={() => setTemporary(true)}
+              onClick={() => {
+                if (groupClickExpandedRef.current === item.id) {
+                  groupClickExpandedRef.current = null;
+                  return;
+                }
+                if (!isExpanded) {
+                  clearHoverTimer();
+                  setHovered(true);
+                  return;
+                }
+                setOpenGroups((prev) => ({
+                  ...prev,
+                  [item.id]: !(prev[item.id] ?? true),
+                }));
+              }}
               className={iconClasses}
               aria-label={item.label}
             >
@@ -238,8 +330,6 @@ export const ExpandingSidebarRail = React.forwardRef<
             <a
               href={item.href}
               aria-current={active ? "page" : undefined}
-              onClick={() => setTemporary(false)}
-              onFocus={() => setTemporary(true)}
               className={shared}
               aria-label={item.label}
             >
@@ -249,11 +339,7 @@ export const ExpandingSidebarRail = React.forwardRef<
             <button
               type="button"
               aria-current={active ? "page" : undefined}
-              onClick={() => {
-                item.onClick?.();
-                setTemporary(false);
-              }}
-              onFocus={() => setTemporary(true)}
+              onClick={() => item.onClick?.()}
               className={shared}
               aria-label={item.label}
             >
@@ -272,14 +358,10 @@ export const ExpandingSidebarRail = React.forwardRef<
       ref={setRailRef}
       tabIndex={-1}
       aria-label={label}
-      onMouseEnter={() => setTemporary(true)}
-      onMouseLeave={() => setTemporary(false)}
-      onFocus={() => setTemporary(true)}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          setTemporary(false);
-        }
-      }}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
       className={cn(
         "relative h-full min-h-[320px] shrink-0 rounded-xl outline-none transition-[width] duration-slow ease-spring-soft motion-reduce:transition-none",
         isExpanded ? "w-56" : "w-16",
@@ -292,48 +374,40 @@ export const ExpandingSidebarRail = React.forwardRef<
         className="pointer-events-none absolute inset-0 rounded-xl border border-line bg-surface shadow-xs"
       />
       <div id={contentId} className="relative flex h-full flex-col py-2">
-        <div className="mb-2 flex h-10 items-center gap-2 px-3">
-          <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-soft text-foreground">
-            <PanelLeft className="size-4" aria-hidden="true" />
-          </span>
-          <span
-            className={cn(
-              "truncate text-xs font-medium uppercase tracking-[0.14em] text-faint transition-[opacity,transform] duration-base ease-out motion-reduce:transition-none",
-              isExpanded ? "translate-x-0 opacity-100" : "-translate-x-1 opacity-0"
-            )}
-          >
-            {heading}
-          </span>
+        <div
+          className={cn(
+            "mb-2 flex h-10 items-center",
+            isExpanded ? "gap-2 px-3" : "justify-center"
+          )}
+        >
           <button
             type="button"
             aria-expanded={isExpanded}
             aria-controls={`${contentId}-nav`}
             aria-label={pinned ? "Collapse sidebar" : "Pin sidebar open"}
-            onClick={() => {
-              const next = !pinned;
-              setPinned(next);
-              if (pinned) setTemporary(false);
-              if (persistKey) {
-                try {
-                  window.localStorage.setItem(persistKey, next ? "1" : "0");
-                } catch {
-                  // Ignore blocked storage.
-                }
-              }
-            }}
+            onClick={handlePinToggle}
             className={cn(
-              "ml-auto inline-flex size-7 shrink-0 items-center justify-center rounded-md text-faint transition-colors hover:bg-soft hover:text-foreground",
+              "inline-flex h-8 shrink-0 items-center justify-center gap-1 rounded-lg bg-soft text-foreground transition-colors duration-fast hover:bg-soft/80",
+              isExpanded ? "px-2" : "w-8",
               focusRing
             )}
           >
-            <ChevronDown
-              className={cn(
-                "size-3.5 -rotate-90 transition-transform duration-base ease-out motion-reduce:transition-none",
-                isExpanded && "rotate-90"
-              )}
-              aria-hidden="true"
-            />
+            <PanelLeft className="size-4" aria-hidden="true" />
+            {isExpanded ? (
+              <ChevronDown
+                className={cn(
+                  "size-3.5 text-faint transition-transform duration-base ease-out motion-reduce:transition-none",
+                  pinned ? "rotate-180" : "-rotate-90"
+                )}
+                aria-hidden="true"
+              />
+            ) : null}
           </button>
+          {isExpanded ? (
+            <span className="min-w-0 flex-1 truncate text-xs font-medium uppercase tracking-[0.14em] text-faint opacity-100 transition-opacity duration-base ease-out motion-reduce:transition-none">
+              {heading}
+            </span>
+          ) : null}
         </div>
         <nav id={`${contentId}-nav`} aria-label={`${label} navigation`} className="flex-1">
           <ul className="space-y-0.5">

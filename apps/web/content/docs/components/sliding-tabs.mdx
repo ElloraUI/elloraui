@@ -1,0 +1,125 @@
+---
+title: Sliding Tabs
+description: A tablist with a shared underline or pill indicator that follows hover and settles back to the active tab.
+category: Components
+---
+
+One measured indicator serves the whole list. It follows the pointer with a short delay and returns to the selected tab when the pointer leaves, so the control feels connected without turning every hover into a state change. Keyboard selection uses the roving-focus tabs pattern.
+
+<ComponentPreview stage="center" label="Sliding Tabs" code={`"use client";
+
+import * as React from "react";
+import { SlidingTabs } from "@elloraui/ui";
+
+export function SectionTabs() {
+  const [view, setView] = React.useState("overview");
+
+  return (
+    <SlidingTabs
+      aria-label="Project sections"
+      value={view}
+      onValueChange={setView}
+      items={[
+        { value: "overview", label: "Overview" },
+        { value: "deployments", label: "Deployments" },
+        { value: "usage", label: "Usage" },
+        { value: "changelog", label: "Changelog" },
+      ]}
+    />
+  );
+}`} filename="sliding-tabs-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Navigation.SlidingTabsDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="sliding-tabs" />
+
+## Usage
+
+```tsx
+import { SlidingTabs } from "@elloraui/ui";
+
+<SlidingTabs
+  aria-label="Project sections"
+  variant="pill"
+  items={[
+    { value: "grid", label: "Grid" },
+    { value: "list", label: "List" },
+    { value: "compact", label: "Compact" },
+  ]}
+  value={layout}
+  onValueChange={setLayout}
+/>
+```
+
+Use `variant="underline"` for page-level sections and `variant="pill"` for a compact segmented control. The component renders only the tablist; pair it with your own panels and keep the selected `value` in sync.
+
+## Motion
+
+The indicator moves with `--duration-slow` (320ms) and `--ease-spring-soft`, giving it a slight lead-and-follow settle. Hover updates are throttled through a 110ms return timer; color changes use 120ms `--ease-out`. Reduced motion removes the transition and moves the indicator instantly.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Arrow Right / Down | Select and focus the next tab, wrapping. |
+| Arrow Left / Up | Select and focus the previous tab, wrapping. |
+| Home / End | Select and focus the first or last tab. |
+| Tab | Leave the tablist and move to the next focusable element. |
+| Enter / Space | Activate the focused tab. |
+
+## Accessibility
+
+- The root is `role="tablist"` with `aria-orientation="horizontal"`; tabs are `role="tab"` with `aria-selected`.
+- Roving tabindex keeps only the active tab in the tab order; arrow keys move focus and selection together.
+- Give the list an `aria-label` that describes the group, and give each panel a matching accessible name in your own markup.
+- The shared indicator is `aria-hidden`; it duplicates the selected state visually.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "items",
+      type: "SlidingTabItem[]",
+      description: "Tabs to render, each with a value and label.",
+    },
+    {
+      name: "value",
+      type: "string",
+      description: "Controlled selected value.",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      default: "first item",
+      description: "Initial selected value when uncontrolled.",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "Called with the selected value.",
+    },
+    {
+      name: "variant",
+      type: "\"underline\" | \"pill\"",
+      default: "underline",
+      description: "Indicator treatment: hairline underline or sliding pill.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

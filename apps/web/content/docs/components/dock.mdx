@@ -1,0 +1,130 @@
+---
+title: Dock
+description: A macOS-style dock that magnifies icons by pointer proximity on a smoothed rAF loop with tooltips and active dots.
+category: Components
+---
+
+A small, familiar surface with one carefully tuned behavior: icons grow by their distance to the pointer using a smooth falloff curve, then settle without a bounce. The loop runs on refs, so moving across the dock never triggers a React render. Touch devices keep a simple press scale.
+
+<ComponentPreview stage="center" label="Dock" code={`"use client";
+
+import * as React from "react";
+import { Dock } from "@elloraui/ui";
+import { Calendar, FileText, Folder, MessageSquare, Settings } from "lucide-react";
+
+const apps = [
+  { id: "inbox", label: "Inbox", icon: MessageSquare },
+  { id: "calendar", label: "Calendar", icon: Calendar },
+  { id: "files", label: "Files", icon: Folder },
+  { id: "editor", label: "Editor", icon: FileText },
+  { id: "settings", label: "Settings", icon: Settings },
+];
+
+export function AppDock() {
+  const [active, setActive] = React.useState("editor");
+
+  return (
+    <Dock
+      items={apps}
+      activeId={active}
+      onSelect={setActive}
+      magnification={1.8}
+      distance={120}
+    />
+  );
+}`} filename="dock-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Navigation.DockDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="dock" />
+
+## Usage
+
+```tsx
+import { Dock } from "@elloraui/ui";
+
+<Dock
+  items={apps}
+  activeId={activeId}
+  onSelect={setActiveId}
+  baseSize={48}
+  magnification={1.8}
+  distance={120}
+/>
+```
+
+The dock is a labelled `role="toolbar"` with ordinary buttons. Keep the item count modest (five to seven works well) and give every item a real label; the tooltip is a visual aid, not the accessible name.
+
+## Motion
+
+Magnification is driven by a rAF loop using an exponential damp (`16ms` time constant) toward a smoothstep falloff. There is no overshoot or bounce. Color changes use 120ms `--ease-out`; tooltips use 120ms opacity and translate. Reduced motion and touch disable magnification entirely.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Tab | Move through dock items; the tooltip appears on focus. |
+| Enter / Space | Activate the focused item. |
+
+## Accessibility
+
+- The dock is a labelled `role="toolbar"`; every item is a button with an `aria-label`.
+- The active application is marked with `aria-current="page"` and a small visible dot.
+- Tooltips appear on hover and focus but are `aria-hidden`; the button label carries the name.
+- Touch devices never magnify, so targets stay stable under a finger.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "items",
+      type: "DockItem[]",
+      description: "Icons rendered in the dock, each with an id, label and icon.",
+    },
+    {
+      name: "activeId",
+      type: "string",
+      description: "Id of the active application; shown with a dot indicator.",
+    },
+    {
+      name: "onSelect",
+      type: "(id: string) => void",
+      description: "Called when a dock item is activated.",
+    },
+    {
+      name: "magnification",
+      type: "number",
+      default: "1.8",
+      description: "Peak scale multiplier under the pointer.",
+    },
+    {
+      name: "distance",
+      type: "number",
+      default: "120",
+      description: "Pointer distance in pixels over which magnification falls off.",
+    },
+    {
+      name: "baseSize",
+      type: "number",
+      default: "48",
+      description: "Base tile size in pixels.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

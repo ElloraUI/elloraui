@@ -67,7 +67,10 @@ export const DynamicIslandNav = React.forwardRef<
   const [message, setMessage] = React.useState(notifyLabel);
   const islandRef = React.useRef<HTMLDivElement | null>(null);
   const innerRef = React.useRef<HTMLDivElement | null>(null);
+  const triggerRef = React.useRef<HTMLButtonElement | null>(null);
+  const navRef = React.useRef<HTMLElement | null>(null);
   const prevRectRef = React.useRef<DOMRect | null>(null);
+  const prevStateRef = React.useRef<DynamicIslandState>(current);
   const actionTimer = React.useRef<number | null>(null);
   const stateRef = React.useRef(current);
   stateRef.current = current;
@@ -104,6 +107,18 @@ export const DynamicIslandNav = React.forwardRef<
   );
 
   React.useEffect(() => clearActionTimer, [clearActionTimer]);
+
+  // Move focus with the state change so keyboard users never lose their place.
+  React.useEffect(() => {
+    const previous = prevStateRef.current;
+    prevStateRef.current = current;
+    if (current === "expanded" && previous !== "expanded") {
+      const first = navRef.current?.querySelector<HTMLElement>("a, button");
+      first?.focus({ preventScroll: true });
+    } else if (current === "idle" && previous === "expanded") {
+      triggerRef.current?.focus({ preventScroll: true });
+    }
+  }, [current]);
 
   // ResizeObserver keeps the natural target size in sync; FLIP eases the
   // container from its previous box to the new one using transforms only.
@@ -166,6 +181,7 @@ export const DynamicIslandNav = React.forwardRef<
         <div ref={innerRef} className="relative grid place-items-center">
           {current === "idle" && activeItem ? (
             <button
+              ref={triggerRef}
               type="button"
               onClick={() => changeState("expanded")}
               aria-expanded={false}
@@ -185,9 +201,22 @@ export const DynamicIslandNav = React.forwardRef<
             </button>
           ) : null}
 
+          {current === "idle" && !activeItem ? (
+            <span className="inline-flex h-10 items-center px-4 text-sm font-medium text-muted">
+              Navigation
+            </span>
+          ) : null}
+
           {current === "expanded" ? (
             <nav
+              ref={navRef}
               aria-label="Primary"
+              onKeyDown={(event) => {
+                if (event.key === "Escape") {
+                  event.preventDefault();
+                  changeState("idle");
+                }
+              }}
               className={cn(
                 "flex items-center gap-0.5 p-1",
                 !reduced &&

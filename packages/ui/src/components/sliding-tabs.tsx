@@ -44,6 +44,8 @@ export const SlidingTabs = React.forwardRef<HTMLDivElement, SlidingTabsProps>(
       onValueChange,
       variant = "underline",
       "aria-label": ariaLabel = "Tabs",
+      onKeyDown: onKeyDownProp,
+      onPointerLeave: onPointerLeaveProp,
       ...props
     },
     ref
@@ -120,6 +122,8 @@ export const SlidingTabs = React.forwardRef<HTMLDivElement, SlidingTabsProps>(
     };
 
     const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+      onKeyDownProp?.(event);
+      if (event.defaultPrevented) return;
       const index = items.findIndex((item) => item.value === current);
       const currentIndex = index === -1 ? 0 : index;
       switch (event.key) {
@@ -144,6 +148,14 @@ export const SlidingTabs = React.forwardRef<HTMLDivElement, SlidingTabsProps>(
       }
     };
 
+    const handleEnter = (value: string) => {
+      if (leaveTimer.current !== null) {
+        window.clearTimeout(leaveTimer.current);
+        leaveTimer.current = null;
+      }
+      setHovered(value);
+    };
+
     const handleLeave = () => {
       if (leaveTimer.current !== null) window.clearTimeout(leaveTimer.current);
       leaveTimer.current = window.setTimeout(() => {
@@ -159,7 +171,10 @@ export const SlidingTabs = React.forwardRef<HTMLDivElement, SlidingTabsProps>(
         aria-label={ariaLabel}
         aria-orientation="horizontal"
         onKeyDown={onKeyDown}
-        onPointerLeave={handleLeave}
+        onPointerLeave={(event) => {
+          onPointerLeaveProp?.(event);
+          handleLeave();
+        }}
         className={cn(
           "relative inline-flex max-w-full items-center overflow-x-auto no-scrollbar",
           variant === "pill"
@@ -197,10 +212,10 @@ export const SlidingTabs = React.forwardRef<HTMLDivElement, SlidingTabsProps>(
               aria-selected={active}
               tabIndex={active ? 0 : -1}
               onClick={() => setCurrent(item.value)}
-              onPointerEnter={() => setHovered(item.value)}
+              onPointerEnter={() => handleEnter(item.value)}
               onPointerLeave={handleLeave}
-              onFocus={() => setHovered(item.value)}
-              onBlur={() => setHovered(null)}
+              onFocus={() => handleEnter(item.value)}
+              onBlur={handleLeave}
               className={cn(
                 "relative z-[1] inline-flex h-8 shrink-0 select-none items-center justify-center whitespace-nowrap rounded-md px-3 text-sm font-medium transition-colors duration-fast",
                 variant === "underline" && "rounded-none",

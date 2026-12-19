@@ -154,7 +154,7 @@ function StageFrame({
           className={cn(
             "relative z-0 isolate h-full w-full",
             stage === "center" &&
-              "flex items-center justify-center px-5 pb-10 pt-12 sm:px-10 sm:pb-12 sm:pt-14 [&>*]:min-w-0 [&>*]:max-w-full",
+              "flex items-center justify-center px-5 pb-10 pt-12 sm:px-10 sm:pb-12 sm:pt-14 [:where(&)>*]:min-w-0 [:where(&)>*]:max-w-full",
             stage === "fill" && "[&>*]:h-full [&>*]:w-full",
             stage === "scroll" &&
               "scroll-area overflow-y-auto overscroll-contain px-5 pb-24 pt-12 sm:px-10 sm:pt-14 [&>*]:min-w-0",

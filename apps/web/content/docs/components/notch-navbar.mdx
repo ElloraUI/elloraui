@@ -1,0 +1,129 @@
+---
+title: Notch Navbar
+description: An edge-attached navbar with a true curved central notch that opens into quick links and status.
+category: Components
+---
+
+The notch is drawn with a single SVG path so the inverted curves stay smooth at any width and never rely on stacked border radii. The current page sits in the notch; hover, focus or a click opens a compact tray of quick links and the workspace status.
+
+<ComponentPreview stage="fill" label="Notch Navbar" code={`"use client";
+
+import { NotchNavbar } from "@elloraui/ui";
+import { Activity, Compass, FileText, Rocket } from "lucide-react";
+
+export function DeploymentNotch() {
+  return (
+    <NotchNavbar
+      title="Deployments"
+      logo={<span className="font-mono text-xs">AP</span>}
+      status="All systems operational"
+      links={[
+        { label: "Overview", href: "#overview", icon: Compass },
+        { label: "Deployments", href: "#deployments", icon: Rocket },
+        { label: "Usage", href: "#usage", icon: Activity },
+        { label: "Changelog", href: "#changelog", icon: FileText },
+      ]}
+    />
+  );
+}`} filename="notch-navbar-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Navigation.NotchNavbarDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="notch-navbar" />
+
+## Usage
+
+```tsx
+import { NotchNavbar } from "@elloraui/ui";
+
+<NotchNavbar
+  title="Deployments"
+  links={[
+    { label: "Overview", href: "/overview" },
+    { label: "Usage", href: "/usage" },
+  ]}
+  status="All systems operational"
+  onOpenChange={(open) => console.log(open)}
+/>
+```
+
+Use the controlled `open` / `onOpenChange` pair when the tray should stay open across a route change, or leave it uncontrolled for the default hover-and-click behavior.
+
+## Motion
+
+The tray uses 320ms `--ease-spring-soft` for opacity, translate and clip-path; the status row is a 200ms `--ease-out` fade. Reduced motion removes the morph and shows the tray with a short opacity change. The SVG notch itself never animates its path, so the curves stay crisp.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Tab | Move into the notch trigger and, when open, through quick links. |
+| Enter / Space | Toggle the quick-links tray. |
+| Esc | Close the tray and return focus to the notch trigger. |
+
+## Accessibility
+
+- The outer element is a `<div>` containing a labelled quick-links `<nav>`; the trigger exposes `aria-expanded` and `aria-controls`.
+- Links inside a closed tray have `tabIndex={-1}` and the tray is `aria-hidden`, so they cannot be reached accidentally.
+- Clicking outside or moving focus away closes the tray; Escape restores focus to the trigger.
+- The decorative SVG notch is hidden from assistive technology.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "title",
+      type: "string",
+      description: "Current page title shown inside the notch.",
+    },
+    {
+      name: "links",
+      type: "NavItem[]",
+      description: "Quick links revealed in the tray.",
+    },
+    {
+      name: "logo",
+      type: "ReactNode",
+      description: "Optional brand mark shown before the title.",
+    },
+    {
+      name: "status",
+      type: "string",
+      default: "All systems operational",
+      description: "Small status line revealed with the tray.",
+    },
+    {
+      name: "open",
+      type: "boolean",
+      description: "Controlled tray state.",
+    },
+    {
+      name: "defaultOpen",
+      type: "boolean",
+      default: "false",
+      description: "Initial tray state when uncontrolled.",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      description: "Called when the tray opens or closes.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

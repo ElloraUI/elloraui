@@ -1,0 +1,129 @@
+---
+title: Split Button
+description: A primary action paired with a chevron menu, shared hairline divider, combined focus ring and origin-aware menu reveal.
+category: Components
+---
+
+A primary action and its less common alternatives in one compact control. Both segments share a hairline divider and a single focus ring; the chevron opens the existing Dropdown Menu primitives, which scale and fade from the chevron corner.
+
+<ComponentPreview stage="center" label="Split Button" code={`"use client";
+
+import { SplitButton } from "@elloraui/ui";
+import { Globe, Rocket, RotateCcw, Trash2 } from "lucide-react";
+
+export function DeploySplit() {
+  return (
+    <SplitButton
+      onClick={deployToProduction}
+      menuItems={[
+        { label: "Deploy to staging", icon: Rocket, onSelect: deployToStaging },
+        { label: "Deploy to preview", icon: Globe, onSelect: deployToPreview },
+        { label: "Rollback release", icon: RotateCcw, separatorBefore: true, onSelect: rollback },
+        { label: "Delete deployment", icon: Trash2, danger: true, onSelect: removeDeployment },
+      ]}
+    >
+      Deploy
+    </SplitButton>
+  );
+}`} filename="split-button-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Actions.SplitButtonDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="split-button" />
+
+## Usage
+
+```tsx
+import { SplitButton } from "@elloraui/ui";
+
+<SplitButton
+  variant="primary"
+  size="md"
+  menuItems={[
+    { label: "Deploy to staging", onSelect: deployToStaging },
+    { label: "Delete deployment", danger: true, onSelect: remove },
+  ]}
+  onClick={deploy}
+>
+  Deploy
+</SplitButton>
+```
+
+The component depends on the package `dropdown-menu` primitives; the CLI installs them together. Menu items can be disabled or marked `danger`, and `separatorBefore` draws a hairline above an item.
+
+## Motion
+
+The menu opens with the Dropdown Menu scale-and-fade over 200ms `--ease-out` from the chevron origin; the primary button press uses 120ms. Reduced motion removes the scale and keeps the opacity change.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Tab | Move between the primary action and the chevron segment. |
+| Enter / Space | Run the primary action or open the menu from the chevron. |
+| Arrow Down | Open the menu from the chevron and focus the first item. |
+| Esc | Close the menu and return focus to the chevron. |
+
+## Accessibility
+
+- The primary segment is a normal button; the chevron is a menu trigger with `aria-haspopup` and `aria-expanded` from the Dropdown Menu primitives.
+- Both segments share one focus ring so the control reads as a single unit without hiding either focus target.
+- Menu items support disabled and destructive states; the destructive item is styled but not announced as a different role.
+- The menu returns focus to its trigger on close.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "Label of the primary action.",
+    },
+    {
+      name: "menuItems",
+      type: "SplitButtonMenuItem[]",
+      description: "Menu actions with a label and optional icon, danger, disabled or separator.",
+    },
+    {
+      name: "menuLabel",
+      type: "string",
+      default: "More options",
+      description: "Accessible label for the chevron trigger.",
+    },
+    {
+      name: "variant",
+      type: "ButtonProps[\"variant\"]",
+      default: "primary",
+      description: "Button visual variant for both segments.",
+    },
+    {
+      name: "size",
+      type: "ButtonProps[\"size\"]",
+      default: "md",
+      description: "Button size for both segments.",
+    },
+    {
+      name: "align",
+      type: "\"start\" | \"end\"",
+      default: "end",
+      description: "Which edge of the chevron the menu aligns to.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

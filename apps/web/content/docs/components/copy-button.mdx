@@ -1,0 +1,102 @@
+---
+title: Copy Button
+description: A copy control with a stroke-drawn check, label cross-fade, tooltip, insecure-context fallback and inline-code variant.
+category: Components
+---
+
+A small utility that should feel instant and certain. The copy glyph draws into a check with an SVG stroke animation, the label swaps in place, and a tooltip names the action on compact variants. A selection-based fallback keeps it working on insecure origins.
+
+<ComponentPreview stage="center" label="Copy Button" code={`"use client";
+
+import { CopyButton } from "@elloraui/ui";
+
+export function InstallCommand() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <CopyButton value="pnpm dlx @elloraui/cli add copy-button" />
+      <CopyButton variant="icon" value="pnpm add @elloraui/ui" />
+      <CopyButton variant="inline-code" value="pnpm add @elloraui/ui" />
+    </div>
+  );
+}`} filename="copy-button-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Actions.CopyButtonDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="copy-button" />
+
+## Usage
+
+```tsx
+import { CopyButton } from "@elloraui/ui";
+
+<CopyButton value={command} label="Copy" copiedLabel="Copied" />
+
+<CopyButton variant="icon" value={command} />
+<CopyButton variant="inline-code" value={command} />
+```
+
+`button` shows the icon and label, `icon` is a compact control with a tooltip, and `inline-code` attaches a copy control to a code value. The copied state resets after 1.6 seconds.
+
+## Motion
+
+The icon swap uses 200ms `--ease-out`; the check stroke draws over 320ms with the same curve; the label cross-fade is 200ms. The tooltip uses 120ms. Reduced motion removes the movement but keeps the check and label change.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Tab | Focus the copy control. |
+| Enter / Space | Copy the value; the label and live region confirm success or failure. |
+
+## Accessibility
+
+- The control is a native button with an accessible label that changes from "Copy" to "Copied".
+- Success and failure are announced through a polite live region; the check icon is `aria-hidden`.
+- The icon and inline-code variants show a tooltip on hover and focus, but the button label carries the accessible name.
+- The clipboard fallback uses a hidden textarea and `execCommand` when the Clipboard API is unavailable or blocked.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "value",
+      type: "string",
+      description: "Text copied to the clipboard.",
+    },
+    {
+      name: "label",
+      type: "string",
+      default: "Copy",
+      description: "Resting label and tooltip text.",
+    },
+    {
+      name: "copiedLabel",
+      type: "string",
+      default: "Copied",
+      description: "Label and tooltip shown after a successful copy.",
+    },
+    {
+      name: "variant",
+      type: "\"button\" | \"icon\" | \"inline-code\"",
+      default: "button",
+      description: "Button with label, compact icon, or a code value with an attached icon.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

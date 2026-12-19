@@ -6,6 +6,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { announce } from "../lib/a11y";
 import { cn } from "../lib/cn";
 import { focusRing } from "../lib/focus-ring";
+import { usePrefersReducedMotion } from "../lib/motion";
 import { clamp } from "../lib/motion-engine";
 
 export interface SlideToConfirmProps
@@ -43,6 +44,7 @@ export const SlideToConfirm = React.forwardRef<HTMLDivElement, SlideToConfirmPro
     },
     ref
   ) {
+    const reduced = usePrefersReducedMotion();
     const [confirmed, setConfirmed] = React.useState(false);
     const confirmedRef = React.useRef(confirmed);
     confirmedRef.current = confirmed;
@@ -140,6 +142,13 @@ export const SlideToConfirm = React.forwardRef<HTMLDivElement, SlideToConfirmPro
         let current = progressRef.current;
 
         if (draggingRef.current) {
+          if (reduced) {
+            apply(targetRef.current);
+            if (draggingRef.current) {
+              rafRef.current = window.requestAnimationFrame(animate);
+            }
+            return;
+          }
           const factor = 1 - Math.exp(-dt * 28);
           current += (targetRef.current - current) * factor;
           if (Math.abs(targetRef.current - current) < 0.001) current = targetRef.current;
@@ -194,13 +203,15 @@ export const SlideToConfirm = React.forwardRef<HTMLDivElement, SlideToConfirmPro
       velocityRef.current = 0;
       event.currentTarget.setPointerCapture?.(event.pointerId);
       targetRef.current = progressFromPointer(event.clientX);
-      startLoop();
+      if (reduced) apply(targetRef.current);
+      else startLoop();
     };
 
     const onPointerMove = (event: React.PointerEvent<HTMLButtonElement>) => {
       if (!draggingRef.current) return;
       targetRef.current = progressFromPointer(event.clientX);
-      startLoop();
+      if (reduced) apply(targetRef.current);
+      else startLoop();
     };
 
     const endDrag = () => {
@@ -209,6 +220,8 @@ export const SlideToConfirm = React.forwardRef<HTMLDivElement, SlideToConfirmPro
       stopRaf();
       if (progressRef.current >= clamp(threshold, 0.1, 1)) {
         complete();
+      } else if (reduced) {
+        apply(0);
       } else {
         lastTimeRef.current = performance.now();
         rafRef.current = window.requestAnimationFrame(animate);
