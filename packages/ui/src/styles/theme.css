@@ -67,6 +67,7 @@
   --ease-in: var(--ease-in);
   --ease-out: var(--ease-out);
   --ease-in-out: var(--ease-in-out);
+  --ease-spring-soft: var(--ease-spring-soft);
   --ease-bounce: var(--ease-bounce);
 
   /* Z-index — utilities: z-base z-raised z-sticky z-overlay z-modal

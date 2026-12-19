@@ -12,14 +12,16 @@ export const motion = {
   duration: {
     fast: 120,
     base: 200,
-    slow: 350,
-    slower: 600,
+    slow: 320,
+    slower: 480,
   },
   ease: {
     standard: [0.2, 0, 0, 1] as const,
     in: [0.4, 0, 1, 1] as const,
-    out: [0, 0, 0.2, 1] as const,
-    inOut: [0.4, 0, 0.2, 1] as const,
+    out: [0.22, 1, 0.36, 1] as const,
+    inOut: [0.65, 0, 0.35, 1] as const,
+   /** Soft spring approximation used by interactive pointer feedback. */
+    springSoft: [0.34, 1.18, 0.64, 1] as const,
   },
 } as const;
 

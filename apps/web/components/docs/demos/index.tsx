@@ -7,6 +7,8 @@ import * as buttonDemos from "./button";
 import * as formDemos from "./forms";
 import * as feedbackDisplayDemos from "./feedback-display";
 import * as navigationDemos from "./navigation";
+import * as navigationNewDemos from "./navigation-new";
+import * as actionDemos from "./actions";
 import * as overlayDemos from "./overlays";
 import * as layoutDemos from "./layout";
 import * as tableDemos from "./tables";
@@ -19,7 +21,8 @@ export const demos = {
   Forms: formDemos,
   FeedbackDisplay: feedbackDisplayDemos,
   Heroes: heroDemos,
-  Navigation: navigationDemos,
+  Navigation: { ...navigationDemos, ...navigationNewDemos },
+  Actions: actionDemos,
   Overlays: overlayDemos,
   Layout: layoutDemos,
   Tables: tableDemos,

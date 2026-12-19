@@ -2,7 +2,7 @@
   "name": "elloraui",
   "version": "0.2.0",
   "homepage": "https://elloraui.com",
-  "generatedAt": "2026-12-19T09:28:07.898Z",
+  "generatedAt": "2026-12-19T10:18:56.461Z",
   "styles": "styles",
   "items": [
     {
@@ -1216,6 +1216,421 @@
       ]
     },
     {
+      "name": "floating-navbar",
+      "type": "registry:ui",
+      "title": "Floating Navbar",
+      "description": "A centered floating pill navbar with a sliding active indicator, scroll-aware hiding and a compact mobile menu.",
+      "category": "Navigation",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens",
+        "sliding-tabs"
+      ],
+      "files": [
+        "components/ui/floating-navbar.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
+      "name": "notch-navbar",
+      "type": "registry:ui",
+      "title": "Notch Navbar",
+      "description": "An edge-attached navbar with a true curved central notch that opens into quick links and status.",
+      "category": "Navigation",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "floating-navbar",
+        "motion-tokens",
+        "sliding-tabs"
+      ],
+      "files": [
+        "components/ui/floating-navbar.tsx",
+        "components/ui/notch-navbar.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
+      "name": "dynamic-island-nav",
+      "type": "registry:ui",
+      "title": "Dynamic Island Nav",
+      "description": "A compact pill navigation that morphs between section title, full links and a transient notification with progress ring.",
+      "category": "Navigation",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "floating-navbar",
+        "motion-tokens",
+        "sliding-tabs"
+      ],
+      "files": [
+        "components/ui/dynamic-island-nav.tsx",
+        "components/ui/floating-navbar.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
+      "name": "sliding-tabs",
+      "type": "registry:ui",
+      "title": "Sliding Tabs",
+      "description": "A tablist with a shared underline or pill indicator that follows hover and settles back to the active tab.",
+      "category": "Navigation",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
+      "files": [
+        "components/ui/sliding-tabs.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
+      "name": "dock",
+      "type": "registry:ui",
+      "title": "Dock",
+      "description": "A macOS-style dock that magnifies icons by pointer proximity on a smoothed rAF loop with tooltips and active dots.",
+      "category": "Navigation",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
+      "files": [
+        "components/ui/dock.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion-engine.ts"
+      ]
+    },
+    {
+      "name": "bottom-tab-bar",
+      "type": "registry:ui",
+      "title": "Bottom Tab Bar",
+      "description": "A mobile bottom navigation bar with a gliding pill, grid-column label expansion, badges and safe-area support.",
+      "category": "Navigation",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens",
+        "sliding-tabs"
+      ],
+      "files": [
+        "components/ui/bottom-tab-bar.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
+      "name": "expanding-sidebar-rail",
+      "type": "registry:ui",
+      "title": "Expanding Sidebar Rail",
+      "description": "An icon rail that expands on hover, focus or toggle to show labels and nested groups with tooltips when collapsed.",
+      "category": "Navigation",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
+      "files": [
+        "components/ui/expanding-sidebar-rail.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
+      "name": "fullscreen-menu",
+      "type": "registry:ui",
+      "title": "Fullscreen Menu",
+      "description": "A full-page menu revealed with a clip-path circle, staggered large links, focus trap and scroll lock.",
+      "category": "Navigation",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
+      "files": [
+        "components/ui/fullscreen-menu.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/overlay.tsx"
+      ]
+    },
+    {
+      "name": "toc-scroll-spy",
+      "type": "registry:ui",
+      "title": "Toc Scroll Spy",
+      "description": "An On this page outline with IntersectionObserver scroll-spy, moving indicator and reading progress fill.",
+      "category": "Navigation",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
+      "files": [
+        "components/ui/toc-scroll-spy.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
+      "name": "magnetic-button",
+      "type": "registry:ui",
+      "title": "Magnetic Button",
+      "description": "A Button that leans toward the pointer within a radius and springs back, with a slightly stronger inner label.",
+      "category": "Actions",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "motion-tokens",
+        "spinner"
+      ],
+      "files": [
+        "components/ui/button.tsx",
+        "components/ui/magnetic-button.tsx",
+        "components/ui/spinner.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion-engine.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "shimmer-border-button",
+      "type": "registry:ui",
+      "title": "Shimmer Border Button",
+      "description": "A hairline button with a conic-gradient border sweep driven by a registered angle property and graceful fallback.",
+      "category": "Actions",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
+      "files": [
+        "components/ui/shimmer-border-button.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts"
+      ]
+    },
+    {
+      "name": "hold-to-confirm-button",
+      "type": "registry:ui",
+      "title": "Hold to Confirm Button",
+      "description": "Press and hold on pointer or keyboard to confirm a destructive action, with linear progress, fast reverse and success state.",
+      "category": "Actions",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
+      "files": [
+        "components/ui/hold-to-confirm-button.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts"
+      ]
+    },
+    {
+      "name": "slide-to-confirm",
+      "type": "registry:ui",
+      "title": "Slide to Confirm",
+      "description": "A draggable confirmation slider with end resistance, spring snap-back, label fade and a keyboard alternative.",
+      "category": "Actions",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
+      "files": [
+        "components/ui/slide-to-confirm.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion-engine.ts"
+      ]
+    },
+    {
+      "name": "async-button",
+      "type": "registry:ui",
+      "title": "Async Button",
+      "description": "A promise-aware button moving through idle, loading, success and error with cross-faded content and eased width.",
+      "category": "Actions",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "motion-tokens",
+        "spinner"
+      ],
+      "files": [
+        "components/ui/async-button.tsx",
+        "components/ui/button.tsx",
+        "components/ui/spinner.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "A copy control with a stroke-drawn check, label cross-fade, tooltip, insecure-context fallback and inline-code variant.",
+      "category": "Actions",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
+      "files": [
+        "components/ui/copy-button.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts"
+      ]
+    },
+    {
+      "name": "split-button",
+      "type": "registry:ui",
+      "title": "Split Button",
+      "description": "A primary action paired with a chevron menu, shared hairline divider, combined focus ring and origin-aware menu reveal.",
+      "category": "Actions",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu",
+        "motion-tokens",
+        "spinner"
+      ],
+      "files": [
+        "components/ui/button.tsx",
+        "components/ui/dropdown-menu.tsx",
+        "components/ui/spinner.tsx",
+        "components/ui/split-button.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/menu.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/overlay.tsx",
+        "components/ui/ellora/lib/position.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "speed-dial-fab",
+      "type": "registry:ui",
+      "title": "Speed Dial Fab",
+      "description": "A floating action button that fans actions out with staggered motion, rotating plus to close and restoring focus on Escape.",
+      "category": "Actions",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
+      "files": [
+        "components/ui/speed-dial-fab.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/overlay.tsx"
+      ]
+    },
+    {
+      "name": "reaction-button",
+      "type": "registry:ui",
+      "title": "Reaction Button",
+      "description": "A reaction toggle with rolling odometer digits, an icon pop and a self-cleaning radial particle burst on activation.",
+      "category": "Actions",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
+      "files": [
+        "components/ui/reaction-button.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
       "name": "hero-arch",
       "type": "registry:block",
       "title": "Arch hero",
@@ -1304,6 +1719,20 @@
       "registryDependencies": [],
       "files": [
         "components/ui/blocks/search.tsx"
+      ]
+    },
+    {
+      "name": "motion-tokens",
+      "type": "registry:style",
+      "title": "Motion tokens",
+      "description": "Physical easing and duration tokens, spring-soft fallback, motion CSS primitives and the shared JS motion helpers.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/ellora/styles/tokens.css",
+        "components/ui/ellora/styles/theme.css",
+        "components/ui/ellora/styles/animations.css",
+        "components/ui/ellora/lib/motion.ts"
       ]
     }
   ]

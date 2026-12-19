@@ -171,6 +171,30 @@ for (const component of components) {
   const graph = collectLocalGraph(entry);
   const dependencies = new Set<string>();
   const registryDependencies = new Set<string>();
+  const extraRegistryDependencies: Record<string, string[]> = {
+    "floating-navbar": ["sliding-tabs", "motion-tokens"],
+    "notch-navbar": ["sliding-tabs", "motion-tokens"],
+    "dynamic-island-nav": ["sliding-tabs", "motion-tokens"],
+    "sliding-tabs": ["motion-tokens"],
+    "dock": ["motion-tokens"],
+    "bottom-tab-bar": ["sliding-tabs", "motion-tokens"],
+    "expanding-sidebar-rail": ["motion-tokens"],
+    "fullscreen-menu": ["motion-tokens"],
+    "toc-scroll-spy": ["motion-tokens"],
+    "magnetic-button": ["motion-tokens"],
+    "shimmer-border-button": ["motion-tokens"],
+    "hold-to-confirm-button": ["motion-tokens"],
+    "slide-to-confirm": ["motion-tokens"],
+    "async-button": ["motion-tokens"],
+    "copy-button": ["motion-tokens"],
+    "split-button": ["motion-tokens"],
+    "speed-dial-fab": ["motion-tokens"],
+    "reaction-button": ["motion-tokens"],
+  };
+
+  for (const dependency of extraRegistryDependencies[component.slug] ?? []) {
+    registryDependencies.add(dependency);
+  }
 
   const files = [...graph]
     .sort((a, b) => a.localeCompare(b))
@@ -308,6 +332,54 @@ writeFileSync(
   `${JSON.stringify(stylesItem, null, 2)}\n`
 );
 
+const motionTokensItem = {
+  $schema: "https://ui.shadcn.com/schema/registry-item.json",
+  name: "motion-tokens",
+  type: "registry:style",
+  title: "Motion tokens",
+  description:
+    "Physical easing and duration tokens, spring-soft fallback, motion CSS primitives and the shared JS motion helpers.",
+  dependencies: [],
+  registryDependencies: [],
+  files: [
+    {
+      path: "components/ui/ellora/styles/tokens.css",
+      type: "registry:style",
+      content: readFileSync(join(uiRoot, "styles/tokens.css"), "utf8"),
+    },
+    {
+      path: "components/ui/ellora/styles/theme.css",
+      type: "registry:style",
+      content: readFileSync(join(uiRoot, "styles/theme.css"), "utf8"),
+    },
+    {
+      path: "components/ui/ellora/styles/animations.css",
+      type: "registry:style",
+      content: readFileSync(join(uiRoot, "styles/animations.css"), "utf8"),
+    },
+    {
+      path: "components/ui/ellora/lib/motion.ts",
+      type: "registry:lib",
+      content: readFileSync(join(uiRoot, "lib/motion.ts"), "utf8"),
+    },
+  ],
+};
+
+writeFileSync(
+  join(cliRegistryDir, "motion-tokens.json"),
+  `${JSON.stringify(motionTokensItem, null, 2)}\n`
+);
+
+items.push({
+  name: motionTokensItem.name,
+  type: motionTokensItem.type,
+  title: motionTokensItem.title,
+  description: motionTokensItem.description,
+  dependencies: motionTokensItem.dependencies,
+  registryDependencies: motionTokensItem.registryDependencies,
+  files: motionTokensItem.files.map((file) => file.path),
+});
+
 const index = {
   name: "elloraui",
   version: packageJson.version,
@@ -334,6 +406,10 @@ for (const item of items) {
 writeFileSync(
   join(webRegistryDir, "styles.json"),
   `${JSON.stringify(stylesItem, null, 2)}\n`
+);
+writeFileSync(
+  join(webRegistryDir, "motion-tokens.json"),
+  `${JSON.stringify(motionTokensItem, null, 2)}\n`
 );
 
 const fileCount = items.reduce(

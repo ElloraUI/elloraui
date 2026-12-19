@@ -205,3 +205,159 @@
     animation: none;
   }
 }
+/* --- Shared motion tokens (PART 3) -------------------------------------- */
+/* `--ease-spring-soft` upgrades to a linear() approximation where supported;
+   the cubic-bezier fallback above is already a calm, decisive ease-out. */
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring-soft: linear(
+      0,
+      0.16 14%,
+      0.46 32%,
+      0.76 52%,
+      0.94 70%,
+      1.02 82%,
+      1
+    );
+  }
+}
+
+@property --shimmer-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes shimmer-rotate {
+  to {
+    --shimmer-angle: 360deg;
+  }
+}
+
+@keyframes island-progress {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes digit-roll-in {
+  from {
+    opacity: 0;
+    transform: translateY(70%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reaction-pop {
+  0% {
+    transform: scale(0.82) rotate(-14deg);
+  }
+  58% {
+    transform: scale(1.16) rotate(5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.reaction-icon--active {
+  animation: reaction-pop 420ms var(--ease-spring-soft);
+}
+
+@keyframes reaction-particle {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(0, 0) scale(1);
+  }
+  72% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(0.35);
+  }
+}
+
+.reaction-particle {
+  animation: reaction-particle 560ms var(--ease-out) forwards;
+}
+
+.reaction-particle:nth-child(2n) {
+  animation-duration: 640ms;
+}
+
+.reaction-particle:nth-child(3n) {
+  animation-delay: 35ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reaction-icon--active,
+  .reaction-particle {
+    animation: none;
+  }
+
+  .reaction-particle {
+    display: none;
+  }
+}
+
+
+@keyframes island-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.95);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* --- Shimmer border ------------------------------------------------------ */
+/* The conic sweep reads the registered --shimmer-angle; without @property it
+   stays as a static gradient instead of erroring. */
+
+.shimmer-border__glow {
+  padding: 1px;
+  background: conic-gradient(
+    from var(--shimmer-angle, 0deg),
+    transparent 0deg,
+    var(--shimmer-from, var(--foreground)) 54deg,
+    var(--shimmer-to, var(--muted)) 128deg,
+    transparent 210deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: shimmer-rotate var(--shimmer-duration, 3.2s) linear infinite;
+}
+
+.shimmer-border[data-trigger="hover"] .shimmer-border__glow {
+  animation-play-state: paused;
+}
+
+.shimmer-border[data-trigger="hover"]:hover .shimmer-border__glow,
+.shimmer-border[data-trigger="hover"]:focus-visible .shimmer-border__glow {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-border__glow {
+    animation: none;
+  }
+}

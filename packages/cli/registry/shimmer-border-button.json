@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shimmer-border-button",
+  "type": "registry:ui",
+  "title": "Shimmer Border Button",
+  "description": "A hairline button with a conic-gradient border sweep driven by a registered angle property and graceful fallback.",
+  "category": "Actions",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "motion-tokens"
+  ],
+  "files": [
+    {
+      "path": "components/ui/shimmer-border-button.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { cn } from \"./ellora/lib/cn\";\nimport { focusRing } from \"./ellora/lib/focus-ring\";\n\nexport interface ShimmerBorderButtonProps\n  extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  /** Visual surface behind the animated border. */\n  variant?: \"default\" | \"primary\";\n  /** Seconds for one full rotation of the border shimmer. */\n  speed?: number;\n  /** Bright leading color of the conic border sweep. */\n  colorFrom?: string;\n  /** Secondary color of the conic border sweep. */\n  colorTo?: string;\n  /** `hover` pauses the sweep until hover or keyboard focus. */\n  trigger?: \"hover\" | \"always\";\n}\n\n/**\n * ShimmerBorderButton — a hairline button with a thin conic-gradient border\n * sweep driven by `@property --shimmer-angle`. Browsers without `@property`\n * gracefully keep the static gradient; reduced motion stops the sweep.\n */\nexport const ShimmerBorderButton = React.forwardRef<\n  HTMLButtonElement,\n  ShimmerBorderButtonProps\n>(function ShimmerBorderButton(\n  {\n    className,\n    children,\n    variant = \"default\",\n    speed = 3.2,\n    colorFrom = \"var(--foreground)\",\n    colorTo = \"var(--muted)\",\n    trigger = \"hover\",\n    type = \"button\",\n    style,\n    ...props\n  },\n  ref\n) {\n  const buttonStyle = {\n    ...style,\n    [\"--shimmer-from\" as string]: colorFrom,\n    [\"--shimmer-to\" as string]: colorTo,\n    [\"--shimmer-duration\" as string]: `${Math.max(speed, 0.4)}s`,\n  } as React.CSSProperties;\n\n  return (\n    <button\n      ref={ref}\n      type={type}\n      data-trigger={trigger}\n      style={buttonStyle}\n      className={cn(\n        \"shimmer-border group relative inline-flex select-none items-center justify-center rounded-lg p-px\",\n        \"transition-transform duration-fast ease-out active:scale-[0.98] motion-reduce:transition-none\",\n        \"disabled:pointer-events-none disabled:opacity-50\",\n        focusRing,\n        className\n      )}\n      {...props}\n    >\n      <span\n        aria-hidden=\"true\"\n        className=\"shimmer-border__glow pointer-events-none absolute inset-0 rounded-[inherit]\"\n      />\n      <span\n        className={cn(\n          \"relative z-[1] inline-flex h-9 items-center justify-center gap-2 rounded-[7px] px-4 text-sm font-medium\",\n          variant === \"primary\"\n            ? \"bg-accent text-accent-foreground\"\n            : \"bg-surface text-foreground\"\n        )}\n      >\n        {children}\n      </span>\n    </button>\n  );\n});\n"
+    },
+    {
+      "path": "components/ui/ellora/lib/cn.ts",
+      "type": "registry:lib",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/**\n * Merge class names with `clsx`, then resolve Tailwind conflicts with\n * `twMerge`. This is the single entry point every primitive uses.\n */\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}"
+    },
+    {
+      "path": "components/ui/ellora/lib/focus-ring.ts",
+      "type": "registry:lib",
+      "content": "/**\n * Focus ring — one accessible focus treatment for every interactive element.\n * Uses the monochrome `--foreground` so it stays visible in both modes.\n *\n * Prefer these constants over ad-hoc focus classes so keyboard users get a\n * consistent, high-contrast indicator across the whole system.\n */\n\n/** Base focus ring for interactive elements on any surface. */\nexport const focusRing =\n  \"outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-foreground\";\n\n/** Focus ring that sits inside the element (cards, rows, list items). */\nexport const focusRingInset =\n  \"outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-[-2px] focus-visible:outline-foreground\";"
+    }
+  ]
+}

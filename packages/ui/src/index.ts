@@ -75,3 +75,24 @@ export * from "./components/tabs";
 export * from "./components/textarea";
 export * from "./components/toast";
 export * from "./components/tooltip";
+
+/* --- Navigation & Actions ----------------------------------------------- */
+
+export * from "./components/async-button";
+export * from "./components/bottom-tab-bar";
+export * from "./components/copy-button";
+export * from "./components/dock";
+export * from "./components/dynamic-island-nav";
+export * from "./components/expanding-sidebar-rail";
+export * from "./components/floating-navbar";
+export * from "./components/fullscreen-menu";
+export * from "./components/hold-to-confirm-button";
+export * from "./components/magnetic-button";
+export * from "./components/notch-navbar";
+export * from "./components/reaction-button";
+export * from "./components/shimmer-border-button";
+export * from "./components/slide-to-confirm";
+export * from "./components/sliding-tabs";
+export * from "./components/speed-dial-fab";
+export * from "./components/split-button";
+export * from "./components/toc-scroll-spy";
