@@ -1,0 +1,206 @@
+---
+title: Aurora Background
+description: Slow drifting aurora light with blurred blobs, fine grain and optional pointer parallax.
+category: Hero backgrounds
+---
+
+`AuroraBackground` paints four large blurred blobs that drift on independent
+sine paths behind your content. A fine film grain sits over the light, and on
+fine pointers the blobs shift with a subtle, smoothed parallax. Colours are
+plain CSS values — including `var(--token)` and `light-dark()` — so theme
+changes apply without a re-render or remount.
+
+The decorative layer is `aria-hidden` and `pointer-events-none`, and children
+sit in a `relative z-10` layer so copy stays selectable and clickable.
+
+<ComponentPreview stage="fill" label="Default" code={`import { AuroraBackground } from "@elloraui/ui";
+
+export function Hero() {
+  return (
+    <section className="relative isolate flex min-h-[20rem] items-center justify-center overflow-hidden bg-background px-6 py-16">
+      <AuroraBackground aria-hidden="true" className="absolute inset-0" />
+      <div className="relative z-10 max-w-md text-center">
+        <h2 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">
+          Soft light, slow drift.
+        </h2>
+      </div>
+    </section>
+  );
+}`} filename="aurora-background-demo.tsx">
+
+<demos.Heroes.AuroraBackgroundDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="aurora-background" />
+
+## Usage
+
+```tsx
+import { AuroraBackground } from "@elloraui/ui";
+
+export function Hero() {
+  return (
+    <section className="relative isolate flex min-h-[24rem] items-center justify-center overflow-hidden bg-background px-6">
+      <AuroraBackground
+        aria-hidden="true"
+        colors={["light-dark(#2563eb, #60a5fa)", "light-dark(#0d9488, #2dd4bf)"]}
+        speed={0.8}
+        blur={72}
+        grain={0.3}
+        className="absolute inset-0"
+      />
+      <div className="relative z-10 max-w-2xl text-center">
+        {/* your hero content */}
+      </div>
+    </section>
+  );
+}
+```
+
+You can also pass content as children; the component renders them above the
+light in a `relative z-10` wrapper:
+
+```tsx
+<AuroraBackground className="flex min-h-[18rem] items-center justify-center rounded-xl border border-line">
+  <p className="text-sm text-muted">Content above the aurora.</p>
+</AuroraBackground>
+```
+
+## Examples
+
+### Custom light
+
+Colours, speed, blur, grain and blend mode are all props. Blob colours accept
+between one and four entries; missing entries cycle from the palette.
+
+<ComponentPreview stage="fill" label="Custom aurora" code={`import { AuroraBackground } from "@elloraui/ui";
+
+export function CustomAurora() {
+  return (
+    <section className="relative isolate flex min-h-[18rem] items-center justify-center overflow-hidden bg-background px-6">
+      <AuroraBackground
+        aria-hidden="true"
+        colors={["light-dark(#4f46e5, #a5b4fc)", "light-dark(#0d9488, #5eead4)", "light-dark(#0284c7, #7dd3fc)"]}
+        speed={0.7}
+        blur={80}
+        grain={0.5}
+        blendMode="screen"
+        className="absolute inset-0"
+      />
+      <div className="relative z-10 text-center">
+        <p className="text-sm text-foreground">Wider blur, slower paths.</p>
+      </div>
+    </section>
+  );
+}`} filename="aurora-background-custom.tsx">
+
+<demos.Heroes.AuroraBackgroundCustom />
+
+</ComponentPreview>
+
+## Dark mode
+
+<ComponentPreview stage="fill" label="Aurora Background in dark mode" code={`<div className="dark">
+  <AuroraBackground className="min-h-[16rem] rounded-xl border border-line bg-background" />
+</div>`} filename="aurora-background-dark.tsx">
+
+<div className="dark h-full w-full">
+  <demos.Heroes.AuroraBackgroundDefault />
+</div>
+
+</ComponentPreview>
+
+## Performance
+
+- Four blurred blobs animate through CSS transforms and custom properties on a
+  single `requestAnimationFrame` loop; no layout reads happen per frame.
+- The loop pauses when the section is off-screen or the tab is hidden, and
+  stops entirely when the pointer settles and the drift is paused.
+- `prefers-reduced-motion` and `disableAnimation` paint one static frame.
+- Coarse pointers never attach pointer listeners or parallax.
+- No canvas or WebGL context is created, so memory use stays small.
+
+## Dependencies
+
+`AuroraBackground` is self-contained: React, the shared `cn` helper, the
+`usePrefersReducedMotion` hook and a small local runtime helper. The CLI
+bundles those local files into the `aurora-background` registry item. No new
+npm dependencies are introduced.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "colors",
+      type: "string[]",
+      default: "Theme-aware blue and teal pair",
+      description:
+        "Blob colours (1–4 entries). Accepts CSS colours, var(--token) or light-dark().",
+    },
+    {
+      name: "speed",
+      type: "number",
+      default: "1",
+      description: "Motion speed multiplier, clamped to 0–3.",
+    },
+    {
+      name: "blur",
+      type: "number",
+      default: "64",
+      description: "Blur radius in CSS pixels, clamped to 0–140.",
+    },
+    {
+      name: "grain",
+      type: "number",
+      default: "0.35",
+      description: "Film grain opacity, clamped to 0–1.",
+    },
+    {
+      name: "blendMode",
+      type: "React.CSSProperties['mixBlendMode']",
+      default: '"normal"',
+      description: "Blend mode applied to the blobs.",
+    },
+    {
+      name: "disableAnimation",
+      type: "boolean",
+      default: "false",
+      description: "Freeze the blobs on one static frame.",
+    },
+    {
+      name: "contentSafe",
+      type: "boolean",
+      default: "true",
+      description:
+        "Wash the center with a soft radial scrim so copy stays readable.",
+    },
+    {
+      name: "className",
+      type: "string",
+      default: "—",
+      description: "Additional classes merged onto the root element.",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      default: "—",
+      description: "Optional content rendered above the field in a z-10 layer.",
+    },
+  ]}
+/>
+
+## Accessibility
+
+- The decorative layers are `aria-hidden="true"` and `pointer-events-none`.
+- `prefers-reduced-motion` and `disableAnimation` render a static frame.
+- Coarse pointers stay calm — parallax only attaches on fine pointers.
+- Colours adapt to the active theme through CSS tokens and `light-dark()`.
+- Children remain selectable and receive pointer events normally.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

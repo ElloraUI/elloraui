@@ -8,7 +8,7 @@ A trail of links that shows the user's position in a hierarchy and lets them
 jump back to any ancestor page. Compose with the granular subcomponents so
 separators, icons and the current page look the way you want.
 
-<ComponentPreview label="Breadcrumb" code={`"use client";
+<ComponentPreview stage="center" label="Breadcrumb" code={`"use client";
 
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@elloraui/ui";
 
@@ -99,7 +99,7 @@ announced correctly. The final item should use `BreadcrumbPage` — it renders
 an `<span aria-current="page">` so screen readers announce the current
 location.
 
-<ComponentPreview label="With icons" code={`import {
+<ComponentPreview stage="center" label="With icons" code={`import {
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbLink,
@@ -141,7 +141,7 @@ export function BreadcrumbWithIcons() {
 `aria-hidden` and not interactive, so wrap it in your own button if the
 collapsed steps should expand.
 
-<ComponentPreview label="Ellipsis" code={`import {
+<ComponentPreview stage="center" label="Ellipsis" code={`import {
   Breadcrumb,
   BreadcrumbEllipsis,
   BreadcrumbItem,

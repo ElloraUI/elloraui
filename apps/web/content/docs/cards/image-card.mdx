@@ -8,7 +8,7 @@ category: Cards
 `next/image`, a plain `<img>`, or a composed visual — and the card supplies the
 aspect ratio, rounded clipping, hover zoom and content layout.
 
-<ComponentPreview label="Image on top" code={`import Image from "next/image";
+<ComponentPreview stage="center" label="Image on top" code={`import Image from "next/image";
 import { Button, ImageCard } from "@elloraui/ui";
 
 export function BrandCard() {
@@ -75,7 +75,7 @@ content. The layout stacks on small screens and becomes a two-column card on
 `md` and up. The media rail keeps a useful minimum height while the content
 column sizes to its copy.
 
-<ComponentPreview label="Image on the side" code={`import Image from "next/image";
+<ComponentPreview stage="scroll" label="Image on the side" code={`import Image from "next/image";
 import { Button, ImageCard } from "@elloraui/ui";
 
 export function LaunchCard() {
@@ -116,7 +116,7 @@ Hover zoom runs through the shared `group` class and is disabled under
 
 ## Dark mode
 
-<ComponentPreview label="Image Card in dark mode" code={`<div className="dark">
+<ComponentPreview stage="center" label="Image Card in dark mode" code={`<div className="dark">
   <ImageCard
     image={<Image src="/cover.jpg" alt="" fill className="object-cover" />}
     title="Brand kit"

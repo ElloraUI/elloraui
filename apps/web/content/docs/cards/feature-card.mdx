@@ -9,7 +9,7 @@ with type: a restrained icon or illustration, a title, a short explanation and
 an optional footer action. A quiet hover lift keeps a grid of features
 scannable without turning every tile into a button.
 
-<ComponentPreview label="Default" code={`import { Aperture } from "lucide-react";
+<ComponentPreview stage="center" label="Default" code={`import { Aperture } from "lucide-react";
 import { FeatureCard } from "@elloraui/ui";
 
 export function ShipFaster() {
@@ -54,7 +54,7 @@ export function OpenSource() {
 `supporting` renders quiet metadata below the description. `action` renders in
 the card footer, after the content.
 
-<ComponentPreview label="With supporting content" code={`import { Code2, Link2 } from "lucide-react";
+<ComponentPreview stage="center" label="With supporting content" code={`import { Code2, Link2 } from "lucide-react";
 import { Button, FeatureCard } from "@elloraui/ui";
 
 export function LicenseCard() {
@@ -89,7 +89,7 @@ layout inside the card; the card still owns the surface and padding.
 
 ## Dark mode
 
-<ComponentPreview label="Feature Card in dark mode" code={`<div className="dark">
+<ComponentPreview stage="center" label="Feature Card in dark mode" code={`<div className="dark">
   <FeatureCard
     visual={<Code2 className="size-5" />}
     title="Open source"

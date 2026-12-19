@@ -1,0 +1,233 @@
+---
+title: Hero Flow Field
+description: A centered hero section with a highlighted headline over a dense curl-noise particle field.
+category: Hero sections
+---
+
+`HeroFlowField` is a centered landing-page opening built on
+[`FlowFieldBackground`](/components/flow-field-background). Thousands of thin
+particles trace a calm curl field behind the message while a fine pointer
+bends the flow with a soft vortex. All copy — eyebrow, two-line headline with
+one highlighted word, supporting paragraph, calls to action and optional
+install chip — comes from props.
+
+The component uses plain anchors instead of a framework link, so it works in
+Next.js, Remix, Vite or any React app. Pass `headingLevel={2}` when the page
+already has an `h1`, and `compact` inside cards, galleries or previews.
+
+<ComponentPreview stage="fill" label="Default" code={`import { HeroFlowField } from "@elloraui/ui";
+
+export function Hero() {
+  return (
+    <HeroFlowField
+      compact
+      headingLevel={2}
+      eyebrow="Release 0.3 · Hero sections"
+      title={{
+        lead: "A field in motion.",
+        highlight: "Direction",
+        trail: "without noise.",
+      }}
+      description="Thin particles follow a slow curl field, drifting behind the headline while a fine pointer bends the flow near the cursor."
+      primaryAction={{ label: "Start building", href: "/docs" }}
+      secondaryAction={{ label: "Read the guide", href: "/guides" }}
+      installCommand="pnpm dlx @elloraui/cli add hero-flow-field"
+    />
+  );
+}`} filename="hero-flow-field-demo.tsx">
+
+<demos.Heroes.HeroFlowFieldDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="hero-flow-field" />
+
+## Usage
+
+```tsx
+import { HeroFlowField } from "@elloraui/ui";
+
+export default function HomePage() {
+  return (
+    <HeroFlowField
+      eyebrow="Release 0.3"
+      title={{
+        lead: "A field in motion.",
+        highlight: "Direction",
+        trail: "without noise.",
+      }}
+      description="Thin particles follow a slow curl field behind the headline."
+      primaryAction={{ label: "Start building", href: "/signup" }}
+      secondaryAction={{ label: "Read the guide", href: "/docs" }}
+      backgroundProps={{ speed: 0.9, trailLength: 20 }}
+    />
+  );
+}
+```
+
+## Examples
+
+### Minimal hero
+
+Hide the eyebrow, secondary action and install chip when the headline should
+carry the page. A custom `accentColor` also tints the particle field unless
+`backgroundProps.color` overrides it.
+
+<ComponentPreview stage="fill" label="Minimal" code={`import { HeroFlowField } from "@elloraui/ui";
+
+export function MinimalHero() {
+  return (
+    <HeroFlowField
+      compact
+      headingLevel={2}
+      eyebrow={null}
+      title={{
+        lead: "Threads that drift.",
+        highlight: "Flow",
+        trail: "with purpose.",
+      }}
+      description="A custom accent tints both the highlighted word and the particle field."
+      primaryAction={{ label: "See the component", href: "/components/flow-field-background" }}
+      accentColor="#0284c7"
+      backgroundProps={{ particleCount: 1200, noiseScale: 1.3 }}
+    />
+  );
+}`} filename="hero-flow-field-minimal.tsx">
+
+<demos.Heroes.HeroFlowFieldMinimal />
+
+</ComponentPreview>
+
+## Dark mode
+
+<ComponentPreview stage="fill" label="Hero Flow Field in dark mode" code={`<div className="dark">
+  <HeroFlowField
+    compact
+    title={{ lead: "A field in motion.", highlight: "Direction", trail: "without noise." }}
+    description="Tokens switch automatically."
+    primaryAction={{ label: "Get started", href: "/docs" }}
+  />
+</div>`} filename="hero-flow-field-dark.tsx">
+
+<div className="dark h-full w-full">
+  <demos.Heroes.HeroFlowFieldDefault />
+</div>
+
+</ComponentPreview>
+
+## Dependencies
+
+`HeroFlowField` composes [`FlowFieldBackground`](/components/flow-field-background)
+and [`Button`](/components/button), plus the `ArrowRight` icon from
+`lucide-react`. The registry item declares `flow-field-background` and
+`button` as registry dependencies, and the `hero-flow-field` payload bundles
+the local source files so `ellora add hero-flow-field` writes a complete,
+working component. No additional npm dependencies are required beyond the
+existing package dependencies (`lucide-react`, `clsx`, `tailwind-merge` and
+`class-variance-authority`).
+
+Manual installs can fetch `https://elloraui.com/r/hero-flow-field.json`, which
+lists the exact files and local imports.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "eyebrow",
+      type: "ReactNode",
+      default: '"New · Hero sections"',
+      description: "Small pill above the headline. Pass null to hide it.",
+    },
+    {
+      name: "title",
+      type: "{ lead: ReactNode; highlight: ReactNode; trail?: ReactNode }",
+      default: "Two-line default headline",
+      description:
+        "Two-line headline: lead renders on line one, highlight is the single accented word on line two, trail is foreground text after it.",
+    },
+    {
+      name: "description",
+      type: "ReactNode",
+      default: "Default supporting paragraph",
+      description: "Supporting paragraph below the headline.",
+    },
+    {
+      name: "primaryAction",
+      type: "{ label: ReactNode; href: string }",
+      default: '{ label: "Get started", href: "#" }',
+      description: "Primary call-to-action link.",
+    },
+    {
+      name: "secondaryAction",
+      type: "{ label: ReactNode; href: string } | null",
+      default: "null",
+      description: "Secondary link beside the primary CTA. Pass null to hide.",
+    },
+    {
+      name: "installCommand",
+      type: "string | null",
+      default: "null",
+      description: "Optional install command chip below the actions. Pass null to hide.",
+    },
+    {
+      name: "headingLevel",
+      type: "1 | 2",
+      default: "1",
+      description: "Heading level for the hero headline.",
+    },
+    {
+      name: "compact",
+      type: "boolean",
+      default: "false",
+      description: "Compact spacing and type for cards, galleries and previews.",
+    },
+    {
+      name: "accentColor",
+      type: "string",
+      default: '"light-dark(#2563eb, #60a5fa)"',
+      description:
+        "Accent for the highlighted word and eyebrow dot. When set, also forwarded as the particle colour unless backgroundProps.color is provided.",
+    },
+    {
+      name: "backgroundProps",
+      type: "Partial<Omit<FlowFieldBackgroundProps, 'children' | 'className'>>",
+      default: "—",
+      description:
+        "Props forwarded to the underlying FlowFieldBackground (particleCount, speed, noiseScale, trailLength, color, lineWidth, enableMouseInteraction, disableAnimation, contentSafe).",
+    },
+    {
+      name: "className",
+      type: "string",
+      default: "—",
+      description: "Additional classes merged onto the root section.",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      default: "—",
+      description: "Optional content rendered below the hero actions.",
+    },
+  ]}
+/>
+
+## Accessibility
+
+- The root is a real `<section>` labelled by its heading; choose
+  `headingLevel` to keep the document outline valid.
+- The canvas is `aria-hidden` and `pointer-events-none`; the content sits in a
+  `relative z-10` layer so links, selection and focus work normally.
+- Headline and paragraph use full-opacity `foreground` over a soft radial
+  scrim, keeping contrast in both themes.
+- `prefers-reduced-motion`, `disableAnimation` and coarse pointers show a
+  static composed frame with no pointer listeners.
+- Particle counts halve automatically on small or low-end devices.
+- The hero is fluid from 320px to 1920px with no horizontal overflow; long
+  install commands truncate inside their own row.
+- Pointer tracking attaches to the parent, so buttons stay clickable.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

@@ -12,7 +12,7 @@ Compose the surface from `Card`, `CardHeader`, `CardTitle`,
 `CardDescription`, `CardContent` and `CardFooter` — each is its own spacing
 unit, exported as one component set.
 
-<ComponentPreview label="Card" code={`"use client";
+<ComponentPreview stage="center" label="Card" code={`"use client";
 
 import { Badge, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Progress } from "@elloraui/ui";
 
@@ -92,7 +92,7 @@ Each example pairs a live preview with copyable source.
 `variant="interactive"` lifts the card on hover for tappable tiles and
 navigation cards:
 
-<ComponentPreview label="Interactive card" code={`import { Card, CardDescription, CardTitle } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Interactive card" code={`import { Card, CardDescription, CardTitle } from "@elloraui/ui";
 
 export function ResourceCard() {
   return (
@@ -119,7 +119,7 @@ The `padding` prop — `none`, `sm`, `md`, `lg` — controls the internal scale.
 `CardContent`, `CardFooter`) add no horizontal padding, so full-bleed media
 and custom layouts work without fighting the component.
 
-<ComponentPreview label="Padding scale" code={`import { Card, CardTitle } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Padding scale" code={`import { Card, CardTitle } from "@elloraui/ui";
 
 export function PaddingDemo() {
   return (
@@ -147,7 +147,7 @@ Cards read from the same design tokens in both themes, so they adapt
 automatically — neutral surfaces, soft shadows and restrained borders in
 dark mode, no blue tint.
 
-<ComponentPreview label="Card in dark mode" code={`<Card className="w-full max-w-sm dark">
+<ComponentPreview stage="center" label="Card in dark mode" code={`<Card className="w-full max-w-sm dark">
   <CardHeader>
     <CardTitle>Usage this month</CardTitle>
     <CardDescription>Across all your workspaces.</CardDescription>

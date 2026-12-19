@@ -17,7 +17,7 @@ theme-aware: it reads the theme background token, converts colours to linear
 RGB for the shader, and updates uniforms when the theme changes without
 remounting.
 
-<ComponentPreview label="Default" code={`import { DitherBackground } from "@elloraui/ui";
+<ComponentPreview stage="fill" label="Default" code={`import { DitherBackground } from "@elloraui/ui";
 
 export function FieldPanel() {
   return (
@@ -88,7 +88,7 @@ both light and dark themes. `colorNum`, `pixelSize`, `waveSpeed`,
 cell size and motion. Values are clamped so mistyped numbers cannot
 destabilise the field.
 
-<ComponentPreview label="Custom palette" code={`import { DitherBackground } from "@elloraui/ui";
+<ComponentPreview stage="fill" label="Custom palette" code={`import { DitherBackground } from "@elloraui/ui";
 
 export function SkyField() {
   return (
@@ -120,11 +120,11 @@ lighter blue palette while keeping the same shader and controls. The default
 wave colour resolves from `light-dark(...)`, so toggling the `.dark` class
 updates the uniforms in place.
 
-<ComponentPreview label="Dither Background in dark mode" code={`<div className="dark">
+<ComponentPreview stage="fill" label="Dither Background in dark mode" code={`<div className="dark">
   <DitherBackground className="min-h-[16rem] rounded-xl border border-line bg-background" />
 </div>`} filename="dither-background-dark.tsx">
 
-<div className="dark">
+<div className="dark h-full w-full">
   <demos.Heroes.DitherBackgroundDefault />
 </div>
 

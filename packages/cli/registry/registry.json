@@ -2,7 +2,7 @@
   "name": "elloraui",
   "version": "0.2.0",
   "homepage": "https://elloraui.com",
-  "generatedAt": "2026-12-19T07:48:56.718Z",
+  "generatedAt": "2026-12-19T09:28:07.898Z",
   "styles": "styles",
   "items": [
     {
@@ -1020,6 +1020,202 @@
       ]
     },
     {
+      "name": "aurora-background",
+      "type": "registry:ui",
+      "title": "Aurora Background",
+      "description": "Slow drifting aurora light with blurred blobs, fine grain and optional pointer parallax.",
+      "category": "Hero backgrounds",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/aurora-background.tsx",
+        "components/ui/ellora/lib/background-runtime.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
+      "name": "hero-aurora",
+      "type": "registry:ui",
+      "title": "Hero Aurora",
+      "description": "A centered hero with a highlighted headline over a calm animated aurora background.",
+      "category": "Hero sections",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "aurora-background",
+        "button",
+        "spinner"
+      ],
+      "files": [
+        "components/ui/aurora-background.tsx",
+        "components/ui/button.tsx",
+        "components/ui/hero-aurora.tsx",
+        "components/ui/hero-shell.tsx",
+        "components/ui/spinner.tsx",
+        "components/ui/ellora/lib/background-runtime.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "grid-spotlight-background",
+      "type": "registry:ui",
+      "title": "Grid Spotlight Background",
+      "description": "A crisp hairline grid with a smoothed pointer spotlight and a faint trailing glow.",
+      "category": "Hero backgrounds",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/grid-spotlight-background.tsx",
+        "components/ui/ellora/lib/background-runtime.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
+      "name": "hero-grid-spotlight",
+      "type": "registry:ui",
+      "title": "Hero Grid Spotlight",
+      "description": "A centered hero with a highlighted headline over a pointer-lit grid background.",
+      "category": "Hero sections",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "grid-spotlight-background",
+        "spinner"
+      ],
+      "files": [
+        "components/ui/button.tsx",
+        "components/ui/grid-spotlight-background.tsx",
+        "components/ui/hero-grid-spotlight.tsx",
+        "components/ui/hero-shell.tsx",
+        "components/ui/spinner.tsx",
+        "components/ui/ellora/lib/background-runtime.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "flow-field-background",
+      "type": "registry:ui",
+      "title": "Flow Field Background",
+      "description": "Thousands of thin particles drifting along a curl-noise flow with fading trails and a subtle pointer vortex.",
+      "category": "Hero backgrounds",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/flow-field-background.tsx",
+        "components/ui/ellora/lib/background-runtime.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/flow-noise.ts",
+        "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
+      "name": "hero-flow-field",
+      "type": "registry:ui",
+      "title": "Hero Flow Field",
+      "description": "A centered hero with a highlighted headline over a dense curl-noise particle field.",
+      "category": "Hero sections",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "flow-field-background",
+        "spinner"
+      ],
+      "files": [
+        "components/ui/button.tsx",
+        "components/ui/flow-field-background.tsx",
+        "components/ui/hero-flow-field.tsx",
+        "components/ui/hero-shell.tsx",
+        "components/ui/spinner.tsx",
+        "components/ui/ellora/lib/background-runtime.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/flow-noise.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "halftone-background",
+      "type": "registry:ui",
+      "title": "Halftone Background",
+      "description": "A rotated halftone dot lattice that breathes through layered waves and swells near the pointer.",
+      "category": "Hero backgrounds",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/halftone-background.tsx",
+        "components/ui/ellora/lib/background-runtime.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/flow-noise.ts",
+        "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
+      "name": "hero-halftone",
+      "type": "registry:ui",
+      "title": "Hero Halftone",
+      "description": "A centered hero with a highlighted headline over a breathing halftone dot lattice.",
+      "category": "Hero sections",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "halftone-background",
+        "spinner"
+      ],
+      "files": [
+        "components/ui/button.tsx",
+        "components/ui/halftone-background.tsx",
+        "components/ui/hero-halftone.tsx",
+        "components/ui/hero-shell.tsx",
+        "components/ui/spinner.tsx",
+        "components/ui/ellora/lib/background-runtime.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/flow-noise.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
       "name": "hero-arch",
       "type": "registry:block",
       "title": "Arch hero",
@@ -1051,23 +1247,6 @@
       "registryDependencies": [],
       "files": [
         "components/ui/blocks/hero-beams.tsx"
-      ]
-    },
-    {
-      "name": "hero-aurora",
-      "type": "registry:block",
-      "title": "Aurora hero",
-      "description": "A restrained field of light with film grain. Two shapes drift slowly enough to be felt, not seen.",
-      "category": "Hero",
-      "dependencies": [
-        "@elloraui/ui",
-        "framer-motion",
-        "lucide-react",
-        "next"
-      ],
-      "registryDependencies": [],
-      "files": [
-        "components/ui/blocks/hero-aurora.tsx"
       ]
     },
     {

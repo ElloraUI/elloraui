@@ -8,7 +8,7 @@ A thin, accessible progress bar for uploads, quotas and multi-step flows. Use
 the determinate `value` for known percentages and `indeterminate` while you
 wait on unknown durations.
 
-<ComponentPreview label="Determinate" code={`"use client";
+<ComponentPreview stage="center" label="Determinate" code={`"use client";
 
 import * as React from "react";
 import { Progress } from "@elloraui/ui";
@@ -61,7 +61,7 @@ Each example pairs a live preview with copyable source.
 
 Drive it with a bit of state to show live progress:
 
-<ComponentPreview label="Live progress" code={`import * as React from "react";
+<ComponentPreview stage="center" label="Live progress" code={`import * as React from "react";
 import { Progress } from "@elloraui/ui";
 
 export function UploadProgress() {
@@ -103,7 +103,7 @@ export function Upload() {
 
 For syncing or loading where no percentage exists:
 
-<ComponentPreview label="Indeterminate" code={`import { Progress } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Indeterminate" code={`import { Progress } from "@elloraui/ui";
 
 export function Syncing() {
   return (

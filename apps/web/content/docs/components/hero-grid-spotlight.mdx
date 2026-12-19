@@ -1,0 +1,232 @@
+---
+title: Hero Grid Spotlight
+description: A centered hero section with a highlighted headline over a pointer-lit grid background.
+category: Hero sections
+---
+
+`HeroGridSpotlight` is a centered landing-page opening built on
+[`GridSpotlightBackground`](/components/grid-spotlight-background). A crisp
+hairline grid sits behind the copy while a softened spotlight follows the
+pointer, with the content — eyebrow, two-line headline with one highlighted
+word, paragraph, calls to action and optional install chip — supplied through
+props.
+
+The component uses plain anchors instead of a framework link, so it works in
+Next.js, Remix, Vite or any React app. Pass `headingLevel={2}` when the page
+already has an `h1`, and `compact` inside cards, galleries or previews.
+
+<ComponentPreview stage="fill" label="Default" code={`import { HeroGridSpotlight } from "@elloraui/ui";
+
+export function Hero() {
+  return (
+    <HeroGridSpotlight
+      compact
+      headingLevel={2}
+      eyebrow="Release 0.3 · Hero sections"
+      title={{
+        lead: "A grid that listens.",
+        highlight: "Focus",
+        trail: "finds you.",
+      }}
+      description="A crisp hairline grid catches a soft spotlight near the pointer, then settles back into the background without touching the copy."
+      primaryAction={{ label: "Start building", href: "/docs" }}
+      secondaryAction={{ label: "Read the guide", href: "/guides" }}
+      installCommand="pnpm dlx @elloraui/cli add hero-grid-spotlight"
+    />
+  );
+}`} filename="hero-grid-spotlight-demo.tsx">
+
+<demos.Heroes.HeroGridSpotlightDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="hero-grid-spotlight" />
+
+## Usage
+
+```tsx
+import { HeroGridSpotlight } from "@elloraui/ui";
+
+export default function HomePage() {
+  return (
+    <HeroGridSpotlight
+      eyebrow="Release 0.3"
+      title={{
+        lead: "A grid that listens.",
+        highlight: "Focus",
+        trail: "finds you.",
+      }}
+      description="A crisp hairline grid catches a soft spotlight near the pointer."
+      primaryAction={{ label: "Start building", href: "/signup" }}
+      secondaryAction={{ label: "Read the guide", href: "/docs" }}
+      backgroundProps={{ cellSize: 44, radius: 260 }}
+    />
+  );
+}
+```
+
+## Examples
+
+### Minimal hero
+
+Hide the eyebrow, secondary action and install chip when the headline should
+carry the page. Override any `GridSpotlightBackground` prop through
+`backgroundProps`.
+
+<ComponentPreview stage="fill" label="Minimal" code={`import { HeroGridSpotlight } from "@elloraui/ui";
+
+export function MinimalHero() {
+  return (
+    <HeroGridSpotlight
+      compact
+      headingLevel={2}
+      eyebrow={null}
+      title={{
+        lead: "Structure in the quiet.",
+        highlight: "Precision",
+        trail: "follows you.",
+      }}
+      description="No eyebrow, no secondary action — the grid and headline carry the opening."
+      primaryAction={{ label: "See the component", href: "/components/grid-spotlight-background" }}
+      backgroundProps={{ cellSize: 52, radius: 320, intensity: 1.2 }}
+    />
+  );
+}`} filename="hero-grid-spotlight-minimal.tsx">
+
+<demos.Heroes.HeroGridSpotlightMinimal />
+
+</ComponentPreview>
+
+## Dark mode
+
+<ComponentPreview stage="fill" label="Hero Grid Spotlight in dark mode" code={`<div className="dark">
+  <HeroGridSpotlight
+    compact
+    title={{ lead: "A grid that listens.", highlight: "Focus", trail: "finds you." }}
+    description="Tokens switch automatically."
+    primaryAction={{ label: "Get started", href: "/docs" }}
+  />
+</div>`} filename="hero-grid-spotlight-dark.tsx">
+
+<div className="dark h-full w-full">
+  <demos.Heroes.HeroGridSpotlightDefault />
+</div>
+
+</ComponentPreview>
+
+## Dependencies
+
+`HeroGridSpotlight` composes
+[`GridSpotlightBackground`](/components/grid-spotlight-background) and
+[`Button`](/components/button), plus the `ArrowRight` icon from `lucide-react`.
+The registry item declares `grid-spotlight-background` and `button` as
+registry dependencies, and the `hero-grid-spotlight` payload bundles the local
+source files so `ellora add hero-grid-spotlight` writes a complete, working
+component. No additional npm dependencies are required beyond the existing
+package dependencies (`lucide-react`, `clsx`, `tailwind-merge` and
+`class-variance-authority`).
+
+Manual installs can fetch `https://elloraui.com/r/hero-grid-spotlight.json`,
+which lists the exact files and local imports.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "eyebrow",
+      type: "ReactNode",
+      default: '"New · Hero sections"',
+      description: "Small pill above the headline. Pass null to hide it.",
+    },
+    {
+      name: "title",
+      type: "{ lead: ReactNode; highlight: ReactNode; trail?: ReactNode }",
+      default: "Two-line default headline",
+      description:
+        "Two-line headline: lead renders on line one, highlight is the single accented word on line two, trail is foreground text after it.",
+    },
+    {
+      name: "description",
+      type: "ReactNode",
+      default: "Default supporting paragraph",
+      description: "Supporting paragraph below the headline.",
+    },
+    {
+      name: "primaryAction",
+      type: "{ label: ReactNode; href: string }",
+      default: '{ label: "Get started", href: "#" }',
+      description: "Primary call-to-action link.",
+    },
+    {
+      name: "secondaryAction",
+      type: "{ label: ReactNode; href: string } | null",
+      default: "null",
+      description: "Secondary link beside the primary CTA. Pass null to hide.",
+    },
+    {
+      name: "installCommand",
+      type: "string | null",
+      default: "null",
+      description: "Optional install command chip below the actions. Pass null to hide.",
+    },
+    {
+      name: "headingLevel",
+      type: "1 | 2",
+      default: "1",
+      description: "Heading level for the hero headline.",
+    },
+    {
+      name: "compact",
+      type: "boolean",
+      default: "false",
+      description: "Compact spacing and type for cards, galleries and previews.",
+    },
+    {
+      name: "accentColor",
+      type: "string",
+      default: '"light-dark(#2563eb, #60a5fa)"',
+      description:
+        "Accent for the highlighted word, eyebrow dot and default spotlight. Accepts any CSS colour and defaults to a light/dark blue pair.",
+    },
+    {
+      name: "backgroundProps",
+      type: "Partial<Omit<GridSpotlightBackgroundProps, 'children' | 'className'>>",
+      default: "—",
+      description:
+        "Props forwarded to the underlying GridSpotlightBackground (cellSize, lineColor, spotlightColor, radius, intensity, disableAnimation, contentSafe).",
+    },
+    {
+      name: "className",
+      type: "string",
+      default: "—",
+      description: "Additional classes merged onto the root section.",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      default: "—",
+      description: "Optional content rendered below the hero actions.",
+    },
+  ]}
+/>
+
+## Accessibility
+
+- The root is a real `<section>` labelled by its heading; choose
+  `headingLevel` to keep the document outline valid.
+- The grid layers are `aria-hidden` and `pointer-events-none`; the content
+  sits in a `relative z-10` layer so links, selection and focus work normally.
+- Headline and paragraph use full-opacity `foreground` over a soft radial
+  scrim, keeping contrast in both themes.
+- `prefers-reduced-motion`, `disableAnimation` and coarse pointers rest the
+  spotlight at the center.
+- The hero is fluid from 320px to 1920px with no horizontal overflow; long
+  install commands truncate inside their own row.
+- Pointer tracking attaches to the parent, so buttons stay clickable.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

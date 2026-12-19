@@ -11,7 +11,7 @@ charting library — pass an inline SVG sparkline or any small visual.
 The trend colour comes from the semantic success and danger tokens, so the
 card stays neutral in both themes.
 
-<ComponentPreview label="Default" code={`import { StatsCard } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Default" code={`import { StatsCard } from "@elloraui/ui";
 
 const sparkline = (
   <svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true">
@@ -68,7 +68,7 @@ Set `change.positive` to `false` for the danger trend. Omit it for a neutral
 change. The value and label are rendered as text, so the meaning does not
 depend on colour alone.
 
-<ComponentPreview label="Declining metric" code={`import { StatsCard } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Declining metric" code={`import { StatsCard } from "@elloraui/ui";
 
 export function DeployFailures() {
   return (
@@ -93,7 +93,7 @@ the visual fills the slot without layout shifts.
 
 ## Dark mode
 
-<ComponentPreview label="Stats Card in dark mode" code={`<div className="dark">
+<ComponentPreview stage="center" label="Stats Card in dark mode" code={`<div className="dark">
   <StatsCard
     label="Monthly active users"
     value="12,480"

@@ -9,7 +9,7 @@ hairline dividers, a density switch and a horizontal-overflow guard. Each
 subcomponent maps 1:1 to a native table element, so the markup stays valid
 and screen-reader friendly without any extra effort.
 
-<ComponentPreview label="Projects table" code={`"use client";
+<ComponentPreview stage="scroll" label="Projects table" code={`"use client";
 
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, Badge } from "@elloraui/ui";
 
@@ -151,7 +151,7 @@ import {
 | `comfortable` | `px-4 py-3` | Content-first, readable rows (default). |
 | `compact`     | `px-3 py-2` | Dense grids of small values.          |
 
-<ComponentPreview label="Compact density" code={`import {
+<ComponentPreview stage="scroll" label="Compact density" code={`import {
   Table,
   TableBody,
   TableCell,

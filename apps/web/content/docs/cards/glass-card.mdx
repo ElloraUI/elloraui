@@ -11,7 +11,7 @@ imagery or a layered background, not to replace every card on the page.
 There are no gradients and no neon. The blur and opacity are tuned so text
 keeps its contrast in light and dark mode.
 
-<ComponentPreview label="Default" code={`import { GlassCard } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Default" code={`import { GlassCard } from "@elloraui/ui";
 
 export function FrostedCard() {
   return (
@@ -56,7 +56,7 @@ export function OverlayPanel() {
 primary panel over media. It is still a glass surface, not an elevated
 opaque card.
 
-<ComponentPreview label="Highlighted" code={`import { Button, CardFooter, GlassCard } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Highlighted" code={`import { Button, CardFooter, GlassCard } from "@elloraui/ui";
 
 export function HighlightedGlass() {
   return (
@@ -87,7 +87,7 @@ is layered over a flat token background and the blur adds nothing.
 
 ## Dark mode
 
-<ComponentPreview label="Glass Card in dark mode" code={`<div className="dark">
+<ComponentPreview stage="center" label="Glass Card in dark mode" code={`<div className="dark">
   <GlassCard blur="md">
     <h3 className="text-lg font-medium">Frosted surface</h3>
     <p className="mt-1 text-sm text-muted">Translucent and readable.</p>

@@ -11,7 +11,7 @@ image slot is framework-agnostic, like `ImageCard`.
 The hierarchy is intentionally simple. The price is a first-class element,
 the category is quiet metadata, and the action stays in the footer.
 
-<ComponentPreview label="Default" code={`import Image from "next/image";
+<ComponentPreview stage="scroll" label="Default" code={`import Image from "next/image";
 import { Button, ProductCard } from "@elloraui/ui";
 
 export function TeamWorkspace() {
@@ -80,7 +80,7 @@ export function Course() {
 The image, description, badge and action are all optional. A minimal product
 tile can render just the name, category and price.
 
-<ComponentPreview label="Minimal product" code={`import Image from "next/image";
+<ComponentPreview stage="scroll" label="Minimal product" code={`import Image from "next/image";
 import { ProductCard } from "@elloraui/ui";
 
 export function StarterWorkspace() {
@@ -115,7 +115,7 @@ export function StarterWorkspace() {
 
 ## Dark mode
 
-<ComponentPreview label="Product Card in dark mode" code={`<div className="dark">
+<ComponentPreview stage="scroll" label="Product Card in dark mode" code={`<div className="dark">
   <ProductCard
     image={<Image src="/product.jpg" alt="" fill className="object-cover" />}
     name="Team workspace"

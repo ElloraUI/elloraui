@@ -14,6 +14,17 @@
   box-sizing: border-box;
 }
 
+/* Shared height for the docs preview stage and its matching Code panel. */
+:root {
+  --preview-stage-h: clamp(440px, 58vh, 600px);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --preview-stage-h: clamp(380px, 52vh, 420px);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;

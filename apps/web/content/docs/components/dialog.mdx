@@ -9,7 +9,7 @@ input or confirm a choice: focus is trapped inside, background scroll is
 locked, and all three dismissal paths (Escape, backdrop click, a close
 button) are wired from the start.
 
-<ComponentPreview label="Basic dialog" code={`"use client";
+<ComponentPreview stage="center" label="Basic dialog" code={`"use client";
 
 import * as React from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose, Button, Input } from "@elloraui/ui";
@@ -142,7 +142,7 @@ import {
   renders a button that closes on click.
 - Without `DialogTrigger`, drive open state with `open` + `onOpenChange`.
 
-<ComponentPreview label="Trigger pattern" code={`import {
+<ComponentPreview stage="center" label="Trigger pattern" code={`import {
   Button,
   Dialog,
   DialogClose,
@@ -193,7 +193,7 @@ export function ConfirmDelete() {
 
 A close button is easy to add — see the demo.
 
-<ComponentPreview label="Form dialog" code={`import * as React from "react";
+<ComponentPreview stage="center" label="Form dialog" code={`import * as React from "react";
 import {
   Button,
   Dialog,

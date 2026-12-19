@@ -1,0 +1,216 @@
+---
+title: Halftone Background
+description: A rotated halftone dot lattice that breathes through layered waves and swells near the pointer.
+category: Hero backgrounds
+---
+
+`HalftoneBackground` paints a rotated halftone dot lattice whose dot diameter
+is driven by layered sine waves plus smooth simplex noise. Each dot eases
+toward its target radius every frame, producing a slow breathing rhythm. On
+fine pointers, nearby dots swell gently and relax when the pointer leaves.
+
+Dot centres are precomputed per resize, and each frame blits a small cached
+circle sprite for every visible dot's eased radius. `prefers-reduced-motion`,
+`disableAnimation` and coarse pointers rest on a static lattice with no loop or
+pointer listeners.
+
+<ComponentPreview stage="fill" label="Default" code={`import { HalftoneBackground } from "@elloraui/ui";
+
+export function Hero() {
+  return (
+    <section className="relative isolate flex min-h-[20rem] items-center justify-center overflow-hidden bg-background px-6 py-16">
+      <HalftoneBackground aria-hidden="true" className="absolute inset-0" />
+      <div className="relative z-10 max-w-md text-center">
+        <h2 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">
+          Dots that breathe.
+        </h2>
+      </div>
+    </section>
+  );
+}`} filename="halftone-background-demo.tsx">
+
+<demos.Heroes.HalftoneBackgroundDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="halftone-background" />
+
+## Usage
+
+```tsx
+import { HalftoneBackground } from "@elloraui/ui";
+
+export function Hero() {
+  return (
+    <section className="relative isolate flex min-h-[24rem] items-center justify-center overflow-hidden bg-background px-6">
+      <HalftoneBackground
+        aria-hidden="true"
+        spacing={20}
+        maxDotSize={6}
+        dotColor="var(--foreground)"
+        angle={-24}
+        speed={1}
+        className="absolute inset-0"
+      />
+      <div className="relative z-10 max-w-2xl text-center">
+        {/* your hero content */}
+      </div>
+    </section>
+  );
+}
+```
+
+The canvas is DPR-capped at 2 and masked softly at the edges. Pass content as
+children to render it above the dots in a `relative z-10` wrapper.
+
+## Examples
+
+### Custom lattice
+
+Spacing, maximum dot size, rotation, colour and speed reshape the lattice
+without changing its calm pacing.
+
+<ComponentPreview stage="fill" label="Custom lattice" code={`import { HalftoneBackground } from "@elloraui/ui";
+
+export function CustomHalftone() {
+  return (
+    <section className="relative isolate flex min-h-[18rem] items-center justify-center overflow-hidden bg-background px-6">
+      <HalftoneBackground
+        aria-hidden="true"
+        spacing={26}
+        maxDotSize={8}
+        dotColor="light-dark(#3f3f46, #d4d4d8)"
+        angle={-18}
+        speed={0.8}
+        className="absolute inset-0"
+      />
+      <div className="relative z-10 text-center">
+        <p className="text-sm text-foreground">Fewer marks, larger rhythm.</p>
+      </div>
+    </section>
+  );
+}`} filename="halftone-background-custom.tsx">
+
+<demos.Heroes.HalftoneBackgroundCustom />
+
+</ComponentPreview>
+
+## Dark mode
+
+<ComponentPreview stage="fill" label="Halftone Background in dark mode" code={`<div className="dark">
+  <HalftoneBackground className="min-h-[16rem] rounded-xl border border-line bg-background" />
+</div>`} filename="halftone-background-dark.tsx">
+
+<div className="dark h-full w-full">
+  <demos.Heroes.HalftoneBackgroundDefault />
+</div>
+
+</ComponentPreview>
+
+## Performance
+
+- Dot centres, lattice coordinates and current radii live in preallocated
+  `Float32Array` buffers. Each frame clears once, then blits pre-rendered
+  circle sprites across 32 radius buckets instead of rasterising thousands of
+  arcs.
+- The lattice is rebuilt only on resize via `ResizeObserver`, and the canvas
+  is DPR-capped at 2.
+- The loop pauses when the section is off-screen or the tab is hidden.
+- `prefers-reduced-motion` and `disableAnimation` paint one static frame and
+  coarse pointers never attach interactivity.
+- `dotColor` defaults to the `--foreground` token and is re-resolved when the
+  theme changes without remounting.
+
+## Dependencies
+
+`HalftoneBackground` is self-contained: React, a `<canvas>` 2D context, the
+shared `cn` and `background-runtime` helpers, an in-house simplex-noise module
+and the `usePrefersReducedMotion` hook. The CLI bundles those local modules
+into the `halftone-background` registry item. No new npm dependencies are
+introduced.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "spacing",
+      type: "number",
+      default: "20",
+      description: "Dot lattice spacing in CSS pixels, clamped to 10–64.",
+    },
+    {
+      name: "maxDotSize",
+      type: "number",
+      default: "6",
+      description: "Maximum dot diameter in CSS pixels, clamped to 1–16.",
+    },
+    {
+      name: "dotColor",
+      type: "string",
+      default: '"var(--foreground)"',
+      description:
+        "Dot colour. Accepts any CSS colour, var(--token) or light-dark().",
+    },
+    {
+      name: "angle",
+      type: "number",
+      default: "-24",
+      description: "Lattice rotation in degrees, clamped to -180–180.",
+    },
+    {
+      name: "speed",
+      type: "number",
+      default: "1",
+      description: "Pulse speed multiplier, clamped to 0–3.",
+    },
+    {
+      name: "enableMouseInteraction",
+      type: "boolean",
+      default: "true",
+      description:
+        "Let a fine pointer enlarge nearby dots with eased falloff. Coarse pointers are ignored.",
+    },
+    {
+      name: "disableAnimation",
+      type: "boolean",
+      default: "false",
+      description: "Freeze the lattice on one static frame.",
+    },
+    {
+      name: "contentSafe",
+      type: "boolean",
+      default: "true",
+      description:
+        "Wash the center with a soft radial scrim so copy stays readable.",
+    },
+    {
+      name: "className",
+      type: "string",
+      default: "—",
+      description: "Additional classes merged onto the root element.",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      default: "—",
+      description: "Optional content rendered above the dots in a z-10 layer.",
+    },
+  ]}
+/>
+
+## Accessibility
+
+- The canvas is `aria-hidden="true"` and `pointer-events-none`; content sits
+  in a `relative z-10` layer.
+- `prefers-reduced-motion` and `disableAnimation` render a static frame.
+- Coarse pointers never react to or attach pointer listeners.
+- Animation pauses off-screen and when the tab is hidden.
+- Theme changes re-resolve the dot colour without remounting.
+- A `ResizeObserver` rebuilds the lattice on layout or viewport changes.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

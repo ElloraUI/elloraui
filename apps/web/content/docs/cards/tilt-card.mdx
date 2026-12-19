@@ -12,7 +12,7 @@ spring-like transition when the pointer leaves.
 Touch input and `prefers-reduced-motion` keep the card static, so it never
 fights the platform.
 
-<ComponentPreview label="Default" code={`import { CardContent, CardDescription, CardHeader, CardTitle, TiltCard } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Default" code={`import { CardContent, CardDescription, CardHeader, CardTitle, TiltCard } from "@elloraui/ui";
 
 export function TiltCardDemo() {
   return (
@@ -69,7 +69,7 @@ export function ProjectCard() {
 Disable the spotlight and glare and reduce the rotation for a quieter
 surface:
 
-<ComponentPreview label="Subtle tilt" code={`import { TiltCard } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Subtle tilt" code={`import { TiltCard } from "@elloraui/ui";
 
 export function QuietTilt() {
   return (
@@ -90,7 +90,7 @@ export function QuietTilt() {
 
 ## Dark mode
 
-<ComponentPreview label="Tilt Card in dark mode" code={`<TiltCard className="dark">
+<ComponentPreview stage="center" label="Tilt Card in dark mode" code={`<TiltCard className="dark">
   {/* content */}
 </TiltCard>`} filename="tilt-card-dark.tsx">
 

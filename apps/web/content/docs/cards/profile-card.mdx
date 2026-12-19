@@ -11,7 +11,7 @@ short bio, social row and footer action.
 It is a presentation component: the avatar and social links are supplied by
 you, so the card works with your `Avatar`, icon set and routing.
 
-<ComponentPreview label="Default" code={`import { Avatar, Button, ProfileCard } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Default" code={`import { Avatar, Button, ProfileCard } from "@elloraui/ui";
 
 export function SamRivera() {
   return (
@@ -58,7 +58,7 @@ export function TeamMember() {
 Drop the social row, description and action for a directory tile. The compact
 variant keeps the centered hierarchy and status dot.
 
-<ComponentPreview label="Compact profile" code={`import { Avatar, ProfileCard } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Compact profile" code={`import { Avatar, ProfileCard } from "@elloraui/ui";
 
 export function CompactProfile() {
   return (
@@ -84,7 +84,7 @@ links need an `aria-label` or visible text.
 
 ## Dark mode
 
-<ComponentPreview label="Profile Card in dark mode" code={`<div className="dark">
+<ComponentPreview stage="center" label="Profile Card in dark mode" code={`<div className="dark">
   <ProfileCard
     avatar={<Avatar fallback="SR" aria-label="Sam Rivera" />}
     name="Sam Rivera"

@@ -576,6 +576,102 @@ export const components: ComponentEntry[] = [
     href: "/components/hero-dither",
     command: "pnpm dlx @elloraui/cli add hero-dither",
   },
+  {
+    slug: "aurora-background",
+    name: "Aurora Background",
+    description:
+      "Slow drifting aurora light with blurred blobs, fine grain and optional pointer parallax.",
+    category: "Hero backgrounds",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["aurora", "gradient", "blur", "background", "hero", "grain"],
+    href: "/components/aurora-background",
+    command: "pnpm dlx @elloraui/cli add aurora-background",
+  },
+  {
+    slug: "hero-aurora",
+    name: "Hero Aurora",
+    description:
+      "A centered hero with a highlighted headline over a calm animated aurora background.",
+    category: "Hero sections",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["hero", "section", "aurora", "light", "cta", "landing"],
+    href: "/components/hero-aurora",
+    command: "pnpm dlx @elloraui/cli add hero-aurora",
+  },
+  {
+    slug: "grid-spotlight-background",
+    name: "Grid Spotlight Background",
+    description:
+      "A crisp hairline grid with a smoothed pointer spotlight and a faint trailing glow.",
+    category: "Hero backgrounds",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["grid", "spotlight", "pointer", "background", "hero", "lines"],
+    href: "/components/grid-spotlight-background",
+    command: "pnpm dlx @elloraui/cli add grid-spotlight-background",
+  },
+  {
+    slug: "hero-grid-spotlight",
+    name: "Hero Grid Spotlight",
+    description:
+      "A centered hero with a highlighted headline over a pointer-lit grid background.",
+    category: "Hero sections",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["hero", "section", "grid", "spotlight", "cta", "landing"],
+    href: "/components/hero-grid-spotlight",
+    command: "pnpm dlx @elloraui/cli add hero-grid-spotlight",
+  },
+  {
+    slug: "flow-field-background",
+    name: "Flow Field Background",
+    description:
+      "Thousands of thin particles drifting along a curl-noise flow with fading trails and a subtle pointer vortex.",
+    category: "Hero backgrounds",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["flow", "particles", "curl", "noise", "background", "hero"],
+    href: "/components/flow-field-background",
+    command: "pnpm dlx @elloraui/cli add flow-field-background",
+  },
+  {
+    slug: "hero-flow-field",
+    name: "Hero Flow Field",
+    description:
+      "A centered hero with a highlighted headline over a dense curl-noise particle field.",
+    category: "Hero sections",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["hero", "section", "flow", "particles", "cta", "landing"],
+    href: "/components/hero-flow-field",
+    command: "pnpm dlx @elloraui/cli add hero-flow-field",
+  },
+  {
+    slug: "halftone-background",
+    name: "Halftone Background",
+    description:
+      "A rotated halftone dot lattice that breathes through layered waves and swells near the pointer.",
+    category: "Hero backgrounds",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["halftone", "dots", "pattern", "background", "hero", "lattice"],
+    href: "/components/halftone-background",
+    command: "pnpm dlx @elloraui/cli add halftone-background",
+  },
+  {
+    slug: "hero-halftone",
+    name: "Hero Halftone",
+    description:
+      "A centered hero with a highlighted headline over a breathing halftone dot lattice.",
+    category: "Hero sections",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["hero", "section", "halftone", "dots", "cta", "landing"],
+    href: "/components/hero-halftone",
+    command: "pnpm dlx @elloraui/cli add hero-halftone",
+  },
 ];
 
 export function getComponents(): ComponentEntry[] {

@@ -7,7 +7,7 @@ category: Components
 A styled native input. Always give it a visible label — pair it with `Label`
 from this library, or pass `aria-label` when a visible label is not possible.
 
-<ComponentPreview label="Input" code={`"use client";
+<ComponentPreview stage="center" label="Input" code={`"use client";
 
 import * as React from "react";
 import { Input, Label } from "@elloraui/ui";
@@ -69,7 +69,7 @@ Each example pairs a live preview with copyable source.
 The shared field scale comes from a single variant source, so `<Input>`,
 `<Textarea>` and the native `<Select>` all line up pixel-perfect:
 
-<ComponentPreview label="Input sizes" code={`import { Input } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Input sizes" code={`import { Input } from "@elloraui/ui";
 
 export function InputSizes() {
   return (
@@ -96,7 +96,7 @@ export function InputSizes() {
 Leading and trailing icons are placed inside the field and inherit focus
 color automatically — one prop each, no wrapper fiddling:
 
-<ComponentPreview label="Input icons" code={`import { Input } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Input icons" code={`import { Input } from "@elloraui/ui";
 import { AtSign, Search, User } from "lucide-react";
 
 export function InputIcons() {
@@ -142,7 +142,7 @@ export function SearchInput() {
 Pass `invalid` to flip the border to the danger token and set
 `aria-invalid`. Announced to screen readers automatically:
 
-<ComponentPreview label="Invalid state" code={`import { Input, Label } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Invalid state" code={`import { Input, Label } from "@elloraui/ui";
 
 export function InvalidInput() {
   return (

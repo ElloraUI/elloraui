@@ -8,6 +8,7 @@ import {
   AccordionItem,
   AccordionTrigger,
   Alert,
+  AuroraBackground,
   Avatar,
   Badge,
   Breadcrumb,
@@ -33,6 +34,9 @@ import {
   DialogTrigger,
   DitherBackground,
   DotFieldBackground,
+  FlowFieldBackground,
+  GridSpotlightBackground,
+  HalftoneBackground,
   type DataTableColumn,
   Drawer,
   DrawerContent,
@@ -43,8 +47,12 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  HeroAurora,
   HeroDither,
   HeroDotField,
+  HeroFlowField,
+  HeroGridSpotlight,
+  HeroHalftone,
   HoverCard,
   IconButton,
   Input,
@@ -649,6 +657,136 @@ const previews: Record<string, () => React.ReactElement> = {
       description="Dots lean toward the pointer, then settle."
       primaryAction={{ label: "Get started", href: "#" }}
       backgroundProps={{ spacing: 22, dotSize: 1.75, needleLength: 10 }}
+      className="h-full min-h-full w-full items-center justify-center rounded-none border-0 px-5 py-2"
+    />
+  ),
+  "aurora-background": () => (
+    <AuroraBackground
+      speed={0.8}
+      blur={64}
+      grain={0.35}
+      className="flex h-full w-full items-center justify-center"
+    >
+      <Center>
+        <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+          Hero background
+        </span>
+        <p className="max-w-[230px] text-balance text-lg font-medium leading-tight tracking-[-0.03em] text-foreground">
+          Soft light that drifts behind the copy.
+        </p>
+      </Center>
+    </AuroraBackground>
+  ),
+  "hero-aurora": () => (
+    <HeroAurora
+      compact
+      headingLevel={2}
+      eyebrow={null}
+      title={{
+        lead: "Light that drifts.",
+        highlight: "Clarity",
+        trail: "that stays.",
+      }}
+      description="Aurora light moves behind the copy and eases around it."
+      primaryAction={{ label: "Get started", href: "#" }}
+      backgroundProps={{ speed: 0.8, grain: 0.3 }}
+      className="h-full min-h-full w-full items-center justify-center rounded-none border-0 px-5 py-2"
+    />
+  ),
+  "grid-spotlight-background": () => (
+    <GridSpotlightBackground
+      cellSize={40}
+      radius={220}
+      className="flex h-full w-full items-center justify-center"
+    >
+      <Center>
+        <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+          Hero background
+        </span>
+        <p className="max-w-[230px] text-balance text-lg font-medium leading-tight tracking-[-0.03em] text-foreground">
+          A grid that notices the pointer.
+        </p>
+      </Center>
+    </GridSpotlightBackground>
+  ),
+  "hero-grid-spotlight": () => (
+    <HeroGridSpotlight
+      compact
+      headingLevel={2}
+      eyebrow={null}
+      title={{
+        lead: "A grid that listens.",
+        highlight: "Focus",
+        trail: "finds you.",
+      }}
+      description="A hairline grid catches a soft spotlight near the pointer."
+      primaryAction={{ label: "Get started", href: "#" }}
+      backgroundProps={{ cellSize: 40, radius: 230 }}
+      className="h-full min-h-full w-full items-center justify-center rounded-none border-0 px-5 py-2"
+    />
+  ),
+  "flow-field-background": () => (
+    <FlowFieldBackground
+      particleCount={1200}
+      speed={0.9}
+      trailLength={16}
+      className="flex h-full w-full items-center justify-center"
+    >
+      <Center>
+        <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+          Hero background
+        </span>
+        <p className="max-w-[230px] text-balance text-lg font-medium leading-tight tracking-[-0.03em] text-foreground">
+          A field in quiet motion.
+        </p>
+      </Center>
+    </FlowFieldBackground>
+  ),
+  "hero-flow-field": () => (
+    <HeroFlowField
+      compact
+      headingLevel={2}
+      eyebrow={null}
+      title={{
+        lead: "A field in motion.",
+        highlight: "Direction",
+        trail: "without noise.",
+      }}
+      description="Thin particles follow a slow curl field behind the copy."
+      primaryAction={{ label: "Get started", href: "#" }}
+      backgroundProps={{ particleCount: 1200, speed: 0.9, trailLength: 16 }}
+      className="h-full min-h-full w-full items-center justify-center rounded-none border-0 px-5 py-2"
+    />
+  ),
+  "halftone-background": () => (
+    <HalftoneBackground
+      spacing={22}
+      maxDotSize={6.5}
+      className="flex h-full w-full items-center justify-center"
+    >
+      <Center>
+        <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+          Hero background
+        </span>
+        <p className="max-w-[230px] text-balance text-lg font-medium leading-tight tracking-[-0.03em] text-foreground">
+          Dots that breathe in quiet waves.
+        </p>
+      </Center>
+    </HalftoneBackground>
+  ),
+  "hero-halftone": () => (
+    <HeroHalftone
+      compact
+      headingLevel={2}
+      eyebrow={null}
+      title={{
+        lead: "Dots that breathe.",
+        highlight: "Rhythm",
+        trail: "in every mark.",
+      }}
+      description="A rotated halftone lattice pulses softly behind the copy."
+      primaryAction={{ label: "Get started", href: "#" }}
+      backgroundProps={{ spacing: 22, maxDotSize: 6.5 }}
       className="h-full min-h-full w-full items-center justify-center rounded-none border-0 px-5 py-2"
     />
   ),

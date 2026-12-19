@@ -9,7 +9,7 @@ the browser chrome. Scrollbars are styled with `scrollbar-width` and
 `::-webkit-scrollbar`, so they stay unobtrusive, hide until hovered, and
 respect the standard reduced-motion preferences.
 
-<ComponentPreview label="Vertical" code={`"use client";
+<ComponentPreview stage="center" label="Vertical" code={`"use client";
 
 import { ScrollArea } from "@elloraui/ui";
 
@@ -57,7 +57,7 @@ Give the area a bounded height (or let it grow from a flex/grid parent) and
 overflow does the rest. `orientation` picks which axis scrolls:
 `vertical` (default), `horizontal`, or `both`.
 
-<ComponentPreview label="Horizontal" code={`import { ScrollArea } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Horizontal" code={`import { ScrollArea } from "@elloraui/ui";
 
 export function HorizontalScroller() {
   return (

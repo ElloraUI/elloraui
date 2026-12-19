@@ -14,7 +14,7 @@ The component uses plain anchors instead of a framework link, so it works in
 Next.js, Remix, Vite or any React app. Pass `headingLevel={2}` when the page
 already has an `h1`, and `compact` inside cards, galleries or previews.
 
-<ComponentPreview label="Default" code={`import { HeroDotField } from "@elloraui/ui";
+<ComponentPreview stage="fill" label="Default" code={`import { HeroDotField } from "@elloraui/ui";
 
 export function Hero() {
   return (
@@ -76,7 +76,7 @@ Hide the eyebrow, secondary action and install chip when the headline should
 carry the page. The background accepts any `DotFieldBackground` prop through
 `backgroundProps`.
 
-<ComponentPreview label="Minimal" code={`import { HeroDotField } from "@elloraui/ui";
+<ComponentPreview stage="fill" label="Minimal" code={`import { HeroDotField } from "@elloraui/ui";
 
 export function MinimalHero() {
   return (
@@ -103,7 +103,7 @@ export function MinimalHero() {
 
 ## Dark mode
 
-<ComponentPreview label="Hero Dot Field in dark mode" code={`<div className="dark">
+<ComponentPreview stage="fill" label="Hero Dot Field in dark mode" code={`<div className="dark">
   <HeroDotField
     compact
     title="Built for both themes."
@@ -112,7 +112,7 @@ export function MinimalHero() {
   />
 </div>`} filename="hero-dot-field-dark.tsx">
 
-<div className="dark">
+<div className="dark h-full w-full">
   <demos.Heroes.HeroDotFieldDefault />
 </div>
 

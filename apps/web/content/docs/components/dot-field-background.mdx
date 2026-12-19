@@ -15,7 +15,7 @@ The component reads `--faint` for dots and `--accent` for needles by default,
 so it follows the theme automatically in light and dark mode. Both colours
 are re-read when theme classes or custom properties change.
 
-<ComponentPreview label="Default" code={`import { DotFieldBackground } from "@elloraui/ui";
+<ComponentPreview stage="fill" label="Default" code={`import { DotFieldBackground } from "@elloraui/ui";
 
 export function FieldPanel() {
   return (
@@ -78,7 +78,7 @@ Spacing, dot size, colours, radius, needle length, strength, ease and swirl are
 all props. Values are clamped so a mistyped number cannot destabilise the
 field.
 
-<ComponentPreview label="Custom field" code={`import { DotFieldBackground } from "@elloraui/ui";
+<ComponentPreview stage="fill" label="Custom field" code={`import { DotFieldBackground } from "@elloraui/ui";
 
 export function WiderField() {
   return (
@@ -105,11 +105,11 @@ export function WiderField() {
 
 ## Dark mode
 
-<ComponentPreview label="Dot Field Background in dark mode" code={`<div className="dark">
+<ComponentPreview stage="fill" label="Dot Field Background in dark mode" code={`<div className="dark">
   <DotFieldBackground className="min-h-[16rem] rounded-xl border border-line bg-background" />
 </div>`} filename="dot-field-background-dark.tsx">
 
-<div className="dark">
+<div className="dark h-full w-full">
   <demos.Heroes.DotFieldBackgroundDefault />
 </div>
 

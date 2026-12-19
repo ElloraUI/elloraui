@@ -12,7 +12,7 @@ or blue tint.
 Movement writes to DOM styles via refs — no React state and no per-frame
 re-renders. `prefers-reduced-motion` and touch pointers keep the static card.
 
-<ComponentPreview label="Default" code={`import { CardContent, CardDescription, CardHeader, CardTitle, SpotlightCard } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Default" code={`import { CardContent, CardDescription, CardHeader, CardTitle, SpotlightCard } from "@elloraui/ui";
 
 export function SpotlightDemo() {
   return (
@@ -62,7 +62,7 @@ Set `glow={false}` when the card already sits on a textured or layered
 surface. The spotlight stays inside the border, with a tighter radius and a
 slightly higher intensity in this example.
 
-<ComponentPreview label="Flat spotlight" code={`import { CardContent, CardDescription, CardHeader, CardTitle, SpotlightCard } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Flat spotlight" code={`import { CardContent, CardDescription, CardHeader, CardTitle, SpotlightCard } from "@elloraui/ui";
 
 export function QuietFocus() {
   return (
@@ -101,7 +101,7 @@ export function QuietFocus() {
 
 ## Dark mode
 
-<ComponentPreview label="Spotlight Card in dark mode" code={`<SpotlightCard className="dark">
+<ComponentPreview stage="center" label="Spotlight Card in dark mode" code={`<SpotlightCard className="dark">
   {/* content */}
 </SpotlightCard>`} filename="spotlight-card-dark.tsx">
 

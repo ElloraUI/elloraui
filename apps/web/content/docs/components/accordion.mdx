@@ -9,7 +9,7 @@ height animates, via a CSS grid `grid-template-rows` trick, which means no
 JavaScript measurement and perfectly smooth curves that also respect
 `prefers-reduced-motion`.
 
-<ComponentPreview label="Single, collapsible" code={`"use client";
+<ComponentPreview stage="scroll" label="Single, collapsible" code={`"use client";
 
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@elloraui/ui";
 
@@ -75,7 +75,7 @@ export function AccordionSingle() {
 Open sections are `value` / `onValueChange`-driven for control, or
 `defaultValue` (a string for `single`, an array for `multiple`).
 
-<ComponentPreview label="Multiple open" code={`import {
+<ComponentPreview stage="scroll" label="Multiple open" code={`import {
   Accordion,
   AccordionContent,
   AccordionItem,

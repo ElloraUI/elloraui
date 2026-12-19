@@ -1,0 +1,203 @@
+---
+title: Grid Spotlight Background
+description: A crisp hairline grid with a smoothed pointer spotlight and a faint trailing glow.
+category: Hero backgrounds
+---
+
+`GridSpotlightBackground` paints a crisp, low-contrast line grid over a soft
+edge fade. A second grid, tinted with `spotlightColor`, is revealed through a
+radial mask that eases toward the pointer while a softer glow trails slightly
+behind. Both positions are updated as CSS custom properties on one
+`requestAnimationFrame` loop, which stops once the spotlight settles.
+
+On reduced motion, coarse pointers or `disableAnimation`, the spotlight rests
+at the center as a static composition. Colours are plain CSS values
+(`var(--token)`, `light-dark()`), so theme changes apply without a remount.
+
+<ComponentPreview stage="fill" label="Default" code={`import { GridSpotlightBackground } from "@elloraui/ui";
+
+export function Hero() {
+  return (
+    <section className="relative isolate flex min-h-[20rem] items-center justify-center overflow-hidden bg-background px-6 py-16">
+      <GridSpotlightBackground aria-hidden="true" className="absolute inset-0" />
+      <div className="relative z-10 max-w-md text-center">
+        <h2 className="text-2xl font-semibold tracking-[-0.04em] text-foreground">
+          A grid that follows the pointer.
+        </h2>
+      </div>
+    </section>
+  );
+}`} filename="grid-spotlight-background-demo.tsx">
+
+<demos.Heroes.GridSpotlightBackgroundDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="grid-spotlight-background" />
+
+## Usage
+
+```tsx
+import { GridSpotlightBackground } from "@elloraui/ui";
+
+export function Hero() {
+  return (
+    <section className="relative isolate flex min-h-[24rem] items-center justify-center overflow-hidden bg-background px-6">
+      <GridSpotlightBackground
+        aria-hidden="true"
+        cellSize={44}
+        radius={280}
+        intensity={1.1}
+        lineColor="var(--line)"
+        spotlightColor="light-dark(#2563eb, #60a5fa)"
+        className="absolute inset-0"
+      />
+      <div className="relative z-10 max-w-2xl text-center">
+        {/* your hero content */}
+      </div>
+    </section>
+  );
+}
+```
+
+Pass content as children to render it above the spotlight in a `relative z-10`
+wrapper.
+
+## Examples
+
+### Custom grid
+
+Cell size, radius, intensity and both colours are props. Numeric values are
+clamped so a mistyped value cannot destabilise the spotlight.
+
+<ComponentPreview stage="fill" label="Custom grid" code={`import { GridSpotlightBackground } from "@elloraui/ui";
+
+export function CustomGrid() {
+  return (
+    <section className="relative isolate flex min-h-[18rem] items-center justify-center overflow-hidden bg-background px-6">
+      <GridSpotlightBackground
+        aria-hidden="true"
+        cellSize={56}
+        radius={340}
+        intensity={1.2}
+        lineColor="var(--line-strong)"
+        spotlightColor="light-dark(#2563eb, #60a5fa)"
+        className="absolute inset-0"
+      />
+      <div className="relative z-10 text-center">
+        <p className="text-sm text-foreground">Wider cells, a longer reach.</p>
+      </div>
+    </section>
+  );
+}`} filename="grid-spotlight-background-custom.tsx">
+
+<demos.Heroes.GridSpotlightBackgroundCustom />
+
+</ComponentPreview>
+
+## Dark mode
+
+<ComponentPreview stage="fill" label="Grid Spotlight Background in dark mode" code={`<div className="dark">
+  <GridSpotlightBackground className="min-h-[16rem] rounded-xl border border-line bg-background" />
+</div>`} filename="grid-spotlight-background-dark.tsx">
+
+<div className="dark h-full w-full">
+  <demos.Heroes.GridSpotlightBackgroundDefault />
+</div>
+
+</ComponentPreview>
+
+## Performance
+
+- Both grids are CSS gradients; the spotlight and trail are revealed with
+  radial masks, so no per-frame paint of the grid itself is required.
+- One `requestAnimationFrame` loop interpolates pointer, trail and opacity,
+  and stops once the spotlight comes to rest.
+- `prefers-reduced-motion`, `disableAnimation` and coarse pointers rest the
+  spotlight at the center with no listeners or loop.
+- The loop pauses when the section is off-screen or the tab is hidden.
+
+## Dependencies
+
+`GridSpotlightBackground` is self-contained: React, the shared `cn` helper,
+the `usePrefersReducedMotion` hook and a small local runtime helper bundled by
+the CLI into the `grid-spotlight-background` registry item. No new npm
+dependencies are introduced.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "cellSize",
+      type: "number",
+      default: "40",
+      description: "Grid cell size in CSS pixels, clamped to 16–120.",
+    },
+    {
+      name: "lineColor",
+      type: "string",
+      default: '"var(--line)"',
+      description: "Base hairline colour. Accepts any CSS colour or token.",
+    },
+    {
+      name: "spotlightColor",
+      type: "string",
+      default: '"var(--accent)"',
+      description:
+        "Highlight colour for the spotlight grid and trail. Accepts any CSS colour or token.",
+    },
+    {
+      name: "radius",
+      type: "number",
+      default: "240",
+      description: "Spotlight radius in CSS pixels, clamped to 80–960.",
+    },
+    {
+      name: "intensity",
+      type: "number",
+      default: "1",
+      description: "Highlight intensity, clamped to 0–2.",
+    },
+    {
+      name: "disableAnimation",
+      type: "boolean",
+      default: "false",
+      description: "Freeze the spotlight at the center.",
+    },
+    {
+      name: "contentSafe",
+      type: "boolean",
+      default: "true",
+      description:
+        "Wash the center with a soft radial scrim so copy stays readable.",
+    },
+    {
+      name: "className",
+      type: "string",
+      default: "—",
+      description: "Additional classes merged onto the root element.",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      default: "—",
+      description: "Optional content rendered above the layer in a z-10 container.",
+    },
+  ]}
+/>
+
+## Accessibility
+
+- Decorative layers are `aria-hidden="true"` and `pointer-events-none`.
+- `prefers-reduced-motion` and `disableAnimation` rest the spotlight at the
+  center with no loop.
+- Coarse pointers never trigger the spotlight; it rests at the center instead.
+- Theme tokens switch the grid and spotlight colours without remounting.
+- Children stay selectable and clickable in the `relative z-10` layer.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

@@ -33,27 +33,41 @@ export function prefersReducedMotion(): boolean {
   return reducedMotionQuery?.matches ?? false;
 }
 
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(onChange: () => void): () => void {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return () => {};
+  }
+
+  const query = window.matchMedia(REDUCED_MOTION_QUERY);
+  query.addEventListener?.("change", onChange);
+  return () => query.removeEventListener?.("change", onChange);
+}
+
+function getReducedMotionSnapshot(): boolean {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
+function getReducedMotionServerSnapshot(): boolean {
+  return false;
+}
+
 /**
  * React hook mirror of `prefersReducedMotion` — reactive to changes while
- * the user tweaks OS settings.
+ * the user tweaks OS settings. Hydration-safe: the server and first client
+ * render agree on `false`, then the real preference applies.
  */
 export function usePrefersReducedMotion(): boolean {
-  const [prefersReduced, setPrefersReduced] = React.useState(
-    prefersReducedMotion
+  return React.useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    getReducedMotionServerSnapshot
   );
-
-  React.useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const onChange = () => setPrefersReduced(query.matches);
-
-    onChange();
-    query.addEventListener("change", onChange);
-
-    return () => query.removeEventListener("change", onChange);
-  }, []);
-
-  return prefersReduced;
 }
 
 /** Drop-in safe duration: instant when the user prefers reduced motion. */

@@ -8,7 +8,7 @@ The same bits as Table, wired into a working grid: client-side search,
 single-column sorting, row selection and pagination. Define `columns`, hand
 it `data`, flip the feature flags — nothing else to assemble.
 
-<ComponentPreview label="Search, sort, paginate" code={`"use client";
+<ComponentPreview stage="scroll" label="Search, sort, paginate" code={`"use client";
 
 import { DataTable, type DataTableColumn, Badge, IconButton } from "@elloraui/ui";
 import { MoreHorizontal } from "lucide-react";
@@ -157,7 +157,7 @@ displaying `row[column.id]` when no `cell` is given.
 
 ## Selection
 
-<ComponentPreview label="Selectable" code={`import * as React from "react";
+<ComponentPreview stage="scroll" label="Selectable" code={`import * as React from "react";
 import { Badge, DataTable, type DataTableColumn } from "@elloraui/ui";
 
 interface Project {
@@ -224,7 +224,7 @@ checked set. Selecting updates the footer count live.
 
 ## Empty state
 
-<ComponentPreview label="Custom empty state" code={`import { DataTable, type DataTableColumn } from "@elloraui/ui";
+<ComponentPreview stage="scroll" label="Custom empty state" code={`import { DataTable, type DataTableColumn } from "@elloraui/ui";
 import { ArrowUpRight } from "lucide-react";
 
 const columns: DataTableColumn<{ id: string; name: string }>[] = [

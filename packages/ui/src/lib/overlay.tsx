@@ -108,18 +108,28 @@ export function useFocusTrap(
   active: boolean
 ): void {
   React.useEffect(() => {
-    if (!active || !ref.current) {
+    if (!active) {
       return;
     }
 
-    const container = ref.current;
+    let container: HTMLElement | null = null;
+    let listenerAttached = false;
+    let observer: MutationObserver | null = null;
 
-    const query = (): HTMLElement[] =>
-      Array.from(
+    const query = (): HTMLElement[] => {
+      if (!container) return [];
+
+      return Array.from(
         container.querySelectorAll<HTMLElement>(
           'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
         )
-      ).filter((node) => !isAriaDisabled(node.getAttribute("aria-disabled")));
+      ).filter(
+        (node) =>
+          !isAriaDisabled(node.getAttribute("aria-disabled")) &&
+          node.getClientRects().length > 0 &&
+          getComputedStyle(node).visibility !== "hidden"
+      );
+    };
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Tab") {
@@ -136,7 +146,10 @@ export function useFocusTrap(
       const last = focusables[focusables.length - 1];
       const active = document.activeElement;
 
-      if (event.shiftKey && (active === first || !container.contains(active))) {
+      if (!container?.contains(active)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && active === first) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && active === last) {
@@ -145,16 +158,38 @@ export function useFocusTrap(
       }
     };
 
-    // Send focus into the overlay the moment it opens.
-    const first = query()[0];
-    const activeElement = document.activeElement;
-    if (!container.contains(activeElement)) {
-      (first ?? container).focus();
+    const connect = (node: HTMLElement) => {
+      container = node;
+      document.addEventListener("keydown", onKeyDown, true);
+      listenerAttached = true;
+
+      // Send focus into the overlay once its portal content has mounted.
+      const activeElement = document.activeElement;
+      if (!container.contains(activeElement)) {
+        (query()[0] ?? container).focus();
+      }
+    };
+
+    if (ref.current) {
+      connect(ref.current);
+    } else {
+      // Portals mount their DOM a tick after DialogContent renders.
+      observer = new MutationObserver(() => {
+        if (ref.current) {
+          observer?.disconnect();
+          observer = null;
+          connect(ref.current);
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
     }
 
-    document.addEventListener("keydown", onKeyDown, true);
-
-    return () => document.removeEventListener("keydown", onKeyDown, true);
+    return () => {
+      observer?.disconnect();
+      if (listenerAttached) {
+        document.removeEventListener("keydown", onKeyDown, true);
+      }
+    };
   }, [ref, active]);
 }
 

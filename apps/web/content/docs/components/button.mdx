@@ -10,7 +10,7 @@ and a consistent scale make actions feel deliberate instead of incidental.
 Layer on an optional effect when an action should carry a little more
 presence — while keeping the label readable and the motion restrained.
 
-<ComponentPreview label="Button variants" code={`"use client";
+<ComponentPreview stage="center" label="Button variants" code={`"use client";
 
 import * as React from "react";
 import { Button } from "@elloraui/ui";
@@ -97,7 +97,7 @@ Pass `effect` alongside any `variant` to add a tactile layer. Effects are
 decorative — keyboard focus, the accessible name, loading and disabled states
 all behave exactly as they do without one.
 
-<ComponentPreview label="Effects" code={`import { Button, type ButtonEffect } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Effects" code={`import { Button, type ButtonEffect } from "@elloraui/ui";
 
 const effects: Array<{ value: ButtonEffect; label: string }> = [
   { value: "liquid", label: "Liquid" },
@@ -141,7 +141,7 @@ export function ButtonEffects() {
 | `orbit`     | A single highlight travels around the border.               |
 | `fill`      | A soft ink wash rises from the bottom edge on hover.        |
 
-<ComponentPreview label="Effects on variants" code={`import { Button } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Effects on variants" code={`import { Button } from "@elloraui/ui";
 
 export function ButtonEffectVariants() {
   return (
@@ -179,7 +179,7 @@ quieter or semantic base.
 
 The `size` prop scales the hit area while keeping type readable.
 
-<ComponentPreview label="Sizes" code={`import { Button } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Sizes" code={`import { Button } from "@elloraui/ui";
 
 export function ButtonSizes() {
   return (
@@ -208,7 +208,7 @@ export function ButtonSizes() {
 Icons slot cleanly into any button. Drop in any icon and it inherits the
 button's color and spacing.
 
-<ComponentPreview label="With icon" code={`import { Button } from "@elloraui/ui";
+<ComponentPreview stage="center" label="With icon" code={`import { Button } from "@elloraui/ui";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
@@ -240,7 +240,7 @@ the interaction cannot be double-fired. Pass `loadingLabel` to announce
 something specific to screen readers (defaults to `"Loading"` — the "Saving…"
 text you see in the demo only shows outside the loading state).
 
-<ComponentPreview label="Loading" code={`import * as React from "react";
+<ComponentPreview stage="center" label="Loading" code={`import * as React from "react";
 import { Button } from "@elloraui/ui";
 
 export function SaveButton() {
@@ -285,7 +285,7 @@ export function SaveButton() {
 Outlines trigger the `disabled` attribute natively — no JS needed, and
 assistive tech reports the control as disabled.
 
-<ComponentPreview label="Disabled" code={`import { Button } from "@elloraui/ui";
+<ComponentPreview stage="center" label="Disabled" code={`import { Button } from "@elloraui/ui";
 
 export function DisabledButtons() {
   return (

@@ -8,7 +8,7 @@ A floating menu anchored to a trigger, for actions that don't deserve their
 own screen. The menu roams with the trigger, flips before it leaves the
 viewport, and closes on Escape or an outside click.
 
-<ComponentPreview label="Account menu" code={`"use client";
+<ComponentPreview stage="center" label="Account menu" code={`"use client";
 
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, Button } from "@elloraui/ui";
 import { Settings2, ChevronDown, LogOut, Sun } from "lucide-react";
@@ -113,7 +113,7 @@ import {
 - `DropdownMenuItem` fires `onSelect` then closes the menu. `variant="danger"`
   styles destructive actions.
 
-<ComponentPreview label="Icon triggers" code={`import {
+<ComponentPreview stage="center" label="Icon triggers" code={`import {
   Button,
   DropdownMenu,
   DropdownMenuContent,
