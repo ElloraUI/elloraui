@@ -1,0 +1,422 @@
+/**
+ * Button effects — layered visual treatments for the Button component.
+ *
+ * Every effect uses theme tokens, keeps the label readable and collapses to a
+ * static state when the user prefers reduced motion. Hover-only motion is
+ * gated behind `hover: hover` so touch devices don't get sticky hover states.
+ */
+
+.button-effect {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* --- Liquid ------------------------------------------------------------- */
+/* Two soft blobs drift slowly behind the label while their shapes morph. */
+
+.button-effect--liquid::before,
+.button-effect--liquid::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 74%;
+  aspect-ratio: 1;
+  min-width: 7rem;
+  border-radius: 42% 58% 63% 37% / 44% 38% 62% 56%;
+  pointer-events: none;
+  filter: blur(10px);
+  will-change: transform, border-radius;
+}
+
+.button-effect--liquid::before {
+  left: -18%;
+  top: -45%;
+  background: color-mix(in srgb, currentColor 24%, transparent);
+  animation: button-liquid-a 7s var(--ease-in-out) infinite alternate;
+}
+
+.button-effect--liquid::after {
+  right: -18%;
+  bottom: -45%;
+  background: color-mix(in srgb, currentColor 15%, transparent);
+  animation: button-liquid-b 9s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes button-liquid-a {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    border-radius: 42% 58% 63% 37% / 44% 38% 62% 56%;
+  }
+
+  50% {
+    transform: translate3d(18%, 8%, 0) rotate(18deg) scale(1.08);
+    border-radius: 58% 42% 38% 62% / 52% 62% 38% 48%;
+  }
+
+  100% {
+    transform: translate3d(-8%, -4%, 0) rotate(-12deg) scale(0.96);
+    border-radius: 46% 54% 52% 48% / 60% 42% 58% 40%;
+  }
+}
+
+@keyframes button-liquid-b {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    border-radius: 58% 42% 38% 62% / 48% 58% 42% 52%;
+  }
+
+  50% {
+    transform: translate3d(-16%, -10%, 0) rotate(-20deg) scale(1.1);
+    border-radius: 42% 58% 62% 38% / 58% 44% 56% 42%;
+  }
+
+  100% {
+    transform: translate3d(10%, 4%, 0) rotate(14deg) scale(0.94);
+    border-radius: 54% 46% 44% 56% / 40% 60% 40% 60%;
+  }
+}
+
+/* --- Ripple ------------------------------------------------------------- */
+/* A DOM span is appended on pointer-down and removed on animation-end. */
+
+.button-ripple {
+  position: absolute;
+  z-index: -1;
+  border-radius: 9999px;
+  background: color-mix(in srgb, currentColor 28%, transparent);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  animation: button-ripple 620ms var(--ease-out) forwards;
+}
+
+@keyframes button-ripple {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.65;
+  }
+
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* --- Shine -------------------------------------------------------------- */
+/* A diagonal highlight sweeps across once on hover or keyboard focus. */
+
+.button-effect--shine::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  bottom: -60%;
+  left: -35%;
+  z-index: 1;
+  width: 38%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, currentColor 30%, transparent),
+    transparent
+  );
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-180%) skewX(-20deg);
+}
+
+@keyframes button-shine {
+  0% {
+    transform: translateX(-180%) skewX(-20deg);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(420%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button-effect--shine:hover::after {
+    animation: button-shine 850ms var(--ease-out);
+  }
+}
+
+.button-effect--shine:focus-visible::after {
+  animation: button-shine 850ms var(--ease-out);
+}
+
+/* --- Spotlight ---------------------------------------------------------- */
+/* Button sets --button-spot-x/y from pointer movement; the light follows. */
+
+.button-effect--spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    8rem circle at var(--button-spot-x, 50%) var(--button-spot-y, 50%),
+    color-mix(in srgb, currentColor 35%, transparent),
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button-effect--spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+.button-effect--spotlight:focus-visible::before {
+  opacity: 1;
+}
+
+/* --- Magnetic ----------------------------------------------------------- */
+/* Pointer movement writes a small offset; leaving springs back. */
+
+.button-effect--magnetic {
+  translate: var(--button-magnet-x, 0px) var(--button-magnet-y, 0px);
+  will-change: translate;
+  transition:
+    translate 520ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    opacity var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+.button-effect--magnetic[data-magnetized="true"] {
+  transition:
+    translate 160ms var(--ease-out),
+    background-color var(--duration-base) var(--ease-standard),
+    color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    opacity var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+/* --- Glass -------------------------------------------------------------- */
+/* Translucent surface with a hairline inset ring and a soft inner edge. */
+
+.button-effect--glass {
+  border-color: transparent;
+  background-color: color-mix(in srgb, var(--surface) 60%, transparent);
+  color: var(--foreground);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    inset 0 1px 0 color-mix(in srgb, var(--foreground) 10%, transparent),
+    var(--shadow-xs);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button-effect--glass:hover {
+    opacity: 1;
+    background-color: color-mix(in srgb, var(--surface) 72%, transparent);
+    box-shadow:
+      inset 0 0 0 1px var(--line-strong),
+      inset 0 1px 0 color-mix(in srgb, var(--foreground) 14%, transparent),
+      var(--shadow-sm);
+  }
+}
+
+.button-effect--glass:focus-visible {
+  opacity: 1;
+  background-color: color-mix(in srgb, var(--surface) 72%, transparent);
+  box-shadow:
+    inset 0 0 0 1px var(--line-strong),
+    inset 0 1px 0 color-mix(in srgb, var(--foreground) 14%, transparent),
+    var(--shadow-sm);
+}
+
+/* --- Lift --------------------------------------------------------------- */
+/* Soft elevation on hover; settles back flush on press. */
+
+.button-effect--lift {
+  box-shadow: var(--shadow-xs);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button-effect--lift:hover {
+    translate: 0 -2px;
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+.button-effect--lift:active {
+  translate: 0 0;
+  box-shadow: var(--shadow-xs);
+}
+
+/* --- Pulse -------------------------------------------------------------- */
+/* A restrained ring breathes outward around the edge. */
+
+.button-effect--pulse {
+  overflow: visible;
+}
+
+.button-effect--pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--foreground) 32%, transparent);
+  animation: button-pulse 2.4s var(--ease-out) infinite;
+}
+
+@keyframes button-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--foreground) 32%, transparent);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+/* --- Orbit -------------------------------------------------------------- */
+/* A single highlight travels around the button's border. */
+
+@property --button-orbit-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.button-effect--orbit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--button-orbit-angle),
+    transparent 0deg,
+    transparent 250deg,
+    color-mix(in srgb, currentColor 65%, transparent) 315deg,
+    currentColor 345deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: button-orbit 3.2s linear infinite;
+}
+
+@keyframes button-orbit {
+  to {
+    --button-orbit-angle: 360deg;
+  }
+}
+
+/* --- Fill --------------------------------------------------------------- */
+/* A soft ink wash rises from the bottom edge on hover or focus. */
+
+.button-effect--fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, currentColor 24%, transparent),
+    color-mix(in srgb, currentColor 8%, transparent)
+  );
+  transform: translateY(102%);
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button-effect--fill:hover::before {
+    transform: translateY(0);
+  }
+}
+
+.button-effect--fill:focus-visible::before,
+.button-effect--fill:active::before {
+  transform: translateY(0);
+}
+
+/* --- Reduced motion ----------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .button-effect--liquid::before,
+  .button-effect--liquid::after,
+  .button-effect--orbit::before {
+    animation: none;
+  }
+
+  .button-effect--shine::after,
+  .button-effect--shine:hover::after,
+  .button-effect--shine:focus-visible::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .button-effect--pulse::after {
+    animation: none;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 24%, transparent);
+  }
+
+  .button-effect--fill::before {
+    transform: none;
+    opacity: 0;
+    transition: none;
+  }
+
+  .button-effect--fill:hover::before,
+  .button-effect--fill:focus-visible::before,
+  .button-effect--fill:active::before {
+    transform: none;
+    opacity: 1;
+  }
+
+  .button-effect--spotlight::before,
+  .button-effect--magnetic,
+  .button-effect--magnetic[data-magnetized="true"],
+  .button-effect--glass,
+  .button-effect--lift {
+    transition: none;
+  }
+
+  .button-effect--magnetic {
+    translate: none;
+    will-change: auto;
+  }
+
+  .button-effect--lift:hover,
+  .button-effect--lift:active {
+    translate: none;
+  }
+
+  .button-ripple {
+    display: none;
+  }
+}

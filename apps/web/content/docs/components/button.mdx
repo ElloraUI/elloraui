@@ -1,12 +1,14 @@
 ---
 title: Button
-description: A flexible action primitive with variants, sizes and loading states.
+description: A flexible action primitive with variants, sizes, loading states and ten tactile effects.
 category: Components
 ---
 
 The button is the most-used primitive in any interface — and the one that
 most benefits from getting the details right. Focus rings, motion on press,
 and a consistent scale make actions feel deliberate instead of incidental.
+Layer on an optional effect when an action should carry a little more
+presence — while keeping the label readable and the motion restrained.
 
 <ComponentPreview label="Button variants" code={`"use client";
 
@@ -88,6 +90,90 @@ export function Variants() {
   );
 }
 ```
+
+## Effects
+
+Pass `effect` alongside any `variant` to add a tactile layer. Effects are
+decorative — keyboard focus, the accessible name, loading and disabled states
+all behave exactly as they do without one.
+
+<ComponentPreview label="Effects" code={`import { Button, type ButtonEffect } from "@elloraui/ui";
+
+const effects: Array<{ value: ButtonEffect; label: string }> = [
+  { value: "liquid", label: "Liquid" },
+  { value: "ripple", label: "Ripple" },
+  { value: "shine", label: "Shine" },
+  { value: "spotlight", label: "Spotlight" },
+  { value: "magnetic", label: "Magnetic" },
+  { value: "glass", label: "Glass" },
+  { value: "lift", label: "Lift" },
+  { value: "pulse", label: "Pulse" },
+  { value: "orbit", label: "Orbit" },
+  { value: "fill", label: "Fill" },
+];
+
+export function ButtonEffects() {
+  return (
+    <div className="grid w-full max-w-[560px] grid-cols-2 gap-3 sm:grid-cols-5">
+      {effects.map(({ value, label }) => (
+        <Button key={value} effect={value} size="sm">
+          {label}
+        </Button>
+      ))}
+    </div>
+  );
+}`} filename="button-effects.tsx">
+
+<demos.Button.ButtonEffects />
+
+</ComponentPreview>
+
+| Effect      | Behavior                                                    |
+| ----------- | ----------------------------------------------------------- |
+| `liquid`    | Soft blobs drift and morph behind the label.                |
+| `ripple`    | A ring expands from the pointer on press.                   |
+| `shine`     | A single highlight sweeps across on hover or focus.        |
+| `spotlight` | A soft radial light tracks the pointer across the surface.  |
+| `magnetic`  | The button leans toward the pointer and springs back.       |
+| `glass`     | Translucent blurred surface with a hairline inset edge.     |
+| `lift`      | Soft elevation on hover; settles flush on press.            |
+| `pulse`     | A quiet ring breathes outward from the edge.                |
+| `orbit`     | A single highlight travels around the border.               |
+| `fill`      | A soft ink wash rises from the bottom edge on hover.        |
+
+<ComponentPreview label="Effects on variants" code={`import { Button } from "@elloraui/ui";
+
+export function ButtonEffectVariants() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button variant="secondary" effect="shine">
+        Shine
+      </Button>
+      <Button variant="soft" effect="spotlight">
+        Spotlight
+      </Button>
+      <Button variant="outline" effect="lift">
+        Lift
+      </Button>
+      <Button variant="danger" effect="pulse">
+        Delete project
+      </Button>
+    </div>
+  );
+}`} filename="button-effect-variants.tsx">
+
+<demos.Button.ButtonEffectVariants />
+
+</ComponentPreview>
+
+<Callout type="tip">
+
+`glass` swaps in its own translucent surface and works best over a textured or
+layered background. Other effects layer over the chosen `variant` colours, so
+combine them with `secondary`, `soft`, `outline` or `danger` when you want a
+quieter or semantic base.
+
+</Callout>
 
 ## Sizes
 
@@ -226,6 +312,9 @@ export function DisabledButtons() {
   against both light and dark backgrounds.
 - Disabled buttons are removed from the tab order and report their disabled state to assistive tech.
 - While `loading`, the button stays focused and announces its `loadingLabel`.
+- Effects are decorative layers: they never replace the label, focus ring or
+  pressed state. Hover and pointer motion are disabled on touch devices, and
+  every effect collapses to a static state under `prefers-reduced-motion`.
 
 <Callout type="tip">
 
@@ -249,6 +338,13 @@ none of them feel primary.
       type: '"xs" | "sm" | "md" | "lg" | "icon"',
       default: "md",
       description: "Height and padding scale of the button.",
+    },
+    {
+      name: "effect",
+      type: '"liquid" | "ripple" | "shine" | "spotlight" | "magnetic" | "glass" | "lift" | "pulse" | "orbit" | "fill"',
+      default: "—",
+      description:
+        "Optional visual effect layered over the base variant. Respects reduced motion and coarse pointers.",
     },
     {
       name: "loading",

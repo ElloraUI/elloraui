@@ -1,7 +1,9 @@
 import {
   BellRing,
   Compass,
+  Grid3X3,
   Layers,
+  LayoutTemplate,
   MousePointerClick,
   PanelsTopLeft,
   SquareStack,
@@ -20,6 +22,8 @@ export const categoryIcons: Record<ComponentCategory, LucideIcon> = {
   Feedback: BellRing,
   "Data Display": Table2,
   Cards: SquareStack,
+  "Hero backgrounds": Grid3X3,
+  "Hero sections": LayoutTemplate,
   Layout: PanelsTopLeft,
   Overlays: Layers,
 };

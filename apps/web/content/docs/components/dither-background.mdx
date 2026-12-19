@@ -1,0 +1,296 @@
+---
+title: Dither Background
+description: Animated ordered-dither waves in a theme-aware blue canvas with pointer influence.
+category: Hero backgrounds
+---
+
+`DitherBackground` paints a full-bleed wave field on a single WebGL canvas.
+An 8x8 Bayer ordered-dither matrix quantizes domain-warped fbm noise into a
+handful of blue-over-background levels, so the result reads as deliberate,
+pixel-crisp dithering rather than a smooth gradient.
+
+The component uses raw WebGL2 with a WebGL1 fallback, a single full-screen
+triangle and one fragment shader — no three.js or animation library. It renders
+at reduced resolution (`canvas size / pixelSize`), scales up with
+`image-rendering: pixelated`, and caps device pixel ratio at 2. The field is
+theme-aware: it reads the theme background token, converts colours to linear
+RGB for the shader, and updates uniforms when the theme changes without
+remounting.
+
+<ComponentPreview label="Default" code={`import { DitherBackground } from "@elloraui/ui";
+
+export function FieldPanel() {
+  return (
+    <DitherBackground className="flex min-h-[18rem] items-center justify-center rounded-xl border border-line bg-background">
+      <p className="max-w-sm px-6 text-center text-sm text-muted">
+        Ordered Bayer pixels drift in blue waves behind the copy.
+      </p>
+    </DitherBackground>
+  );
+}`} filename="dither-background-demo.tsx">
+
+<demos.Heroes.DitherBackgroundDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="dither-background" />
+
+## Usage
+
+```tsx
+import { DitherBackground } from "@elloraui/ui";
+
+export function FieldPanel() {
+  return (
+    <DitherBackground
+      variant="blue"
+      colorNum={4}
+      pixelSize={2.5}
+      waveSpeed={1}
+      waveFrequency={1}
+      waveAmplitude={1}
+      className="flex min-h-[18rem] items-center justify-center rounded-xl border border-line bg-background"
+    >
+      <div className="max-w-md px-6 text-center">
+        {/* your hero content */}
+      </div>
+    </DitherBackground>
+  );
+}
+```
+
+The root is a `relative isolate overflow-hidden` container and the canvas is
+`pointer-events-none absolute inset-0`, so children sit in a `relative z-10`
+layer and remain selectable and clickable. Pointer listeners attach to the
+parent element, which lets the whole hero drive the subtle cursor
+highlight without blocking content. Touch pointer events are ignored.
+
+You can also use the component as a background layer inside your own section:
+
+```tsx
+<section className="relative isolate overflow-hidden bg-background px-6 py-32">
+  <DitherBackground aria-hidden="true" className="absolute inset-0" />
+  <div className="relative z-10 mx-auto max-w-2xl text-center">
+    {/* your hero content */}
+  </div>
+</section>
+```
+
+## Examples
+
+### Custom palette and dither scale
+
+`variant` selects a blue palette family (`blue`, `indigo`, `sky`, `mono`) for
+both light and dark themes. `colorNum`, `pixelSize`, `waveSpeed`,
+`waveFrequency`, `waveAmplitude` and `mouseRadius` tune the dither levels,
+cell size and motion. Values are clamped so mistyped numbers cannot
+destabilise the field.
+
+<ComponentPreview label="Custom palette" code={`import { DitherBackground } from "@elloraui/ui";
+
+export function SkyField() {
+  return (
+    <DitherBackground
+      variant="sky"
+      colorNum={5}
+      pixelSize={3}
+      waveSpeed={0.8}
+      waveFrequency={1.25}
+      waveAmplitude={0.9}
+      mouseRadius={0.45}
+      className="flex min-h-[18rem] items-center justify-center rounded-xl border border-line bg-background"
+    >
+      <p className="max-w-sm px-6 text-center text-sm text-muted">
+        Sky palette, five dither levels, wider cells.
+      </p>
+    </DitherBackground>
+  );
+}`} filename="dither-background-custom.tsx">
+
+<demos.Heroes.DitherBackgroundCustom />
+
+</ComponentPreview>
+
+## Dark mode
+
+In dark mode the field reads the dark background token and switches to a
+lighter blue palette while keeping the same shader and controls. The default
+wave colour resolves from `light-dark(...)`, so toggling the `.dark` class
+updates the uniforms in place.
+
+<ComponentPreview label="Dither Background in dark mode" code={`<div className="dark">
+  <DitherBackground className="min-h-[16rem] rounded-xl border border-line bg-background" />
+</div>`} filename="dither-background-dark.tsx">
+
+<div className="dark">
+  <demos.Heroes.DitherBackgroundDefault />
+</div>
+
+</ComponentPreview>
+
+## Performance and fallback
+
+- One full-screen triangle and one fragment shader drawn on a single
+  `requestAnimationFrame` loop; frame state lives in refs and closure values.
+- The internal canvas is sized to CSS size × device pixel ratio / `pixelSize`
+  with DPR capped at 2, then upscaled with `image-rendering: pixelated` for
+  crisp dither cells at high pixel density.
+- `IntersectionObserver` pauses the loop off-screen, `visibilitychange` pauses
+  it in hidden tabs, and `ResizeObserver` redraws after container resizes.
+- On unmount every GL buffer, program, observer, listener and pending frame is
+  released. `webglcontextlost` shows the CSS fallback and
+  `webglcontextrestored` rebuilds the renderer.
+- When WebGL is unavailable, a CSS checkerboard dither fallback with the
+  resolved theme colours and the same soft mask renders instead.
+- `prefers-reduced-motion` or `disableAnimation` renders a single static frame
+  with no animation loop and no pointer listeners.
+- `contentSafe` reduces wave amplitude behind the centered content, and a soft
+  elliptical vignette in the shader fades the outer edges into the page
+  background (the CSS fallback uses a matching radial mask).
+- Light mode caps the mix at about 85% and dark mode uses a lighter blue, so
+  copy keeps comfortable contrast in both themes.
+
+## Dependencies
+
+`DitherBackground` uses React, a `<canvas>`, one internal WebGL helper
+(`dither-background-webgl.ts`), the shared `cn` helper and the
+`usePrefersReducedMotion` hook. It introduces no new npm dependencies and no
+external rendering library. The CLI bundles the GL helper, `cn` and motion
+helpers inside the `dither-background` registry item.
+
+Manual installs can fetch `https://elloraui.com/r/dither-background.json`,
+which lists the exact files and imports. Import the stylesheet once:
+
+```tsx
+import "@elloraui/ui/styles.css";
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "waveColor",
+      type: "string",
+      default: "— (variant palette)",
+      description:
+        "Wave colour. Accepts a CSS colour or a var(--token) reference; defaults to the active variant's light/dark blue.",
+    },
+    {
+      name: "variant",
+      type: '"blue" | "indigo" | "sky" | "mono"',
+      default: '"blue"',
+      description:
+        "Palette family used when waveColor or highlightColor is omitted. Adapts to light and dark themes.",
+    },
+    {
+      name: "highlightColor",
+      type: "string",
+      default: "— (lighter palette tint)",
+      description:
+        "Colour mixed into the field near the pointer. Accepts a CSS colour or a var(--token) reference.",
+    },
+    {
+      name: "backgroundColor",
+      type: "string",
+      default: '"var(--background, #ffffff)"',
+      description:
+        "Background colour the wave field mixes over. Read from the theme token by default and converted to linear RGB.",
+    },
+    {
+      name: "colorNum",
+      type: "number",
+      default: "4",
+      description: "Number of ordered-dither colour levels, clamped to 2–16.",
+    },
+    {
+      name: "pixelSize",
+      type: "number",
+      default: "2.5",
+      description:
+        "Dither cell size, clamped to 2–3. The canvas renders at reduced resolution and scales with pixelated rendering.",
+    },
+    {
+      name: "waveSpeed",
+      type: "number",
+      default: "1",
+      description: "Wave animation speed multiplier, clamped to 0–3.",
+    },
+    {
+      name: "waveFrequency",
+      type: "number",
+      default: "1",
+      description:
+        "Spatial noise frequency multiplier, clamped to 0.2–4.",
+    },
+    {
+      name: "waveAmplitude",
+      type: "number",
+      default: "1",
+      description:
+        "Wave contrast and amplitude multiplier, clamped to 0–2.",
+    },
+    {
+      name: "enableMouseInteraction",
+      type: "boolean",
+      default: "true",
+      description:
+        "Lets a fine pointer move a soft disturbance and highlight across the field. Touch is always ignored.",
+    },
+    {
+      name: "mouseRadius",
+      type: "number",
+      default: "0.35",
+      description:
+        "Pointer influence radius as a fraction of canvas height, clamped to 0.05–1.5.",
+    },
+    {
+      name: "disableAnimation",
+      type: "boolean",
+      default: "false",
+      description:
+        "Freezes the field on one static frame without an animation loop.",
+    },
+    {
+      name: "contentSafe",
+      type: "boolean",
+      default: "true",
+      description:
+        "Gently reduces wave amplitude behind the centered content while keeping the edges lively.",
+    },
+    {
+      name: "className",
+      type: "string",
+      default: "—",
+      description: "Additional classes merged onto the root element.",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      default: "—",
+      description:
+        "Optional content rendered above the dithered field in a z-10 layer.",
+    },
+  ]}
+/>
+
+## Accessibility
+
+- The canvas and CSS fallback are decorative, `aria-hidden="true"` and
+  `pointer-events-none`.
+- Content sits in a `relative z-10` layer, stays selectable, and receives
+  clicks and focus normally; pointer tracking listens on the parent element.
+- Touch pointer moves are ignored, so scrolling never drags the field.
+- `prefers-reduced-motion` and `disableAnimation` show one static frame with
+  no loop or pointer listeners.
+- Both themes use theme tokens: the background resolves from `--background`
+  and wave palettes swap to a lighter blue in dark mode while light mode caps
+  intensity around 85% for readable copy.
+- A `ResizeObserver` redraws without changing layout or producing scrollbars,
+  and off-screen or hidden tabs stop rendering.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

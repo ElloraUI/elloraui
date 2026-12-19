@@ -21,6 +21,7 @@ const files = [
   "theme.css",
   "typography.css",
   "animations.css",
+  "button-effects.css",
   "utilities.css",
 ];
 

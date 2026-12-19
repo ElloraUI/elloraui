@@ -34,6 +34,7 @@ const STYLE_FILES = [
   "theme.css",
   "typography.css",
   "animations.css",
+  "button-effects.css",
   "utilities.css",
   "index.css",
 ] as const;
@@ -223,9 +224,20 @@ for (const component of components) {
   );
 }
 
+// Components win when a block reuses the same slug (for example the
+// `hero-dot-field` block now wraps the package `HeroDotField` component).
+const componentSlugs = new Set(components.map((component) => component.slug));
+
 // Blocks are composed sections that live in the website. They import from the
 // package root, so one file is enough for the CLI to write a working block.
 for (const block of registryBlocks) {
+  if (componentSlugs.has(block.slug)) {
+    console.warn(
+      `[registry] Skipping block ${block.slug}: a component with this slug exists`
+    );
+    continue;
+  }
+
   const source = block.sourcePath
     ? readFileSync(join(repoRoot, "apps/web", block.sourcePath), "utf8")
     : block.code;

@@ -43,8 +43,17 @@ test("add writes component source, helpers, styles and a manifest", () => {
   assert.match(button, /from "\.\/ellora\/lib\/variants"/);
   assert.match(button, /from "\.\/spinner"/);
 
+  assert.match(button, /button-effect--liquid/);
+
   assert.ok(existsSync(join(dir, "components/ui/ellora/lib/cn.ts")));
   assert.ok(existsSync(join(dir, "components/ui/ellora/styles/index.css")));
+  assert.ok(
+    existsSync(join(dir, "components/ui/ellora/styles/button-effects.css"))
+  );
+  assert.match(
+    readFileSync(join(dir, "components/ui/ellora/styles/index.css"), "utf8"),
+    /@import "\.\/button-effects\.css"/
+  );
   assert.ok(existsSync(join(dir, ".ellora/manifest.json")));
 
   const manifest = JSON.parse(
@@ -113,4 +122,127 @@ test("every registry item can be written", () => {
   assert.equal(result.status, 0, result.stderr);
   assert.ok(existsSync(join(dir, "components/ui/toast.tsx")));
   assert.ok(existsSync(join(dir, "components/ui/data-table.tsx")));
+  assert.ok(existsSync(join(dir, "components/ui/hero-dot-field.tsx")));
+  assert.ok(existsSync(join(dir, "components/ui/dot-field-background.tsx")));
+  assert.ok(existsSync(join(dir, "components/ui/dither-background.tsx")));
+  assert.ok(existsSync(join(dir, "components/ui/dither-background-webgl.ts")));
+  assert.ok(existsSync(join(dir, "components/ui/hero-dither.tsx")));
+});
+
+test("hero-dot-field declares dot-field-background and writes a complete tree", () => {
+  const dir = project();
+  const result = run(dir, "add", "hero-dot-field");
+  assert.equal(result.status, 0, result.stderr);
+
+  const hero = readFileSync(join(dir, "components/ui/hero-dot-field.tsx"), "utf8");
+  assert.match(hero, /from "\.\/dot-field-background"/);
+  assert.match(hero, /from "\.\/button"/);
+
+  assert.ok(existsSync(join(dir, "components/ui/dot-field-background.tsx")));
+  assert.ok(existsSync(join(dir, "components/ui/button.tsx")));
+  assert.ok(existsSync(join(dir, "components/ui/spinner.tsx")));
+  assert.ok(existsSync(join(dir, "components/ui/ellora/lib/motion.ts")));
+  assert.ok(existsSync(join(dir, "components/ui/ellora/styles/index.css")));
+
+  const manifest = JSON.parse(
+    readFileSync(join(dir, ".ellora/manifest.json"), "utf8")
+  );
+  assert.ok(
+    manifest.components["hero-dot-field"].files[
+      "components/ui/dot-field-background.tsx"
+    ]
+  );
+
+  const item = JSON.parse(
+    readFileSync(
+      new URL("../registry/hero-dot-field.json", import.meta.url),
+      "utf8"
+    )
+  );
+  assert.ok(item.registryDependencies.includes("dot-field-background"));
+  assert.ok(
+    item.files.some(
+      (file) => file.path === "components/ui/dot-field-background.tsx"
+    )
+  );
+});
+
+test("dither-background bundles its local GL helper without extra npm dependencies", () => {
+  const dir = project();
+  const result = run(dir, "add", "dither-background");
+  assert.equal(result.status, 0, result.stderr);
+
+  const background = readFileSync(
+    join(dir, "components/ui/dither-background.tsx"),
+    "utf8"
+  );
+  assert.match(background, /from "\.\/dither-background-webgl"/);
+  assert.ok(
+    existsSync(join(dir, "components/ui/dither-background-webgl.ts"))
+  );
+  assert.ok(existsSync(join(dir, "components/ui/ellora/lib/cn.ts")));
+  assert.ok(existsSync(join(dir, "components/ui/ellora/lib/motion.ts")));
+
+  const item = JSON.parse(
+    readFileSync(
+      new URL("../registry/dither-background.json", import.meta.url),
+      "utf8"
+    )
+  );
+  assert.ok(
+    item.files.some(
+      (file) => file.path === "components/ui/dither-background-webgl.ts"
+    )
+  );
+  assert.equal(item.dependencies.includes("three"), false);
+});
+
+test("hero-dither declares dither-background and writes a complete tree", () => {
+  const dir = project();
+  const result = run(dir, "add", "hero-dither");
+  assert.equal(result.status, 0, result.stderr);
+
+  const hero = readFileSync(join(dir, "components/ui/hero-dither.tsx"), "utf8");
+  assert.match(hero, /from "\.\/dither-background"/);
+  assert.match(hero, /from "\.\/button"/);
+
+  assert.ok(existsSync(join(dir, "components/ui/dither-background.tsx")));
+  assert.ok(existsSync(join(dir, "components/ui/dither-background-webgl.ts")));
+  assert.ok(existsSync(join(dir, "components/ui/button.tsx")));
+  assert.ok(existsSync(join(dir, "components/ui/spinner.tsx")));
+  assert.ok(existsSync(join(dir, "components/ui/ellora/lib/motion.ts")));
+  assert.ok(existsSync(join(dir, "components/ui/ellora/styles/index.css")));
+
+  const manifest = JSON.parse(
+    readFileSync(join(dir, ".ellora/manifest.json"), "utf8")
+  );
+  assert.ok(
+    manifest.components["hero-dither"].files[
+      "components/ui/dither-background.tsx"
+    ]
+  );
+  assert.ok(
+    manifest.components["hero-dither"].files[
+      "components/ui/dither-background-webgl.ts"
+    ]
+  );
+
+  const item = JSON.parse(
+    readFileSync(
+      new URL("../registry/hero-dither.json", import.meta.url),
+      "utf8"
+    )
+  );
+  assert.ok(item.registryDependencies.includes("dither-background"));
+  assert.ok(item.registryDependencies.includes("button"));
+  assert.ok(
+    item.files.some(
+      (file) => file.path === "components/ui/dither-background.tsx"
+    )
+  );
+  assert.ok(
+    item.files.some(
+      (file) => file.path === "components/ui/dither-background-webgl.ts"
+    )
+  );
 });

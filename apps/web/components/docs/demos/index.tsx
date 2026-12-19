@@ -11,12 +11,14 @@ import * as overlayDemos from "./overlays";
 import * as layoutDemos from "./layout";
 import * as tableDemos from "./tables";
 import * as cardDemos from "./cards";
+import * as heroDemos from "./heroes";
 
 export const demos = {
   Button: buttonDemos,
   Cards: cardDemos,
   Forms: formDemos,
   FeedbackDisplay: feedbackDisplayDemos,
+  Heroes: heroDemos,
   Navigation: navigationDemos,
   Overlays: overlayDemos,
   Layout: layoutDemos,

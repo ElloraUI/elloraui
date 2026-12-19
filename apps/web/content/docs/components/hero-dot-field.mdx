@@ -1,0 +1,226 @@
+---
+title: Hero Dot Field
+description: A centered hero section with configurable copy over the interactive dot field background.
+category: Hero sections
+---
+
+`HeroDotField` is a centered landing-page opening built on
+[`DotFieldBackground`](/components/dot-field-background). Every piece of copy
+— the eyebrow label, two-line headline, supporting paragraph and primary CTA —
+is supplied through props, while the background handles the pointer response
+and leaves the content clickable and selectable.
+
+The component uses plain anchors instead of a framework link, so it works in
+Next.js, Remix, Vite or any React app. Pass `headingLevel={2}` when the page
+already has an `h1`, and `compact` inside cards, galleries or previews.
+
+<ComponentPreview label="Default" code={`import { HeroDotField } from "@elloraui/ui";
+
+export function Hero() {
+  return (
+    <HeroDotField
+      compact
+      headingLevel={2}
+      eyebrow="Release 0.3 · Hero sections"
+      title={
+        <>
+          A calmer field.
+          <span className="block text-muted">A sharper opening.</span>
+        </>
+      }
+      description="A responsive dot grid that notices the pointer without competing with the message."
+      primaryAction={{ label: "Start building", href: "/docs" }}
+      secondaryAction={{ label: "Read the guide", href: "/guides" }}
+      installCommand="pnpm dlx @elloraui/cli add hero-dot-field"
+    />
+  );
+}`} filename="hero-dot-field-demo.tsx">
+
+<demos.Heroes.HeroDotFieldDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="hero-dot-field" />
+
+## Usage
+
+```tsx
+import { HeroDotField } from "@elloraui/ui";
+
+export default function HomePage() {
+  return (
+    <HeroDotField
+      eyebrow="Now in beta"
+      title={
+        <>
+          The calm interface
+          <span className="block text-muted">for focused teams.</span>
+        </>
+      }
+      description="Plan, write and ship in one quiet workspace. No dashboards shouting for attention."
+      primaryAction={{ label: "Start for free", href: "/signup" }}
+      secondaryAction={{ label: "See how it works", href: "/tour" }}
+      backgroundProps={{ spacing: 24, needleLength: 12, swirl: 0.6 }}
+    />
+  );
+}
+```
+
+## Examples
+
+### Minimal hero
+
+Hide the eyebrow, secondary action and install chip when the headline should
+carry the page. The background accepts any `DotFieldBackground` prop through
+`backgroundProps`.
+
+<ComponentPreview label="Minimal" code={`import { HeroDotField } from "@elloraui/ui";
+
+export function MinimalHero() {
+  return (
+    <HeroDotField
+      compact
+      headingLevel={2}
+      eyebrow={null}
+      title={
+        <>
+          Backgrounds that
+          <span className="block text-muted">stay out of the way.</span>
+        </>
+      }
+      description="Drop the eyebrow and secondary action when the headline carries the page."
+      primaryAction={{ label: "See the component", href: "/components" }}
+      backgroundProps={{ spacing: 28, dotSize: 1.75, swirl: 0.4 }}
+    />
+  );
+}`} filename="hero-dot-field-minimal.tsx">
+
+<demos.Heroes.HeroDotFieldMinimal />
+
+</ComponentPreview>
+
+## Dark mode
+
+<ComponentPreview label="Hero Dot Field in dark mode" code={`<div className="dark">
+  <HeroDotField
+    compact
+    title="Built for both themes."
+    description="Tokens switch automatically."
+    primaryAction={{ label: "Get started", href: "/docs" }}
+  />
+</div>`} filename="hero-dot-field-dark.tsx">
+
+<div className="dark">
+  <demos.Heroes.HeroDotFieldDefault />
+</div>
+
+</ComponentPreview>
+
+## Dependencies
+
+`HeroDotField` composes [`DotFieldBackground`](/components/dot-field-background)
+and [`Button`](/components/button), plus the `ArrowRight` icon from
+`lucide-react`. The registry item declares `dot-field-background` (and
+`button`) as registry dependencies, and the `hero-dot-field` payload bundles
+the local source files so `ellora add hero-dot-field` writes a complete,
+working component. No additional npm dependencies are required beyond the
+existing package dependencies (`lucide-react`, `clsx`,
+`tailwind-merge` and `class-variance-authority`).
+
+Manual installs can fetch `https://elloraui.com/r/hero-dot-field.json`, which
+lists the exact files and local imports.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "eyebrow",
+      type: "ReactNode",
+      default: '"New · Hero sections"',
+      description: "Small pill above the headline. Pass null to hide it.",
+    },
+    {
+      name: "title",
+      type: "ReactNode",
+      default: "Two-line default headline",
+      description:
+        "Headline content, usually composed as two lines with a block span or line break.",
+    },
+    {
+      name: "description",
+      type: "ReactNode",
+      default: "Default supporting paragraph",
+      description: "Supporting paragraph below the headline.",
+    },
+    {
+      name: "primaryAction",
+      type: "{ label: ReactNode; href: string }",
+      default: '{ label: "Get started", href: "#" }',
+      description: "Primary call-to-action link.",
+    },
+    {
+      name: "secondaryAction",
+      type: "{ label: ReactNode; href: string } | null",
+      default: "null",
+      description: "Secondary link beside the primary CTA. Pass null to hide.",
+    },
+    {
+      name: "installCommand",
+      type: "string | null",
+      default: "null",
+      description: "Optional install command chip below the actions. Pass null to hide.",
+    },
+    {
+      name: "headingLevel",
+      type: "1 | 2",
+      default: "1",
+      description: "Heading level for the hero headline.",
+    },
+    {
+      name: "compact",
+      type: "boolean",
+      default: "false",
+      description: "Compact spacing and type for cards, galleries and previews.",
+    },
+    {
+      name: "backgroundProps",
+      type: "Partial<Omit<DotFieldBackgroundProps, 'children' | 'className'>>",
+      default: "—",
+      description:
+        "Props forwarded to the underlying DotFieldBackground (spacing, dotSize, colors, radius, needleLength, strength, ease, swirl).",
+    },
+    {
+      name: "className",
+      type: "string",
+      default: "—",
+      description: "Additional classes merged onto the root section.",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      default: "—",
+      description: "Optional content rendered below the hero actions.",
+    },
+  ]}
+/>
+
+## Accessibility
+
+- The root is a real `<section>` labelled by its heading; choose
+  `headingLevel` to keep the document outline valid.
+- The dot field canvas is `aria-hidden`, `pointer-events-none` and masked at
+  the edges; the content sits in a `relative z-10` layer so links, selection
+  and focus work normally.
+- `prefers-reduced-motion` and coarse pointers show the static dot grid.
+- Copy and links use `foreground`, `muted`, `line`, `surface`, `accent` and
+  `accent-foreground` tokens so both light and dark themes keep readable
+  contrast.
+- The hero is fluid from 320px to 1920px with no horizontal overflow; long
+  install commands truncate inside their own row.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

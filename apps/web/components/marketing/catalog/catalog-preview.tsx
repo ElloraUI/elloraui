@@ -31,6 +31,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DitherBackground,
+  DotFieldBackground,
   type DataTableColumn,
   Drawer,
   DrawerContent,
@@ -41,6 +43,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  HeroDither,
+  HeroDotField,
   HoverCard,
   IconButton,
   Input,
@@ -136,7 +140,9 @@ const previews: Record<string, () => React.ReactElement> = {
   button: () => (
     <Center>
       <div className="flex flex-wrap items-center justify-center gap-2">
-        <Button size="sm">Get started</Button>
+        <Button size="sm" effect="liquid">
+          Get started
+        </Button>
         <Button variant="soft" size="sm">
           Learn more
         </Button>
@@ -578,6 +584,74 @@ const previews: Record<string, () => React.ReactElement> = {
   "spotlight-card": () => <SpotlightCardPreview />,
   "stats-card": () => <StatsCardPreview />,
   "tilt-card": () => <TiltCardPreview />,
+  "dither-background": () => (
+    <DitherBackground
+      colorNum={4}
+      pixelSize={2.5}
+      mouseRadius={0.28}
+      className="flex h-full w-full items-center justify-center"
+    >
+      <Center>
+        <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+          Hero background
+        </span>
+        <p className="max-w-[230px] text-balance text-lg font-medium leading-tight tracking-[-0.03em] text-foreground">
+          Waves that stay behind the message.
+        </p>
+      </Center>
+    </DitherBackground>
+  ),
+  "hero-dither": () => (
+    <HeroDither
+      compact
+      headingLevel={2}
+      eyebrow={null}
+      title={{
+        lead: "Waves in the background.",
+        highlight: "Clarity",
+        trail: "in the foreground.",
+      }}
+      description="Dither waves drift behind the copy and soften around it."
+      primaryAction={{ label: "Get started", href: "#" }}
+      backgroundProps={{ colorNum: 4, pixelSize: 2.5, mouseRadius: 0.28 }}
+      className="h-full min-h-full w-full items-center justify-center rounded-none border-0 px-5 py-2"
+    />
+  ),
+  "dot-field-background": () => (
+    <DotFieldBackground
+      spacing={22}
+      dotSize={1.75}
+      needleLength={11}
+      radius={130}
+      className="flex h-full w-full items-center justify-center"
+    >
+      <Center>
+        <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+          Hero background
+        </span>
+        <p className="max-w-[230px] text-balance text-lg font-medium leading-tight tracking-[-0.03em] text-foreground">
+          A field that notices the pointer.
+        </p>
+      </Center>
+    </DotFieldBackground>
+  ),
+  "hero-dot-field": () => (
+    <HeroDotField
+      compact
+      headingLevel={2}
+      eyebrow={null}
+      title={
+        <>
+          A calmer field.
+          <span className="block text-muted">A sharper opening.</span>
+        </>
+      }
+      description="Dots lean toward the pointer, then settle."
+      primaryAction={{ label: "Get started", href: "#" }}
+      backgroundProps={{ spacing: 22, dotSize: 1.75, needleLength: 10 }}
+      className="h-full min-h-full w-full items-center justify-center rounded-none border-0 px-5 py-2"
+    />
+  ),
   separator: () => (
     <Center>
       <div className="flex w-full max-w-[260px] items-center justify-between">

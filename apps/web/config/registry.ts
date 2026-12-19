@@ -8,7 +8,9 @@ export type ComponentCategory =
   | "Overlays"
   | "Layout"
   | "Data Display"
-  | "Cards";
+  | "Cards"
+  | "Hero backgrounds"
+  | "Hero sections";
 
 export interface ComponentEntry {
   /** Stable unique id, also the docs slug. */
@@ -39,6 +41,8 @@ export const componentCategories: ComponentCategory[] = [
   "Feedback",
   "Data Display",
   "Cards",
+  "Hero backgrounds",
+  "Hero sections",
   "Layout",
   "Overlays",
 ];
@@ -48,10 +52,10 @@ export const components: ComponentEntry[] = [
     slug: "button",
     name: "Button",
     description:
-      "Press it. A flexible action primitive with variants, sizes and loading states.",
+      "Press it. A flexible action primitive with variants, sizes, loading states and ten tactile effects.",
     category: "Actions",
     tier: "free",
-    keywords: ["action", "cta", "submit", "click", "variant"],
+    keywords: ["action", "cta", "submit", "click", "variant", "effect", "liquid"],
     href: "/components/button",
     command: "pnpm dlx @elloraui/cli add button",
   },
@@ -523,6 +527,54 @@ export const components: ComponentEntry[] = [
     keywords: ["loading", "placeholder", "shimmer", "fallback"],
     href: "/components/skeleton",
     command: "pnpm dlx @elloraui/cli add skeleton",
+  },
+  {
+    slug: "dot-field-background",
+    name: "Dot Field Background",
+    description:
+      "An interactive dot grid with accent needles that swirl toward the pointer and settle back.",
+    category: "Hero backgrounds",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["dots", "canvas", "pointer", "background", "hero", "vortex"],
+    href: "/components/dot-field-background",
+    command: "pnpm dlx @elloraui/cli add dot-field-background",
+  },
+  {
+    slug: "hero-dot-field",
+    name: "Hero Dot Field",
+    description:
+      "A centered hero section with configurable copy over the interactive dot field background.",
+    category: "Hero sections",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["hero", "section", "dots", "pointer", "cta", "landing"],
+    href: "/components/hero-dot-field",
+    command: "pnpm dlx @elloraui/cli add hero-dot-field",
+  },
+  {
+    slug: "dither-background",
+    name: "Dither Background",
+    description:
+      "Animated ordered-dither waves in a raw WebGL canvas, with theme-aware blue palettes and pointer influence.",
+    category: "Hero backgrounds",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["dither", "webgl", "waves", "background", "hero", "bayer"],
+    href: "/components/dither-background",
+    command: "pnpm dlx @elloraui/cli add dither-background",
+  },
+  {
+    slug: "hero-dither",
+    name: "Hero Dither",
+    description:
+      "A centered hero with a highlighted headline word over a calm animated dither-wave background.",
+    category: "Hero sections",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["hero", "section", "dither", "blue", "cta", "landing"],
+    href: "/components/hero-dither",
+    command: "pnpm dlx @elloraui/cli add hero-dither",
   },
 ];
 

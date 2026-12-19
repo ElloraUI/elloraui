@@ -1,0 +1,250 @@
+---
+title: Hero Dither
+description: A centered hero with a highlighted headline word over a calm animated dither-wave background.
+category: Hero sections
+---
+
+`HeroDither` is a centered landing-page opening built on
+[`DitherBackground`](/components/dither-background). The headline is
+structured as two lines with one blue-highlighted word, and every piece of copy
+— eyebrow, title lines, supporting paragraph and actions — is supplied through
+props. The background handles the calm dither waves and pointer highlight while
+the content stays selectable and clickable in a `relative z-10` layer.
+
+The root uses `relative overflow-hidden` with `isolate`, and the component
+renders plain anchors so it works in Next.js, Remix, Vite or any React app.
+Pass `headingLevel={2}` when the page already has an `h1`, and `compact` inside
+cards, galleries or previews. `accentColor` ties the highlighted word, eyebrow
+dot, primary action and (unless overridden) the wave colour together.
+
+<ComponentPreview label="Default" code={`import { HeroDither } from "@elloraui/ui";
+
+export function Hero() {
+  return (
+    <HeroDither
+      compact
+      headingLevel={2}
+      eyebrow="Release 0.3 · Hero sections"
+      title={{
+        lead: "Waves in the background.",
+        highlight: "Clarity",
+        trail: "in the foreground.",
+      }}
+      description="Dither waves drift behind the message and soften around the copy, so every word, link and accent stays readable."
+      primaryAction={{ label: "Start building", href: "/docs" }}
+      secondaryAction={{ label: "Read the guide", href: "/guides" }}
+      installCommand="pnpm dlx @elloraui/cli add hero-dither"
+    />
+  );
+}`} filename="hero-dither-demo.tsx">
+
+<demos.Heroes.HeroDitherDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="hero-dither" />
+
+## Usage
+
+```tsx
+import { HeroDither } from "@elloraui/ui";
+
+export default function HomePage() {
+  return (
+    <HeroDither
+      eyebrow="Now in beta"
+      title={{
+        lead: "A quieter way to launch.",
+        highlight: "Clarity",
+        trail: "without the noise.",
+      }}
+      description="Plan, write and ship in one calm workspace. Ordered dither waves sit behind the message and never compete with it."
+      primaryAction={{ label: "Start for free", href: "/signup" }}
+      secondaryAction={{ label: "See how it works", href: "/tour" }}
+      backgroundProps={{ variant: "blue", colorNum: 4, pixelSize: 2.5 }}
+    />
+  );
+}
+```
+
+## Examples
+
+### Custom accent and minimal hero
+
+Hide the eyebrow, secondary action and install chip when the headline should
+carry the page. `accentColor` updates the highlighted word, eyebrow dot and
+primary button; pass any `DitherBackground` prop through `backgroundProps`.
+
+<ComponentPreview label="Minimal" code={`import { HeroDither } from "@elloraui/ui";
+
+export function MinimalHero() {
+  return (
+    <HeroDither
+      compact
+      headingLevel={2}
+      eyebrow={null}
+      accentColor="#0369a1"
+      title={{
+        lead: "Motion without noise.",
+        highlight: "Clarity",
+        trail: "without compromise.",
+      }}
+      description="A quieter blue palette, a custom accent and no eyebrow. The headline carries the page while the field stays composed."
+      primaryAction={{ label: "See the background", href: "/components/dither-background" }}
+      backgroundProps={{ variant: "sky", waveFrequency: 1.15, waveAmplitude: 0.9 }}
+    />
+  );
+}`} filename="hero-dither-minimal.tsx">
+
+<demos.Heroes.HeroDitherMinimal />
+
+</ComponentPreview>
+
+## Dark mode
+
+The highlight colour defaults to a light/dark blue pair and the background
+swaps its palette from the theme's `color-scheme`, so both themes stay
+readable without extra props.
+
+<ComponentPreview label="Hero Dither in dark mode" code={`<div className="dark">
+  <HeroDither
+    compact
+    title={{
+      lead: "Waves in the background.",
+      highlight: "Clarity",
+      trail: "in the foreground.",
+    }}
+    primaryAction={{ label: "Get started", href: "/docs" }}
+  />
+</div>`} filename="hero-dither-dark.tsx">
+
+<div className="dark">
+  <demos.Heroes.HeroDitherDefault />
+</div>
+
+</ComponentPreview>
+
+## Dependencies
+
+`HeroDither` composes [`DitherBackground`](/components/dither-background) and
+[`Button`](/components/button), plus the `ArrowRight` icon from `lucide-react`.
+The registry item declares `dither-background` (and `button`) as registry
+dependencies, and the `hero-dither` payload bundles the local source files so
+`ellora add hero-dither` writes a complete, working component. No additional
+npm dependencies are required beyond the existing package dependencies
+(`lucide-react`, `clsx`, `tailwind-merge` and `class-variance-authority`).
+
+Manual installs can fetch `https://elloraui.com/r/hero-dither.json`, which lists
+the exact files and local imports. Import the stylesheet once:
+
+```tsx
+import "@elloraui/ui/styles.css";
+```
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "eyebrow",
+      type: "ReactNode",
+      default: '"New · Hero sections"',
+      description: "Small pill above the headline. Pass null to hide it.",
+    },
+    {
+      name: "title",
+      type: "{ lead: ReactNode; highlight: ReactNode; trail?: ReactNode }",
+      default: "Two-line default headline",
+      description:
+        "Two-line headline: lead renders on line one, highlight is the single accented word on line two, trail is muted text after it.",
+    },
+    {
+      name: "description",
+      type: "ReactNode",
+      default: "Default supporting paragraph",
+      description: "Supporting paragraph below the headline.",
+    },
+    {
+      name: "primaryAction",
+      type: "{ label: ReactNode; href: string }",
+      default: '{ label: "Get started", href: "#" }',
+      description: "Primary call-to-action link styled with the blue accent.",
+    },
+    {
+      name: "secondaryAction",
+      type: "{ label: ReactNode; href: string } | null",
+      default: "null",
+      description: "Secondary link beside the primary CTA. Pass null to hide.",
+    },
+    {
+      name: "installCommand",
+      type: "string | null",
+      default: "null",
+      description: "Optional install command chip below the actions. Pass null to hide.",
+    },
+    {
+      name: "headingLevel",
+      type: "1 | 2",
+      default: "1",
+      description: "Heading level for the hero headline.",
+    },
+    {
+      name: "compact",
+      type: "boolean",
+      default: "false",
+      description: "Compact spacing and type for cards, galleries and previews.",
+    },
+    {
+      name: "accentColor",
+      type: "string",
+      default: '"light-dark(#2563eb, #60a5fa)"',
+      description:
+        "Accent for the highlighted word, eyebrow dot and primary action. Defaults to a light/dark blue pair and is also forwarded as the wave colour unless backgroundProps.waveColor is set.",
+    },
+    {
+      name: "backgroundProps",
+      type: "Partial<Omit<DitherBackgroundProps, 'children' | 'className'>>",
+      default: "—",
+      description:
+        "Props forwarded to the underlying DitherBackground (variant, waveColor, highlightColor, backgroundColor, colorNum, pixelSize, waveSpeed, waveFrequency, waveAmplitude, enableMouseInteraction, mouseRadius, disableAnimation, contentSafe).",
+    },
+    {
+      name: "className",
+      type: "string",
+      default: "—",
+      description: "Additional classes merged onto the root section.",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      default: "—",
+      description: "Optional content rendered below the hero actions.",
+    },
+  ]}
+/>
+
+## Accessibility
+
+- The root is a real `<section>` labelled by its heading; choose
+  `headingLevel` to keep the document outline valid.
+- The dither canvas, fallback layer and wrapper are `aria-hidden` and
+  decorative; the content sits in a `relative z-10` layer so links, selection
+  and focus work normally.
+- `prefers-reduced-motion`, `disableAnimation` and missing WebGL all keep the
+  copy readable with either a static frame or the CSS fallback.
+- The default accent is `#2563eb` in light mode (about 5.2:1 against the
+  white background) and `#60a5fa` in dark mode (about 7.8:1 against the dark
+  background); the primary button pairs white text with `#2563eb` (about
+  5.2:1). Custom `accentColor` values are applied verbatim, so pick one with
+  enough contrast for your page.
+- Copy and links use `foreground`, `muted`, `line`, `surface` and
+  `background` tokens so both themes keep contrast.
+- The hero is fluid from 320px to 1920px with no horizontal overflow; long
+  install commands truncate inside their own row, and pointer tracking attaches
+  to the parent so buttons stay clickable.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

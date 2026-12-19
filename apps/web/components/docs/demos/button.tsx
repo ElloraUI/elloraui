@@ -29,6 +29,55 @@ export function ButtonVariants() {
   );
 }
 
+const effects = [
+  { value: "liquid", label: "Liquid" },
+  { value: "ripple", label: "Ripple" },
+  { value: "shine", label: "Shine" },
+  { value: "spotlight", label: "Spotlight" },
+  { value: "magnetic", label: "Magnetic" },
+  { value: "glass", label: "Glass" },
+  { value: "lift", label: "Lift" },
+  { value: "pulse", label: "Pulse" },
+  { value: "orbit", label: "Orbit" },
+  { value: "fill", label: "Fill" },
+] as const;
+
+export function ButtonEffects() {
+  return (
+    <div className="flex w-full flex-col items-center gap-5">
+      <div className="grid w-full max-w-[560px] grid-cols-2 gap-x-3 gap-y-3 sm:grid-cols-5">
+        {effects.map(({ value, label }) => (
+          <Button key={value} effect={value} size="sm">
+            {label}
+          </Button>
+        ))}
+      </div>
+      <p className="text-center text-xs text-faint">
+        Hover, focus or click an action to see its response.
+      </p>
+    </div>
+  );
+}
+
+export function ButtonEffectVariants() {
+  return (
+    <Row>
+      <Button variant="secondary" effect="shine">
+        Shine
+      </Button>
+      <Button variant="soft" effect="spotlight">
+        Spotlight
+      </Button>
+      <Button variant="outline" effect="lift">
+        Lift
+      </Button>
+      <Button variant="danger" effect="pulse">
+        Delete project
+      </Button>
+    </Row>
+  );
+}
+
 export function ButtonSizes() {
   return (
     <Row>

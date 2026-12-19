@@ -1,0 +1,216 @@
+---
+title: Dot Field Background
+description: An interactive canvas dot grid with accent needles that respond to pointer movement.
+category: Hero backgrounds
+---
+
+`DotFieldBackground` renders a quiet dot grid on a canvas. When a fine
+pointer moves across the surface, nearby dots grow short round-capped needles
+that lean into the movement, swirl around the pointer and settle back with
+inertia. The animation is painted from typed arrays on a single
+`requestAnimationFrame` loop, starts only when the pointer moves and stops
+completely once the field comes to rest.
+
+The component reads `--faint` for dots and `--accent` for needles by default,
+so it follows the theme automatically in light and dark mode. Both colours
+are re-read when theme classes or custom properties change.
+
+<ComponentPreview label="Default" code={`import { DotFieldBackground } from "@elloraui/ui";
+
+export function FieldPanel() {
+  return (
+    <DotFieldBackground className="flex min-h-[18rem] items-center justify-center rounded-xl border border-line bg-background">
+      <p className="text-sm text-muted">Move your pointer across the field.</p>
+    </DotFieldBackground>
+  );
+}`} filename="dot-field-background-demo.tsx">
+
+<demos.Heroes.DotFieldBackgroundDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="dot-field-background" />
+
+## Usage
+
+```tsx
+import { DotFieldBackground } from "@elloraui/ui";
+
+export function FieldPanel() {
+  return (
+    <DotFieldBackground
+      spacing={24}
+      dotSize={2}
+      needleLength={12}
+      swirl={0.6}
+      className="flex min-h-[18rem] items-center justify-center rounded-xl border border-line bg-background"
+    >
+      <p className="text-sm text-muted">Move your pointer across the field.</p>
+    </DotFieldBackground>
+  );
+}
+```
+
+The root is a `relative isolate overflow-hidden` container and the canvas is
+`pointer-events-none absolute inset-0`, so children sit in a `relative z-10`
+layer, remain selectable and receive clicks normally. You can also use the
+component as a background layer directly inside your own section:
+
+```tsx
+<section className="relative isolate overflow-hidden px-6 py-32">
+  <DotFieldBackground
+    aria-hidden="true"
+    className="absolute inset-0"
+  />
+  <div className="relative z-10 mx-auto max-w-2xl text-center">
+    {/* your hero content */}
+  </div>
+</section>
+```
+
+## Examples
+
+### Custom grid and motion
+
+Spacing, dot size, colours, radius, needle length, strength, ease and swirl are
+all props. Values are clamped so a mistyped number cannot destabilise the
+field.
+
+<ComponentPreview label="Custom field" code={`import { DotFieldBackground } from "@elloraui/ui";
+
+export function WiderField() {
+  return (
+    <DotFieldBackground
+      spacing={32}
+      dotSize={2.5}
+      dotColor="var(--line-strong)"
+      accentColor="var(--foreground)"
+      radius={200}
+      needleLength={16}
+      strength={1.2}
+      ease={0.14}
+      swirl={1.1}
+      className="flex min-h-[18rem] items-center justify-center rounded-xl border border-line bg-background"
+    >
+      <p className="text-xs text-muted">Wider spacing, longer needles.</p>
+    </DotFieldBackground>
+  );
+}`} filename="dot-field-background-custom.tsx">
+
+<demos.Heroes.DotFieldBackgroundCustom />
+
+</ComponentPreview>
+
+## Dark mode
+
+<ComponentPreview label="Dot Field Background in dark mode" code={`<div className="dark">
+  <DotFieldBackground className="min-h-[16rem] rounded-xl border border-line bg-background" />
+</div>`} filename="dot-field-background-dark.tsx">
+
+<div className="dark">
+  <demos.Heroes.DotFieldBackgroundDefault />
+</div>
+
+</ComponentPreview>
+
+## Dependencies
+
+`DotFieldBackground` is self-contained: it uses only React, a `<canvas>` 2D
+context, one shared `cn` helper and the `usePrefersReducedMotion` hook. It
+introduces no new npm dependencies, and the CLI bundles its local helpers in
+the `dot-field-background` registry item. The canvas is DPR-capped at 2 and no
+motion or icon library is required.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "spacing",
+      type: "number",
+      default: "24",
+      description: "Grid spacing in CSS pixels, clamped to 12–64.",
+    },
+    {
+      name: "dotSize",
+      type: "number",
+      default: "2",
+      description: "Dot diameter in CSS pixels, clamped to 0.5–6.",
+    },
+    {
+      name: "dotColor",
+      type: "string",
+      default: '"var(--faint, currentColor)"',
+      description:
+        "Dot colour. Accepts a CSS colour or a var(--token) reference; re-read on theme changes.",
+    },
+    {
+      name: "accentColor",
+      type: "string",
+      default: '"var(--accent, currentColor)"',
+      description:
+        "Needle colour. Accepts a CSS colour or a var(--token) reference; defaults to the theme accent.",
+    },
+    {
+      name: "radius",
+      type: "number",
+      default: "160",
+      description: "Pointer influence radius in CSS pixels, clamped to 40–480.",
+    },
+    {
+      name: "needleLength",
+      type: "number",
+      default: "12",
+      description: "Maximum needle length in CSS pixels, clamped to 4–24.",
+    },
+    {
+      name: "strength",
+      type: "number",
+      default: "1",
+      description: "Field strength multiplier, clamped to 0–2.",
+    },
+    {
+      name: "ease",
+      type: "number",
+      default: "0.16",
+      description:
+        "Inertia lerp for pointer and needle state, clamped to 0.12–0.18.",
+    },
+    {
+      name: "swirl",
+      type: "number",
+      default: "0.6",
+      description: "Vortex swirl blend around the pointer, clamped to 0–2.",
+    },
+    {
+      name: "className",
+      type: "string",
+      default: "—",
+      description: "Additional classes merged onto the root element.",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      default: "—",
+      description: "Optional content rendered above the dot field in a z-10 layer.",
+    },
+  ]}
+/>
+
+## Accessibility
+
+- The canvas is `aria-hidden="true"` and `pointer-events-none`.
+- `prefers-reduced-motion` renders a static dot grid with no loop or pointer
+  listeners.
+- Coarse pointers (touch devices) also stay on the static grid.
+- The animation pauses when the section is off-screen or the tab is hidden,
+  and the loop stops when the needles settle. Device pixel ratio is capped at
+  2.
+- A `ResizeObserver` redraws the grid on container resize without affecting
+  page layout or scrollbars.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

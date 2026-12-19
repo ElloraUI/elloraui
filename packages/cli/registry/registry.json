@@ -2,14 +2,14 @@
   "name": "elloraui",
   "version": "0.2.0",
   "homepage": "https://elloraui.com",
-  "generatedAt": "2026-12-17T07:56:57.424Z",
+  "generatedAt": "2026-12-19T07:48:56.718Z",
   "styles": "styles",
   "items": [
     {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Press it. A flexible action primitive with variants, sizes and loading states.",
+      "description": "Press it. A flexible action primitive with variants, sizes, loading states and ten tactile effects.",
       "category": "Actions",
       "dependencies": [
         "class-variance-authority",
@@ -928,6 +928,98 @@
       ]
     },
     {
+      "name": "dot-field-background",
+      "type": "registry:ui",
+      "title": "Dot Field Background",
+      "description": "An interactive dot grid with accent needles that swirl toward the pointer and settle back.",
+      "category": "Hero backgrounds",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/dot-field-background.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
+      "name": "hero-dot-field",
+      "type": "registry:ui",
+      "title": "Hero Dot Field",
+      "description": "A centered hero section with configurable copy over the interactive dot field background.",
+      "category": "Hero sections",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "dot-field-background",
+        "spinner"
+      ],
+      "files": [
+        "components/ui/button.tsx",
+        "components/ui/dot-field-background.tsx",
+        "components/ui/hero-dot-field.tsx",
+        "components/ui/spinner.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "dither-background",
+      "type": "registry:ui",
+      "title": "Dither Background",
+      "description": "Animated ordered-dither waves in a raw WebGL canvas, with theme-aware blue palettes and pointer influence.",
+      "category": "Hero backgrounds",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/dither-background-webgl.ts",
+        "components/ui/dither-background.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
+      "name": "hero-dither",
+      "type": "registry:ui",
+      "title": "Hero Dither",
+      "description": "A centered hero with a highlighted headline word over a calm animated dither-wave background.",
+      "category": "Hero sections",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "dither-background",
+        "spinner"
+      ],
+      "files": [
+        "components/ui/button.tsx",
+        "components/ui/dither-background-webgl.ts",
+        "components/ui/dither-background.tsx",
+        "components/ui/hero-dither.tsx",
+        "components/ui/spinner.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
       "name": "hero-arch",
       "type": "registry:block",
       "title": "Arch hero",
@@ -959,23 +1051,6 @@
       "registryDependencies": [],
       "files": [
         "components/ui/blocks/hero-beams.tsx"
-      ]
-    },
-    {
-      "name": "hero-dot-field",
-      "type": "registry:block",
-      "title": "Dot field hero",
-      "description": "A dot grid that leans toward the pointer and settles back. The background responds; the message stays still.",
-      "category": "Hero",
-      "dependencies": [
-        "@elloraui/ui",
-        "framer-motion",
-        "lucide-react",
-        "next"
-      ],
-      "registryDependencies": [],
-      "files": [
-        "components/ui/blocks/hero-dot-field.tsx"
       ]
     },
     {
