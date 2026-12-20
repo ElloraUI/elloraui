@@ -118,6 +118,7 @@ import {
   TiltCardPreview,
 } from "./card-previews";
 import { partThreePreviews } from "./part-three-previews";
+import { threeDPreviews } from "./three-d-previews";
 
 function Center({
   children,
@@ -146,6 +147,7 @@ export function CatalogPreview({ slug }: { slug: string }) {
 
 const previews: Record<string, () => React.ReactElement> = {
   ...partThreePreviews,
+  ...threeDPreviews,
   /* --- Buttons ---------------------------------------------------------- */
   button: () => (
     <Center>

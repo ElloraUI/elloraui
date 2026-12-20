@@ -37,17 +37,6 @@ const byName = [...components].sort((a, b) =>
   a.name.localeCompare(b.name, "en"),
 );
 
-const newInThisRelease = [
-  "tilt-card",
-  "spotlight-card",
-  "image-card",
-  "feature-card",
-  "glass-card",
-  "profile-card",
-  "stats-card",
-  "product-card",
-];
-
 describe("component catalogue", () => {
   it("uses one entry per component and keeps slugs unique", () => {
     expect(totalComponents).toBe(components.length);
@@ -117,21 +106,28 @@ describe("component catalogue", () => {
     );
   });
 
-  it("only marks components added after the first catalogue release", () => {
+  it("only marks components added in the current catalogue release", () => {
     const button = components[0];
+    const expected = components
+      .filter((component) => component.addedIn === latestRelease)
+      .map((component) => component.slug)
+      .sort();
 
-    expect(latestRelease).toBe("0.2.0");
+    expect(latestRelease).toBe("0.3.0");
+    expect(expected).toContain("globe");
+    expect(expected).not.toContain("button");
     expect(
       components
         .filter((component) => isNew(component))
         .map((component) => component.slug)
         .sort(),
-    ).toEqual([...newInThisRelease].sort());
+    ).toEqual(expected);
     expect(isNew(button)).toBe(false);
+    expect(isNew(components.find((component) => component.slug === "tilt-card")!)).toBe(false);
 
-    const nextRelease: ComponentEntry = { ...button, addedIn: "0.2.0" };
-    expect(isNew(nextRelease, "0.2.0")).toBe(true);
-    expect(isNew(nextRelease, "0.3.0")).toBe(false);
+    const nextRelease: ComponentEntry = { ...button, addedIn: "0.3.0" };
+    expect(isNew(nextRelease, "0.3.0")).toBe(true);
+    expect(isNew(nextRelease, "0.4.0")).toBe(false);
     expect(isNew(nextRelease, "0.1.0")).toBe(false);
   });
 });
@@ -180,7 +176,9 @@ describe("catalog views and index", () => {
   });
 
   it("derives release counts, starter link and category anchors", () => {
-    expect(getNewCount()).toBe(newInThisRelease.length);
+    expect(getNewCount()).toBe(
+      components.filter((component) => component.addedIn === latestRelease).length,
+    );
     expect(getNewCount("0.1.0")).toBe(0);
     expect(getStarterComponent().slug).toBe("button");
     expect(getCategorySlug("Data Display")).toBe("data-display");

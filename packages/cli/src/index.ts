@@ -18,6 +18,7 @@ interface RegistryFile {
   path: string;
   type: string;
   content: string;
+  encoding?: "base64";
 }
 
 interface RegistryItem {
@@ -285,15 +286,24 @@ async function writeFileSafe(
 ): Promise<"written" | "skipped" | "same"> {
   const target = join(root, file.path);
 
+  const payload =
+    file.encoding === "base64"
+      ? Buffer.from(file.content, "base64")
+      : file.content;
+
   if (existsSync(target)) {
-    const existing = await readFile(target, "utf8");
-    if (existing === file.content) return "same";
+    const existing = await readFile(target);
+    const same =
+      file.encoding === "base64"
+        ? existing.equals(payload as Buffer)
+        : existing.toString("utf8") === file.content;
+    if (same) return "same";
 
     if (!overwrite) return "skipped";
   }
 
   await mkdir(dirname(target), { recursive: true });
-  await writeFile(target, file.content);
+  await writeFile(target, payload);
   return "written";
 }
 
@@ -352,7 +362,10 @@ async function commandAdd(
     let wroteAny = false;
 
     for (const file of item.files) {
-      const targetPath = join(componentDir, file.path.replace(/^components\/ui\//, ""));
+      const isAsset = file.type === "registry:asset";
+      const targetPath = isAsset
+        ? join(root, file.path)
+        : join(componentDir, file.path.replace(/^components\/ui\//, ""));
       const result = await writeFileSafe(
         root,
         { ...file, path: targetPath },
@@ -361,9 +374,9 @@ async function commandAdd(
 
       if (result === "written") {
         wroteAny = true;
-        writtenFiles[targetPath] = sha256(file.content);
+        if (!isAsset) writtenFiles[targetPath] = sha256(file.content);
       } else if (result === "same") {
-        writtenFiles[targetPath] = sha256(file.content);
+        if (!isAsset) writtenFiles[targetPath] = sha256(file.content);
       } else {
         skipped.push(targetPath);
       }

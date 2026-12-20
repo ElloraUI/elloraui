@@ -66,6 +66,41 @@
   outline-offset: 2px;
 }
 
+/**
+ * 3D scene primitives. Perspective/depth values come from tokens.css so a
+ * component's depth can be retuned from a theme without touching markup.
+ */
+
+.scene-3d {
+  perspective: var(--perspective);
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Vertical edge fade for the tilted marquee, independent of theme colour. */
+.marquee-3d-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 14%,
+    black 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 14%,
+    black 86%,
+    transparent 100%
+  );
+}
+
 /* --- Scroll ------------------------------------------------------------- */
 
 .no-scrollbar {

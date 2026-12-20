@@ -5,6 +5,7 @@
 export * from "./cn";
 export * from "./variants";
 export * from "./motion";
+export * from "./spatial";
 export * from "./focus-ring";
 export * from "./a11y";
 export * from "./position";

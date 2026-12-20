@@ -2,7 +2,7 @@
   "name": "elloraui",
   "version": "0.2.0",
   "homepage": "https://elloraui.com",
-  "generatedAt": "2026-12-19T15:02:10.581Z",
+  "generatedAt": "2026-12-20T15:01:31.581Z",
   "styles": "styles",
   "items": [
     {
@@ -1631,6 +1631,107 @@
         "components/ui/ellora/lib/cn.ts",
         "components/ui/ellora/lib/focus-ring.ts",
         "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
+      "name": "globe",
+      "type": "registry:ui",
+      "title": "Globe",
+      "description": "A textured, interactive Earth with day and night lighting, clouds, atmosphere limb light, drag inertia, markers and arcs.",
+      "category": "3D",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "three"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/globe-canvas.tsx",
+        "components/ui/globe.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/motion-engine.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/spatial.ts"
+      ]
+    },
+    {
+      "name": "marquee-3d",
+      "type": "registry:ui",
+      "title": "3D Marquee",
+      "description": "A tilted perspective wall of cards that scrolls in alternating columns, with edge fades and a calm default card.",
+      "category": "3D",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/marquee-3d.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/motion-engine.ts",
+        "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
+      "name": "tilt-card-3d",
+      "type": "registry:ui",
+      "title": "Tilt Card 3D",
+      "description": "A spring-damped 3D card with layered depth, a soft pointer-following glare and touch drag support.",
+      "category": "3D",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/tilt-card-3d.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/motion-engine.ts",
+        "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
+      "name": "ring-carousel",
+      "type": "registry:ui",
+      "title": "3D Ring Carousel",
+      "description": "A horizontal 3D ring of slides with spring inertia, drag and swipe gestures, keyboard controls and autoplay.",
+      "category": "3D",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/ring-carousel.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion-engine.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/spatial.ts"
+      ]
+    },
+    {
+      "name": "exploded-layers",
+      "type": "registry:ui",
+      "title": "Exploded Layers",
+      "description": "An isometric stack of interface layers that fans apart on hover, focus or tap, with limited orbit dragging and a direct layer rail.",
+      "category": "3D",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/exploded-layers.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion-engine.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/spatial.ts"
       ]
     },
     {

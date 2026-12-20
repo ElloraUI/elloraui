@@ -73,7 +73,7 @@ function resolveLocalFile(fromFile: string, specifier: string): string | null {
 
 function collectImports(source: string): string[] {
   const imports: string[] = [];
-  const pattern = /from\s+["']([^"']+)["']/g;
+  const pattern = /(?:from\s+|import\s*\(\s*)["']([^"']+)["']/g;
   let match: RegExpExecArray | null;
 
   while ((match = pattern.exec(source)) !== null) {
@@ -171,6 +171,19 @@ for (const component of components) {
   const graph = collectLocalGraph(entry);
   const dependencies = new Set<string>();
   const registryDependencies = new Set<string>();
+  const extraAssets: Record<string, Array<{ source: string; target: string }>> = {
+    globe: [
+      "earth-day.webp",
+      "earth-night.webp",
+      "earth-clouds.webp",
+      "earth-specular.webp",
+      "LICENSE.md",
+    ].map((name) => ({
+      source: `packages/ui/assets/globe/${name}`,
+      target: `public/globe/${name}`,
+    })),
+  };
+
   const extraRegistryDependencies: Record<string, string[]> = {
     "floating-navbar": ["sliding-tabs", "motion-tokens"],
     "notch-navbar": ["sliding-tabs", "motion-tokens"],
@@ -219,6 +232,13 @@ for (const component of components) {
       };
     });
 
+  const assetFiles = (extraAssets[component.slug] ?? []).map((asset) => ({
+    path: asset.target,
+    type: "registry:asset",
+    encoding: "base64",
+    content: readFileSync(join(repoRoot, asset.source)).toString("base64"),
+  }));
+
   const item = {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     name: component.slug,
@@ -228,7 +248,7 @@ for (const component of components) {
     category: component.category,
     dependencies: [...dependencies].sort(),
     registryDependencies: [...registryDependencies].sort(),
-    files,
+    files: [...files, ...assetFiles],
   };
 
   items.push({

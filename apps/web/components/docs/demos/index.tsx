@@ -14,6 +14,7 @@ import * as layoutDemos from "./layout";
 import * as tableDemos from "./tables";
 import * as cardDemos from "./cards";
 import * as heroDemos from "./heroes";
+import * as threeDDemos from "./three-d";
 
 export const demos = {
   Button: buttonDemos,
@@ -21,6 +22,7 @@ export const demos = {
   Forms: formDemos,
   FeedbackDisplay: feedbackDisplayDemos,
   Heroes: heroDemos,
+  ThreeD: threeDDemos,
   Navigation: { ...navigationDemos, ...navigationNewDemos },
   Actions: actionDemos,
   Overlays: overlayDemos,

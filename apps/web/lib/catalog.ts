@@ -1,5 +1,3 @@
-import uiPackage from "@elloraui/ui/package.json";
-
 import {
   componentCategories,
   components,
@@ -13,7 +11,12 @@ import {
  * other edits.
  */
 
-export const latestRelease = uiPackage.version;
+/**
+ * The catalogue's current release marker. Package manifests keep the last
+ * published version until a release is cut, so this is set here explicitly
+ * to control which `addedIn` entries carry a New badge.
+ */
+export const latestRelease = "0.3.0";
 
 /** The initial catalogue shipped every component at once. */
 const INITIAL_CATALOG_RELEASE = "0.1.0";

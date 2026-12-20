@@ -1,0 +1,251 @@
+---
+title: Tilt Card 3D
+description: A shallow, spring-damped 3D card with lifted layers, a soft pointer-following glare and touch drag support.
+category: 3D
+---
+
+`TiltCard3D` tilts its surface toward the pointer with a critically damped spring, then settles back to rest without bouncing. Content inside can be lifted on separate Z planes with `TiltCard3DLayer`, so a chart, badge or metric separates from the card face while text stays crisp. The tilt is deliberately shallow (10° by default) and the motion only runs while the card is moving.
+
+<ComponentPreview stage="fill" label="Tilt Card 3D" code={`"use client";
+
+import { TiltCard3D, TiltCard3DLayer } from "@elloraui/ui";
+
+const bars = [34, 42, 38, 56, 48, 66, 60, 78, 70, 88, 82, 100];
+
+export function WeeklyRequestsCard() {
+  return (
+    <div className="flex h-[420px] w-full items-center justify-center bg-background px-6">
+      <TiltCard3D className="w-full max-w-[348px]" surfaceClassName="p-5 sm:p-6">
+        <TiltCard3DLayer depth={14}>
+          <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+            Edge analytics
+          </p>
+          <h3 className="mt-1.5 text-[17px] font-medium leading-6 tracking-[-0.015em] text-foreground">
+            Weekly requests
+          </h3>
+          <p className="mt-4 text-[32px] font-medium leading-none tracking-[-0.04em] text-foreground">
+            1.84M
+          </p>
+          <p className="mt-1.5 text-xs text-muted">+12.4% from last week</p>
+        </TiltCard3DLayer>
+
+        <TiltCard3DLayer depth={26} className="mt-5">
+          <div
+            aria-hidden="true"
+            className="flex h-16 items-end gap-1.5 rounded-[var(--radius-md)] border border-line bg-soft px-3 pb-2.5 pt-3"
+          >
+            {bars.map((height, index) => (
+              <span
+                key={index}
+                className="flex-1 rounded-t-[2px] bg-foreground"
+                style={{ height: height + "%" }}
+              />
+            ))}
+          </div>
+        </TiltCard3DLayer>
+
+        <TiltCard3DLayer depth={48} className="absolute -right-3 top-20">
+          <div className="rounded-[var(--radius-md)] border border-line bg-surface px-3 py-2 shadow-md">
+            <p className="text-[10px] text-faint">p95 latency</p>
+            <p className="text-sm font-medium tracking-[-0.01em] text-foreground">
+              42 ms
+            </p>
+          </div>
+        </TiltCard3DLayer>
+      </TiltCard3D>
+    </div>
+  );
+}`} filename="tilt-card-3d-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.ThreeD.TiltCard3DDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="tilt-card-3d" />
+
+`TiltCard3D` and `TiltCard3DLayer` use CSS transforms and a small requestAnimationFrame spring with no extra npm dependencies. The CLI writes the source and shared stylesheet.
+
+## Usage
+
+```tsx
+import { TiltCard3D, TiltCard3DLayer } from "@elloraui/ui";
+
+export function ReleaseCard() {
+  return (
+    <TiltCard3D className="w-full max-w-[340px]">
+      <TiltCard3DLayer depth={12}>
+        <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+          Deploy preview
+        </p>
+        <h3 className="mt-1.5 text-[17px] font-medium tracking-[-0.015em] text-foreground">
+          Release health
+        </h3>
+        <p className="mt-1 text-xs leading-5 text-muted">
+          All checks passed across 12 regions.
+        </p>
+      </TiltCard3DLayer>
+
+      <TiltCard3DLayer depth={40} className="absolute -right-3 -top-3">
+        <span className="block rounded-full border border-line bg-surface px-2.5 py-1 text-[10px] font-medium shadow-md">
+          42 ms p95
+        </span>
+      </TiltCard3DLayer>
+    </TiltCard3D>
+  );
+}
+```
+
+The root wrapper sets the perspective and forwards a ref, native attributes and `className`. The inner surface owns the card chrome — border, background, radius, padding and shadow — and can be restyled with `surfaceClassName`. Both levels merge classes with `cn`, so a `p-0` or `bg-soft` override wins over the defaults.
+
+## Layers and depth
+
+`TiltCard3DLayer` is a `div` with `transform-style: preserve-3d` and a `translateZ` offset in pixels (default `24`, clamped to 0–160). Layers can be stacked, placed side by side or positioned absolutely inside the card. The surrounding `TiltCard3D` multiplies every layer's depth by its `depth` prop (default `1`, clamped to 0–3); the multiplied value is rounded to a whole pixel so text and hairlines stay crisp.
+
+```tsx
+<TiltCard3D depth={1.4} maxTilt={12} perspective={1100} glare>
+  <TiltCard3DLayer depth={16}>Base content</TiltCard3DLayer>
+  <TiltCard3DLayer depth={32}>Raised chart or image</TiltCard3DLayer>
+  <TiltCard3DLayer depth={56} className="absolute -right-3 -top-3">
+    Floating badge
+  </TiltCard3DLayer>
+</TiltCard3D>
+```
+
+Depth comes from `translateZ` only — there are no blur filters on layers — and the card only sets `will-change: transform` while its spring is moving. Avoid `overflow: hidden` on the surface when layers need to travel visibly; rounded corners come from the surface's own radius.
+
+## Motion and pointer input
+
+- Pointer movement sets target rotation and glare position. A critically damped spring (stiffness 200, damping 28.3) drives `rotateX`, `rotateY`, scale and glare through CSS variables and inline transforms on refs; React state is never updated per frame.
+- `maxTilt` defaults to `10` and is clamped to 0–20 degrees. `scale` defaults to `1.015` and is clamped to 1–1.05. `perspective` defaults to `1000px` and is clamped to 400–2400px.
+- The requestAnimationFrame loop runs only while the spring is moving. When it settles it stops and clears `will-change`, so idle cards cost nothing.
+- The soft glare follows the pointer with the same spring. Its opacity peaks at 0.12 and its colour is `glareColor` (default `var(--foreground)`), keeping the highlight monochrome in both themes. Set `glare={false}` to remove the layer entirely.
+- Leaving the card or cancelling the pointer sends every target back to rest; the spring eases home instead of snapping.
+- Touch and pen drags use the same tilt targets. With `touch-action: pan-y`, horizontal drags tilt the card while vertical swipes continue to scroll the page; the pointer is never captured and `preventDefault` is never called.
+- `disabled` turns off pointer and touch tilt, resets the card to rest and leaves all content interactive.
+
+## Reduced motion
+
+When `prefers-reduced-motion: reduce` is active, the card renders at rest, ignores pointer and touch movement, cancels any running frame loop and keeps the glare at zero opacity. The surface's border and shadow transitions are disabled too. Content inside, including links and buttons, remains fully usable.
+
+## Theming
+
+The default surface and glare use theme tokens, so light and dark mode switch live without remounting or re-measuring.
+
+| Token | Role |
+| --- | --- |
+| `--surface` | Card face background |
+| `--line` | Resting hairline border and floating chip borders |
+| `--line-strong` | Border colour while focus is inside the card |
+| `--foreground` | Primary text and default `glareColor` |
+| `--muted` / `--faint` | Secondary and tertiary text |
+| `--soft` | Chart well background |
+| `--radius-xl` / `--radius-md` | Surface and inner panel radii |
+
+## Accessibility
+
+- The tilt is a visual enhancement; the root is a plain `div` with no role, landmark or keyboard trap. Interactive children keep their native semantics and tab order.
+- A visible focus ring on links and buttons inside is never suppressed. `focus-within:border-line-strong` strengthens the surface border while focus is inside the card.
+- The glare layer is `aria-hidden="true"` and `pointer-events-none`.
+- Pointer tracking is never required to read or operate the card; keyboard users see the card at rest in its resting pose.
+- `touch-action: pan-y` on the root preserves vertical page scrolling and pinch zoom, and no wheel or scroll listeners are attached.
+- Reduced motion renders a completely static card and stops the animation loop.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "Content inside the tilting surface.",
+    },
+    {
+      name: "maxTilt",
+      type: "number",
+      default: "10",
+      description: "Maximum rotation in degrees on each axis, clamped to 0–20.",
+    },
+    {
+      name: "perspective",
+      type: "number",
+      default: "1000",
+      description: "CSS perspective distance in pixels, clamped to 400–2400.",
+    },
+    {
+      name: "depth",
+      type: "number",
+      default: "1",
+      description: "Multiplier applied to every layer depth, clamped to 0–3.",
+    },
+    {
+      name: "scale",
+      type: "number",
+      default: "1.015",
+      description: "Scale applied while engaged, clamped to 1–1.05.",
+    },
+    {
+      name: "glare",
+      type: "boolean",
+      default: "true",
+      description: "Render the soft pointer-following glare on the surface.",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      default: "false",
+      description: "Disable pointer and touch tilt and hold the card at rest.",
+    },
+    {
+      name: "glareColor",
+      type: "string",
+      default: "var(--foreground)",
+      description: "Colour of the radial glare highlight.",
+    },
+    {
+      name: "surfaceClassName",
+      type: "string",
+      description: "Additional classes merged onto the tilting surface with `cn`.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the outer perspective wrapper with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`,
+`aria-*`, `style` and pointer event handlers.
+
+### TiltCard3DLayer
+
+<PropsTable
+  props={[
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "Content placed on the lifted plane.",
+    },
+    {
+      name: "depth",
+      type: "number",
+      default: "24",
+      description:
+        "Depth offset in pixels along Z, clamped to 0–160 and scaled by the surrounding card's `depth` multiplier.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the layer root with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for a `div` and forwards a ref to its root.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

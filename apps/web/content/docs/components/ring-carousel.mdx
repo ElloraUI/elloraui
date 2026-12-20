@@ -1,0 +1,310 @@
+---
+title: 3D Ring Carousel
+description: A horizontal 3D ring of slides with spring inertia, drag and swipe gestures, keyboard controls and autoplay.
+category: 3D
+---
+
+`RingCarousel` places its slides around a shallow CSS cylinder and rotates the active slide to the front with a critically damped spring. Pointer drags, touch swipes, horizontal trackpad gestures, arrow keys, buttons and pagination dots all drive the same index. Non-front slides stay visible as receding planes, but they are `inert` and hidden from assistive technology until they reach the front.
+
+<ComponentPreview stage="fill" label="3D Ring Carousel" code={`"use client";
+
+import * as React from "react";
+import { Check } from "lucide-react";
+import { RingCarousel } from "@elloraui/ui";
+
+const slides = [
+  <article
+    key="release"
+    className="flex h-full w-full flex-col justify-between rounded-[var(--radius-xl)] border border-line bg-surface p-5 text-left shadow-lg"
+  >
+    <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+      Deploy preview
+    </span>
+    <div>
+      <h3 className="text-[21px] font-medium leading-6 tracking-[-0.02em] text-foreground">
+        Release health
+      </h3>
+      <p className="mt-1.5 text-xs leading-5 text-muted">
+        All checks passed across 12 regions.
+      </p>
+    </div>
+    <p className="flex items-center gap-2 text-xs text-muted">
+      <Check className="size-3.5 text-foreground" aria-hidden="true" />
+      Build 24s · Accessibility 11s
+    </p>
+  </article>,
+  <article
+    key="requests"
+    className="flex h-full w-full flex-col justify-between rounded-[var(--radius-xl)] border border-line bg-surface p-5 text-left shadow-lg"
+  >
+    <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+      Edge analytics
+    </span>
+    <div>
+      <p className="text-[34px] font-medium leading-none tracking-[-0.04em] text-foreground">
+        1.84M
+      </p>
+      <p className="mt-2 text-xs text-muted">+12.4% from last week</p>
+    </div>
+    <p className="text-[10px] text-faint">Weekly requests · 12 regions</p>
+  </article>,
+  <article
+    key="reliability"
+    className="flex h-full w-full flex-col justify-between rounded-[var(--radius-xl)] border border-line bg-surface p-5 text-left shadow-lg"
+  >
+    <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+      Reliability
+    </span>
+    <div>
+      <p className="text-[34px] font-medium leading-none tracking-[-0.04em] text-foreground">
+        99.98%
+      </p>
+      <p className="mt-2 text-xs text-muted">30-day uptime</p>
+    </div>
+    <p className="text-[11px] text-muted">32 min error budget left</p>
+  </article>,
+  <article
+    key="latency"
+    className="flex h-full w-full flex-col justify-between rounded-[var(--radius-xl)] border border-line bg-surface p-5 text-left shadow-lg"
+  >
+    <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+      Latency budget
+    </span>
+    <div>
+      <p className="text-[34px] font-medium leading-none tracking-[-0.04em] text-foreground">
+        42 ms
+      </p>
+      <p className="mt-2 text-xs text-muted">p95 across 12 regions</p>
+    </div>
+    <p className="text-[11px] text-muted">
+      Within the 50 ms target for 6 weeks.
+    </p>
+  </article>,
+  <article
+    key="tokens"
+    className="flex h-full w-full flex-col justify-between rounded-[var(--radius-xl)] border border-line bg-surface p-5 text-left shadow-lg"
+  >
+    <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+      Theme sync
+    </span>
+    <div>
+      <h3 className="text-[21px] font-medium leading-6 tracking-[-0.02em] text-foreground">
+        Neutral tokens
+      </h3>
+      <p className="mt-1.5 text-xs leading-5 text-muted">
+        Shared light and dark theme tokens.
+      </p>
+    </div>
+    <p className="text-[11px] leading-4 text-muted">
+      No re-mount when the theme switches.
+    </p>
+  </article>,
+];
+
+export function ProductHighlightsCarousel() {
+  return (
+    <div className="flex h-[420px] w-full items-center justify-center bg-background px-4">
+      <RingCarousel
+        className="max-w-[680px]"
+        items={slides}
+        labels={[
+          "Release health",
+          "Weekly requests",
+          "Reliability",
+          "Latency budget",
+          "Neutral tokens",
+        ]}
+        itemWidth={236}
+        itemHeight={264}
+        ariaLabel="Product highlights"
+      />
+    </div>
+  );
+}`} filename="ring-carousel-demo.tsx">
+
+{/* prettier-ignore */ }
+<demos.ThreeD.RingCarouselDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="ring-carousel" />
+
+`RingCarousel` is CSS and DOM transforms plus a small requestAnimationFrame spring. No 3D library or extra npm dependency is required; the CLI writes the source and shared stylesheet.
+
+## Usage
+
+```tsx
+import { RingCarousel } from "@elloraui/ui";
+
+export function ReleaseCarousel() {
+  return (
+    <RingCarousel
+      items={[
+        <article key="health" className="h-full rounded-[var(--radius-xl)] border border-line bg-surface p-5">
+          Release health
+        </article>,
+        <article key="requests" className="h-full rounded-[var(--radius-xl)] border border-line bg-surface p-5">
+          Weekly requests
+        </article>,
+        <article key="uptime" className="h-full rounded-[var(--radius-xl)] border border-line bg-surface p-5">
+          99.98% uptime
+        </article>,
+      ]}
+      labels={["Release health", "Weekly requests", "Reliability"]}
+      itemWidth={240}
+      itemHeight={280}
+    />
+  );
+}
+```
+
+The root is a `region` with `aria-roledescription="carousel"` and forwards a ref, native attributes and `className`. Each item is rendered unchanged inside its own slide `group` with `aria-roledescription="slide"` and an accessible name from `labels` or its position (`2 of 5`). Style each item to fill its slide (`h-full w-full`); the slide wrapper supplies the focus outline and 3D transforms only.
+
+## Geometry and sizing
+
+- Slides sit on a virtual cylinder sized from the item count and `itemWidth`. Adjacent cards turn away in perspective, with opacity and scale falling off by depth. The front slide is scaled to render at exactly `itemWidth × itemHeight`.
+- `itemWidth` defaults to `280` (clamped 160–480) and `itemHeight` defaults to `320` (clamped 140–560). `perspective` defaults to `1200` (clamped 600–2400).
+- The ring is width-responsive: when the parent is narrower than `itemWidth + 16`, the effective slide width shrinks to fit and height scales proportionally. ResizeObserver watches the root; no window resize listeners are attached.
+- The stage clips overflowing side slides horizontally (`overflow-hidden`) so a narrow viewport never causes page-level horizontal scrolling. Give the carousel a width with room around the active slide when you want neighbours visible.
+- `labels` are optional; provide one per slide for descriptive dot and slide names.
+
+## Navigation and gestures
+
+- **Controlled or uncontrolled:** pass `index` and `onIndexChange` for controlled state, or `defaultIndex` (default `0`) for uncontrolled state. Out-of-range indices wrap around the ring. `onIndexChange` fires only when the active index changes.
+- **Spring rotation:** index changes animate the ring with a critically damped spring (stiffness 180, damping 26.8). The requestAnimationFrame loop runs only while the spring is moving and then stops, clearing `will-change` from slides.
+- **Drag and swipe:** pointer drags rotate the ring directly with no React state updates per frame. On release, the flick velocity projects a short distance, chooses the nearest slide and springs to it with inertia. Clicking a drag does not activate controls or links inside the slide, and drags that start on buttons, links or form fields are ignored.
+- **Scroll preservation:** the root sets `touch-action: pan-y`. Vertical touch swipes scroll the page and cancel the drag without rotating the ring; `preventDefault` is never called on pointer or wheel events.
+- **Wheel:** horizontal trackpad gestures (`|deltaX| > |deltaY|`) advance one slide after a 48px threshold with a 320ms cooldown. Vertical scrolling and pinch zoom are untouched and no wheel listener prevents default behaviour.
+- **Buttons and dots:** previous/next wrap around and pagination dots jump directly to a slide. Dots use roving `tabindex` (`0` on the active dot, `-1` elsewhere) with `aria-current` on the active dot. Set `showControls={false}` to remove them.
+- **Keyboard:** `ArrowRight` and `ArrowLeft` move forward/back with wrapping; `Home` and `End` jump to the first and last slide. Arrow keys inside text inputs, textareas, selects and contenteditable elements are left alone. When focus was on a slide or dot, focus moves to the new active slide or dot after the change so it is never lost on an inert slide.
+
+## Autoplay
+
+Set `autoPlay` to advance one slide every `autoPlayInterval` milliseconds (default `5000`, clamped 1500–20000). Autoplay is paused automatically while:
+
+- the pointer hovers the carousel,
+- focus is anywhere inside the carousel (including after keyboard navigation),
+- the user is dragging,
+- the carousel is offscreen (IntersectionObserver with 160px margin), or
+- the browser tab is hidden (`visibilitychange`).
+
+It never runs when the user prefers reduced motion, and it is skipped for empty or single-slide carousels.
+
+## Reduced motion
+
+When `prefers-reduced-motion: reduce` is active, the ring renders as a single flat, static slide: the active slide is visible at `transform: none` with no perspective rotation, and other slides are hidden, inert and `aria-hidden`. Navigation through buttons, dots or keyboard snaps instantly with no requestAnimationFrame loop, autoplay and horizontal wheel gestures are disabled, and a drag still selects a slide on release without any animation. The component also reacts live if the OS preference changes.
+
+## Accessibility
+
+- Root: `role="region"`, `aria-roledescription="carousel"` and `aria-label` from `ariaLabel` (default `"3D ring carousel"`). Native attributes and event handlers passed to the root are composed with the component's handlers.
+- Slides: active slide is a focusable `group` (`tabIndex=0`), all other slides are `inert`, `aria-hidden`, `tabIndex=-1` and `pointer-events: none`. Inactive slide content can never be tabbed into or clicked.
+- Live region: a visually hidden `aria-live="polite"` status announces `Slide N of M` (plus the label when provided) after each change.
+- Controls: previous/next buttons have accessible names, pagination dots are labelled buttons with `aria-current`, and every control shows a visible `--foreground` focus ring in both themes.
+- Focus is never trapped. Tab moves from the active slide into its interactive children, then to the controls; non-front slides are skipped.
+- Motion is spring-damped, shallow and interruptible; reduced motion removes 3D rotation and all animation completely.
+
+## Theming
+
+The ring uses layout and transform utilities only; slide content and controls use your theme tokens, so light/dark changes apply live without re-measuring or remounting.
+
+| Token | Role |
+| --- | --- |
+| `--foreground` | Active slide text, default focus rings, active dot, active icon accents |
+| `--muted` / `--faint` | Secondary and tertiary text |
+| `--surface` | Control buttons and demo card backgrounds |
+| `--line` / `--line-strong` | Card and control borders, inactive dots |
+| `--soft` | Control hover background, chart wells |
+| `--radius-xl` | Slide wrapper radius |
+| `--perspective` | Documented near/large perspective token; `RingCarousel` sets its own inline `perspective` from the `perspective` prop |
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "items",
+      type: "ReactNode[]",
+      required: true,
+      description: "Slides rendered around the ring, one per item.",
+    },
+    {
+      name: "labels",
+      type: "string[]",
+      description:
+        "Optional labels used in slide and dot accessible names and the live announcement.",
+    },
+    {
+      name: "index",
+      type: "number",
+      description: "Controlled active slide index. Omit for uncontrolled state.",
+    },
+    {
+      name: "defaultIndex",
+      type: "number",
+      default: "0",
+      description: "Initial active slide index when uncontrolled.",
+    },
+    {
+      name: "onIndexChange",
+      type: "(index: number) => void",
+      description: "Called whenever the active slide index changes.",
+    },
+    {
+      name: "autoPlay",
+      type: "boolean",
+      default: "false",
+      description:
+        "Advance automatically while visible, idle and not hovered or focused.",
+    },
+    {
+      name: "autoPlayInterval",
+      type: "number",
+      default: "5000",
+      description: "Autoplay interval in milliseconds, clamped to 1500–20000.",
+    },
+    {
+      name: "itemWidth",
+      type: "number",
+      default: "280",
+      description:
+        "Slide width in pixels, clamped to 160–480. Shrinks to fit narrow parents.",
+    },
+    {
+      name: "itemHeight",
+      type: "number",
+      default: "320",
+      description: "Slide height in pixels, clamped to 140–560.",
+    },
+    {
+      name: "perspective",
+      type: "number",
+      default: "1200",
+      description: "CSS perspective distance in pixels, clamped to 600–2400.",
+    },
+    {
+      name: "showControls",
+      type: "boolean",
+      default: "true",
+      description: "Show the previous/next buttons and pagination dots.",
+    },
+    {
+      name: "ariaLabel",
+      type: "string",
+      default: '"3D ring carousel"',
+      description: "Accessible name for the carousel region.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for a `div`, including `id`, `style`, `aria-*` and event handlers. A ref is forwarded to the root element.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

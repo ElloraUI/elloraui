@@ -144,6 +144,23 @@
   --border-width: 1px;
   --border-width-strong: 2px;
 
+  /* --- Color: 3D --------------------------------------------------------- */
+
+  --globe-atmosphere: #dbeafe;
+  --globe-marker: #ffffff;
+  --globe-arc: #dbeafe;
+  --globe-ocean: #0f2238;
+  --globe-land: #cbd5e1;
+
+  /* --- 3D perspective & depth -------------------------------------------- */
+
+  --perspective-near: 600px;
+  --perspective: 1000px;
+  --perspective-far: 1600px;
+  --depth-1: 8px;
+  --depth-2: 16px;
+  --depth-3: 32px;
+
   /* --- Motion ----------------------------------------------------------- */
 
   --duration-fast: 120ms;
@@ -203,6 +220,14 @@
   --success: #2ec46e;
   --danger: #f87171;
   --danger-foreground: #0a0a0b;
+
+  /* --- Color: 3D --------------------------------------------------------- */
+
+  --globe-atmosphere: #93b8f5;
+  --globe-marker: #f8fafc;
+  --globe-arc: #bfdbfe;
+  --globe-ocean: #0b1b2b;
+  --globe-land: #94a3b8;
 
   /* --- Shadows ---------------------------------------------------------- */
 

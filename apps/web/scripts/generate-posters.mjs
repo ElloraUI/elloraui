@@ -85,6 +85,9 @@ function screenshot({ slug, theme, serial }) {
         [
           "--headless=new",
           "--disable-gpu",
+          "--use-gl=angle",
+          "--use-angle=swiftshader",
+          "--enable-unsafe-swiftshader",
           "--hide-scrollbars",
           "--no-first-run",
           "--no-default-browser-check",

@@ -9,6 +9,7 @@
 // neighbor is derived from the generated manifest — no framework dependency.
 // -----------------------------------------------------------------------------
 import {
+  copyFileSync,
   mkdirSync,
   readFileSync,
   readdirSync,
@@ -306,6 +307,18 @@ export const blockSources: Record<string, string> = ${JSON.stringify(
   )};
 `
 );
+
+// Globe textures live once in packages/ui/assets/globe and are served from
+// the website's /globe path. Generated output is gitignored.
+const globeAssetsDir = join(appDir, "..", "..", "packages", "ui", "assets", "globe");
+const globePublicDir = join(appDir, "public", "globe");
+
+if (existsSync(globeAssetsDir)) {
+  mkdirSync(globePublicDir, { recursive: true });
+  for (const name of readdirSync(globeAssetsDir)) {
+    copyFileSync(join(globeAssetsDir, name), join(globePublicDir, name));
+  }
+}
 
 console.log(
   `[generate-content] Wrote ${pages.length} pages + ${Object.keys(blockSources).length} block sources → ${relative(appDir, outputDir)}`

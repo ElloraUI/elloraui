@@ -1,0 +1,289 @@
+---
+title: Exploded Layers
+description: An isometric stack of interface layers that fans apart on hover, focus or tap, with limited orbit dragging and a direct layer rail.
+category: 3D
+---
+
+`ExplodedLayers` renders each layer as a real DOM face positioned along Z inside a CSS `preserve-3d` scene. The active layer sits at the front of the deck while the rest fan out behind it; hovering, focusing or tapping expands the stack with a critically damped spring. Built-in mini product faces make the component look complete before you supply your own content, and a callout rail lets people pick any layer directly.
+
+<ComponentPreview stage="fill" label="Exploded Layers" code={`"use client";
+
+import { ExplodedLayers, type ExplodedLayer } from "@elloraui/ui";
+
+const layers: ExplodedLayer[] = [
+  {
+    id: "surface",
+    label: "Surface",
+    meta: "Dashboard",
+    description: "Release health across every edge region.",
+  },
+  {
+    id: "components",
+    label: "Components",
+    meta: "24 primitives",
+    description: "Buttons, inputs and toggles share one spacing scale.",
+  },
+  {
+    id: "tokens",
+    label: "Tokens",
+    meta: "Foundations",
+    description: "Neutral ramp, type scale and a four-pixel grid.",
+  },
+  {
+    id: "data",
+    label: "Data",
+    meta: "Analytics",
+    description: "Seven days of edge traffic with per-region totals.",
+  },
+];
+
+export function ProductArchitectureLayers() {
+  return (
+    <div className="flex h-[420px] w-full items-center justify-center bg-background px-4">
+      <ExplodedLayers
+        className="max-w-[720px]"
+        layers={layers}
+        ariaLabel="Product architecture layers"
+      />
+    </div>
+  );
+}`} filename="exploded-layers-demo.tsx">
+
+{/* prettier-ignore */ }
+<demos.ThreeD.ExplodedLayersDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="exploded-layers" />
+
+`ExplodedLayers` is CSS and DOM transforms plus a small requestAnimationFrame spring. No 3D library or extra npm dependency is required; the CLI writes the source and shared stylesheet.
+
+## Usage
+
+```tsx
+import { ExplodedLayers, type ExplodedLayer } from "@elloraui/ui";
+
+const layers: ExplodedLayer[] = [
+  { id: "surface", label: "Surface", meta: "Dashboard", description: "Release health across every edge region." },
+  { id: "components", label: "Components", meta: "Primitives", description: "Buttons, inputs and toggles." },
+  { id: "tokens", label: "Tokens", meta: "Foundations", description: "Neutral ramp and a four-pixel grid." },
+  { id: "data", label: "Data", meta: "Analytics", description: "Edge traffic by region." },
+];
+
+export function ArchitectureStack() {
+  return (
+    <ExplodedLayers
+      layers={layers}
+      spacing={46}
+      rotation={-32}
+      tilt={54}
+      ariaLabel="Product architecture layers"
+    />
+  );
+}
+```
+
+The root is a `region` that forwards a ref, native attributes and `className`. It merges classes with `cn`, so width and spacing utilities can be layered onto the root without overriding the internal scene.
+
+## Layer data and custom faces
+
+`layers` is ordered from the base of the stack to the top. Every entry needs a stable `id` and a short `label`; `meta` adds a category or metric beside the label and in the rail, and `description` is shown for the active layer and included in the live announcement.
+
+```tsx
+const layers: ExplodedLayer[] = [
+  {
+    id: "tokens",
+    label: "Tokens",
+    meta: "Foundations",
+    description: "Neutral ramp and a four-pixel grid.",
+  },
+  {
+    id: "report",
+    label: "Report",
+    meta: "Interactive",
+    description: "A custom face with real controls.",
+    content: (
+      <div className="flex h-full w-full flex-col justify-between p-3.5">
+        <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+          Weekly report
+        </p>
+        <p className="text-[22px] font-medium leading-none tracking-[-0.04em] text-foreground">
+          42 ms
+        </p>
+        <a
+          href="/reports/latency"
+          className="text-xs font-medium text-foreground underline underline-offset-4"
+        >
+          Open report
+        </a>
+      </div>
+    ),
+  },
+];
+```
+
+When `content` is omitted, a decorative mini product face is rendered for that layer (deploy health, component primitives, foundations, edge requests, repeating by index). Those built-in faces are `aria-hidden`; layer meaning comes from `label`, `meta` and `description`. Interactive links, buttons, inputs, labels and contenteditable elements inside the active face keep working: clicks inside them never toggle the stack and pointer drags that begin on them are ignored.
+
+The active layer is always pulled to the front of the deck and rendered fully opaque with a stronger border. Inactive layers stay visible behind it, dimmed, `inert`, `aria-hidden`, `pointer-events: none` and removed from the tab order.
+
+## Geometry and responsive sizing
+
+- `spacing` defaults to `46` pixels between exploded layers, clamped to `16–96`.
+- `rotation` sets the in-plane Z rotation in degrees, defaulting to `-32` and clamped to `-180–180`.
+- `tilt` sets the X-axis tilt in degrees, defaulting to `54` and clamped to `18–72`.
+- The root is a CSS container: below `36rem` the layer rail sits under the stage as a horizontal scroller, and at `36rem` and wider it becomes a side column with meta lines and a two-line description.
+- Stage height and face width scale with container-query units between bounded minimums and maximums, so the component fits a narrow phone preview and a wide docs stage without resize observers. The scene is centered from the stack's own geometry each frame and the stage clips overflow.
+- Each layer keeps a `3:2` aspect ratio. Size the root with a width or let it fill its parent; the faces scale with the container.
+
+## Expanding and pinning
+
+- **Hover preview:** moving a mouse or pen into the root expands the stack; leaving collapses it unless another source keeps it open.
+- **Keyboard focus:** tabbing to the stage or any control expands the stack. Pointer focus (for example clicking a control) does not keep it expanded once the pointer leaves.
+- **Tap or click:** clicking the stage toggles the pinned open state. The top-right pin button does the same and exposes `aria-pressed`.
+- **Layer rail:** choosing a layer makes it active and pins the stack open so the chosen face stays visible.
+- **Controlled state:** pass `open` and `onOpenChange` to control the pinned state, or `defaultOpen` for uncontrolled state (default `false`). Pass `activeIndex` and `onActiveIndexChange`, or `defaultActiveIndex` (default `0`); out-of-range indices wrap around.
+
+## Orbit dragging and keyboard navigation
+
+- **Pointer orbit:** drag anywhere on the stage that is not an interactive control. Horizontal movement changes the yaw up to ±26° and vertical movement changes the pitch up to ±14° from the base angles, followed by a critically damped spring. The stack is also expanded while dragging. A reset-view button appears once the view has moved.
+- **Touch:** the stage sets `touch-action: pan-y` and cancels the drag if the gesture starts with vertical intent, so page scrolling stays native. No pointer event calls `preventDefault`. A click that follows a drag is suppressed.
+- **Stage keyboard:** the stage is a focusable `group` with instructions attached via `aria-describedby`. `Enter` or `Space` toggles the pinned state, arrow keys nudge the orbit within the same limits, `Home` resets the view, and `Escape` unpins, resets the orbit and releases focus.
+- **Rail keyboard:** `ArrowDown`/`ArrowRight` and `ArrowUp`/`ArrowLeft` move to the next or previous layer with wrapping, and `Home`/`End` jump to the first or last. Focus follows the newly active rail button. Arrow keys inside form fields or contenteditable content are left alone.
+
+## Motion and reduced motion
+
+Two springs run on requestAnimationFrame and write transforms directly to refs — no React state updates per frame. `will-change: transform` is set only while a frame loop is active and cleared when it settles. The explode spring uses stiffness 200 / damping 26; the orbit spring uses stiffness 220 / damping 28.
+
+When `prefers-reduced-motion: reduce` is active, the component reacts live:
+
+- hover, focus, tap and the layer rail still expand, collapse and change layers, but the stack snaps instantly with no requestAnimationFrame loop,
+- orbit dragging and arrow-key orbiting are disabled and the reset button is not shown,
+- autoplay is disabled, and
+- CSS transitions are removed with `motion-reduce:transition-none`.
+
+## Autoplay
+
+Set `autoPlay` to keep the stack exploded and cycle the active layer every `autoPlayInterval` milliseconds (default `3200`, clamped `1200–12000`). Cycling pauses automatically while the pointer is over the root, focus is anywhere inside it, a drag is in progress, the tab is hidden, or the component is offscreen (IntersectionObserver with a 160px margin). It does not run under reduced motion or for zero or one layer.
+
+## Accessibility
+
+- **Root:** `role="region"` with `aria-label` from `ariaLabel` (default `"Exploded layer stack"`) and `aria-describedby` pointing at the keyboard and gesture instructions.
+- **Stage:** focusable `role="group"` named `"Layer stack stage"`, described by the same instructions, with an inset `--foreground` focus ring that stays visible in both themes.
+- **Layers:** the active layer is a `group` named `Layer N of M: label, meta`. Inactive layers are `inert`, `aria-hidden`, non-interactive and not tabbable.
+- **Rail:** a labelled list of buttons with `aria-controls` pointing at the stage, `aria-current` on the active layer, full accessible names, and visible focus rings.
+- **Announcements:** a polite live region announces `Layer N of M: label. meta. description.` whenever the active layer changes.
+- **Focus and scrolling:** focus is never trapped, `Escape` exits the widget, vertical touch scrolling is preserved, and interactive custom layer content remains reachable and operable.
+
+## Theming
+
+The scene uses transform and layout utilities only, and every face and control is styled with theme tokens, so light and dark switches apply live without remounting, measuring or resetting the active layer.
+
+| Token | Role |
+| --- | --- |
+| `--foreground` | Active face border, focus rings, active rail dot and pin state |
+| `--muted` / `--faint` | Secondary and tertiary labels, descriptions and metadata |
+| `--surface` | Layer faces, rail buttons, stage controls and hint pill |
+| `--soft` / `--line` / `--line-strong` | Stage well, borders, dividers and inactive markers |
+| `--radius-2xl` | Stage frame radius |
+| `--radius-lg` | Layer face radius |
+| `--radius-md` | Rail button radius |
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "layers",
+      type: "ExplodedLayer[]",
+      required: true,
+      description:
+        "Layers ordered from the base of the stack to the top. Each entry is `{ id, label, description?, meta?, content? }`.",
+    },
+    {
+      name: "spacing",
+      type: "number",
+      default: "46",
+      description:
+        "Distance in pixels between exploded layers, clamped to 16–96.",
+    },
+    {
+      name: "rotation",
+      type: "number",
+      default: "-32",
+      description:
+        "Base in-plane rotation in degrees, clamped to -180–180.",
+    },
+    {
+      name: "tilt",
+      type: "number",
+      default: "54",
+      description: "Base X-axis tilt in degrees, clamped to 18–72.",
+    },
+    {
+      name: "open",
+      type: "boolean",
+      description:
+        "Controlled pinned exploded state. Omit for uncontrolled state.",
+    },
+    {
+      name: "defaultOpen",
+      type: "boolean",
+      default: "false",
+      description: "Initial pinned exploded state when uncontrolled.",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      description: "Called when the pinned exploded state would change.",
+    },
+    {
+      name: "activeIndex",
+      type: "number",
+      description: "Controlled active layer index. Omit for uncontrolled state.",
+    },
+    {
+      name: "defaultActiveIndex",
+      type: "number",
+      default: "0",
+      description:
+        "Initial active layer index when uncontrolled. Out-of-range values wrap.",
+    },
+    {
+      name: "onActiveIndexChange",
+      type: "(index: number) => void",
+      description: "Called when the active layer index changes.",
+    },
+    {
+      name: "autoPlay",
+      type: "boolean",
+      default: "false",
+      description:
+        "Cycle through layers while exploded, visible and idle. Paused on hover, focus, drag, offscreen or hidden tab and disabled under reduced motion.",
+    },
+    {
+      name: "autoPlayInterval",
+      type: "number",
+      default: "3200",
+      description: "Autoplay interval in milliseconds, clamped to 1200–12000.",
+    },
+    {
+      name: "ariaLabel",
+      type: "string",
+      default: '"Exploded layer stack"',
+      description: "Accessible name for the region.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for a `div`, including `id`, `style`, `aria-*` and event handlers. A ref is forwarded to the root element.
+
+## Credits
+
+Built and maintained by the ElloraUI team.

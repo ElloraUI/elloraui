@@ -9,6 +9,7 @@ export type ComponentCategory =
   | "Layout"
   | "Data Display"
   | "Cards"
+  | "3D"
   | "Hero backgrounds"
   | "Hero sections";
 
@@ -41,6 +42,7 @@ export const componentCategories: ComponentCategory[] = [
   "Feedback",
   "Data Display",
   "Cards",
+  "3D",
   "Hero backgrounds",
   "Hero sections",
   "Layout",
@@ -887,6 +889,66 @@ export const components: ComponentEntry[] = [
     keywords: ["reaction", "like", "count", "particles", "actions"],
     href: "/components/reaction-button",
     command: "pnpm dlx @elloraui/cli add reaction-button",
+  },
+  {
+    slug: "globe",
+    name: "Globe",
+    description:
+      "A textured, interactive Earth with day and night lighting, clouds, atmosphere limb light, drag inertia, markers and arcs.",
+    category: "3D",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["earth", "webgl", "three", "map", "markers", "arcs", "3d"],
+    href: "/components/globe",
+    command: "pnpm dlx @elloraui/cli add globe",
+  },
+  {
+    slug: "marquee-3d",
+    name: "3D Marquee",
+    description:
+      "A tilted perspective wall of cards that scrolls in alternating columns, with edge fades and a calm default card.",
+    category: "3D",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["marquee", "scroll", "columns", "wall", "perspective", "tilt", "3d"],
+    href: "/components/marquee-3d",
+    command: "pnpm dlx @elloraui/cli add marquee-3d",
+  },
+  {
+    slug: "tilt-card-3d",
+    name: "Tilt Card 3D",
+    description:
+      "A spring-damped 3D card with layered depth, a soft pointer-following glare and touch drag support.",
+    category: "3D",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["tilt", "card", "depth", "layers", "glare", "spring", "pointer", "3d"],
+    href: "/components/tilt-card-3d",
+    command: "pnpm dlx @elloraui/cli add tilt-card-3d",
+  },
+  {
+    slug: "ring-carousel",
+    name: "3D Ring Carousel",
+    description:
+      "A horizontal 3D ring of slides with spring inertia, drag and swipe gestures, keyboard controls and autoplay.",
+    category: "3D",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["carousel", "slider", "ring", "cylinder", "slides", "swipe", "drag", "3d"],
+    href: "/components/ring-carousel",
+    command: "pnpm dlx @elloraui/cli add ring-carousel",
+  },
+  {
+    slug: "exploded-layers",
+    name: "Exploded Layers",
+    description:
+      "An isometric stack of interface layers that fans apart on hover, focus or tap, with limited orbit dragging and a direct layer rail.",
+    category: "3D",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["layers", "stack", "exploded", "isometric", "depth", "orbit", "3d"],
+    href: "/components/exploded-layers",
+    command: "pnpm dlx @elloraui/cli add exploded-layers",
   },
 ];
 

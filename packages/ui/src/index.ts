@@ -96,3 +96,11 @@ export * from "./components/sliding-tabs";
 export * from "./components/speed-dial-fab";
 export * from "./components/split-button";
 export * from "./components/toc-scroll-spy";
+
+/* --- 3D ----------------------------------------------------------------- */
+
+export * from "./components/globe";
+export * from "./components/marquee-3d";
+export * from "./components/tilt-card-3d";
+export * from "./components/ring-carousel";
+export * from "./components/exploded-layers";
