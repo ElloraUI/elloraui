@@ -2,7 +2,7 @@
   "name": "elloraui",
   "version": "0.2.0",
   "homepage": "https://elloraui.com",
-  "generatedAt": "2026-12-20T14:25:03.446Z",
+  "generatedAt": "2026-12-20T14:31:53.013Z",
   "styles": "styles",
   "items": [
     {
@@ -1667,6 +1667,24 @@
       "registryDependencies": [],
       "files": [
         "components/ui/marquee-3d.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/motion-engine.ts",
+        "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
+      "name": "tilt-card-3d",
+      "type": "registry:ui",
+      "title": "Tilt Card 3D",
+      "description": "A spring-damped 3D card with layered depth, a soft pointer-following glare and touch drag support.",
+      "category": "3D",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/tilt-card-3d.tsx",
         "components/ui/ellora/lib/cn.ts",
         "components/ui/ellora/lib/motion-engine.ts",
         "components/ui/ellora/lib/motion.ts"

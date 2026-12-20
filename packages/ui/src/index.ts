@@ -101,3 +101,4 @@ export * from "./components/toc-scroll-spy";
 
 export * from "./components/globe";
 export * from "./components/marquee-3d";
+export * from "./components/tilt-card-3d";

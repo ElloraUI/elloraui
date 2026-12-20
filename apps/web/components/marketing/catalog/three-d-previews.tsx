@@ -6,9 +6,13 @@ import {
   Globe,
   Marquee3D,
   Marquee3DCard,
+  TiltCard3D,
+  TiltCard3DLayer,
   type GlobeArc,
   type GlobeMarker,
 } from "@elloraui/ui";
+
+import { Check } from "lucide-react";
 
 const previewMarkers: GlobeMarker[] = [
   { id: "fra", lat: 50.11, lng: 8.68, label: "Frankfurt" },
@@ -67,6 +71,62 @@ export const threeDPreviews: Record<string, () => React.ReactElement> = {
         pauseOnHover={false}
         label="Design system guidance"
       />
+    </div>
+  ),
+  "tilt-card-3d": () => (
+    <div className="flex h-full w-full items-center justify-center bg-background p-4">
+      <div style={{ perspective: "1100px" }}>
+        <TiltCard3D
+          className="w-[212px]"
+          perspective={900}
+          depth={1.25}
+          glare={false}
+          surfaceClassName="p-4 shadow-lg"
+          style={{ transform: "rotateX(5deg) rotateY(-8deg)" }}
+        >
+          <TiltCard3DLayer depth={12}>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[9px] font-medium uppercase tracking-[0.16em] text-faint">
+                Deploy preview
+              </span>
+              <span className="rounded-full border border-line px-1.5 py-0.5 text-[9px] font-medium text-muted">
+                Ready
+              </span>
+            </div>
+            <p className="mt-2 text-[17px] font-medium leading-tight tracking-[-0.02em] text-foreground">
+              Release health
+            </p>
+            <p className="mt-1 text-[11px] leading-4 text-muted">
+              All checks passed across 12 regions.
+            </p>
+            <ul className="mt-2.5 space-y-1">
+              {[
+                ["Build", "24s"],
+                ["Accessibility", "11s"],
+              ].map(([label, time]) => (
+                <li
+                  key={label}
+                  className="flex items-center justify-between text-[10px] text-muted"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <Check className="size-2.5 text-foreground" aria-hidden="true" />
+                    {label}
+                  </span>
+                  <span className="font-mono text-[9px] text-faint">{time}</span>
+                </li>
+              ))}
+            </ul>
+          </TiltCard3DLayer>
+          <TiltCard3DLayer
+            depth={40}
+            className="absolute -right-2 -top-2"
+          >
+            <span className="block rounded-full border border-line bg-surface px-2 py-0.5 text-[9px] font-medium text-foreground shadow-md">
+              42 ms p95
+            </span>
+          </TiltCard3DLayer>
+        </TiltCard3D>
+      </div>
     </div>
   ),
 };

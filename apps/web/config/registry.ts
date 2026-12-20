@@ -914,6 +914,18 @@ export const components: ComponentEntry[] = [
     href: "/components/marquee-3d",
     command: "pnpm dlx @elloraui/cli add marquee-3d",
   },
+  {
+    slug: "tilt-card-3d",
+    name: "Tilt Card 3D",
+    description:
+      "A spring-damped 3D card with layered depth, a soft pointer-following glare and touch drag support.",
+    category: "3D",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["tilt", "card", "depth", "layers", "glare", "spring", "pointer", "3d"],
+    href: "/components/tilt-card-3d",
+    command: "pnpm dlx @elloraui/cli add tilt-card-3d",
+  },
 ];
 
 export function getComponents(): ComponentEntry[] {
