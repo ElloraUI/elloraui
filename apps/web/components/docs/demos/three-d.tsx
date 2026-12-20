@@ -4,6 +4,8 @@ import * as React from "react";
 
 import {
   Globe,
+  Marquee3D,
+  Marquee3DCard,
   type GlobeArc,
   type GlobeMarker,
 } from "@elloraui/ui";
@@ -143,6 +145,107 @@ export function GlobeFocused() {
           Drag to inspect the region
         </p>
       </div>
+    </div>
+  );
+}
+
+const guidanceCards = [
+  {
+    meta: "Foundations",
+    title: "Type scale",
+    description: "Six steps from caption to display, with line heights tuned per size.",
+  },
+  {
+    meta: "Foundations",
+    title: "Spacing rhythm",
+    description: "A four-pixel base grid keeps layouts predictable at every breakpoint.",
+  },
+  {
+    meta: "Color",
+    title: "Neutral ramp",
+    description: "Eleven steps from background to foreground and one inverted accent pair.",
+  },
+  {
+    meta: "Motion",
+    title: "Easing tokens",
+    description: "Shared durations and a soft spring for pointer feedback, never linear tweens.",
+  },
+  {
+    meta: "Components",
+    title: "Focus rings",
+    description: "A two-pixel ring offset from the control, legible in both themes.",
+  },
+  {
+    meta: "Components",
+    title: "Reduced motion",
+    description: "Continuous effects stop and hold their static state when the OS asks.",
+  },
+  {
+    meta: "Patterns",
+    title: "Empty states",
+    description: "One clear next action instead of a paragraph of apology.",
+  },
+  {
+    meta: "Patterns",
+    title: "Progressive disclosure",
+    description: "Reveal advanced settings when they matter and keep primary paths short.",
+  },
+  {
+    meta: "Content",
+    title: "Action labels",
+    description: "Start with a verb and name the object so buttons read out of context.",
+  },
+  {
+    meta: "Content",
+    title: "Error messages",
+    description: "Say what happened, why it matters and what the person can do next.",
+  },
+  {
+    meta: "Accessibility",
+    title: "Keyboard order",
+    description: "Tab order follows the reading order on every viewport size.",
+  },
+  {
+    meta: "Accessibility",
+    title: "Touch targets",
+    description: "At least forty-four pixels on coarse pointers, with room between actions.",
+  },
+];
+
+export function Marquee3DDefault() {
+  return (
+    <div className="relative h-full min-h-[320px] w-full overflow-hidden bg-background">
+      <Marquee3D
+        className="min-h-0"
+        items={guidanceCards.slice(0, 9).map((card) => (
+          <Marquee3DCard key={card.title} {...card} />
+        ))}
+        columns={3}
+        speed={36}
+        direction="up"
+        tilt={16}
+        rotate={-8}
+        label="Design system guidance"
+      />
+    </div>
+  );
+}
+
+export function Marquee3DReverse() {
+  return (
+    <div className="relative h-full min-h-[320px] w-full overflow-hidden bg-background">
+      <Marquee3D
+        className="min-h-0"
+        items={guidanceCards.map((card) => (
+          <Marquee3DCard key={card.title} {...card} />
+        ))}
+        columns={4}
+        speed={48}
+        direction="down"
+        tilt={20}
+        rotate={6}
+        label="Design system guidance, reversed columns"
+      />
     </div>
   );
 }

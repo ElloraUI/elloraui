@@ -179,7 +179,7 @@ motion. Slugs avoid the existing `tilt-card` v0.2 component.
 
 - [x] Shared spatial utilities, tokens, registry tooling, plan doc
 - [x] Globe + textures/license + fallback + docs/catalog
-- [ ] 3D Marquee + docs/catalog
+- [x] 3D Marquee + docs/catalog
 - [ ] Tilt Card 3D + docs/catalog
 - [ ] 3D Ring Carousel + docs/catalog
 - [ ] Exploded Layers + docs/catalog

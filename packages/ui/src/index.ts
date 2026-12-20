@@ -100,3 +100,4 @@ export * from "./components/toc-scroll-spy";
 /* --- 3D ----------------------------------------------------------------- */
 
 export * from "./components/globe";
+export * from "./components/marquee-3d";

@@ -361,3 +361,32 @@
     animation: none;
   }
 }
+
+/* --- 3D Marquee ---------------------------------------------------------- */
+
+@keyframes marquee-3d-up {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.marquee-3d-track {
+  animation-name: marquee-3d-up;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.marquee-3d-stage[data-pause-hover="true"]:hover .marquee-3d-track,
+.marquee-3d-stage:focus-within .marquee-3d-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-3d-track {
+    animation: none;
+  }
+}

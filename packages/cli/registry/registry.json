@@ -2,7 +2,7 @@
   "name": "elloraui",
   "version": "0.2.0",
   "homepage": "https://elloraui.com",
-  "generatedAt": "2026-12-20T14:16:25.894Z",
+  "generatedAt": "2026-12-20T14:25:03.446Z",
   "styles": "styles",
   "items": [
     {
@@ -1652,6 +1652,24 @@
         "components/ui/ellora/lib/motion-engine.ts",
         "components/ui/ellora/lib/motion.ts",
         "components/ui/ellora/lib/spatial.ts"
+      ]
+    },
+    {
+      "name": "marquee-3d",
+      "type": "registry:ui",
+      "title": "3D Marquee",
+      "description": "A tilted perspective wall of cards that scrolls in alternating columns, with edge fades and a calm default card.",
+      "category": "3D",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/marquee-3d.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/motion-engine.ts",
+        "components/ui/ellora/lib/motion.ts"
       ]
     },
     {

@@ -902,6 +902,18 @@ export const components: ComponentEntry[] = [
     href: "/components/globe",
     command: "pnpm dlx @elloraui/cli add globe",
   },
+  {
+    slug: "marquee-3d",
+    name: "3D Marquee",
+    description:
+      "A tilted perspective wall of cards that scrolls in alternating columns, with edge fades and a calm default card.",
+    category: "3D",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["marquee", "scroll", "columns", "wall", "perspective", "tilt", "3d"],
+    href: "/components/marquee-3d",
+    command: "pnpm dlx @elloraui/cli add marquee-3d",
+  },
 ];
 
 export function getComponents(): ComponentEntry[] {

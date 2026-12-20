@@ -1,0 +1,276 @@
+---
+title: 3D Marquee
+description: A tilted perspective wall of cards that scrolls in alternating vertical columns, with soft edge fades and a calm default card.
+category: 3D
+---
+
+`Marquee3D` arranges any list of items into vertical columns on a tilted plane and scrolls each column in alternating directions. Duplicate tracks share a single translated loop so the motion wraps seamlessly without JavaScript. The composition fills its parent, fades into the page at the top and bottom, pauses when someone hovers or focuses an item, and becomes a quiet scrollable grid under `prefers-reduced-motion`.
+
+<ComponentPreview stage="fill" label="3D Marquee" code={`"use client";
+
+import { Marquee3D, Marquee3DCard } from "@elloraui/ui";
+
+const guidance = [
+  { meta: "Foundations", title: "Type scale", description: "Six steps from caption to display." },
+  { meta: "Foundations", title: "Spacing rhythm", description: "A four-pixel base grid." },
+  { meta: "Color", title: "Neutral ramp", description: "Eleven steps and one accent pair." },
+  { meta: "Motion", title: "Easing tokens", description: "Damped springs for pointer feedback." },
+  { meta: "Components", title: "Focus rings", description: "Visible in both themes." },
+  { meta: "Accessibility", title: "Touch targets", description: "At least 44 pixels on coarse pointers." },
+];
+
+export function GuidanceWall() {
+  return (
+    <div className="h-[520px] w-full overflow-hidden rounded-xl border border-line bg-background">
+      <Marquee3D
+        items={guidance.map((card) => (
+          <Marquee3DCard key={card.title} {...card} />
+        ))}
+        columns={3}
+        speed={36}
+        tilt={16}
+        rotate={-8}
+        label="Design system guidance"
+      />
+    </div>
+  );
+}`} filename="marquee-3d-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.ThreeD.Marquee3DDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="marquee-3d" />
+
+`Marquee3D` and `Marquee3DCard` are pure CSS and React with no extra npm dependencies. The CLI writes the component source and the shared stylesheet, including the marquee keyframes and edge mask.
+
+## Usage
+
+```tsx
+import { Marquee3D, Marquee3DCard } from "@elloraui/ui";
+
+const topics = [
+  { meta: "Foundations", title: "Type scale", description: "Six steps from caption to display." },
+  { meta: "Foundations", title: "Spacing rhythm", description: "A four-pixel base grid." },
+  { meta: "Color", title: "Neutral ramp", description: "Eleven steps and one accent pair." },
+  { meta: "Motion", title: "Easing tokens", description: "Damped springs for pointer feedback." },
+  { meta: "Components", title: "Focus rings", description: "Visible in both themes." },
+  { meta: "Accessibility", title: "Touch targets", description: "At least 44 pixels on coarse pointers." },
+];
+
+export function GuidanceWall() {
+  return (
+    <div className="h-[520px] w-full overflow-hidden rounded-xl border border-line bg-background">
+      <Marquee3D
+        items={topics.map((topic) => (
+          <Marquee3DCard key={topic.title} {...topic} />
+        ))}
+        label="Design system guidance"
+      />
+    </div>
+  );
+}
+```
+
+`Marquee3D` fills its parent (`h-full w-full`) and enforces a minimum height of `20rem`, so give the parent an explicit height. It forwards a ref to the root `div`, spreads native attributes and merges `className` with `cn`. Items can be any React nodes; `Marquee3DCard` is an optional default frame with an eyebrow `meta`, `title`, `description`, an optional `image` and `children` for custom content.
+
+## Columns and loop
+
+Items are dealt round-robin into `columns` buckets, so each column receives a balanced share of the list. Columns are clamped to 1–8 and to the number of items. The first column follows `direction` and every neighbouring column alternates, creating the woven motion typical of a 3D marquee.
+
+Each column renders its items twice inside one track. The track translates up by half of its own height (`-50%`) over `speed` seconds, so the end of the first copy meets the start of the second with no visible jump. The duplicate copy is marked `aria-hidden` and `inert`, keeping it out of the accessibility tree and the tab order.
+
+```tsx
+<Marquee3D
+  items={cards}
+  columns={4}
+  direction="down"
+  speed={48}
+  tilt={20}
+  rotate={6}
+  pauseOnHover
+  fade
+/>
+```
+
+## Tilt, fade and pause
+
+- `tilt` rotates the wall back around its horizontal axis (0–24°, default 16). `rotate` adds a small in-plane twist (-18–18°, default -8). Both are clamped.
+- `fade` applies a vertical mask that dissolves the top and bottom edges into the page background instead of cutting cards off abruptly.
+- `pauseOnHover` pauses every column while a pointer is over the wall. Keyboard focus inside the wall always pauses it, regardless of this prop.
+- `speed` is seconds per loop, clamped to 8–120 (default 38). Slower values suit dense columns; faster values suit short cards.
+
+<ComponentPreview stage="fill" label="Reversed, four columns" code={`"use client";
+
+import { Marquee3D, Marquee3DCard } from "@elloraui/ui";
+
+export function ReversedWall() {
+  return (
+    <div className="h-[520px] w-full overflow-hidden rounded-xl border border-line bg-background">
+      <Marquee3D
+        items={topics.map((topic) => (
+          <Marquee3DCard key={topic.title} {...topic} />
+        ))}
+        columns={4}
+        speed={48}
+        direction="down"
+        tilt={20}
+        rotate={6}
+        label="Design system guidance, reversed columns"
+      />
+    </div>
+  );
+}`} filename="marquee-3d-reverse.tsx">
+
+{/* prettier-ignore */}
+<demos.ThreeD.Marquee3DReverse />
+
+</ComponentPreview>
+
+## Reduced motion
+
+`prefers-reduced-motion: reduce` replaces the animated wall with a static grid of the same items. The grid keeps the root scrollable so every card remains reachable, and the track animation is also disabled in CSS as a defensive fallback. Because the static layout does not duplicate items, reading order is the order of the original `items` array.
+
+## Theming
+
+`Marquee3DCard` uses theme tokens only, so it stays monochrome and legible in light and dark mode without overrides. The wall itself inherits `--perspective` for the shared depth scale; override it on an ancestor to bring the plane nearer or further away.
+
+| Token | Role |
+| --- | --- |
+| `--perspective` | Perspective depth of the tilted wall (default `1000px`) |
+| `--radius-lg` | Card corner radius |
+| `--surface` | Card background |
+| `--line` | Card and image hairline border |
+| `--foreground` | Card title |
+| `--muted` | Card description |
+| `--faint` | Card eyebrow label |
+
+## Accessibility
+
+- The root is a `region` named by `label` (default `"3D Marquee"`).
+- Only the first copy of each repeated column is exposed to assistive technology; the loop copy is `aria-hidden` and `inert`.
+- Focusable cards remain reachable by Tab. Focusing any card pauses all columns so the focused control stops moving.
+- Hovering the wall pauses the columns, and pointer events never hijack wheel or touch scrolling.
+- Under reduced motion the component renders a static, scrollable grid with no duplicate content.
+- The component does not add an `aria-live` region or read the motion aloud.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "items",
+      type: "ReactNode[]",
+      default: "required",
+      description: "Cards or arbitrary nodes to scroll in the wall.",
+    },
+    {
+      name: "columns",
+      type: "number",
+      default: "4",
+      description: "Number of vertical columns, clamped to 1–8 and to the item count.",
+    },
+    {
+      name: "speed",
+      type: "number",
+      default: "38",
+      description: "Seconds for one seamless loop of the longest column, clamped to 8–120.",
+    },
+    {
+      name: "direction",
+      type: "\"up\" | \"down\"",
+      default: "\"up\"",
+      description: "Direction of the first column; neighbouring columns alternate.",
+    },
+    {
+      name: "tilt",
+      type: "number",
+      default: "16",
+      description: "Backward tilt of the wall in degrees, clamped to 0–24.",
+    },
+    {
+      name: "rotate",
+      type: "number",
+      default: "-8",
+      description: "In-plane rotation of the wall in degrees, clamped to -18–18.",
+    },
+    {
+      name: "pauseOnHover",
+      type: "boolean",
+      default: "true",
+      description: "Pause all columns while a pointer hovers the wall. Focus always pauses.",
+    },
+    {
+      name: "fade",
+      type: "boolean",
+      default: "true",
+      description: "Fade the top and bottom edges into the page background.",
+    },
+    {
+      name: "label",
+      type: "string",
+      default: "\"3D Marquee\"",
+      description: "Accessible name for the marquee region.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`,
+`aria-*`, `style` and event handlers.
+
+### Marquee3DCard
+
+<PropsTable
+  props={[
+    {
+      name: "meta",
+      type: "string",
+      description: "Optional eyebrow label above the title.",
+    },
+    {
+      name: "title",
+      type: "string",
+      default: "required",
+      description: "Card heading.",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "Short supporting copy below the title.",
+    },
+    {
+      name: "image",
+      type: "string",
+      description: "Optional image URL shown above the heading.",
+    },
+    {
+      name: "imageAlt",
+      type: "string",
+      default: "\"\"",
+      description: "Alt text for `image`. Decorative by default because the title labels the card.",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "Optional custom content rendered below the description.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the card root with `cn`.",
+    },
+  ]}
+/>
+
+## Credits
+
+Built and maintained by the ElloraUI team. Motion conventions follow the
+accessible patterns established by the rest of the library.
