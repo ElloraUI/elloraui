@@ -652,3 +652,17 @@ html[data-announcement-dismissed="true"] [data-announcement] {
     scroll-behavior: auto !important;
   }
 }
+
+/* This is for the "New" badge in catalog-sidebar */
+:root {
+  --new-bg: #dbeafe;
+  --new-fg: #1e40af;
+  --new-border: #93c5fd;
+}
+
+/* use the same selector your site uses for dark mode: .dark or [data-theme="dark"] */
+.dark {
+  --new-bg: rgb(59 130 246 / 0.2);
+  --new-fg: #bfdbfe;
+  --new-border: rgb(96 165 250 / 0.45);
+}

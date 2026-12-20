@@ -22,11 +22,7 @@ import {
 
 import type { CatalogView } from "@/lib/catalog-view";
 import type { ComponentGroup } from "@/lib/catalog";
-import {
-  getCategoryAnchorId,
-  getCategorySlug,
-  isNew,
-} from "@/lib/catalog";
+import { getCategoryAnchorId, getCategorySlug, isNew } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 
 import { CategoryIcon } from "./category-icon";
@@ -119,8 +115,6 @@ function useGlide(
     [fade, height, move, opacity, snap, y],
   );
 }
-
-
 
 function readCollapsedGroups(): Record<string, boolean> {
   try {
@@ -279,9 +273,7 @@ export function CatalogSidebar({
 
   useEffect(() => {
     if (!isComponentsPage) {
-      const frame = window.requestAnimationFrame(() =>
-        setActiveCategory(null),
-      );
+      const frame = window.requestAnimationFrame(() => setActiveCategory(null));
       return () => window.cancelAnimationFrame(frame);
     }
 
@@ -301,9 +293,7 @@ export function CatalogSidebar({
     });
 
     if (sections.length === 0) {
-      const frame = window.requestAnimationFrame(() =>
-        setActiveCategory(null),
-      );
+      const frame = window.requestAnimationFrame(() => setActiveCategory(null));
       return () => window.cancelAnimationFrame(frame);
     }
 
@@ -387,13 +377,7 @@ export function CatalogSidebar({
   useEffect(() => {
     syncActive(!activeReadyRef.current && initialActiveFrame === null);
     activeReadyRef.current = true;
-  }, [
-    activeCategory,
-    pathname,
-    collapsed,
-    syncActive,
-    initialActiveFrame,
-  ]);
+  }, [activeCategory, pathname, collapsed, syncActive, initialActiveFrame]);
 
   useEffect(() => {
     const update = () => {
@@ -494,11 +478,9 @@ export function CatalogSidebar({
       ? { duration: 0.14, ease: "easeOut" as const }
       : { duration: 0 };
 
-  const allComponentsActive =
-    isComponentsPage && activeCategory === null;
+  const allComponentsActive = isComponentsPage && activeCategory === null;
   const samePageHash =
-    isComponentsPage &&
-    (activeView === "catalog" || activeView === "previews");
+    isComponentsPage && (activeView === "catalog" || activeView === "previews");
   const CategoryAnchor: ElementType = samePageHash ? "a" : Link;
 
   let entryIndex = 0;
@@ -571,10 +553,7 @@ export function CatalogSidebar({
 
           return (
             <div key={group.category}>
-              <motion.div
-                {...entry(nextEntry())}
-                className="flex items-center"
-              >
+              <motion.div {...entry(nextEntry())} className="flex items-center">
                 <CategoryAnchor
                   href={categoryHref}
                   onClick={() => {
@@ -663,7 +642,7 @@ export function CatalogSidebar({
                       <span className="truncate">{component.name}</span>
 
                       {isNew(component) && (
-                        <span className="shrink-0 border border-line bg-surface px-1.5 py-px text-[10px] font-medium text-foreground">
+                        <span className="shrink-0 rounded-[3px] border border-[var(--new-border)] bg-[var(--new-bg)] px-1.5 py-[3px] text-[10px] font-semibold uppercase leading-none tracking-wider text-[color:var(--new-fg)]">
                           New
                         </span>
                       )}
