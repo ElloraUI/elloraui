@@ -938,6 +938,18 @@ export const components: ComponentEntry[] = [
     href: "/components/ring-carousel",
     command: "pnpm dlx @elloraui/cli add ring-carousel",
   },
+  {
+    slug: "exploded-layers",
+    name: "Exploded Layers",
+    description:
+      "An isometric stack of interface layers that fans apart on hover, focus or tap, with limited orbit dragging and a direct layer rail.",
+    category: "3D",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["layers", "stack", "exploded", "isometric", "depth", "orbit", "3d"],
+    href: "/components/exploded-layers",
+    command: "pnpm dlx @elloraui/cli add exploded-layers",
+  },
 ];
 
 export function getComponents(): ComponentEntry[] {

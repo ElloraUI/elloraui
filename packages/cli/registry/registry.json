@@ -2,7 +2,7 @@
   "name": "elloraui",
   "version": "0.2.0",
   "homepage": "https://elloraui.com",
-  "generatedAt": "2026-12-20T14:42:47.886Z",
+  "generatedAt": "2026-12-20T15:01:31.581Z",
   "styles": "styles",
   "items": [
     {
@@ -1704,6 +1704,28 @@
       "registryDependencies": [],
       "files": [
         "components/ui/ring-carousel.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion-engine.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/spatial.ts"
+      ]
+    },
+    {
+      "name": "exploded-layers",
+      "type": "registry:ui",
+      "title": "Exploded Layers",
+      "description": "An isometric stack of interface layers that fans apart on hover, focus or tap, with limited orbit dragging and a direct layer rail.",
+      "category": "3D",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/exploded-layers.tsx",
         "components/ui/ellora/lib/a11y.ts",
         "components/ui/ellora/lib/cn.ts",
         "components/ui/ellora/lib/focus-ring.ts",

@@ -3,12 +3,14 @@
 import * as React from "react";
 
 import {
+  ExplodedLayers,
   Globe,
   Marquee3D,
   Marquee3DCard,
   TiltCard3D,
   TiltCard3DLayer,
   RingCarousel,
+  type ExplodedLayer,
   type GlobeArc,
   type GlobeMarker,
 } from "@elloraui/ui";
@@ -259,6 +261,46 @@ threeDPreviews["ring-carousel"] = () => (
         "Latency",
         "Neutral tokens",
       ]}
+    />
+  </div>
+);
+
+
+const explodedPreviewLayers: ExplodedLayer[] = [
+  {
+    id: "surface",
+    label: "Surface",
+    meta: "Dashboard",
+    description: "Release health across every edge region.",
+  },
+  {
+    id: "components",
+    label: "Components",
+    meta: "Primitives",
+    description: "Buttons, inputs and toggles share one scale.",
+  },
+  {
+    id: "tokens",
+    label: "Tokens",
+    meta: "Foundations",
+    description: "Neutral ramp, type scale and a four-pixel grid.",
+  },
+  {
+    id: "data",
+    label: "Data",
+    meta: "Analytics",
+    description: "Seven days of edge traffic by region.",
+  },
+];
+
+threeDPreviews["exploded-layers"] = () => (
+  <div className="flex h-full w-full items-center justify-center bg-background p-1.5">
+    <ExplodedLayers
+      className="[&_[data-slot='exploded-layers-rail']]:hidden [&_[data-slot='exploded-layers-stage']]:h-[200px]"
+      layers={explodedPreviewLayers}
+      spacing={30}
+      defaultOpen
+      ariaLabel="Product architecture layers"
     />
   </div>
 );

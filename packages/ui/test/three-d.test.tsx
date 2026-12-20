@@ -12,6 +12,10 @@ import {
   TiltCard3DLayer,
 } from "../src/components/tilt-card-3d";
 import { RingCarousel } from "../src/components/ring-carousel";
+import {
+  ExplodedLayers,
+  type ExplodedLayer,
+} from "../src/components/exploded-layers";
 
 const markers: GlobeMarker[] = [
   {
@@ -1139,5 +1143,807 @@ describe("RingCarousel", () => {
     expect(ringSlides(root)).toHaveLength(0);
     expect(screen.queryByRole("button", { name: "Next slide" })).not.toBeInTheDocument();
     expect(root.querySelector("[aria-live='polite']")).toHaveTextContent("");
+  });
+});
+
+
+const explodedLayers: ExplodedLayer[] = [
+  {
+    id: "surface",
+    label: "Surface",
+    meta: "Dashboard",
+    description: "Release health across every region.",
+  },
+  {
+    id: "components",
+    label: "Components",
+    meta: "Primitives",
+    description: "Buttons, inputs and toggles share one scale.",
+  },
+  {
+    id: "tokens",
+    label: "Tokens",
+    meta: "Foundations",
+    description: "Neutral ramp and a four-pixel grid.",
+  },
+  {
+    id: "data",
+    label: "Data",
+    meta: "Analytics",
+    description: "Edge requests for the last seven days.",
+  },
+];
+
+function explodedLayerNodes(root: HTMLElement) {
+  return Array.from(
+    root.querySelectorAll<HTMLElement>('[data-slot="exploded-layers-layer"]')
+  );
+}
+
+function railButtons(root: HTMLElement) {
+  return Array.from(
+    root.querySelectorAll<HTMLButtonElement>("[data-layer-rail='true']")
+  );
+}
+
+function translateZValue(element: HTMLElement): number {
+  const match = element.style.transform.match(/translateZ\(([-0-9.]+)px\)/);
+  return match ? Number(match[1]) : Number.NaN;
+}
+
+function sceneAngles(scene: HTMLElement): { x: number; z: number } {
+  const match = scene.style.transform.match(
+    /rotateX\(([-0-9.]+)deg\) rotateZ\(([-0-9.]+)deg\)/
+  );
+  return match
+    ? { x: Number(match[1]), z: Number(match[2]) }
+    : { x: Number.NaN, z: Number.NaN };
+}
+
+describe("ExplodedLayers", () => {
+  it("renders the layer region, accessible rail, active face and root props", () => {
+    const ref = createRef<HTMLDivElement>();
+    const { container } = render(
+      <ExplodedLayers
+        ref={ref}
+        data-testid="layers"
+        className="custom-layers"
+        layers={explodedLayers}
+        ariaLabel="Product architecture"
+        defaultActiveIndex={1}
+        defaultOpen
+      />
+    );
+
+    const root = screen.getByTestId("layers");
+    expect(ref.current).toBe(root);
+    expect(root).toHaveAttribute("role", "region");
+    expect(root).toHaveAttribute("aria-label", "Product architecture");
+    expect(root).toHaveClass("@container", "group", "relative", "w-full", "custom-layers");
+    expect(root).toHaveAttribute("data-exploded", "true");
+    expect(root).toHaveAttribute("aria-describedby");
+
+    const stage = root.querySelector<HTMLElement>('[data-slot="exploded-layers-stage"]');
+    expect(stage).not.toBeNull();
+    expect(stage).toHaveClass("touch-pan-y", "select-none", "overflow-hidden");
+    expect(stage).toHaveAttribute("id");
+    expect(stage?.querySelector("[data-slot='exploded-layers-scene']")).not.toBeNull();
+
+    const layers = explodedLayerNodes(root);
+    expect(layers).toHaveLength(4);
+    expect(layers[1]).toHaveAttribute("data-active", "true");
+    expect(layers[1]).toHaveAttribute("role", "group");
+    expect(layers[1]).toHaveAttribute(
+      "aria-label",
+      "Layer 2 of 4: Components, Primitives"
+    );
+    expect(layers[1]).not.toHaveAttribute("aria-hidden");
+    expect(layers[1]).not.toHaveAttribute("inert");
+    expect(layers[1].className).toContain("border-foreground/60");
+
+    for (const index of [0, 2, 3]) {
+      expect(layers[index]).toHaveAttribute("aria-hidden", "true");
+      expect(layers[index]).toHaveAttribute("inert");
+      expect(layers[index].className).toContain("pointer-events-none");
+    }
+
+    expect(layers[0].querySelector("div[aria-hidden='true']")).not.toBeNull();
+    expect(layers[1].textContent).toContain("Components");
+    expect(layers[1].textContent).toContain("Buttons · Inputs · Toggles");
+
+    const buttons = railButtons(root);
+    expect(buttons).toHaveLength(4);
+    expect(buttons[0]).toHaveAttribute(
+      "aria-label",
+      "Layer 1 of 4: Surface, Dashboard"
+    );
+    expect(buttons[0]).toHaveAttribute("aria-controls", stage?.id);
+    expect(buttons[0]).not.toHaveAttribute("aria-current");
+    expect(buttons[1]).toHaveAttribute("aria-current", "true");
+    expect(buttons[1]).toHaveTextContent("Components");
+    expect(buttons[1]).toHaveTextContent("Primitives");
+
+    expect(
+      container.querySelector("[data-slot='exploded-layers-detail']")
+    ).toHaveTextContent("Buttons, inputs and toggles share one scale.");
+    expect(
+      screen.getByRole("button", { name: "Unpin layers" })
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(container.querySelector("[aria-live='polite']")).toHaveTextContent(
+      "Layer 2 of 4: Components. Primitives. Buttons, inputs and toggles share one scale."
+    );
+  });
+
+  it("explodes on hover and focus and collapses when they leave", () => {
+    const frames = mockFrames();
+    render(<ExplodedLayers data-testid="hover-layers" layers={explodedLayers} />);
+
+    const root = screen.getByTestId("hover-layers");
+    const scene = root.querySelector<HTMLElement>(
+      '[data-slot="exploded-layers-scene"]'
+    )!;
+    let layers = explodedLayerNodes(root);
+
+    expect(root).toHaveAttribute("data-exploded", "false");
+    expect(sceneAngles(scene)).toEqual({ x: 54, z: -32 });
+    expect(translateZValue(layers[0])).toBe(12);
+    expect(translateZValue(layers[3])).toBe(8);
+
+    fireEvent.pointerEnter(root);
+    expect(root).toHaveAttribute("data-exploded", "true");
+    expect(frames.flush()).toBeGreaterThan(0);
+    layers = explodedLayerNodes(root);
+    expect(translateZValue(layers[0])).toBe(138);
+    expect(translateZValue(layers[1])).toBe(0);
+    expect(translateZValue(layers[2])).toBe(46);
+    expect(translateZValue(layers[3])).toBe(92);
+
+    fireEvent.pointerLeave(root);
+    expect(root).toHaveAttribute("data-exploded", "false");
+    frames.flush();
+    layers = explodedLayerNodes(root);
+    expect(translateZValue(layers[0])).toBe(12);
+    expect(translateZValue(layers[3])).toBe(8);
+
+    // Focus on any control expands the stack, even without a pointer.
+    const rail = railButtons(root);
+    fireEvent.focus(rail[2]);
+    expect(root).toHaveAttribute("data-exploded", "true");
+    frames.flush();
+    expect(translateZValue(explodedLayerNodes(root)[2])).toBe(46);
+
+    fireEvent.blur(rail[2], { relatedTarget: null });
+    expect(root).toHaveAttribute("data-exploded", "false");
+    frames.flush();
+    expect(translateZValue(explodedLayerNodes(root)[2])).toBe(4);
+  });
+
+  it("pins open from the stage, pin button and layer rail", () => {
+    const onOpenChange = vi.fn();
+    const onActiveIndexChange = vi.fn();
+    const frames = mockFrames();
+    const { rerender } = render(
+      <ExplodedLayers
+        data-testid="pin-layers"
+        layers={explodedLayers}
+        onOpenChange={onOpenChange}
+        onActiveIndexChange={onActiveIndexChange}
+      />
+    );
+
+    const root = screen.getByTestId("pin-layers");
+    const stage = root.querySelector<HTMLElement>(
+      '[data-slot="exploded-layers-stage"]'
+    )!;
+    const pin = screen.getByRole("button", { name: "Pin layers expanded" });
+
+    fireEvent.click(stage);
+    expect(onOpenChange).toHaveBeenLastCalledWith(true);
+    expect(root).toHaveAttribute("data-exploded", "true");
+    expect(pin).toHaveAttribute("aria-pressed", "true");
+    expect(
+      screen.getByRole("button", { name: "Unpin layers" })
+    ).toHaveAttribute("aria-pressed", "true");
+
+    fireEvent.click(stage);
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+    expect(root).toHaveAttribute("data-exploded", "false");
+
+    fireEvent.click(screen.getByRole("button", { name: "Pin layers expanded" }));
+    expect(onOpenChange).toHaveBeenLastCalledWith(true);
+    expect(root).toHaveAttribute("data-exploded", "true");
+    expect(
+      screen.getByRole("button", { name: "Unpin layers" })
+    ).toHaveAttribute("aria-pressed", "true");
+    frames.flush();
+
+    const rail = railButtons(root);
+    fireEvent.click(rail[3]);
+    expect(onActiveIndexChange).toHaveBeenLastCalledWith(3);
+    expect(explodedLayerNodes(root)[3]).toHaveAttribute("data-active", "true");
+    expect(rail[3]).toHaveAttribute("aria-current", "true");
+    expect(
+      root.querySelector("[data-slot='exploded-layers-detail']")
+    ).toHaveTextContent("Edge requests for the last seven days.");
+
+    // Controlled active index only moves when the parent passes the value.
+    rerender(
+      <ExplodedLayers
+        data-testid="pin-layers"
+        layers={explodedLayers}
+        activeIndex={1}
+        onOpenChange={onOpenChange}
+        onActiveIndexChange={onActiveIndexChange}
+      />
+    );
+    expect(explodedLayerNodes(root)[1]).toHaveAttribute("data-active", "true");
+    fireEvent.click(railButtons(root)[0]);
+    expect(onActiveIndexChange).toHaveBeenLastCalledWith(0);
+    expect(explodedLayerNodes(root)[1]).toHaveAttribute("data-active", "true");
+
+    rerender(
+      <ExplodedLayers
+        data-testid="pin-layers"
+        layers={explodedLayers}
+        activeIndex={0}
+        onOpenChange={onOpenChange}
+        onActiveIndexChange={onActiveIndexChange}
+      />
+    );
+    expect(explodedLayerNodes(root)[0]).toHaveAttribute("data-active", "true");
+    frames.flush();
+  });
+
+  it("leaves interactive layer content and overlay controls alone", () => {
+    const onOpenChange = vi.fn();
+    const onLayerAction = vi.fn();
+    const layers: ExplodedLayer[] = [
+      {
+        id: "action",
+        label: "Actions",
+        description: "A layer with real controls.",
+        content: (
+          <button type="button" onClick={onLayerAction}>
+            Open report
+          </button>
+        ),
+      },
+      ...explodedLayers.slice(1),
+    ];
+
+    render(
+      <ExplodedLayers
+        data-testid="content-layers"
+        layers={layers}
+        onOpenChange={onOpenChange}
+      />
+    );
+
+    const root = screen.getByTestId("content-layers");
+    const action = screen.getByRole("button", { name: "Open report" });
+    fireEvent.click(action);
+    expect(onLayerAction).toHaveBeenCalledTimes(1);
+    expect(onOpenChange).not.toHaveBeenCalled();
+    expect(root).toHaveAttribute("data-exploded", "false");
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Pin layers expanded" })
+    );
+    expect(onOpenChange).toHaveBeenLastCalledWith(true);
+    expect(root).toHaveAttribute("data-exploded", "true");
+  });
+
+  it("moves focus and selection through the rail with arrow keys", () => {
+    const onActiveIndexChange = vi.fn();
+    const frames = mockFrames();
+    render(
+      <ExplodedLayers
+        data-testid="keyboard-layers"
+        layers={explodedLayers}
+        onActiveIndexChange={onActiveIndexChange}
+      />
+    );
+
+    const root = screen.getByTestId("keyboard-layers");
+    const rail = railButtons(root);
+    rail[0].focus();
+
+    fireEvent.keyDown(rail[0], { key: "ArrowDown" });
+    expect(onActiveIndexChange).toHaveBeenLastCalledWith(1);
+    expect(document.activeElement).toBe(railButtons(root)[1]);
+    expect(railButtons(root)[1]).toHaveAttribute("aria-current", "true");
+    expect(explodedLayerNodes(root)[1]).toHaveAttribute("data-active", "true");
+
+    fireEvent.keyDown(document.activeElement!, { key: "End" });
+    expect(onActiveIndexChange).toHaveBeenLastCalledWith(3);
+    expect(document.activeElement).toBe(railButtons(root)[3]);
+
+    fireEvent.keyDown(document.activeElement!, { key: "ArrowRight" });
+    expect(onActiveIndexChange).toHaveBeenLastCalledWith(0);
+    expect(document.activeElement).toBe(railButtons(root)[0]);
+
+    fireEvent.keyDown(document.activeElement!, { key: "ArrowLeft" });
+    expect(onActiveIndexChange).toHaveBeenLastCalledWith(3);
+    expect(document.activeElement).toBe(railButtons(root)[3]);
+
+    fireEvent.keyDown(document.activeElement!, { key: "Home" });
+    expect(onActiveIndexChange).toHaveBeenLastCalledWith(0);
+    expect(document.activeElement).toBe(railButtons(root)[0]);
+    expect(
+      root.querySelector("[aria-live='polite']")
+    ).toHaveTextContent("Layer 1 of 4: Surface. Dashboard.");
+    frames.flush();
+  });
+
+  it("orbits within limited angles on drag and resets the view", () => {
+    const onOpenChange = vi.fn();
+    const frames = mockFrames();
+    render(
+      <ExplodedLayers
+        data-testid="orbit-layers"
+        layers={explodedLayers}
+        onOpenChange={onOpenChange}
+      />
+    );
+
+    const root = screen.getByTestId("orbit-layers");
+    const stage = root.querySelector<HTMLElement>(
+      '[data-slot="exploded-layers-stage"]'
+    )!;
+    const scene = root.querySelector<HTMLElement>(
+      '[data-slot="exploded-layers-scene"]'
+    )!;
+
+    const down = firePointer(stage, "pointerdown", {
+      pointerType: "mouse",
+      pointerId: 4,
+      clientX: 300,
+      clientY: 140,
+    });
+    expect(down.defaultPrevented).toBe(false);
+
+    const move = firePointer(stage, "pointermove", {
+      pointerType: "mouse",
+      pointerId: 4,
+      clientX: 420,
+      clientY: 200,
+    });
+    expect(move.defaultPrevented).toBe(false);
+    expect(stage).toHaveAttribute("data-dragging", "true");
+    expect(
+      screen.getByRole("button", { name: "Reset view" })
+    ).toBeInTheDocument();
+
+    const up = firePointer(stage, "pointerup", {
+      pointerType: "mouse",
+      pointerId: 4,
+      clientX: 420,
+      clientY: 200,
+    });
+    expect(up.defaultPrevented).toBe(false);
+    expect(stage).not.toHaveAttribute("data-dragging");
+
+    frames.flush();
+    // Yaw clamps at 26deg and pitch at -14deg.
+    expect(sceneAngles(scene)).toEqual({ x: 40.8, z: -6 });
+
+    // The drag suppresses the click that follows, so the stack is not pinned.
+    fireEvent.click(stage);
+    expect(onOpenChange).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Reset view" }));
+    frames.flush();
+    expect(sceneAngles(scene)).toEqual({ x: 54, z: -32 });
+    expect(
+      screen.queryByRole("button", { name: "Reset view" })
+    ).not.toBeInTheDocument();
+  });
+
+  it("aborts touch drags with vertical intent and keeps scrolling native", () => {
+    const frames = mockFrames();
+    render(<ExplodedLayers data-testid="touch-layers" layers={explodedLayers} />);
+
+    const root = screen.getByTestId("touch-layers");
+    const stage = root.querySelector<HTMLElement>(
+      '[data-slot="exploded-layers-stage"]'
+    )!;
+    const scene = root.querySelector<HTMLElement>(
+      '[data-slot="exploded-layers-scene"]'
+    )!;
+
+    firePointer(stage, "pointerdown", {
+      pointerType: "touch",
+      pointerId: 7,
+      clientX: 200,
+      clientY: 100,
+    });
+    const move = firePointer(stage, "pointermove", {
+      pointerType: "touch",
+      pointerId: 7,
+      clientX: 204,
+      clientY: 170,
+    });
+    expect(move.defaultPrevented).toBe(false);
+    expect(stage).not.toHaveAttribute("data-dragging");
+    expect(stage).toHaveClass("touch-pan-y");
+    expect(
+      screen.queryByRole("button", { name: "Reset view" })
+    ).not.toBeInTheDocument();
+
+    firePointer(stage, "pointerup", {
+      pointerType: "touch",
+      pointerId: 7,
+      clientX: 204,
+      clientY: 170,
+    });
+    expect(sceneAngles(scene)).toEqual({ x: 54, z: -32 });
+    frames.flush();
+  });
+
+  it("clamps geometry props and wraps an out-of-range initial index", () => {
+    render(
+      <ExplodedLayers
+        data-testid="geometry-layers"
+        layers={explodedLayers}
+        spacing={500}
+        rotation={-300}
+        tilt={90}
+        defaultActiveIndex={9}
+        defaultOpen
+      />
+    );
+
+    const root = screen.getByTestId("geometry-layers");
+    const scene = root.querySelector<HTMLElement>(
+      '[data-slot="exploded-layers-scene"]'
+    )!;
+    const layers = explodedLayerNodes(root);
+
+    expect(layers[1]).toHaveAttribute("data-active", "true");
+    expect(sceneAngles(scene)).toEqual({ x: 72, z: -180 });
+    expect(translateZValue(layers[0])).toBe(0);
+    expect(translateZValue(layers[1])).toBe(288);
+    expect(translateZValue(layers[3])).toBe(192);
+  });
+
+  it("autoplays while visible and pauses on hover, focus and offscreen", () => {
+    vi.useFakeTimers();
+    const frames = mockFrames();
+    const onActiveIndexChange = vi.fn();
+    let intersectionCallback:
+      | ((entries: Array<{ isIntersecting: boolean }>) => void)
+      | null = null;
+
+    class MockIntersectionObserver {
+      root = null;
+      rootMargin = "";
+      thresholds = [];
+      constructor(
+        callback: (entries: Array<{ isIntersecting: boolean }>) => void
+      ) {
+        intersectionCallback = callback;
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() {
+        return [];
+      }
+    }
+
+    vi.stubGlobal("IntersectionObserver", MockIntersectionObserver);
+
+    render(
+      <ExplodedLayers
+        data-testid="autoplay-layers"
+        layers={explodedLayers}
+        autoPlay
+        autoPlayInterval={2000}
+        onActiveIndexChange={onActiveIndexChange}
+      />
+    );
+
+    const root = screen.getByTestId("autoplay-layers");
+    expect(root).toHaveAttribute("data-exploded", "true");
+    expect(intersectionCallback).not.toBeNull();
+
+    act(() => {
+      intersectionCallback!([{ isIntersecting: true }]);
+    });
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(onActiveIndexChange).toHaveBeenLastCalledWith(1);
+    expect(explodedLayerNodes(root)[1]).toHaveAttribute("data-active", "true");
+
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(onActiveIndexChange).toHaveBeenLastCalledWith(2);
+
+    fireEvent.pointerEnter(root);
+    act(() => {
+      vi.advanceTimersByTime(10000);
+    });
+    expect(onActiveIndexChange).toHaveBeenLastCalledWith(2);
+
+    fireEvent.pointerLeave(root);
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(onActiveIndexChange).toHaveBeenLastCalledWith(3);
+
+    const rail = railButtons(root);
+    fireEvent.focus(rail[3]);
+    act(() => {
+      vi.advanceTimersByTime(10000);
+    });
+    expect(onActiveIndexChange).toHaveBeenLastCalledWith(3);
+    fireEvent.blur(rail[3], { relatedTarget: null });
+
+    act(() => {
+      intersectionCallback!([{ isIntersecting: false }]);
+    });
+    act(() => {
+      vi.advanceTimersByTime(10000);
+    });
+    expect(onActiveIndexChange).toHaveBeenLastCalledWith(3);
+
+    act(() => {
+      intersectionCallback!([{ isIntersecting: true }]);
+    });
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(onActiveIndexChange).toHaveBeenLastCalledWith(0);
+    frames.flush();
+  });
+
+  it("stays static and snaps under reduced motion", () => {
+    const reducedImplementation = (query: string) =>
+      ({
+        matches: query.includes("prefers-reduced-motion"),
+        media: query,
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        dispatchEvent: () => false,
+      }) as MediaQueryList;
+    vi.spyOn(window, "matchMedia").mockImplementation(reducedImplementation);
+
+    vi.useFakeTimers();
+    const frames = mockFrames();
+    const onActiveIndexChange = vi.fn();
+    render(
+      <ExplodedLayers
+        data-testid="reduced-layers"
+        layers={explodedLayers}
+        autoPlay
+        autoPlayInterval={2000}
+        onActiveIndexChange={onActiveIndexChange}
+      />
+    );
+
+    const root = screen.getByTestId("reduced-layers");
+    const scene = root.querySelector<HTMLElement>(
+      '[data-slot="exploded-layers-scene"]'
+    )!;
+    let layers = explodedLayerNodes(root);
+
+    expect(root).toHaveAttribute("data-exploded", "false");
+    expect(sceneAngles(scene)).toEqual({ x: 54, z: -32 });
+    expect(translateZValue(layers[0])).toBe(12);
+    expect(translateZValue(layers[3])).toBe(8);
+
+    act(() => {
+      vi.advanceTimersByTime(10000);
+    });
+    expect(onActiveIndexChange).not.toHaveBeenCalled();
+
+    fireEvent.pointerEnter(root);
+    expect(root).toHaveAttribute("data-exploded", "true");
+    layers = explodedLayerNodes(root);
+    expect(translateZValue(layers[0])).toBe(138);
+    expect(translateZValue(layers[3])).toBe(92);
+    expect(frames.queue.length).toBe(0);
+
+    fireEvent.pointerLeave(root);
+    expect(root).toHaveAttribute("data-exploded", "false");
+    expect(translateZValue(explodedLayerNodes(root)[3])).toBe(8);
+    expect(frames.queue.length).toBe(0);
+
+    // Orbit drags are disabled, but selection still works.
+    const stage = root.querySelector<HTMLElement>(
+      '[data-slot="exploded-layers-stage"]'
+    )!;
+    firePointer(stage, "pointerdown", {
+      pointerType: "mouse",
+      pointerId: 2,
+      clientX: 200,
+      clientY: 120,
+    });
+    firePointer(stage, "pointermove", {
+      pointerType: "mouse",
+      pointerId: 2,
+      clientX: 280,
+      clientY: 160,
+    });
+    firePointer(stage, "pointerup", {
+      pointerType: "mouse",
+      pointerId: 2,
+      clientX: 280,
+      clientY: 160,
+    });
+    expect(sceneAngles(scene)).toEqual({ x: 54, z: -32 });
+    expect(
+      screen.queryByRole("button", { name: "Reset view" })
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(railButtons(root)[2]);
+    expect(explodedLayerNodes(root)[2]).toHaveAttribute("data-active", "true");
+    frames.flush();
+  });
+
+  it("makes the stage keyboard-focusable with pin, orbit and reset keys", () => {
+    const onOpenChange = vi.fn();
+    const frames = mockFrames();
+    render(
+      <ExplodedLayers
+        data-testid="stage-keys"
+        layers={explodedLayers}
+        onOpenChange={onOpenChange}
+      />
+    );
+
+    const root = screen.getByTestId("stage-keys");
+    const stage = root.querySelector<HTMLElement>(
+      '[data-slot="exploded-layers-stage"]'
+    )!;
+    const scene = root.querySelector<HTMLElement>(
+      '[data-slot="exploded-layers-scene"]'
+    )!;
+
+    expect(stage).toHaveAttribute("role", "group");
+    expect(stage).toHaveAttribute("tabindex", "0");
+    expect(stage).toHaveAttribute("aria-label", "Layer stack stage");
+    expect(stage).toHaveAttribute(
+      "aria-describedby",
+      root.getAttribute("aria-describedby")
+    );
+    expect(stage).toHaveClass("touch-pan-y");
+    expect(stage.className).toContain("focus-visible:outline-foreground");
+
+    stage.focus();
+    fireEvent.focus(stage);
+    expect(document.activeElement).toBe(stage);
+    expect(root).toHaveAttribute("data-exploded", "true");
+    frames.flush();
+    expect(translateZValue(explodedLayerNodes(root)[0])).toBe(138);
+    expect(translateZValue(explodedLayerNodes(root)[3])).toBe(92);
+
+    // Enter and Space toggle the pinned state while focus keeps it expanded.
+    fireEvent.keyDown(stage, { key: "Enter" });
+    expect(onOpenChange).toHaveBeenLastCalledWith(true);
+    expect(
+      screen.getByRole("button", { name: "Unpin layers" })
+    ).toHaveAttribute("aria-pressed", "true");
+
+    fireEvent.keyDown(stage, { key: " " });
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+    expect(
+      screen.getByRole("button", { name: "Pin layers expanded" })
+    ).toHaveAttribute("aria-pressed", "false");
+    expect(root).toHaveAttribute("data-exploded", "true");
+
+    fireEvent.keyDown(stage, { key: "Enter" });
+    expect(onOpenChange).toHaveBeenLastCalledWith(true);
+
+    // Arrow keys nudge the orbit within its limited angles.
+    fireEvent.keyDown(stage, { key: "ArrowRight" });
+    fireEvent.keyDown(stage, { key: "ArrowUp" });
+    frames.flush();
+    expect(sceneAngles(scene)).toEqual({ x: 60, z: -24 });
+    expect(
+      screen.getByRole("button", { name: "Reset view" })
+    ).toBeInTheDocument();
+
+    fireEvent.keyDown(stage, { key: "Home" });
+    frames.flush();
+    expect(sceneAngles(scene)).toEqual({ x: 54, z: -32 });
+    expect(
+      screen.queryByRole("button", { name: "Reset view" })
+    ).not.toBeInTheDocument();
+
+    // Escape unpins, resets nothing extra and releases focus.
+    fireEvent.keyDown(stage, { key: "ArrowLeft" });
+    frames.flush();
+    fireEvent.keyDown(stage, { key: "Escape" });
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+    expect(root).toHaveAttribute("data-exploded", "false");
+    expect(document.activeElement).not.toBe(stage);
+    frames.flush();
+    expect(sceneAngles(scene)).toEqual({ x: 54, z: -32 });
+  });
+
+  it("does not keep the stack open from pointer focus", () => {
+    const frames = mockFrames();
+    render(<ExplodedLayers data-testid="pointer-focus" layers={explodedLayers} />);
+
+    const root = screen.getByTestId("pointer-focus");
+    const stage = root.querySelector<HTMLElement>(
+      '[data-slot="exploded-layers-stage"]'
+    )!;
+
+    firePointer(stage, "pointerdown", {
+      pointerType: "touch",
+      pointerId: 9,
+      clientX: 140,
+      clientY: 120,
+    });
+    stage.focus();
+    firePointer(stage, "pointerup", {
+      pointerType: "touch",
+      pointerId: 9,
+      clientX: 140,
+      clientY: 120,
+    });
+    expect(document.activeElement).toBe(stage);
+    expect(root).toHaveAttribute("data-exploded", "false");
+
+    fireEvent.click(stage);
+    expect(root).toHaveAttribute("data-exploded", "true");
+    expect(
+      screen.getByRole("button", { name: "Unpin layers" })
+    ).toHaveAttribute("aria-pressed", "true");
+
+    // Pointer toggling closed wins over lingering pointer focus.
+    fireEvent.click(stage);
+    expect(root).toHaveAttribute("data-exploded", "false");
+    expect(
+      screen.getByRole("button", { name: "Pin layers expanded" })
+    ).toHaveAttribute("aria-pressed", "false");
+    frames.flush();
+  });
+
+  it("supports Escape to unpin and blur, and renders an empty region quietly", () => {
+    const onOpenChange = vi.fn();
+    const { unmount } = render(
+      <ExplodedLayers
+        data-testid="escape-layers"
+        layers={explodedLayers}
+        defaultOpen
+        onOpenChange={onOpenChange}
+      />
+    );
+
+    const root = screen.getByTestId("escape-layers");
+    const pin = screen.getByRole("button", { name: "Unpin layers" });
+    pin.focus();
+    expect(document.activeElement).toBe(pin);
+    fireEvent.keyDown(pin, { key: "Escape" });
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+    expect(root).toHaveAttribute("data-exploded", "false");
+    expect(document.activeElement).not.toBe(pin);
+
+    unmount();
+
+    render(
+      <ExplodedLayers
+        data-testid="empty-layers"
+        layers={[]}
+        ariaLabel="Empty layer stack"
+      />
+    );
+    const empty = screen.getByTestId("empty-layers");
+    expect(empty).toHaveAttribute("role", "region");
+    expect(empty).toHaveAttribute("aria-label", "Empty layer stack");
+    expect(empty).not.toHaveAttribute("aria-describedby");
+    expect(
+      empty.querySelector("[data-slot='exploded-layers-stage']")
+    ).toBeNull();
+    expect(empty.querySelector("[aria-live='polite']")).toBeNull();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 });

@@ -3,12 +3,14 @@
 import * as React from "react";
 
 import {
+  ExplodedLayers,
   Globe,
   Marquee3D,
   Marquee3DCard,
   RingCarousel,
   TiltCard3D,
   TiltCard3DLayer,
+  type ExplodedLayer,
   type GlobeArc,
   type GlobeMarker,
 } from "@elloraui/ui";
@@ -496,6 +498,45 @@ export function RingCarouselDefault() {
         itemHeight={264}
         perspective={1200}
         ariaLabel="Product highlights"
+      />
+    </div>
+  );
+}
+
+const architectureLayers: ExplodedLayer[] = [
+  {
+    id: "surface",
+    label: "Surface",
+    meta: "Dashboard",
+    description: "Release health across every edge region.",
+  },
+  {
+    id: "components",
+    label: "Components",
+    meta: "24 primitives",
+    description: "Buttons, inputs and toggles share one spacing scale.",
+  },
+  {
+    id: "tokens",
+    label: "Tokens",
+    meta: "Foundations",
+    description: "Neutral ramp, type scale and a four-pixel grid.",
+  },
+  {
+    id: "data",
+    label: "Data",
+    meta: "Analytics",
+    description: "Seven days of edge traffic with per-region totals.",
+  },
+];
+
+export function ExplodedLayersDefault() {
+  return (
+    <div className="flex h-full min-h-[320px] w-full items-center justify-center bg-background px-4 py-4">
+      <ExplodedLayers
+        className="max-w-[720px]"
+        layers={architectureLayers}
+        ariaLabel="Product architecture layers"
       />
     </div>
   );
