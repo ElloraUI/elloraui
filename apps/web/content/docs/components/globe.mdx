@@ -1,0 +1,291 @@
+---
+title: Globe
+description: A textured, interactive Earth with day and night lighting, clouds, atmosphere limb light, drag inertia, markers and arcs.
+category: 3D
+---
+
+`Globe` renders a realistic, lit Earth and fills its parent. Drag anywhere on the surface to spin it — the rotation carries inertia and settles under friction, while auto-rotation pauses during interaction and resumes gently afterwards. Markers and raised arcs are anchored to real latitude and longitude coordinates and stay readable in light and dark themes.
+
+The WebGL scene is loaded lazily with `three` only when the component mounts, and the local Earth textures are fetched from your own origin. A quiet SVG globe renders immediately behind the canvas and remains as the fallback when WebGL is unavailable or a texture fails to load.
+
+<ComponentPreview stage="fill" label="Globe" code={`"use client";
+
+import { Globe, type GlobeArc, type GlobeMarker } from "@elloraui/ui";
+
+const regions: GlobeMarker[] = [
+  { id: "fra", lat: 50.11, lng: 8.68, label: "Frankfurt", description: "Primary region · eu-central" },
+  { id: "iad", lat: 38.95, lng: -77.45, label: "Ashburn", description: "Primary region · us-east" },
+  { id: "sin", lat: 1.35, lng: 103.82, label: "Singapore", description: "Edge region · ap-southeast" },
+  { id: "gru", lat: -23.55, lng: -46.63, label: "São Paulo", description: "Edge region · sa-east" },
+  { id: "syd", lat: -33.87, lng: 151.21, label: "Sydney", description: "Edge region · ap-southeast" },
+];
+
+const routes: GlobeArc[] = [
+  { from: "fra", to: "iad", label: "Transatlantic replication" },
+  { from: "fra", to: "sin", label: "Europe to Asia traffic" },
+  { from: "iad", to: "gru", label: "Americas replication" },
+  { from: "sin", to: "syd", label: "Asia-Pacific edge link" },
+];
+
+export function NetworkGlobe() {
+  return (
+    <div className="h-[420px] w-full overflow-hidden rounded-xl border border-line bg-background">
+      <Globe markers={regions} arcs={routes} autoRotateSpeed={8} />
+    </div>
+  );
+}`} filename="globe-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.ThreeD.GlobeDefault />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="globe" />
+
+The CLI writes the component files into `components/ui` and copies the four
+Earth textures and their license note into `public/globe`. The `three`
+dependency is added to your project automatically; its types are optional.
+
+## Usage
+
+```tsx
+import { Globe } from "@elloraui/ui";
+
+export function RegionPanel() {
+  return (
+    <div className="h-[420px] w-full overflow-hidden rounded-xl border border-line bg-background">
+      <Globe
+        ariaLabel="Global service regions"
+        markers={[
+          { id: "fra", lat: 50.11, lng: 8.68, label: "Frankfurt" },
+          { id: "iad", lat: 38.95, lng: -77.45, label: "Ashburn" },
+        ]}
+        arcs={[{ from: "fra", to: "iad" }]}
+      />
+    </div>
+  );
+}
+```
+
+`Globe` fills its parent (`h-full w-full`) and enforces a minimum height of
+`16rem`; give the parent an explicit height. The root forwards a ref to the
+wrapper `div`, spreads native attributes and merges `className` with `cn`.
+
+## Markers and arcs
+
+Markers accept a latitude and longitude in degrees (`lat` from -90 to 90,
+`lng` from -180 to 180), a short `label`, and optional `id`, `description` and
+`href`. A marker without `href` renders as a button and calls `onMarkerClick`;
+one with `href` renders as a link. Hovering or focusing a marker shows its
+label and description and holds auto-rotation while it is active.
+
+Arcs reference markers by their `id` (or label) or accept a `[lat, lng]` tuple
+directly. Each arc rises above the surface as a quadratic curve. Arcs whose
+endpoints cannot be resolved are skipped. When markers are updated, arcs that
+reference markers are rebuilt automatically.
+
+```tsx
+const markers = [
+  {
+    id: "tokyo",
+    lat: 35.68,
+    lng: 139.69,
+    label: "Tokyo",
+    description: "Primary region · ap-northeast",
+    href: "/status/tokyo",
+  },
+];
+
+const arcs = [
+  { from: "tokyo", to: [1.35, 103.82], label: "Tokyo to Singapore" },
+];
+```
+
+## Focus and motion
+
+`initialFocus` sets the latitude and longitude facing the camera on first
+paint. `autoRotateSpeed` is measured in degrees per second; `0` disables
+auto-rotation so the globe is only moved by dragging, which is useful for a
+focused regional view.
+
+<ComponentPreview stage="fill" label="Focused on Asia-Pacific" code={`import { Globe } from "@elloraui/ui";
+
+export function PacificGlobe() {
+  return (
+    <div className="h-[420px] w-full overflow-hidden rounded-xl border border-line bg-background">
+      <Globe
+        ariaLabel="Asia-Pacific service regions"
+        markers={pacificRegions}
+        arcs={pacificRoutes}
+        initialFocus={{ lat: 24, lng: 124 }}
+        autoRotateSpeed={0}
+      />
+    </div>
+  );
+}`} filename="globe-focused.tsx">
+
+{/* prettier-ignore */}
+<demos.ThreeD.GlobeFocused />
+
+</ComponentPreview>
+
+Dragging horizontally spins the globe around its axis; dragging vertically
+tilts it within a limited range. Release velocity carries into the spin and
+decays under friction. `prefers-reduced-motion` disables auto-rotation and
+inertia so dragging still moves the globe but it stops immediately on release.
+The wheel is never captured and touch gestures use `touch-action: pan-y`, so
+vertical page scrolling is never blocked.
+
+## Dark mode
+
+Both the SVG fallback and the WebGL scene read theme tokens, so switching
+between light and dark updates the atmosphere, marker and arc colours live
+without remounting the WebGL scene.
+
+<ComponentPreview stage="fill" label="Globe in dark mode" code={`"use client";
+
+import { Globe } from "@elloraui/ui";
+
+export function DarkGlobe() {
+  return (
+    <div className="dark h-full w-full bg-background">
+      <div className="h-full w-full overflow-hidden bg-background">
+        <Globe markers={regions} arcs={routes} />
+      </div>
+    </div>
+  );
+}`} filename="globe-dark.tsx">
+
+<div className="dark h-full w-full">
+  <demos.ThreeD.GlobeDefault />
+</div>
+
+</ComponentPreview>
+
+### Theme tokens
+
+| Token | Role | Light | Dark |
+| --- | --- | --- | --- |
+| `--globe-atmosphere` | Atmosphere rim, halo and fallback glow | `#dbeafe` | `#93b8f5` |
+| `--globe-marker` | Marker dot fill | `#ffffff` | `#f8fafc` |
+| `--globe-arc` | Arc strokes and marker focus ring | `#dbeafe` | `#bfdbfe` |
+| `--globe-ocean` | Fallback ocean fill and marker core | `#0f2238` | `#0b1b2b` |
+| `--globe-land` | Fallback land mass fill | `#cbd5e1` | `#94a3b8` |
+
+The WebGL surface itself uses embedded Earth textures (day, night, clouds
+and ocean specular masks) and reads the three atmosphere/marker tokens for
+its lighting accents.
+
+## Performance and fallback
+
+- `three` is fetched with a dynamic `import()` inside the canvas component
+  only after WebGL2 support is confirmed, so it never ships to pages that do
+  not mount `Globe`.
+- Textures are locally hosted WebP files in `public/globe` (`earth-day.webp`,
+  `earth-night.webp`, `earth-clouds.webp`, `earth-specular.webp`; roughly
+  400 KB combined). Pass `textureBasePath` if you serve them from another
+  path.
+- The renderer caps device pixel ratio at `2`, resizes through a
+  `ResizeObserver`, and stops its animation frame loop whenever the globe is
+  offscreen, the tab is hidden, or no automatic motion remains (for example
+  under reduced motion).
+- On unmount, every geometry, material, texture, and the WebGL context are
+  disposed. A lost WebGL context falls back to the static SVG globe.
+- If WebGL2 is missing, context creation fails, or any texture fails to load,
+  the static SVG globe remains visible and all marker controls stay in the
+  accessibility tree.
+
+<Callout type="note">
+  Serve the textures from your own site. The CLI copies them next to your
+  static assets; if you install manually, copy `packages/ui/assets/globe`
+  into `public/globe`.
+</Callout>
+
+## Accessibility
+
+- The root is a `group` named by `ariaLabel` (default `"Interactive globe"`).
+- Markers are real buttons or links with an accessible label built from
+  `label` and `description`. Markers on the far side of the globe are hidden
+  from assistive technology and removed from the tab order until they rotate
+  into view.
+- While the WebGL scene is loading or unavailable, a screen-reader-only list
+  summarises the markers so their content is still available.
+- Hovering or focusing a marker pauses auto-rotation, keeping the focused
+  control still. Reduced motion stops auto-rotation and inertia.
+- The surface is pointer-driven; there is no keyboard requirement to rotate
+  it, and no wheel or scroll listener hijacks page scrolling.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "markers",
+      type: "GlobeMarker[]",
+      default: "[]",
+      description:
+        "Markers pinned to the surface. Each has `lat`, `lng`, `label` and optional `id`, `description` and `href`.",
+    },
+    {
+      name: "arcs",
+      type: "GlobeArc[]",
+      default: "[]",
+      description:
+        "Raised connection arcs. Endpoints reference a marker `id`/label or use a `[lat, lng]` tuple.",
+    },
+    {
+      name: "autoRotateSpeed",
+      type: "number",
+      default: "8",
+      description:
+        "Auto-rotation speed in degrees per second. `0` disables auto-rotation.",
+    },
+    {
+      name: "initialFocus",
+      type: "{ lat: number; lng: number }",
+      default: "{ lat: 18, lng: 0 }",
+      description: "Latitude and longitude that face the camera on first paint.",
+    },
+    {
+      name: "textureBasePath",
+      type: "string",
+      default: "\"/globe\"",
+      description: "Base URL path for the four locally hosted Earth textures.",
+    },
+    {
+      name: "ariaLabel",
+      type: "string",
+      default: "\"Interactive globe\"",
+      description: "Accessible name for the globe group.",
+    },
+    {
+      name: "showAtmosphere",
+      type: "boolean",
+      default: "true",
+      description:
+        "Show the fresnel atmosphere rim, halo and limb light on the WebGL scene.",
+    },
+    {
+      name: "onMarkerClick",
+      type: "(marker: GlobeMarker) => void",
+      description: "Called when a marker without `href` is activated.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root element with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts the standard attributes for its root element, including `id`,
+`aria-*`, `style` and event handlers.
+
+## Credits
+
+Earth imagery is derived from NASA Visible Earth Blue Marble data and is in
+the public domain; conversion and attribution notes live in
+`packages/ui/assets/globe/LICENSE.md`. Rendering uses
+[Three.js](https://threejs.org). Built and maintained by the ElloraUI team.

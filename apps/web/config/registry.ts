@@ -9,6 +9,7 @@ export type ComponentCategory =
   | "Layout"
   | "Data Display"
   | "Cards"
+  | "3D"
   | "Hero backgrounds"
   | "Hero sections";
 
@@ -41,6 +42,7 @@ export const componentCategories: ComponentCategory[] = [
   "Feedback",
   "Data Display",
   "Cards",
+  "3D",
   "Hero backgrounds",
   "Hero sections",
   "Layout",
@@ -887,6 +889,18 @@ export const components: ComponentEntry[] = [
     keywords: ["reaction", "like", "count", "particles", "actions"],
     href: "/components/reaction-button",
     command: "pnpm dlx @elloraui/cli add reaction-button",
+  },
+  {
+    slug: "globe",
+    name: "Globe",
+    description:
+      "A textured, interactive Earth with day and night lighting, clouds, atmosphere limb light, drag inertia, markers and arcs.",
+    category: "3D",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["earth", "webgl", "three", "map", "markers", "arcs", "3d"],
+    href: "/components/globe",
+    command: "pnpm dlx @elloraui/cli add globe",
   },
 ];
 

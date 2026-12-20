@@ -2,7 +2,7 @@
   "name": "elloraui",
   "version": "0.2.0",
   "homepage": "https://elloraui.com",
-  "generatedAt": "2026-12-19T15:02:10.581Z",
+  "generatedAt": "2026-12-20T14:16:25.894Z",
   "styles": "styles",
   "items": [
     {
@@ -1631,6 +1631,27 @@
         "components/ui/ellora/lib/cn.ts",
         "components/ui/ellora/lib/focus-ring.ts",
         "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
+      "name": "globe",
+      "type": "registry:ui",
+      "title": "Globe",
+      "description": "A textured, interactive Earth with day and night lighting, clouds, atmosphere limb light, drag inertia, markers and arcs.",
+      "category": "3D",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "three"
+      ],
+      "registryDependencies": [],
+      "files": [
+        "components/ui/globe-canvas.tsx",
+        "components/ui/globe.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/motion-engine.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/spatial.ts"
       ]
     },
     {
