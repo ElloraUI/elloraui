@@ -11,6 +11,7 @@ import {
   TiltCard3D,
   TiltCard3DLayer,
 } from "../src/components/tilt-card-3d";
+import { RingCarousel } from "../src/components/ring-carousel";
 
 const markers: GlobeMarker[] = [
   {
@@ -263,6 +264,7 @@ describe("Marquee3D", () => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 function mockFrames() {
@@ -588,5 +590,554 @@ describe("TiltCard3D", () => {
     expect(reducedSurface.style.transform).toBe(
       "rotateX(0deg) rotateY(0deg) scale(1)"
     );
+  });
+});
+
+
+const ringItems = [
+  <div key="one">Slide one</div>,
+  <div key="two">Slide two</div>,
+  <div key="three">Slide three</div>,
+  <div key="four">Slide four</div>,
+];
+
+function ringSlides(root: HTMLElement) {
+  return Array.from(
+    root.querySelectorAll<HTMLElement>('[data-slot="ring-carousel-slide"]')
+  );
+}
+
+function ringDots(root: HTMLElement) {
+  return Array.from(root.querySelectorAll<HTMLButtonElement>("[data-ring-dot='true']"));
+}
+
+describe("RingCarousel", () => {
+  it("renders accessible slides, controls, labels and forwards root props", () => {
+    const ref = createRef<HTMLDivElement>();
+    const { container } = render(
+      <RingCarousel
+        ref={ref}
+        data-testid="ring"
+        className="custom-ring"
+        ariaLabel="Release highlights"
+        labels={["Overview", "Metrics", "Rollout", "Feedback"]}
+        defaultIndex={1}
+        items={ringItems}
+      />
+    );
+
+    const root = screen.getByTestId("ring");
+    expect(ref.current).toBe(root);
+    expect(root).toHaveAttribute("role", "region");
+    expect(root).toHaveAttribute("aria-roledescription", "carousel");
+    expect(root).toHaveAttribute("aria-label", "Release highlights");
+    expect(root).toHaveClass("relative", "select-none", "touch-pan-y", "custom-ring");
+
+    const slides = ringSlides(root);
+    expect(slides).toHaveLength(4);
+    expect(slides[0]).toHaveAttribute("role", "group");
+    expect(slides[0]).toHaveAttribute("aria-roledescription", "slide");
+    expect(slides[0]).toHaveAttribute("aria-label", "Overview (1 of 4)");
+    expect(slides[0]).toHaveAttribute("aria-hidden", "true");
+    expect(slides[0]).toHaveAttribute("inert");
+    expect(slides[0]).toHaveAttribute("tabindex", "-1");
+    expect(slides[0]).toHaveAttribute("data-active", "false");
+
+    expect(slides[1]).toHaveAttribute("aria-label", "Metrics (2 of 4)");
+    expect(slides[1]).not.toHaveAttribute("aria-hidden");
+    expect(slides[1]).not.toHaveAttribute("inert");
+    expect(slides[1]).toHaveAttribute("tabindex", "0");
+    expect(slides[1]).toHaveAttribute("data-active", "true");
+    expect(slides[1].style.transform).toContain("rotateY(0deg)");
+    expect(slides[1].style.opacity).toBe("1");
+
+    const prev = screen.getByRole("button", { name: "Previous slide" });
+    const next = screen.getByRole("button", { name: "Next slide" });
+    expect(prev).toHaveAttribute("aria-controls");
+    expect(next).toHaveAttribute("aria-controls");
+
+    const dots = ringDots(root);
+    expect(dots).toHaveLength(4);
+    expect(dots[0]).toHaveAttribute("aria-label", "Go to slide 1 of 4: Overview");
+    expect(dots[0]).toHaveAttribute("tabindex", "-1");
+    expect(dots[0]).not.toHaveAttribute("aria-current");
+    expect(dots[1]).toHaveAttribute("aria-label", "Go to slide 2 of 4: Metrics");
+    expect(dots[1]).toHaveAttribute("aria-current", "true");
+    expect(dots[1]).toHaveAttribute("tabindex", "0");
+
+    expect(container.querySelector("[aria-live='polite']")).toHaveTextContent(
+      "Slide 2 of 4: Metrics"
+    );
+  });
+
+  it("handles controlled and uncontrolled navigation with spring frames", () => {
+    const frames = mockFrames();
+    const onIndexChange = vi.fn();
+
+    const { rerender, unmount } = render(
+      <RingCarousel
+        data-testid="controlled-ring"
+        items={ringItems}
+        index={0}
+        itemWidth={200}
+        itemHeight={240}
+        onIndexChange={onIndexChange}
+      />
+    );
+
+    const root = screen.getByTestId("controlled-ring");
+    fireEvent.click(screen.getByRole("button", { name: "Next slide" }));
+    expect(onIndexChange).toHaveBeenLastCalledWith(1);
+    // Controlled: nothing moves until the parent passes the new index.
+    expect(ringSlides(root)[0]).toHaveAttribute("data-active", "true");
+    expect(ringSlides(root)[1]).toHaveAttribute("data-active", "false");
+
+    rerender(
+      <RingCarousel
+        data-testid="controlled-ring"
+        items={ringItems}
+        index={1}
+        itemWidth={200}
+        itemHeight={240}
+        onIndexChange={onIndexChange}
+      />
+    );
+
+    const slides = ringSlides(root);
+    expect(slides[1]).toHaveAttribute("data-active", "true");
+    expect(slides[1]).not.toHaveAttribute("inert");
+    expect(frames.queue.length).toBe(1);
+
+    // Before frames run the visual position still matches the previous pose.
+    expect(slides[0].style.transform).toContain("rotateY(0deg)");
+    expect(frames.flush()).toBeGreaterThan(0);
+    expect(slides[1].style.transform).toContain("rotateY(0deg)");
+    expect(slides[0].style.transform).not.toContain("rotateY(0deg)");
+    expect(Number(slides[0].style.opacity)).toBeLessThan(1);
+    expect(slides[1].style.willChange).toBe("");
+
+    unmount();
+
+    const uncontrolledChange = vi.fn();
+    const uncontrolled = render(
+      <RingCarousel
+        data-testid="uncontrolled-ring"
+        items={ringItems}
+        defaultIndex={3}
+        itemWidth={200}
+        itemHeight={240}
+        onIndexChange={uncontrolledChange}
+      />
+    );
+    const ring = screen.getByTestId("uncontrolled-ring");
+    fireEvent.click(screen.getByRole("button", { name: "Next slide" }));
+    expect(uncontrolledChange).toHaveBeenLastCalledWith(0);
+    expect(ringSlides(ring)[0]).toHaveAttribute("data-active", "true");
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Go to slide 3 of 4" })
+    );
+    expect(uncontrolledChange).toHaveBeenLastCalledWith(2);
+    expect(ringSlides(ring)[2]).toHaveAttribute("data-active", "true");
+    expect(uncontrolled.container.querySelector("[aria-live='polite']")).toHaveTextContent(
+      "Slide 3 of 4"
+    );
+  });
+
+  it("supports arrow keys, Home/End, wrapping and roving focus", () => {
+    const frames = mockFrames();
+    const onIndexChange = vi.fn();
+    const { container } = render(
+      <RingCarousel
+        data-testid="keyboard-ring"
+        items={ringItems}
+        labels={["Overview", "Metrics", "Rollout", "Feedback"]}
+        onIndexChange={onIndexChange}
+      />
+    );
+
+    const root = screen.getByTestId("keyboard-ring");
+    const slides = ringSlides(root);
+    slides[0].focus();
+
+    fireEvent.keyDown(slides[0], { key: "ArrowRight" });
+    expect(onIndexChange).toHaveBeenLastCalledWith(1);
+    expect(ringSlides(root)[1]).toHaveAttribute("data-active", "true");
+    expect(document.activeElement).toBe(ringSlides(root)[1]);
+
+    fireEvent.keyDown(document.activeElement!, { key: "End" });
+    expect(onIndexChange).toHaveBeenLastCalledWith(3);
+    expect(document.activeElement).toBe(ringSlides(root)[3]);
+
+    fireEvent.keyDown(document.activeElement!, { key: "ArrowRight" });
+    expect(onIndexChange).toHaveBeenLastCalledWith(0);
+    expect(document.activeElement).toBe(ringSlides(root)[0]);
+
+    fireEvent.keyDown(document.activeElement!, { key: "ArrowLeft" });
+    expect(onIndexChange).toHaveBeenLastCalledWith(3);
+    expect(document.activeElement).toBe(ringSlides(root)[3]);
+
+    fireEvent.keyDown(document.activeElement!, { key: "Home" });
+    expect(onIndexChange).toHaveBeenLastCalledWith(0);
+    const dots = ringDots(root);
+    expect(document.activeElement).toBe(ringSlides(root)[0]);
+
+    dots[0].focus();
+    fireEvent.keyDown(dots[0], { key: "ArrowRight" });
+    expect(onIndexChange).toHaveBeenLastCalledWith(1);
+    expect(document.activeElement).toBe(ringDots(root)[1]);
+    expect(ringDots(root)[1]).toHaveAttribute("aria-current", "true");
+    expect(ringDots(root)[0]).toHaveAttribute("tabindex", "-1");
+    expect(container.querySelector("[aria-live='polite']")).toHaveTextContent(
+      "Slide 2 of 4: Metrics"
+    );
+    expect(frames.queue.length).toBeGreaterThan(0);
+  });
+
+  it("drags and swipes with inertia without cancelling pointer events", () => {
+    const frames = mockFrames();
+    const onIndexChange = vi.fn();
+    const { container } = render(
+      <RingCarousel
+        data-testid="drag-ring"
+        items={ringItems}
+        itemWidth={200}
+        itemHeight={240}
+        onIndexChange={onIndexChange}
+      />
+    );
+
+    const root = screen.getByTestId("drag-ring");
+    const slides = ringSlides(root);
+
+    const down = firePointer(root, "pointerdown", {
+      pointerType: "mouse",
+      pointerId: 7,
+      clientX: 320,
+      clientY: 120,
+    });
+    expect(down.defaultPrevented).toBe(false);
+    expect(root).toHaveAttribute("data-dragging", "true");
+
+    const move = firePointer(root, "pointermove", {
+      pointerType: "mouse",
+      pointerId: 7,
+      clientX: 160,
+      clientY: 122,
+    });
+    expect(move.defaultPrevented).toBe(false);
+    expect(slides[0].style.transform).not.toContain("rotateY(0deg)");
+    expect(Number(slides[0].style.opacity)).toBeLessThan(1);
+
+    const up = firePointer(root, "pointerup", {
+      pointerType: "mouse",
+      pointerId: 7,
+      clientX: 160,
+      clientY: 122,
+    });
+    expect(up.defaultPrevented).toBe(false);
+    expect(root).not.toHaveAttribute("data-dragging");
+    expect(onIndexChange).toHaveBeenLastCalledWith(1);
+    expect(slides[1]).toHaveAttribute("data-active", "true");
+
+    frames.flush();
+    expect(slides[1].style.transform).toContain("rotateY(0deg)");
+    expect(slides[1].style.willChange).toBe("");
+
+    // A short, slow drag snaps back to the current slide.
+    firePointer(root, "pointerdown", {
+      pointerType: "mouse",
+      pointerId: 8,
+      clientX: 200,
+      clientY: 120,
+    });
+    firePointer(root, "pointermove", {
+      pointerType: "mouse",
+      pointerId: 8,
+      clientX: 196,
+      clientY: 120,
+    });
+    firePointer(root, "pointerup", {
+      pointerType: "mouse",
+      pointerId: 8,
+      clientX: 196,
+      clientY: 120,
+    });
+    frames.flush();
+    expect(onIndexChange).toHaveBeenCalledTimes(1);
+    expect(slides[1]).toHaveAttribute("data-active", "true");
+
+    // Vertical touch intent aborts the drag without preventing scrolling.
+    firePointer(root, "pointerdown", {
+      pointerType: "touch",
+      pointerId: 9,
+      clientX: 200,
+      clientY: 100,
+    });
+    const touchMove = firePointer(root, "pointermove", {
+      pointerType: "touch",
+      pointerId: 9,
+      clientX: 203,
+      clientY: 150,
+    });
+    expect(touchMove.defaultPrevented).toBe(false);
+    expect(root).not.toHaveAttribute("data-dragging");
+    expect(root).toHaveClass("touch-pan-y");
+    expect(container.querySelector("[aria-live='polite']")).toHaveTextContent(
+      "Slide 2 of 4"
+    );
+  });
+
+  it("supports horizontal wheel gestures and ignores vertical scrolling", () => {
+    const frames = mockFrames();
+    const onIndexChange = vi.fn();
+    render(
+      <RingCarousel
+        data-testid="wheel-ring"
+        items={ringItems}
+        onIndexChange={onIndexChange}
+      />
+    );
+
+    const root = screen.getByTestId("wheel-ring");
+    const vertical = fireEvent.wheel(root, { deltaX: 0, deltaY: 80 });
+    expect(vertical).toBe(true);
+    expect(onIndexChange).not.toHaveBeenCalled();
+
+    const horizontal = fireEvent.wheel(root, { deltaX: 64, deltaY: 2 });
+    expect(horizontal).toBe(true);
+    expect(onIndexChange).toHaveBeenLastCalledWith(1);
+
+    const up = firePointer(root, "pointerup", {
+      pointerType: "mouse",
+      pointerId: 99,
+    });
+    expect(up.defaultPrevented).toBe(false);
+    frames.flush();
+  });
+
+  it("autoplays while visible and pauses on hover, focus and when offscreen", () => {
+    vi.useFakeTimers();
+    const frames = mockFrames();
+    const onIndexChange = vi.fn();
+    let intersectionCallback:
+      | ((entries: Array<{ isIntersecting: boolean }>) => void)
+      | null = null;
+
+    class MockIntersectionObserver {
+      root = null;
+      rootMargin = "";
+      thresholds = [];
+      constructor(
+        callback: (entries: Array<{ isIntersecting: boolean }>) => void
+      ) {
+        intersectionCallback = callback;
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() {
+        return [];
+      }
+    }
+
+    vi.stubGlobal("IntersectionObserver", MockIntersectionObserver);
+
+    const { container } = render(
+      <RingCarousel
+        data-testid="autoplay-ring"
+        items={ringItems}
+        autoPlay
+        autoPlayInterval={5000}
+        onIndexChange={onIndexChange}
+      />
+    );
+
+    const root = screen.getByTestId("autoplay-ring");
+    expect(intersectionCallback).not.toBeNull();
+
+    act(() => {
+      intersectionCallback!([{ isIntersecting: true }]);
+    });
+
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
+    expect(onIndexChange).toHaveBeenLastCalledWith(1);
+    expect(ringSlides(root)[1]).toHaveAttribute("data-active", "true");
+
+    fireEvent.pointerEnter(root);
+    act(() => {
+      vi.advanceTimersByTime(12000);
+    });
+    expect(ringSlides(root)[1]).toHaveAttribute("data-active", "true");
+
+    fireEvent.pointerLeave(root);
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
+    expect(ringSlides(root)[2]).toHaveAttribute("data-active", "true");
+
+    const thirdSlide = ringSlides(root)[2];
+    fireEvent.focus(thirdSlide);
+    act(() => {
+      vi.advanceTimersByTime(12000);
+    });
+    expect(ringSlides(root)[2]).toHaveAttribute("data-active", "true");
+
+    fireEvent.blur(thirdSlide, { relatedTarget: null });
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
+    expect(ringSlides(root)[3]).toHaveAttribute("data-active", "true");
+
+    // Leaving the viewport pauses autoplay again.
+    act(() => {
+      intersectionCallback!([{ isIntersecting: false }]);
+    });
+    act(() => {
+      vi.advanceTimersByTime(15000);
+    });
+    expect(ringSlides(root)[3]).toHaveAttribute("data-active", "true");
+
+    // Hidden tab also pauses.
+    act(() => {
+      intersectionCallback!([{ isIntersecting: true }]);
+    });
+    const visibilitySpy = vi
+      .spyOn(document, "visibilityState", "get")
+      .mockReturnValue("hidden");
+    act(() => {
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    act(() => {
+      vi.advanceTimersByTime(10000);
+    });
+    expect(ringSlides(root)[3]).toHaveAttribute("data-active", "true");
+    visibilitySpy.mockRestore();
+
+    // Resuming visible tab continues from the current slide.
+    act(() => {
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
+    expect(ringSlides(root)[0]).toHaveAttribute("data-active", "true");
+
+    expect(container.querySelector("[aria-live='polite']")).toHaveTextContent(
+      "Slide 1 of 4"
+    );
+    frames.flush();
+  });
+
+  it("stays static and snaps instantly under reduced motion", () => {
+    const reducedImplementation = (query: string) =>
+      ({
+        matches: query.includes("prefers-reduced-motion"),
+        media: query,
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        dispatchEvent: () => false,
+      }) as MediaQueryList;
+    vi.spyOn(window, "matchMedia").mockImplementation(reducedImplementation);
+
+    const frames = mockFrames();
+    const onIndexChange = vi.fn();
+    vi.useFakeTimers();
+
+    const { rerender } = render(
+      <RingCarousel
+        data-testid="reduced-ring"
+        items={ringItems}
+        itemWidth={200}
+        itemHeight={240}
+        autoPlay
+        autoPlayInterval={5000}
+        onIndexChange={onIndexChange}
+      />
+    );
+
+    const root = screen.getByTestId("reduced-ring");
+    let slides = ringSlides(root);
+    expect(slides[0].style.transform).toBe("none");
+    expect(slides[0].style.visibility).toBe("visible");
+    expect(slides[1].style.transform).toBe("none");
+    expect(slides[1].style.visibility).toBe("hidden");
+    expect(slides[1].style.opacity).toBe("0");
+    expect(slides[1]).toHaveAttribute("inert");
+
+    act(() => {
+      vi.advanceTimersByTime(15000);
+    });
+    expect(onIndexChange).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Next slide" }));
+    expect(onIndexChange).toHaveBeenLastCalledWith(1);
+    slides = ringSlides(root);
+    expect(slides[1]).toHaveAttribute("data-active", "true");
+    expect(slides[1].style.transform).toBe("none");
+    expect(slides[1].style.visibility).toBe("visible");
+    expect(slides[0].style.visibility).toBe("hidden");
+    expect(frames.queue.length).toBe(0);
+
+    // Wheel navigation is disabled with reduced motion.
+    fireEvent.wheel(root, { deltaX: 80, deltaY: 0 });
+    expect(onIndexChange).toHaveBeenCalledTimes(1);
+
+    // Touch drag still selects a slide, but snaps without any frames.
+    firePointer(root, "pointerdown", {
+      pointerType: "touch",
+      pointerId: 3,
+      clientX: 280,
+      clientY: 120,
+    });
+    firePointer(root, "pointermove", {
+      pointerType: "touch",
+      pointerId: 3,
+      clientX: 100,
+      clientY: 120,
+    });
+    firePointer(root, "pointerup", {
+      pointerType: "touch",
+      pointerId: 3,
+      clientX: 100,
+      clientY: 120,
+    });
+    expect(onIndexChange).toHaveBeenLastCalledWith(2);
+    expect(ringSlides(root)[2]).toHaveAttribute("data-active", "true");
+    expect(ringSlides(root)[2].style.transform).toBe("none");
+    expect(frames.queue.length).toBe(0);
+
+    rerender(
+      <RingCarousel
+        data-testid="reduced-ring"
+        items={ringItems}
+        itemWidth={200}
+        itemHeight={240}
+        showControls={false}
+      />
+    );
+    expect(
+      screen.queryByRole("button", { name: "Next slide" })
+    ).not.toBeInTheDocument();
+  });
+
+  it("renders an empty region without controls when there are no items", () => {
+    render(
+      <RingCarousel
+        data-testid="empty-ring"
+        items={[]}
+        ariaLabel="Empty carousel"
+      />
+    );
+    const root = screen.getByTestId("empty-ring");
+    expect(root).toHaveAttribute("aria-label", "Empty carousel");
+    expect(ringSlides(root)).toHaveLength(0);
+    expect(screen.queryByRole("button", { name: "Next slide" })).not.toBeInTheDocument();
+    expect(root.querySelector("[aria-live='polite']")).toHaveTextContent("");
   });
 });

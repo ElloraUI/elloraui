@@ -926,6 +926,18 @@ export const components: ComponentEntry[] = [
     href: "/components/tilt-card-3d",
     command: "pnpm dlx @elloraui/cli add tilt-card-3d",
   },
+  {
+    slug: "ring-carousel",
+    name: "3D Ring Carousel",
+    description:
+      "A horizontal 3D ring of slides with spring inertia, drag and swipe gestures, keyboard controls and autoplay.",
+    category: "3D",
+    tier: "free",
+    addedIn: "0.3.0",
+    keywords: ["carousel", "slider", "ring", "cylinder", "slides", "swipe", "drag", "3d"],
+    href: "/components/ring-carousel",
+    command: "pnpm dlx @elloraui/cli add ring-carousel",
+  },
 ];
 
 export function getComponents(): ComponentEntry[] {

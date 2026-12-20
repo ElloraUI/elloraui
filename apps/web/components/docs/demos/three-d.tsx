@@ -6,11 +6,14 @@ import {
   Globe,
   Marquee3D,
   Marquee3DCard,
+  RingCarousel,
   TiltCard3D,
   TiltCard3DLayer,
   type GlobeArc,
   type GlobeMarker,
 } from "@elloraui/ui";
+
+import { Check, ShieldCheck } from "lucide-react";
 
 const networkRegions: GlobeMarker[] = [
   {
@@ -340,6 +343,160 @@ export function TiltCard3DDefault() {
           lift at separate depths.
         </p>
       </div>
+    </div>
+  );
+}
+
+
+const ringDemoSlides = [
+  (
+    <div key="ring-slide-1" className="flex h-full w-full flex-col justify-between rounded-[var(--radius-xl)] border border-line bg-surface p-5 text-left shadow-lg">
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+          Deploy preview
+        </span>
+        <span className="rounded-full border border-line px-2 py-0.5 text-[10px] font-medium text-muted">
+          Ready
+        </span>
+      </div>
+      <div>
+        <p className="text-[21px] font-medium leading-6 tracking-[-0.02em] text-foreground">
+          Release health
+        </p>
+        <p className="mt-1.5 text-xs leading-5 text-muted">
+          All checks passed across 12 regions.
+        </p>
+      </div>
+      <ul className="space-y-1.5 text-xs text-muted">
+        {[
+          ["Build", "24s"],
+          ["Accessibility", "11s"],
+        ].map(([label, time]) => (
+          <li key={label} className="flex items-center justify-between">
+            <span className="flex items-center gap-2">
+              <Check className="size-3.5 text-foreground" aria-hidden="true" />
+              {label}
+            </span>
+            <span className="font-mono text-[10px] text-faint">{time}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ),
+  (
+    <div key="ring-slide-2" className="flex h-full w-full flex-col justify-between rounded-[var(--radius-xl)] border border-line bg-surface p-5 text-left shadow-lg">
+      <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+        Edge analytics
+      </span>
+      <div>
+        <p className="text-[34px] font-medium leading-none tracking-[-0.04em] text-foreground">
+          1.84M
+        </p>
+        <p className="mt-2 text-xs text-muted">+12.4% from last week</p>
+      </div>
+      <div>
+        <div
+          aria-hidden="true"
+          className="flex h-14 items-end gap-1.5 rounded-[var(--radius-md)] border border-line bg-soft px-3 pb-2 pt-2.5"
+        >
+          {requestBars.map((height, index) => (
+            <span
+              key={index}
+              className="flex-1 rounded-t-[2px] bg-foreground"
+              style={{ height: `${height}%` }}
+            />
+          ))}
+        </div>
+        <p className="mt-2 text-[10px] text-faint">
+          Weekly requests · 12 regions
+        </p>
+      </div>
+    </div>
+  ),
+  (
+    <div key="ring-slide-3" className="flex h-full w-full flex-col justify-between rounded-[var(--radius-xl)] border border-line bg-surface p-5 text-left shadow-lg">
+      <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+        Reliability
+      </span>
+      <div>
+        <p className="text-[34px] font-medium leading-none tracking-[-0.04em] text-foreground">
+          99.98%
+        </p>
+        <p className="mt-2 text-xs text-muted">30-day uptime</p>
+      </div>
+      <div className="space-y-2">
+        <div className="h-1 overflow-hidden rounded-full bg-soft">
+          <span className="block h-full w-[94%] rounded-full bg-foreground" />
+        </div>
+        <p className="flex items-center gap-2 text-[11px] text-muted">
+          <ShieldCheck className="size-3.5 text-foreground" aria-hidden="true" />
+          32 min error budget left
+        </p>
+      </div>
+    </div>
+  ),
+  (
+    <div key="ring-slide-4" className="flex h-full w-full flex-col justify-between rounded-[var(--radius-xl)] border border-line bg-surface p-5 text-left shadow-lg">
+      <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+        Latency budget
+      </span>
+      <div>
+        <p className="text-[34px] font-medium leading-none tracking-[-0.04em] text-foreground">
+          42 ms
+        </p>
+        <p className="mt-2 text-xs text-muted">p95 across 12 regions</p>
+      </div>
+      <div className="space-y-2">
+        <div className="h-1 overflow-hidden rounded-full bg-soft">
+          <span className="block h-full w-[84%] rounded-full bg-foreground" />
+        </div>
+        <p className="text-[11px] text-muted">
+          Within the 50 ms target for 6 weeks.
+        </p>
+      </div>
+    </div>
+  ),
+  (
+    <div key="ring-slide-5" className="flex h-full w-full flex-col justify-between rounded-[var(--radius-xl)] border border-line bg-surface p-5 text-left shadow-lg">
+      <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+        Theme sync
+      </span>
+      <div>
+        <p className="text-[21px] font-medium leading-6 tracking-[-0.02em] text-foreground">
+          Neutral tokens
+        </p>
+        <div className="mt-3 grid grid-cols-4 gap-2" aria-hidden="true">
+          <span className="h-9 rounded-[var(--radius-sm)] bg-foreground" />
+          <span className="h-9 rounded-[var(--radius-sm)] bg-muted" />
+          <span className="h-9 rounded-[var(--radius-sm)] bg-line-strong" />
+          <span className="h-9 rounded-[var(--radius-sm)] border border-line bg-soft" />
+        </div>
+      </div>
+      <p className="text-[11px] leading-4 text-muted">
+        Shared light and dark theme tokens, with no re-mount.
+      </p>
+    </div>
+  ),
+];
+
+export function RingCarouselDefault() {
+  return (
+    <div className="flex h-full min-h-[360px] w-full items-center justify-center bg-background px-3 py-3">
+      <RingCarousel
+        className="max-w-[680px]"
+        items={ringDemoSlides}
+        labels={[
+          "Release health",
+          "Weekly requests",
+          "Reliability",
+          "Latency budget",
+          "Neutral tokens",
+        ]}
+        itemWidth={236}
+        itemHeight={264}
+        perspective={1200}
+        ariaLabel="Product highlights"
+      />
     </div>
   );
 }

@@ -8,11 +8,12 @@ import {
   Marquee3DCard,
   TiltCard3D,
   TiltCard3DLayer,
+  RingCarousel,
   type GlobeArc,
   type GlobeMarker,
 } from "@elloraui/ui";
 
-import { Check } from "lucide-react";
+import { Check, ChevronRight, ShieldCheck } from "lucide-react";
 
 const previewMarkers: GlobeMarker[] = [
   { id: "fra", lat: 50.11, lng: 8.68, label: "Frankfurt" },
@@ -130,3 +131,134 @@ export const threeDPreviews: Record<string, () => React.ReactElement> = {
     </div>
   ),
 };
+
+const ringPreviewSlides = [
+  (
+    <div key="ring-preview-1" className="flex h-full w-full flex-col justify-between rounded-[var(--radius-lg)] border border-line bg-surface p-3 shadow-md">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[8px] font-medium uppercase tracking-[0.16em] text-faint">
+          Deploy preview
+        </span>
+        <span className="rounded-full border border-line px-1.5 py-0.5 text-[8px] font-medium text-muted">
+          Ready
+        </span>
+      </div>
+      <div>
+        <p className="text-[15px] font-medium leading-tight tracking-[-0.02em] text-foreground">
+          Release health
+        </p>
+        <p className="mt-1 text-[10px] leading-4 text-muted">
+          All checks passed across 12 regions.
+        </p>
+      </div>
+      <div className="flex items-center gap-1.5 text-[9px] text-muted">
+        <Check className="size-2.5 text-foreground" aria-hidden="true" />
+        <span>Build 24s</span>
+        <span className="text-faint">·</span>
+        <span>Types 6s</span>
+      </div>
+    </div>
+  ),
+  (
+    <div key="ring-preview-2" className="flex h-full w-full flex-col justify-between rounded-[var(--radius-lg)] border border-line bg-surface p-3 shadow-md">
+      <span className="text-[8px] font-medium uppercase tracking-[0.16em] text-faint">
+        Edge analytics
+      </span>
+      <div>
+        <p className="text-[22px] font-medium leading-none tracking-[-0.04em] text-foreground">
+          1.84M
+        </p>
+        <p className="mt-1.5 text-[10px] text-muted">+12.4% from last week</p>
+      </div>
+      <div className="flex h-7 items-end gap-1" aria-hidden="true">
+        {[38, 54, 46, 68, 60, 82, 76, 100].map((height, index) => (
+          <span
+            key={index}
+            className="flex-1 rounded-t-[1px] bg-foreground"
+            style={{ height: `${height}%` }}
+          />
+        ))}
+      </div>
+    </div>
+  ),
+  (
+    <div key="ring-preview-3" className="flex h-full w-full flex-col justify-between rounded-[var(--radius-lg)] border border-line bg-surface p-3 shadow-md">
+      <span className="text-[8px] font-medium uppercase tracking-[0.16em] text-faint">
+        Reliability
+      </span>
+      <div>
+        <p className="text-[22px] font-medium leading-none tracking-[-0.04em] text-foreground">
+          99.98%
+        </p>
+        <p className="mt-1.5 text-[10px] text-muted">30-day uptime</p>
+      </div>
+      <div className="space-y-1.5">
+        <div className="h-1 overflow-hidden rounded-full bg-soft">
+          <span className="block h-full w-[94%] rounded-full bg-foreground" />
+        </div>
+        <p className="flex items-center gap-1 text-[9px] text-muted">
+          <ShieldCheck className="size-2.5 text-foreground" aria-hidden="true" />
+          32 min error budget left
+        </p>
+      </div>
+    </div>
+  ),
+  (
+    <div key="ring-preview-4" className="flex h-full w-full flex-col justify-between rounded-[var(--radius-lg)] border border-line bg-surface p-3 shadow-md">
+      <span className="text-[8px] font-medium uppercase tracking-[0.16em] text-faint">
+        Latency budget
+      </span>
+      <div>
+        <p className="text-[22px] font-medium leading-none tracking-[-0.04em] text-foreground">
+          42 ms
+        </p>
+        <p className="mt-1.5 text-[10px] text-muted">p95 across 12 regions</p>
+      </div>
+      <p className="text-[9px] text-faint">
+        Within the 50 ms target for 6 weeks.
+      </p>
+    </div>
+  ),
+  (
+    <div key="ring-preview-5" className="flex h-full w-full flex-col justify-between rounded-[var(--radius-lg)] border border-line bg-surface p-3 shadow-md">
+      <span className="text-[8px] font-medium uppercase tracking-[0.16em] text-faint">
+        Theme sync
+      </span>
+      <div>
+        <p className="text-[15px] font-medium leading-tight tracking-[-0.02em] text-foreground">
+          Neutral tokens
+        </p>
+        <div className="mt-2 grid grid-cols-4 gap-1" aria-hidden="true">
+          <span className="h-5 rounded-[3px] bg-foreground" />
+          <span className="h-5 rounded-[3px] bg-muted" />
+          <span className="h-5 rounded-[3px] bg-line-strong" />
+          <span className="h-5 rounded-[3px] border border-line bg-soft" />
+        </div>
+      </div>
+      <p className="flex items-center gap-1 text-[9px] text-muted">
+        Shared light and dark
+        <ChevronRight className="size-2.5" aria-hidden="true" />
+      </p>
+    </div>
+  ),
+];
+
+threeDPreviews["ring-carousel"] = () => (
+  <div className="flex h-full w-full items-center justify-center overflow-hidden bg-background p-2">
+    <RingCarousel
+      items={ringPreviewSlides}
+      itemWidth={190}
+      itemHeight={168}
+      perspective={900}
+      showControls={false}
+      ariaLabel="Product highlights"
+      labels={[
+        "Release health",
+        "Weekly requests",
+        "Reliability",
+        "Latency",
+        "Neutral tokens",
+      ]}
+    />
+  </div>
+);
