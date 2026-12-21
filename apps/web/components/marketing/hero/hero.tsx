@@ -344,14 +344,14 @@ export function Hero() {
             {/* Announcement */}
             <motion.div {...fadeUp(0)}>
               <Link
-                href="/components#category-cards"
+                href="/changelog"
                 className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1.5 pl-2 pr-3.5 text-xs font-medium text-muted transition-colors duration-200 hover:border-line-strong hover:text-foreground"
               >
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-soft text-foreground">
                   <Sparkles className="h-3 w-3" aria-hidden="true" />
                 </span>
 
-                <span>New in v0.2.0 — the Cards family</span>
+                <span>New in v0.3.0 — 3D, navigation and blocks</span>
 
                 <ArrowRight
                   className="h-3.5 w-3.5 text-faint transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-foreground"

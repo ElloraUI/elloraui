@@ -1,79 +1,90 @@
-# ElloraUI 0.2.0 — Release Notes
+# ElloraUI 0.3.0 — Release Notes
 
-**Status:** release candidate, prepared 2026-12-13. Not yet published.
+**Status:** release candidate, prepared 2026-12-21. Not yet published.
 
 ## Highlights
 
-ElloraUI 0.2.0 adds the **Cards** family: nine production surfaces for
-dashboards, marketing pages, directories and commerce. The release also moves
-component documentation into the catalogue shell and refreshes the site
-chrome.
+ElloraUI 0.3.0 adds a **3D** category, expands the library with **Navigation**
+and **Actions** components, and introduces **Hero backgrounds**, **Hero
+sections** and copyable **blocks**. The catalog now ships 78 components across
+11 categories and 8 blocks.
 
-## `@elloraui/ui` 0.2.0
+## `@elloraui/ui` 0.3.0
 
-### Cards
+### 3D
 
 | Component | What it is |
 | --- | --- |
-| `Card` | The foundation surface, with `CardHeader`, `CardTitle`, `CardDescription`, `CardContent` and `CardFooter`. |
-| `TiltCard` | Pointer-reactive 3D tilt, spotlight and glare, with a spring-like reset. |
-| `SpotlightCard` | Cursor-following radial spotlight with an illuminated border. |
-| `ImageCard` | Framework-agnostic image frame with hover zoom and top/side layouts. |
-| `FeatureCard` | Typography-led feature card with a visual, supporting content and action. |
-| `GlassCard` | Translucent backdrop-blurred surface that stays readable in both themes. |
-| `ProfileCard` | Avatar, name, role, status, social links and action. |
-| `StatsCard` | Metric, trend and consumer-supplied sparkline. |
-| `ProductCard` | Product image, name, price, category, badge and action. |
+| `Globe` | Lazily loaded WebGL Earth with locally hosted textures, markers, arcs, drag inertia, theme-aware styling and a static fallback. |
+| `Marquee3D` | Tilted column wall of cards that drifts continuously and respects reduced motion. |
+| `TiltCard3D` | Layered depth card that tilts toward the pointer and settles with spring glare. |
+| `RingCarousel` | CSS/DOM cylinder carousel with spring inertia, drag, swipe, wheel and keyboard navigation. |
+| `ExplodedLayers` | Isometric stack of interface layers that fans apart on hover, focus or tap with limited orbit dragging. |
 
-All nine are dependency-free except `StatsCard`, which uses `lucide-react` for
-its trend icons. `TiltCard` and `SpotlightCard` write pointer movement directly
-to DOM styles and do not import Motion or update React state per frame.
+`Globe` adds `three` as a runtime dependency and installs its Earth textures
+locally. The other four components use CSS and DOM transforms only. All five
+ship with light and dark theme tokens.
 
-### Also changed
+### New families
 
-- `CardContent` is the new content slot. `CardBody` remains as a deprecated
-  alias for existing installs.
-- Card media frames share one helper, so Image Card and Product Card zoom and
-  clip identically.
-- Card docs moved under the `/components` catalogue shell with live previews,
-  props, customisation and source access.
+- **Hero backgrounds:** `AuroraBackground`, `DitherBackground`,
+  `DotFieldBackground`, `FlowFieldBackground`, `GridSpotlightBackground`
+  and `HalftoneBackground`.
+- **Hero sections:** `HeroAurora`, `HeroDither`, `HeroDotField`,
+  `HeroFlowField`, `HeroGridSpotlight` and `HeroHalftone`.
+- **Navigation:** `FloatingNavbar`, `NotchNavbar`, `DynamicIslandNav`,
+  `SlidingTabs`, `Dock`, `BottomTabBar`, `ExpandingSidebarRail`,
+  `FullscreenMenu` and `TocScrollSpy`.
+- **Actions:** `MagneticButton`, `ShimmerBorderButton`,
+  `HoldToConfirmButton`, `SlideToConfirm`, `AsyncButton`, `CopyButton`,
+  `SplitButton`, `SpeedDialFab` and `ReactionButton`.
 
-## `@elloraui/cli` 0.2.0
+### Tokens and utilities
 
-- Registry includes all nine card components and their local helpers.
-- Stats Card installs `lucide-react` automatically when needed.
-- Copy-and-own installs continue to write one self-contained source tree with
-  a hash-tracked manifest.
+- Perspective, depth and Globe color tokens (`--perspective*`, `--depth-*`
+  and `--globe-*`).
+- Shared `scene-3d`, `preserve-3d` and `backface-hidden` utilities used by
+  the 3D components.
+
+## `@elloraui/cli` 0.3.0
+
+- Bundles all 78 components and 8 blocks, including the four hero blocks
+  (`hero-arch`, `hero-beams`, `hero-dot-field` and `hero-aurora`).
+- Adds `registry:block` items as single copyable source files.
+- Resolves dynamically imported local modules and adds cross-component
+  registry dependencies such as `motion-tokens` and `sliding-tabs`.
+- Supports `registry:asset` files, installing Globe's textures into
+  `public/globe`.
+- Writes the full shared stylesheet before component files.
 
 ## Website
 
-- New homepage Cards showcase with live Spotlight, Stats, Profile, Tilt,
-  Product and Glass cards.
-- Hero background now uses the ElloraUI arch motif over a faint blueprint
-  grid.
-- Component detail pages render inside the catalogue shell at
-  `/components/[slug]`; old docs URLs redirect permanently.
-- The navbar no longer has a “Get started” button, the catalogue no longer
-  shows the misplaced “Skip to components” control, and the global
-  announcement is a narrow blue-to-indigo bar for this release.
+- A consistent preview stage across component docs with Preview/Code tabs,
+  desktop/tablet/mobile viewports, Expand/Collapse and Reset.
+- A Blocks page with category and search filters, lazy previews and copyable
+  install commands.
+- Catalog list view, category navigation, filter controls and a redesigned
+  sidebar and index.
+- A `CHANGELOG.md`-driven release notes page at `/changelog` and a Resources
+  menu in the navbar.
+- Updated v0.3.0 chrome, announcements and documentation.
 
 ## Upgrade notes
 
-This is a minor release; existing component APIs remain compatible.
+This is a minor release with **no breaking changes**; existing component APIs
+remain compatible.
 
-- If you import `CardBody`, it still works. Prefer `CardContent` in new code.
-- If you link to `/docs/components/card` or any old component docs URL, the
-  site redirects to the new catalogue page.
-- If you installed Card from the old Layout category, re-run
-  `pnpm dlx @elloraui/cli add card` to pick up the refreshed source.
+- Globe needs `three` and its textures. The package includes both; the CLI
+  installs `three` and writes the textures to `public/globe`.
+- Re-running `pnpm dlx @elloraui/cli add <component>` picks up refreshed
+  source and shared styles for existing copy-and-own installs.
 
 ## Known limitations
 
-- Template and block source are previewed on the site but are not distributed
-  as copyable source in this release.
-- The npm packages are packed and tested locally; publishing requires the
-  approval step described in `PUBLISHING.md`.
-- The dedicated test suite covers the original ten core components, the card
-  family rendering contract and the CLI. Pointer movement itself is verified
-  manually in the browser; the automated tests cover markup, props and
-  content composition.
+- Template source is previewed on the site but is not distributed as
+  copyable source in this release.
+- The npm packages are built, packed and tested locally; publishing requires
+  the approval step described in `PUBLISHING.md`.
+- Globe's WebGL renderer requires a WebGL-capable browser; it falls back to
+  a static SVG rendering when WebGL is unavailable or reduced motion is
+  preferred.

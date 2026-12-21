@@ -50,20 +50,24 @@ export function InviteForm() {
 
 | Area | Components |
 | --- | --- |
-| Actions | Button, IconButton, ButtonGroup |
+| Actions | Button, IconButton, ButtonGroup, MagneticButton, ShimmerBorderButton, HoldToConfirmButton, SlideToConfirm, AsyncButton, CopyButton, SplitButton, SpeedDialFab, ReactionButton |
 | Forms | Input, Textarea, Checkbox, Switch, Radio, Select, Label |
-| Navigation | Tabs, Breadcrumb, Pagination, Menubar |
+| Navigation | Tabs, Breadcrumb, Pagination, Menubar, FloatingNavbar, NotchNavbar, DynamicIslandNav, SlidingTabs, Dock, BottomTabBar, ExpandingSidebarRail, FullscreenMenu, TocScrollSpy |
 | Feedback | Alert, Progress, Toast, Spinner, Skeleton |
 | Data display | Badge, Avatar, Table, DataTable |
 | Cards | Card, TiltCard, SpotlightCard, ImageCard, FeatureCard, GlassCard, ProfileCard, StatsCard, ProductCard |
+| 3D | Globe, Marquee3D, TiltCard3D, RingCarousel, ExplodedLayers |
+| Hero backgrounds | AuroraBackground, DitherBackground, DotFieldBackground, FlowFieldBackground, GridSpotlightBackground, HalftoneBackground |
+| Hero sections | HeroAurora, HeroDither, HeroDotField, HeroFlowField, HeroGridSpotlight, HeroHalftone |
 | Layout | Separator, ScrollArea, Accordion, Collapsible |
 | Overlays | Dialog, Drawer, Sheet, Popover, HoverCard, Tooltip, DropdownMenu |
 
-The `0.2.0` release adds the complete Cards family. The original ten core
-components — Button, Input, Textarea, Checkbox, Switch, Badge, Avatar,
-Separator, Tabs and Toast — remain the validated baseline. The remaining
-catalog entries are available and documented, with further hardening tracked
-on the roadmap.
+The `0.3.0` release adds the 3D category (including the lazy WebGL Globe),
+hero backgrounds and sections, and the expanded Navigation and Actions
+families. The Cards family arrived in `0.2.0`. The package now exports 78
+components across 11 categories; the original ten core components — Button,
+Input, Textarea, Checkbox, Switch, Badge, Avatar, Separator, Tabs and Toast —
+remain the validated baseline.
 
 ## Theming
 

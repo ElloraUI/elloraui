@@ -2,11 +2,18 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-import { Menu, MoonStar, Search, Sun, X } from "lucide-react";
+import { ChevronDown, Menu, MoonStar, Search, Sun, X } from "lucide-react";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
+
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@elloraui/ui";
 
 import { Logo } from "@/components/brand";
 import { GithubIcon } from "@/components/icons";
@@ -21,7 +28,24 @@ const navItems = [
   { label: "Components", href: "/components" },
   { label: "Blocks", href: "/blocks" },
   { label: "Templates", href: "/templates" },
-  { label: "Resources", href: "/docs" },
+];
+
+const resourceItems = [
+  {
+    label: "Documentation",
+    href: "/docs",
+    description: "Guides, theming and CLI reference",
+  },
+  {
+    label: "Release notes",
+    href: "/changelog",
+    description: "What changed in each release",
+  },
+  {
+    label: "Roadmap",
+    href: "/roadmap",
+    description: "Available today and what is next",
+  },
 ];
 
 const GITHUB_URL = "https://github.com/shivamx64/elloraui";
@@ -43,6 +67,10 @@ function isActive(pathname: string, href: string): boolean {
     return pathname === "/blocks" || pathname.startsWith("/docs/blocks");
   }
 
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function isResourceItemActive(pathname: string, href: string): boolean {
   if (href === "/docs") {
     return (
       pathname.startsWith("/docs") &&
@@ -52,13 +80,14 @@ function isActive(pathname: string, href: string): boolean {
     );
   }
 
-  return pathname === href;
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 const emptySnapshot = () => () => {};
 
 export function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
 
   const searchButtonRef = useRef<HTMLButtonElement>(null);
@@ -74,6 +103,9 @@ export function Navbar() {
 
   const isDark = mounted && resolvedTheme === "dark";
   const isMac = mounted && navigator.platform.toUpperCase().includes("MAC");
+  const resourceActive = resourceItems.some((item) =>
+    isResourceItemActive(pathname, item.href),
+  );
 
   useEffect(() => {
     // Close mobile navigation after route changes.
@@ -154,6 +186,42 @@ export function Navbar() {
                     </Link>
                   );
                 })}
+
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <button
+                      type="button"
+                      className={cn(
+                        "relative inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-[12px] font-medium transition-all duration-200 xl:px-3.5 xl:text-[13px]",
+                        resourceActive
+                          ? "bg-soft text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+                          : "text-muted hover:bg-soft/70 hover:text-foreground",
+                      )}
+                    >
+                      Resources
+                      <ChevronDown
+                        aria-hidden="true"
+                        className="size-3 text-faint"
+                      />
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-64">
+                    {resourceItems.map((item) => (
+                      <DropdownMenuItem
+                        key={item.href}
+                        onSelect={() => router.push(item.href)}
+                        className="flex-col items-start gap-0.5 px-3 py-2.5"
+                      >
+                        <span className="text-[13px] font-medium">
+                          {item.label}
+                        </span>
+                        <span className="text-[11px] font-normal leading-4 text-muted">
+                          {item.description}
+                        </span>
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
               </div>
             </nav>
 
@@ -246,6 +314,32 @@ export function Navbar() {
               >
                 {navItems.map((item) => {
                   const active = isActive(pathname, item.href);
+
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={closeMenu}
+                      tabIndex={menuOpen ? 0 : -1}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "group flex items-center justify-between rounded-lg px-3 py-3 text-sm font-medium transition-colors",
+                        active
+                          ? "bg-soft text-foreground"
+                          : "text-muted hover:bg-soft hover:text-foreground",
+                      )}
+                    >
+                      <span>{item.label}</span>
+                    </Link>
+                  );
+                })}
+
+                <p className="px-3 pb-1 pt-4 text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+                  Resources
+                </p>
+
+                {resourceItems.map((item) => {
+                  const active = isResourceItemActive(pathname, item.href);
 
                   return (
                     <Link

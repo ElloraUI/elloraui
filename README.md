@@ -3,7 +3,7 @@
 Monochrome, accessible React components for Tailwind CSS v4. Use them as a
 package, or copy the source into your repository and own every line.
 
-> **Status:** `0.2.0` release candidate. The packages are built, packed and
+> **Status:** `0.3.0` release candidate. The packages are built, packed and
 > tested locally; publishing to npm is a separate, explicit step. See
 > [PUBLISHING.md](./PUBLISHING.md).
 
@@ -85,6 +85,18 @@ The CLI writes `components/ui/blocks/hero-arch.tsx`. Blocks can be previewed
 at [elloraui.com/blocks](https://elloraui.com/blocks) or read in the
 [block docs](https://elloraui.com/docs/blocks).
 
+## 3D components
+
+The **3D** category ships `Globe` (a lazy WebGL Earth with markers, arcs and
+drag inertia), `Marquee3D`, `TiltCard3D`, `RingCarousel` and `ExplodedLayers`.
+
+```bash
+pnpm dlx @elloraui/cli add globe
+```
+
+Globe installs `three` and its locally hosted Earth textures into
+`public/globe`; the other four components use CSS and DOM transforms only.
+
 ## Documentation
 
 - [Introduction](https://elloraui.com/docs/getting-started/introduction)
@@ -95,8 +107,10 @@ at [elloraui.com/blocks](https://elloraui.com/blocks) or read in the
 ## Releasing
 
 Versioning, packing and publishing instructions live in
-[PUBLISHING.md](./PUBLISHING.md). Release notes live in
-[RELEASE_NOTES.md](./RELEASE_NOTES.md).
+[PUBLISHING.md](./PUBLISHING.md). The full changelog lives in
+[CHANGELOG.md](./CHANGELOG.md), the short release summary in
+[RELEASE_NOTES.md](./RELEASE_NOTES.md), and the docs website renders the same
+changelog at [elloraui.com/changelog](https://elloraui.com/changelog).
 
 ## License
 

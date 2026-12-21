@@ -331,7 +331,7 @@ export function FullscreenMenuDemo() {
         footer={
           <>
             <span>Monochrome components for Tailwind CSS</span>
-            <span className="font-mono text-[11px]">v0.2.0</span>
+            <span className="font-mono text-[11px]">v0.3.0</span>
           </>
         }
       />

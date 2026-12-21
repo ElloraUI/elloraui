@@ -24,13 +24,16 @@ export function Footer() {
               copy the source and own every line. Typed, accessible and free.
             </p>
 
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-muted">
+            <Link
+              href="/changelog"
+              className="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs text-muted transition-colors hover:border-line-strong hover:text-foreground"
+            >
               <span className="relative flex size-1.5">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60" />
                 <span className="relative inline-flex size-1.5 rounded-full bg-success" />
               </span>
-              v0.2.0 — early access
-            </div>
+              v0.3.0 — early access
+            </Link>
 
             <p className="mt-4 font-mono text-[11px] text-muted">
               MIT licensed · React 19 · Tailwind CSS v4

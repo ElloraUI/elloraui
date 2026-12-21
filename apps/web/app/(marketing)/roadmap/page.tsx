@@ -32,14 +32,14 @@ const columns: {
       {
         title: "Component registry",
         description:
-          "43 free components with typed props, variants and accessible interaction patterns.",
-        meta: "43 components",
+          "78 free components across 11 categories with typed props, variants and accessible interaction patterns.",
+        meta: "78 components",
       },
       {
         title: "Documentation",
         description:
           "Installation, usage, variants, props and accessibility notes for every component.",
-        meta: "52 pages",
+        meta: "88 pages",
       },
       {
         title: "Copy-and-own CLI",
@@ -60,7 +60,13 @@ const columns: {
         meta: "Preview",
       },
       {
-        title: "npm package 0.2.0",
+        title: "Block source",
+        description:
+          "Copyable block compositions for the hero, authentication, settings and search patterns shown on the Blocks page.",
+        meta: "8 blocks",
+      },
+      {
+        title: "npm package 0.3.0",
         description:
           "ESM and CommonJS builds, TypeScript declarations and a Tailwind v4 stylesheet for teams that prefer a dependency.",
         meta: "@elloraui/ui",
@@ -68,7 +74,7 @@ const columns: {
       {
         title: "Component test suite",
         description:
-          "Interaction and accessibility tests for the ten core release components, plus end-to-end CLI tests.",
+          "Interaction and accessibility tests across the component library, plus end-to-end CLI tests.",
         meta: "Vitest + node:test",
       },
     ],
@@ -82,12 +88,6 @@ const columns: {
         title: "Template source",
         description:
           "Distribution of the dashboard, authentication and settings templates through the registry.",
-        meta: "Next",
-      },
-      {
-        title: "Block source",
-        description:
-          "Copyable block compositions for the patterns shown on the Blocks page.",
         meta: "Next",
       },
     ],

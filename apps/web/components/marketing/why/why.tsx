@@ -128,7 +128,7 @@ export function Why() {
               </div>
 
               <p className="mt-2 text-lg font-medium tracking-tight text-foreground">
-                v0.2.0 <span className="text-muted">/ Early access</span>
+                v0.3.0 <span className="text-muted">/ Early access</span>
               </p>
 
               <p className="mt-2 max-w-sm text-sm leading-6 text-muted">

@@ -66,10 +66,10 @@ const pageEntries: SearchEntry[] = [
     keywords: "sections patterns composed authentication settings stats search",
   },
   {
-    title: "Changelog",
+    title: "Release notes",
     href: "/changelog",
     group: "Pages",
-    keywords: "release notes versions",
+    keywords: "changelog versions releases",
   },
   {
     title: "Roadmap",

@@ -3,32 +3,72 @@
 All notable changes to the ElloraUI repository are recorded here. Package
 changelogs live next to each package.
 
-## [0.3.0] — Unreleased
+## [0.3.0] - 2026-12-21
 
 ### Added
 
-- Four animated hero blocks in a new **Hero** block category: `hero-arch`,
-  `hero-beams`, `hero-dot-field` and `hero-aurora`.
-- A block registry type (`registry:block`). Blocks ship as single source
-  files, are published under `/r/<name>.json` and install with
-  `pnpm dlx @elloraui/cli add <block>`.
-- A browser-style Blocks page with URL-backed category filters, lazy live
-  previews, Preview/Code tabs, desktop/tablet/mobile viewports and copyable
-  install commands.
-- Block documentation at `/docs/blocks`, plus install notes in the README and
-  the installation guide.
+- A **3D** category with five components: `Globe` (a lazily loaded WebGL
+  Earth with locally hosted textures, markers, arcs, drag inertia,
+  theme-aware styling and a static SVG/CSS fallback), `Marquee3D`,
+  `TiltCard3D`, `RingCarousel` and `ExplodedLayers`.
+- Six **Hero backgrounds**: `AuroraBackground`, `DitherBackground`,
+  `DotFieldBackground`, `FlowFieldBackground`, `GridSpotlightBackground`
+  and `HalftoneBackground`.
+- Six **Hero sections**: `HeroAurora`, `HeroDither`, `HeroDotField`,
+  `HeroFlowField`, `HeroGridSpotlight` and `HeroHalftone`.
+- Nine **Navigation** components: `FloatingNavbar`, `NotchNavbar`,
+  `DynamicIslandNav`, `SlidingTabs`, `Dock`, `BottomTabBar`,
+  `ExpandingSidebarRail`, `FullscreenMenu` and `TocScrollSpy`.
+- Nine **Actions** components: `MagneticButton`, `ShimmerBorderButton`,
+  `HoldToConfirmButton`, `SlideToConfirm`, `AsyncButton`, `CopyButton`,
+  `SplitButton`, `SpeedDialFab` and `ReactionButton`.
+- A `registry:block` registry type and four copyable hero blocks:
+  `hero-arch`, `hero-beams`, `hero-dot-field` and `hero-aurora`, installed
+  with `pnpm dlx @elloraui/cli add <block>`.
+- A Blocks page with category and search filters, lazy previews,
+  Preview/Code tabs, desktop/tablet/mobile previews and copyable install
+  commands.
+- Shared 3D tokens and spatial utilities (`--perspective*`, depth tokens,
+  `preserve-3d`, `backface-hidden` and `scene-3d`) plus `registry:asset`
+  support so Globe's NASA-derived Earth textures install as base64 assets.
+- A consistent preview stage across component documentation with
+  Preview/Code tabs, desktop/tablet/mobile viewport switching, Expand,
+  Collapse and Reset controls.
+- A catalog list view, category navigation, filter controls, keyboard
+  navigation and the redesigned catalog sidebar and index.
+- A `CHANGELOG.md`-driven release notes page at `/changelog`, linked from the
+  site chrome.
 
 ### Changed
 
-- The Blocks page now uses the same data and source as the registry instead
-  of inline page markup.
-- The site announcement points at the Hero blocks release.
-- The docs section order places Blocks before Templates.
+- `@elloraui/ui` adds `three` as a runtime dependency for the Globe renderer;
+  the other four 3D components use CSS and DOM transforms only.
+- The catalog now ships 78 components across 11 categories and 8 blocks. The
+  new categories are 3D, Hero backgrounds and Hero sections.
+- `@elloraui/cli` now bundles blocks, resolves dynamically imported local
+  modules, adds cross-component registry dependencies such as `motion-tokens`
+  and `sliding-tabs`, writes base64 registry assets, and writes the full
+  shared stylesheet before component files.
+- Blocks are bundled into the CLI registry and published at `/r/<slug>.json`;
+  block slugs that collide with an existing component are skipped.
+- The sidebar `New` badge is scoped to the catalog sidebar and uses a quiet
+  blue tonal style with accessible light and dark tokens.
+- The navbar `Resources` item is now a menu with Documentation, Release notes
+  and Roadmap links, and the footer version label opens the release notes.
+- The site chrome, README and package metadata now identify v0.3.0.
+- This is a minor release with no breaking changes; existing component APIs
+  remain compatible.
+
+### Fixed
+
+- Image Card and Product Card registry source now documents the image slot
+  with valid `<img>` markup instead of empty inline code spans.
 
 ### Removed
 
 - The unused playground and the old hero registry workbench, both superseded
-  by the component catalogue and the new block previews.
+  by the component catalog and the new block previews.
+- The old homepage hero preview, replaced by the current homepage sections.
 
 [0.3.0]: https://github.com/shivamx64/elloraui/releases/tag/v0.3.0
 

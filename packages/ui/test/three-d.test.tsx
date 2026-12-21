@@ -289,7 +289,9 @@ function mockFrames() {
       let count = 0;
       while (queue.length > 0 && count < limit) {
         const callback = queue.shift()!;
-        time += 16;
+        // `startLoop` timestamps frames with performance.now(). Keep the fake
+        // frame clock ahead of it even when setup takes longer than a frame.
+        time = Math.max(time + 16, performance.now() + 16);
         act(() => {
           callback(time);
         });
