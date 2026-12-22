@@ -76,3 +76,42 @@ export function usePrefersReducedMotion(): boolean {
 export function safeDuration(ms: number): number {
   return prefersReducedMotion() ? 0 : ms;
 }
+
+/**
+ * Subscribe to any CSS media query. Hydration-safe: the server and the first
+ * client render return `serverFallback`, then the live match applies.
+ */
+export function useMediaQuery(query: string, serverFallback = false): boolean {
+  const subscribe = React.useCallback(
+    (onChange: () => void) => {
+      if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+        return () => {};
+      }
+
+      const list = window.matchMedia(query);
+      list.addEventListener?.("change", onChange);
+      return () => list.removeEventListener?.("change", onChange);
+    },
+    [query]
+  );
+
+  const getSnapshot = React.useCallback(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+      return serverFallback;
+    }
+
+    return window.matchMedia(query).matches;
+  }, [query, serverFallback]);
+
+  const getServerSnapshot = React.useCallback(
+    () => serverFallback,
+    [serverFallback]
+  );
+
+  return React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+}
+
+/** True on phones and tablets whose primary pointer has no hover. */
+export function useCoarsePointer(): boolean {
+  return useMediaQuery("(hover: none), (pointer: coarse)");
+}

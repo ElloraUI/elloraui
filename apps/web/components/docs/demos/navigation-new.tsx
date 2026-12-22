@@ -11,6 +11,8 @@ import {
   FloatingNavbar,
   FullscreenMenu,
   NotchNavbar,
+  OriginAwareMenu,
+  SearchExpand,
   SlidingTabs,
   TocScrollSpy,
   type DynamicIslandNavHandle,
@@ -21,9 +23,12 @@ import {
 
 import {
   Activity,
+  Archive,
+  ArrowRightLeft,
   Bell,
   Calendar,
   Compass,
+  Copy,
   FileText,
   Folder,
   Home,
@@ -32,8 +37,13 @@ import {
   Package,
   Rocket,
   Settings,
+  Trash2,
   User,
+  UserPlus,
 } from "lucide-react";
+
+import { projectMenuActions } from "./origin-aware-menu.data";
+import { searchDocs } from "./search-expand.data";
 
 const navItems: NavItem[] = [
   { label: "Overview", href: "#overview", icon: Compass },
@@ -140,10 +150,14 @@ export function SlidingTabsDemo() {
       <SlidingTabs
         aria-label="Project sections"
         items={[
-          { value: "overview", label: "Overview" },
-          { value: "deployments", label: "Deployments" },
-          { value: "usage", label: "Usage" },
-          { value: "changelog", label: "Changelog" },
+          {
+            value: "overview",
+            label: "Overview",
+            icon: <LayoutDashboard />,
+          },
+          { value: "deployments", label: "Deployments", icon: <Rocket /> },
+          { value: "usage", label: "Usage", icon: <Activity /> },
+          { value: "changelog", label: "Changelog", icon: <FileText /> },
         ]}
         value={view}
         onValueChange={setView}
@@ -162,6 +176,10 @@ export function SlidingTabsDemo() {
         value={layout}
         onValueChange={setLayout}
       />
+      <p className="max-w-sm text-center text-xs leading-5 text-faint">
+        Drag across the pill tabs to scrub; the indicator stretches with
+        velocity and snaps to the nearest tab on release.
+      </p>
     </div>
   );
 }
@@ -417,3 +435,106 @@ export function TocScrollSpyDemo() {
   );
 }
 
+
+function projectActionIcon(id: string) {
+  const className = "size-4";
+  switch (id) {
+    case "duplicate":
+      return <Copy className={className} />;
+    case "invite":
+      return <UserPlus className={className} />;
+    case "archive":
+      return <Archive className={className} />;
+    case "transfer":
+      return <ArrowRightLeft className={className} />;
+    default:
+      return <Trash2 className={className} />;
+  }
+}
+
+export function OriginAwareMenuDemo() {
+  const [result, setResult] = React.useState("");
+  return (
+    <div className="flex w-full max-w-lg flex-col items-center gap-4">
+      <OriginAwareMenu
+        trigger="Project actions"
+        menuLabel="Project actions"
+        align="start"
+        items={projectMenuActions.map((action) => ({
+          ...action,
+          icon: projectActionIcon(action.id),
+          onSelect: () => setResult(`${action.label} selected`),
+        }))}
+      />
+      <p className="min-h-4 text-center text-xs text-faint" role="status">
+        {result || "Open the menu: it scales from the trigger and flips if space runs out."}
+      </p>
+    </div>
+  );
+}
+
+export function SearchExpandDemo() {
+  const [query, setQuery] = React.useState("");
+  const [submitted, setSubmitted] = React.useState("");
+  const normalized = query.trim().toLowerCase();
+  const matches = normalized
+    ? searchDocs.filter((doc) =>
+        [doc.title, doc.section, doc.summary, ...doc.terms].some((value) =>
+          value.toLowerCase().includes(normalized)
+        )
+      )
+    : [];
+
+  return (
+    <div className="flex w-full max-w-md flex-col items-center gap-4">
+      <SearchExpand
+        hotkey="/"
+        value={query}
+        onValueChange={setQuery}
+        onSubmit={(value) => setSubmitted(value)}
+        placeholder="Search docs…"
+        searchLabel="Search documentation"
+      />
+      <div className="min-h-[132px] w-full max-w-sm">
+        {normalized ? (
+          matches.length > 0 ? (
+            <ul aria-label="Search results" className="grid gap-2">
+              {matches.slice(0, 3).map((doc) => (
+                <li
+                  key={doc.id}
+                  className="rounded-lg border border-line bg-surface px-3 py-2.5"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-sm font-medium text-foreground">
+                      {doc.title}
+                    </span>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-faint">
+                      {doc.section}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-xs leading-5 text-muted">
+                    {doc.summary}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="rounded-lg border border-dashed border-line px-3 py-4 text-center text-xs text-faint">
+              No docs match “{query.trim()}”. Try “tokens” or “dialog”.
+            </p>
+          )
+        ) : (
+          <p className="rounded-lg border border-dashed border-line px-3 py-4 text-center text-xs leading-5 text-faint">
+            Press <kbd className="rounded border border-line bg-soft px-1 font-mono">/</kbd>{" "}
+            to open search, or focus the field. Escape collapses it again.
+          </p>
+        )}
+      </div>
+      <p className="min-h-4 text-center text-xs text-faint" role="status" aria-live="polite">
+        {submitted
+          ? `Submitted search for “${submitted}”`
+          : "Expand on focus, clear with the × button, submit with Enter."}
+      </p>
+    </div>
+  );
+}

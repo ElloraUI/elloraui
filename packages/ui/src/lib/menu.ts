@@ -82,12 +82,20 @@ export function useRovingFocus<T extends HTMLElement = HTMLElement>({
     if (!enabled) return;
 
     const container = containerRef.current;
-    if (!container) return;
-
-    // Initialize the roving tab-index when the container mounts.
-    syncTabIndex(activeIndex, false);
+    // Initialize the roving tab-index when the container is already mounted.
+    // Portal-rendered containers mount a frame later; the listener below is
+    // attached to `document` so it still works once they appear.
+    if (container) syncTabIndex(activeIndex, false);
 
     const onKeyDown = (event: KeyboardEvent) => {
+      const container = containerRef.current;
+      if (
+        !container ||
+        !(event.target instanceof Node) ||
+        !container.contains(event.target)
+      ) {
+        return;
+      }
       const items = getItems();
       if (items.length === 0) return;
 
@@ -129,8 +137,8 @@ export function useRovingFocus<T extends HTMLElement = HTMLElement>({
       }
     };
 
-    container.addEventListener("keydown", onKeyDown);
-    return () => container.removeEventListener("keydown", onKeyDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [enabled, containerRef, getItems, focusItem, onSelect, orientation, activeIndex, syncTabIndex]);
 
   return { activeIndex, focusItem };

@@ -7,6 +7,7 @@ import { useFloating, type FloatingPlacement } from "../lib/position";
 import { useRovingFocus } from "../lib/menu";
 import { cn } from "../lib/cn";
 import { focusRingInset } from "../lib/focus-ring";
+import { computeTransformOrigin, originToCss } from "../lib/physics";
 
 /**
  * DropdownMenu — an anchored menu of actions, fully keyboard driven.
@@ -75,13 +76,26 @@ export interface DropdownMenuTriggerProps
   asChild?: boolean;
 }
 
-export function DropdownMenuTrigger({
-  className,
-  asChild,
-  children,
-  ...props
-}: DropdownMenuTriggerProps) {
+export const DropdownMenuTrigger = React.forwardRef<
+  HTMLButtonElement,
+  DropdownMenuTriggerProps
+>(function DropdownMenuTrigger(
+  { className, asChild, children, ...props },
+  ref
+) {
   const { open, setOpen, triggerRef } = useDropdown("DropdownMenuTrigger");
+
+  const setTriggerRef = React.useCallback(
+    (node: HTMLElement | null) => {
+      triggerRef.current = node;
+      if (typeof ref === "function") ref(node as HTMLButtonElement | null);
+      else if (ref) {
+        (ref as React.MutableRefObject<HTMLButtonElement | null>).current =
+          node as HTMLButtonElement | null;
+      }
+    },
+    [ref, triggerRef]
+  );
 
   const classes = cn(
     "inline-flex select-none items-center gap-1.5 text-sm font-medium text-foreground",
@@ -92,6 +106,15 @@ export function DropdownMenuTrigger({
   const toggle = (event: { preventDefault: () => void }) => {
     event.preventDefault();
     setOpen(!open);
+  };
+
+  const onTriggerKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === "Enter" || event.key === " ") {
+      toggle(event);
+    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      setOpen(true);
+    }
   };
 
   if (asChild && React.isValidElement(children)) {
@@ -113,29 +136,27 @@ export function DropdownMenuTrigger({
       },
       onKeyDown: (event: React.KeyboardEvent) => {
         child.props.onKeyDown?.(event);
-        if (event.key === "Enter" || event.key === " ") toggle(event);
+        onTriggerKeyDown(event);
       },
-      ref: triggerRef as React.Ref<HTMLElement>,
+      ref: setTriggerRef as React.Ref<HTMLElement>,
     });
   }
 
   return (
     <button
-      ref={triggerRef as React.Ref<HTMLButtonElement>}
+      ref={setTriggerRef as React.Ref<HTMLButtonElement>}
       type="button"
       aria-haspopup="menu"
       aria-expanded={open}
       onClick={() => setOpen(!open)}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") toggle(event);
-      }}
+      onKeyDown={onTriggerKeyDown}
       className={classes}
       {...props}
     >
       {children}
     </button>
   );
-}
+});
 
 export interface DropdownMenuContentProps
   extends React.HTMLAttributes<HTMLDivElement> {
@@ -145,6 +166,11 @@ export interface DropdownMenuContentProps
   align?: "start" | "center" | "end";
   /** Gap between trigger and menu. */
   offset?: number;
+  /**
+   * Scale the menu in from the trigger's position. Sets `--floating-origin`
+   * and `transform-origin` from the anchor and resolved floating rect.
+   */
+  originAware?: boolean;
 }
 
 export function DropdownMenuContent({
@@ -152,12 +178,15 @@ export function DropdownMenuContent({
   placement: placementProp,
   align = "center",
   offset = 6,
+  originAware = false,
   children,
   ...props
 }: DropdownMenuContentProps) {
   const { open, setOpen, triggerRef, contentRef } = useDropdown(
     "DropdownMenuContent"
   );
+  const [origin, setOrigin] = React.useState<string | null>(null);
+  const wasOpenRef = React.useRef(false);
 
   const placement =
     placementProp ??
@@ -177,20 +206,83 @@ export function DropdownMenuContent({
     flip: true,
   });
 
+  const selectItem = React.useCallback(
+    (index: number) => {
+      const items = contentRef.current?.querySelectorAll<HTMLButtonElement>(
+        '[role="menuitem"]:not([disabled])'
+      );
+      items?.[index]?.click();
+    },
+    [contentRef]
+  );
+
   const { focusItem } = useRovingFocus({
     containerRef: contentRef,
     enabled: open,
     itemSelector: '[role="menuitem"]:not([disabled])',
     orientation: "vertical",
-    onSelect: () => setOpen(false),
+    onSelect: selectItem,
   });
 
   useEscapeKey(open, setOpen);
 
+  // Focus the first item once the portal content and its resolved position
+  // are both available; `result` flips from null on the frame after mount.
+  const focusedOnOpenRef = React.useRef(false);
   React.useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      focusedOnOpenRef.current = false;
+      return;
+    }
+    if (!result || focusedOnOpenRef.current) return;
+    focusedOnOpenRef.current = true;
     focusItem(0);
-  }, [open, focusItem]);
+  }, [open, result, focusItem]);
+
+  // Move the scale-in origin onto the trigger whenever the menu opens or
+  // flips to a different side.
+  React.useLayoutEffect(() => {
+    if (!originAware || !open || !result) {
+      setOrigin(null);
+      return;
+    }
+    const trigger = triggerRef.current;
+    const content = contentRef.current;
+    if (!trigger || !content) return;
+    const anchorRect = trigger.getBoundingClientRect();
+    const contentRect = content.getBoundingClientRect();
+    const next = originToCss(
+      computeTransformOrigin(
+        {
+          left: anchorRect.left,
+          top: anchorRect.top,
+          width: anchorRect.width,
+          height: anchorRect.height,
+        },
+        {
+          left: result.left,
+          top: result.top,
+          width: contentRect.width,
+          height: contentRect.height,
+        }
+      )
+    );
+    setOrigin(next);
+  }, [originAware, open, result, triggerRef, contentRef]);
+
+  // Restore focus to the trigger after the menu closes.
+  React.useEffect(() => {
+    if (open) {
+      wasOpenRef.current = true;
+      return;
+    }
+    if (!wasOpenRef.current) return;
+    wasOpenRef.current = false;
+    const active = document.activeElement;
+    if (!active || active === document.body) {
+      triggerRef.current?.focus();
+    }
+  }, [open, triggerRef]);
 
   React.useEffect(() => {
     if (!open) return;
@@ -216,12 +308,18 @@ export function DropdownMenuContent({
         ref={contentRef}
         role="menu"
         aria-orientation="vertical"
-        style={{
-          left: result?.left ?? 0,
-          top: result?.top ?? 0,
-          visibility: result ? "visible" : "hidden",
-          pointerEvents: result ? "auto" : "none",
-        }}
+        data-placement={result?.placement}
+        style={
+          {
+            left: result?.left ?? 0,
+            top: result?.top ?? 0,
+            visibility: result ? "visible" : "hidden",
+            pointerEvents: result ? "auto" : "none",
+            ...(origin
+              ? { "--floating-origin": origin, transformOrigin: origin }
+              : null),
+          } as React.CSSProperties
+        }
         className={cn("min-w-56 p-1.5", className)}
         {...props}
       >

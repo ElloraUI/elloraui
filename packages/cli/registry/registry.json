@@ -2,7 +2,7 @@
   "name": "elloraui",
   "version": "0.3.0",
   "homepage": "https://elloraui.com",
-  "generatedAt": "2026-12-21T03:16:02.658Z",
+  "generatedAt": "2026-12-22T13:29:56.153Z",
   "styles": "styles",
   "items": [
     {
@@ -107,19 +107,24 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "A binary toggle. Screen-reader friendly with a smooth thumb motion.",
+      "description": "A binary toggle with press squash, travel stretch and a lightly sprung thumb. Screen-reader friendly.",
       "category": "Forms",
       "dependencies": [
         "class-variance-authority",
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
       "files": [
         "components/ui/switch.tsx",
         "components/ui/ellora/lib/a11y.ts",
         "components/ui/ellora/lib/cn.ts",
         "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/physics.ts",
+        "components/ui/ellora/lib/spatial.ts",
         "components/ui/ellora/lib/variants.ts"
       ]
     },
@@ -282,7 +287,9 @@
         "clsx",
         "tailwind-merge"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
       "files": [
         "components/ui/dropdown-menu.tsx",
         "components/ui/ellora/lib/a11y.ts",
@@ -291,6 +298,7 @@
         "components/ui/ellora/lib/menu.ts",
         "components/ui/ellora/lib/motion.ts",
         "components/ui/ellora/lib/overlay.tsx",
+        "components/ui/ellora/lib/physics.ts",
         "components/ui/ellora/lib/position.ts"
       ]
     },
@@ -984,8 +992,11 @@
       ],
       "registryDependencies": [],
       "files": [
+        "components/ui/background-webgl.ts",
         "components/ui/dither-background-webgl.ts",
         "components/ui/dither-background.tsx",
+        "components/ui/ellora/lib/background-runtime.ts",
+        "components/ui/ellora/lib/background-theme.ts",
         "components/ui/ellora/lib/cn.ts",
         "components/ui/ellora/lib/motion.ts"
       ]
@@ -1008,11 +1019,14 @@
         "spinner"
       ],
       "files": [
+        "components/ui/background-webgl.ts",
         "components/ui/button.tsx",
         "components/ui/dither-background-webgl.ts",
         "components/ui/dither-background.tsx",
         "components/ui/hero-dither.tsx",
         "components/ui/spinner.tsx",
+        "components/ui/ellora/lib/background-runtime.ts",
+        "components/ui/ellora/lib/background-theme.ts",
         "components/ui/ellora/lib/cn.ts",
         "components/ui/ellora/lib/focus-ring.ts",
         "components/ui/ellora/lib/motion.ts",
@@ -1292,7 +1306,7 @@
       "name": "sliding-tabs",
       "type": "registry:ui",
       "title": "Sliding Tabs",
-      "description": "A tablist with a shared underline or pill indicator that follows hover and settles back to the active tab.",
+      "description": "A tablist with one shared indicator that follows hover, scrubs with drag, stretches with velocity and snaps to a tab.",
       "category": "Navigation",
       "dependencies": [
         "clsx",
@@ -1306,7 +1320,9 @@
         "components/ui/ellora/lib/a11y.ts",
         "components/ui/ellora/lib/cn.ts",
         "components/ui/ellora/lib/focus-ring.ts",
-        "components/ui/ellora/lib/motion.ts"
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/physics.ts",
+        "components/ui/ellora/lib/spatial.ts"
       ]
     },
     {
@@ -1422,7 +1438,7 @@
       "name": "magnetic-button",
       "type": "registry:ui",
       "title": "Magnetic Button",
-      "description": "A Button that leans toward the pointer within a radius and springs back, with a slightly stronger inner label.",
+      "description": "A Button that leans toward the pointer within a radius, springs back with overshoot and disables itself on touch or reduced motion.",
       "category": "Actions",
       "dependencies": [
         "class-variance-authority",
@@ -1442,6 +1458,8 @@
         "components/ui/ellora/lib/focus-ring.ts",
         "components/ui/ellora/lib/motion-engine.ts",
         "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/physics.ts",
+        "components/ui/ellora/lib/spatial.ts",
         "components/ui/ellora/lib/variants.ts"
       ]
     },
@@ -1468,7 +1486,7 @@
       "name": "hold-to-confirm-button",
       "type": "registry:ui",
       "title": "Hold to Confirm Button",
-      "description": "Press and hold on pointer or keyboard to confirm a destructive action, with linear progress, fast reverse and success state.",
+      "description": "Press and hold on pointer or keyboard to confirm a destructive action, with progressbar semantics, stable width and fast reverse.",
       "category": "Actions",
       "dependencies": [
         "clsx",
@@ -1482,7 +1500,10 @@
         "components/ui/hold-to-confirm-button.tsx",
         "components/ui/ellora/lib/a11y.ts",
         "components/ui/ellora/lib/cn.ts",
-        "components/ui/ellora/lib/focus-ring.ts"
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/physics.ts",
+        "components/ui/ellora/lib/spatial.ts"
       ]
     },
     {
@@ -1584,6 +1605,7 @@
         "components/ui/ellora/lib/menu.ts",
         "components/ui/ellora/lib/motion.ts",
         "components/ui/ellora/lib/overlay.tsx",
+        "components/ui/ellora/lib/physics.ts",
         "components/ui/ellora/lib/position.ts",
         "components/ui/ellora/lib/variants.ts"
       ]
@@ -1646,8 +1668,11 @@
       ],
       "registryDependencies": [],
       "files": [
+        "components/ui/globe-arcs-math.ts",
         "components/ui/globe-canvas.tsx",
+        "components/ui/globe-fallback.tsx",
         "components/ui/globe.tsx",
+        "components/ui/ellora/lib/background-theme.ts",
         "components/ui/ellora/lib/cn.ts",
         "components/ui/ellora/lib/motion-engine.ts",
         "components/ui/ellora/lib/motion.ts",
@@ -1732,6 +1757,152 @@
         "components/ui/ellora/lib/motion-engine.ts",
         "components/ui/ellora/lib/motion.ts",
         "components/ui/ellora/lib/spatial.ts"
+      ]
+    },
+    {
+      "name": "button-to-progress",
+      "type": "registry:ui",
+      "title": "Button to Progress",
+      "description": "A button that becomes its own determinate progress bar, with a stable width, percentage readout and Escape cancel.",
+      "category": "Actions",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "button",
+        "motion-tokens",
+        "spinner"
+      ],
+      "files": [
+        "components/ui/button-to-progress.tsx",
+        "components/ui/button.tsx",
+        "components/ui/spinner.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/spatial.ts",
+        "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "liquid-heart",
+      "type": "registry:ui",
+      "title": "Liquid Heart",
+      "description": "A like toggle whose heart fills with a slow two-part liquid wave on a spring, then drains when unliked.",
+      "category": "Actions",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
+      "files": [
+        "components/ui/liquid-heart.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/physics.ts",
+        "components/ui/ellora/lib/spatial.ts"
+      ]
+    },
+    {
+      "name": "origin-aware-menu",
+      "type": "registry:ui",
+      "title": "Origin-Aware Menu",
+      "description": "A dropdown menu that scales out of the exact trigger point, flips to stay in view and returns focus when dismissed.",
+      "category": "Navigation",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "dropdown-menu",
+        "motion-tokens"
+      ],
+      "files": [
+        "components/ui/dropdown-menu.tsx",
+        "components/ui/origin-aware-menu.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/menu.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/overlay.tsx",
+        "components/ui/ellora/lib/physics.ts",
+        "components/ui/ellora/lib/position.ts"
+      ]
+    },
+    {
+      "name": "search-expand",
+      "type": "registry:ui",
+      "title": "Search Expand",
+      "description": "A compact search field that unrolls its full width with clip-path on focus, with hotkey, clear and Escape collapse.",
+      "category": "Navigation",
+      "dependencies": [
+        "clsx",
+        "lucide-react",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
+      "files": [
+        "components/ui/search-expand.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/overlay.tsx"
+      ]
+    },
+    {
+      "name": "velocity-tilt",
+      "type": "registry:ui",
+      "title": "Velocity Tilt",
+      "description": "A card that leans with smoothed pointer velocity and springs upright when the pointer stops or leaves.",
+      "category": "Cards",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
+      "files": [
+        "components/ui/velocity-tilt.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/physics.ts",
+        "components/ui/ellora/lib/spatial.ts"
+      ]
+    },
+    {
+      "name": "skeleton-handoff",
+      "type": "registry:ui",
+      "title": "Skeleton Handoff",
+      "description": "Cross-fades a skeleton into real content inside one stable grid cell, with inert loading state and polite announcements.",
+      "category": "Feedback",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens",
+        "skeleton"
+      ],
+      "files": [
+        "components/ui/skeleton-handoff.tsx",
+        "components/ui/skeleton.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/variants.ts"
       ]
     },
     {

@@ -6,6 +6,9 @@ import { HeroAurora } from "../src/components/hero-aurora";
 import { HeroFlowField } from "../src/components/hero-flow-field";
 import { HeroGridSpotlight } from "../src/components/hero-grid-spotlight";
 import { HeroHalftone } from "../src/components/hero-halftone";
+import { HeroLiquidGradient } from "../src/components/hero-liquid-gradient";
+import { HeroMetaballs } from "../src/components/hero-metaballs";
+import { HeroRipple } from "../src/components/hero-ripple";
 
 beforeEach(() => {
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
@@ -56,6 +59,39 @@ const heroCases = [
       trail: "in motion.",
     },
     customHeading: "Marks that breathe. Pattern in motion.",
+  },
+  {
+    name: "HeroLiquidGradient",
+    Component: HeroLiquidGradient,
+    defaultHeading: "Colour that settles. Liquid without noise.",
+    customTitle: {
+      lead: "Soft tones behind.",
+      highlight: "Clarity",
+      trail: "in front.",
+    },
+    customHeading: "Soft tones behind. Clarity in front.",
+  },
+  {
+    name: "HeroMetaballs",
+    Component: HeroMetaballs,
+    defaultHeading: "Many bodies. One field, drawn in ink.",
+    customTitle: {
+      lead: "Shapes in common.",
+      highlight: "Surface",
+      trail: "at the edges.",
+    },
+    customHeading: "Shapes in common. Surface at the edges.",
+  },
+  {
+    name: "HeroRipple",
+    Component: HeroRipple,
+    defaultHeading: "A quiet grid, bent by gesture.",
+    customTitle: {
+      lead: "Rules held still.",
+      highlight: "Waves",
+      trail: "pass through.",
+    },
+    customHeading: "Rules held still. Waves pass through.",
   },
 ] as const;
 

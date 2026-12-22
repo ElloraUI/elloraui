@@ -22,9 +22,12 @@ import {
   StatsCard,
   TiltCard,
   ProductCard,
+  VelocityTilt,
 } from "@elloraui/ui";
 
 import { Aperture, Code2, Link2 } from "lucide-react";
+
+import { releaseSummary } from "./velocity-tilt.data";
 
 /* ------------------------------------------------------------------ */
 /* Card (foundation)                                                  */
@@ -465,5 +468,38 @@ export function ProductCardMinimal() {
       price="$19/mo"
       category="Starter plan"
     />
+  );
+}
+/* ------------------------------------------------------------------ */
+/* VelocityTilt                                                       */
+/* ------------------------------------------------------------------ */
+
+export function VelocityTiltDemo() {
+  return (
+    <VelocityTilt className="w-full max-w-sm">
+      <div className="flex items-center justify-between gap-3">
+        <Badge variant="soft">v{releaseSummary.version}</Badge>
+        <span className="text-xs text-faint">{releaseSummary.date}</span>
+      </div>
+      <h3 className="mt-4 text-base font-medium tracking-tight text-foreground">
+        {releaseSummary.title}
+      </h3>
+      <p className="mt-1.5 text-sm leading-6 text-muted">
+        {releaseSummary.summary}
+      </p>
+      <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-4">
+        {releaseSummary.stats.map((stat) => (
+          <div key={stat.label}>
+            <dt className="text-xs text-faint">{stat.label}</dt>
+            <dd className="mt-0.5 font-mono text-sm tabular-nums text-foreground">
+              {stat.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-4 text-xs text-faint">
+        Flick the pointer across the card; stop to let it settle upright.
+      </p>
+    </VelocityTilt>
   );
 }

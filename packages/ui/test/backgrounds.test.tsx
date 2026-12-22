@@ -6,9 +6,18 @@ import { AuroraBackground } from "../src/components/aurora-background";
 import { FlowFieldBackground } from "../src/components/flow-field-background";
 import { GridSpotlightBackground } from "../src/components/grid-spotlight-background";
 import { HalftoneBackground } from "../src/components/halftone-background";
+import { LiquidGradientBackground } from "../src/components/liquid-gradient-background";
+import { MetaballsBackground } from "../src/components/metaballs-background";
+import { RippleBackground } from "../src/components/ripple-background";
 
 const EDGE_MASK =
   "radial-gradient(ellipse 86% 78% at 50% 46%, black 42%, transparent 100%)";
+
+/** DOM children excluding the hidden colour probe used to resolve tokens. */
+const domChildren = (element: Element) =>
+  Array.from(element.children).filter(
+    (child) => !child.hasAttribute("data-color-probe")
+  );
 
 describe("AuroraBackground", () => {
   it("renders decorative drifting layers and content above them", () => {
@@ -291,5 +300,293 @@ describe("HalftoneBackground", () => {
     );
 
     expect(screen.getByTestId("field").children).toHaveLength(1);
+  });
+});
+
+describe("LiquidGradientBackground", () => {
+  beforeEach(() => {
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+  });
+
+  it("renders a decorative canvas, static fallback and safe scrim behind content", () => {
+    const ref = createRef<HTMLDivElement>();
+
+    render(
+      <LiquidGradientBackground
+        ref={ref}
+        data-testid="field"
+        className="custom-liquid"
+      >
+        <span>Content above the gradient</span>
+      </LiquidGradientBackground>
+    );
+
+    const field = screen.getByTestId("field");
+    const canvas = field.querySelector("canvas");
+    const fallback = field.querySelector("[data-liquid-fallback]");
+    const content = screen.getByText("Content above the gradient");
+
+    expect(ref.current).toBe(field);
+    expect(field).toHaveClass(
+      "relative",
+      "isolate",
+      "overflow-hidden",
+      "custom-liquid"
+    );
+    expect(canvas).toHaveAttribute("aria-hidden", "true");
+    expect(canvas).toHaveClass(
+      "pointer-events-none",
+      "absolute",
+      "inset-0",
+      "h-full",
+      "w-full"
+    );
+    expect(fallback).toHaveAttribute("aria-hidden", "true");
+    expect(fallback).toHaveClass(
+      "pointer-events-none",
+      "absolute",
+      "inset-0",
+      "h-full",
+      "w-full"
+    );
+    expect(fallback?.style.maskImage).toBe(EDGE_MASK);
+    expect(fallback?.getAttribute("style")).toContain("radial-gradient");
+    expect(content.parentElement).toHaveClass("relative", "z-10");
+    // fallback, canvas, scrim, content
+    expect(domChildren(field)).toHaveLength(4);
+  });
+
+  it("spreads native props, clamps values and hides optional layers", () => {
+    const { rerender } = render(
+      <LiquidGradientBackground
+        data-testid="field"
+        aria-label="Decorative liquid gradient"
+        role="img"
+        colors={["#0a0a0b"]}
+        speed={99}
+        scale={-4}
+        grain={9}
+        distortion={-2}
+      />
+    );
+
+    const field = screen.getByTestId("field");
+    expect(field).toHaveAttribute("aria-label", "Decorative liquid gradient");
+    expect(field).toHaveAttribute("role", "img");
+
+    const parent = field.parentElement!;
+    fireEvent.pointerMove(parent, { clientX: 12, clientY: 18 });
+    fireEvent.pointerLeave(parent);
+
+    rerender(
+      <LiquidGradientBackground
+        data-testid="field"
+        disableAnimation
+        contentSafe={false}
+        enableMouseInteraction={false}
+      />
+    );
+
+    const next = screen.getByTestId("field");
+    expect(domChildren(next)).toHaveLength(2);
+    expect(next.querySelector("[data-liquid-fallback]")).not.toBeNull();
+  });
+
+  it("keeps the static fallback under reduced motion", () => {
+    vi.spyOn(window, "matchMedia").mockImplementation(
+      (query: string) =>
+        ({
+          matches: query.includes("prefers-reduced-motion"),
+          media: query,
+          onchange: null,
+          addListener: () => {},
+          removeListener: () => {},
+          addEventListener: () => {},
+          removeEventListener: () => {},
+          dispatchEvent: () => false,
+        }) as MediaQueryList
+    );
+
+    render(
+      <LiquidGradientBackground data-testid="field" className="h-64" />
+    );
+
+    const field = screen.getByTestId("field");
+    const canvas = field.querySelector("canvas");
+    const fallback = field.querySelector<HTMLElement>(
+      "[data-liquid-fallback]"
+    );
+    expect(canvas?.style.visibility).toBe("hidden");
+    expect(fallback?.style.visibility).toBe("");
+  });
+});
+
+describe("MetaballsBackground", () => {
+  beforeEach(() => {
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+  });
+
+  it("renders ink-like blobs on canvas with a flat CSS fallback", () => {
+    const ref = createRef<HTMLDivElement>();
+
+    render(
+      <MetaballsBackground
+        ref={ref}
+        data-testid="field"
+        className="custom-metaballs"
+        colors={["var(--background)", "var(--foreground)"]}
+      >
+        <span>Content above the bodies</span>
+      </MetaballsBackground>
+    );
+
+    const field = screen.getByTestId("field");
+    const canvas = field.querySelector("canvas");
+    const fallback = field.querySelector("[data-metaballs-fallback]");
+    const content = screen.getByText("Content above the bodies");
+
+    expect(ref.current).toBe(field);
+    expect(field).toHaveClass(
+      "relative",
+      "isolate",
+      "overflow-hidden",
+      "custom-metaballs"
+    );
+    expect(canvas).toHaveAttribute("aria-hidden", "true");
+    expect(canvas).toHaveClass(
+      "pointer-events-none",
+      "absolute",
+      "inset-0",
+      "h-full",
+      "w-full"
+    );
+    expect(fallback).toHaveAttribute("aria-hidden", "true");
+    expect(fallback?.style.maskImage).toBe(EDGE_MASK);
+    expect(fallback?.getAttribute("style")).toContain("radial-gradient");
+    expect(content.parentElement).toHaveClass("relative", "z-10");
+    expect(domChildren(field)).toHaveLength(4);
+  });
+
+  it("spreads native attributes and tolerates clamped values", () => {
+    const { rerender } = render(
+      <MetaballsBackground
+        data-testid="field"
+        aria-label="Decorative ink field"
+        count={99}
+        colors={["#fafafa", "#111111", "#d97706"]}
+        speed={-10}
+        threshold={10}
+        smoothness={0}
+      />
+    );
+
+    const field = screen.getByTestId("field");
+    expect(field).toHaveAttribute("aria-label", "Decorative ink field");
+
+    const parent = field.parentElement!;
+    fireEvent.pointerMove(parent, { clientX: 24, clientY: 30 });
+    fireEvent.pointerLeave(parent);
+
+    rerender(
+      <MetaballsBackground
+        data-testid="field"
+        count={4}
+        disableAnimation
+        contentSafe={false}
+        enableMouseInteraction={false}
+      />
+    );
+
+    const next = screen.getByTestId("field");
+    expect(domChildren(next)).toHaveLength(2);
+    expect(next.querySelector("[data-metaballs-fallback]")).not.toBeNull();
+  });
+});
+
+describe("RippleBackground", () => {
+  beforeEach(() => {
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+  });
+
+  it("renders a displaced line lattice with a static CSS fallback", () => {
+    const ref = createRef<HTMLDivElement>();
+
+    render(
+      <RippleBackground
+        ref={ref}
+        data-testid="field"
+        className="custom-ripple"
+        pattern="lines"
+      >
+        <span>Content above the lattice</span>
+      </RippleBackground>
+    );
+
+    const field = screen.getByTestId("field");
+    const canvas = field.querySelector("canvas");
+    const fallback = field.querySelector("[data-ripple-fallback]");
+    const content = screen.getByText("Content above the lattice");
+
+    expect(ref.current).toBe(field);
+    expect(field).toHaveClass(
+      "relative",
+      "isolate",
+      "overflow-hidden",
+      "custom-ripple"
+    );
+    expect(canvas).toHaveAttribute("aria-hidden", "true");
+    expect(canvas).toHaveClass(
+      "pointer-events-none",
+      "absolute",
+      "inset-0",
+      "h-full",
+      "w-full"
+    );
+    expect(fallback).toHaveAttribute("aria-hidden", "true");
+    expect(fallback?.style.maskImage).toBe(EDGE_MASK);
+    expect(fallback?.getAttribute("style")).toContain("repeating-linear-gradient");
+    expect(content.parentElement).toHaveClass("relative", "z-10");
+    expect(domChildren(field)).toHaveLength(4);
+  });
+
+  it("switches to dots, spreads native props and tolerates clamped values", () => {
+    const { rerender } = render(
+      <RippleBackground
+        data-testid="field"
+        aria-label="Decorative ripple grid"
+        pattern="dots"
+        damping={99}
+        waveSpeed={-4}
+        maxRipples={99}
+        color="var(--foreground)"
+        backgroundColor="var(--background)"
+      />
+    );
+
+    const field = screen.getByTestId("field");
+    expect(field).toHaveAttribute("aria-label", "Decorative ripple grid");
+
+    const fallback = field.querySelector<HTMLElement>(
+      "[data-ripple-fallback]"
+    );
+    expect(fallback?.getAttribute("style")).toContain("radial-gradient");
+
+    const parent = field.parentElement!;
+    fireEvent.pointerMove(parent, { clientX: 20, clientY: 30 });
+    fireEvent.pointerDown(parent, { clientX: 20, clientY: 30, button: 0 });
+    fireEvent.pointerLeave(parent);
+
+    rerender(
+      <RippleBackground
+        data-testid="field"
+        disableAnimation
+        contentSafe={false}
+        enableMouseInteraction={false}
+      />
+    );
+
+    const next = screen.getByTestId("field");
+    expect(domChildren(next)).toHaveLength(2);
+    expect(next.querySelector("[data-ripple-fallback]")).not.toBeNull();
   });
 });

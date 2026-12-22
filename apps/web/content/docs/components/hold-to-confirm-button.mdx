@@ -1,10 +1,12 @@
 ---
 title: Hold to Confirm Button
-description: Press and hold on pointer or keyboard to confirm a destructive action, with linear progress, fast reverse and success state.
+description: Press and hold on pointer or keyboard to confirm a destructive action, with progressbar semantics, stable width and fast reverse.
 category: Components
 ---
 
-A deliberate speed bump for irreversible actions. The fill and ring advance linearly while the press is held, reverse quickly when it is released early, and settle into a short success state. Keyboard users hold Space or Enter with the same timing.
+A deliberate speed bump for irreversible actions. The fill and a clip-path drop advance linearly while the press is held, reverse quickly when it is released early, and settle into a short success state. Keyboard users hold Space or Enter with the same timing and can press Escape to cancel.
+
+The resting label and a cancel hint share one CSS grid cell, so the button never changes width while holding, and an imperative `role="progressbar"` meter reports progress without re-rendering on every frame.
 
 <ComponentPreview stage="center" label="Hold to Confirm Button" code={`"use client";
 
@@ -50,22 +52,27 @@ import { HoldToConfirmButton } from "@elloraui/ui";
 
 ## Motion
 
-Progress is linear in time and driven by a rAF clock, because it communicates elapsed hold time rather than easing. An early release reverses with an exponential decay (about 200ms). The success state cross-fades over 200ms `--ease-out`. Reduced motion does not change the hold timing, but the progress fill can jump between frames safely.
+- Progress is linear in time and driven by a rAF clock (`progressAtTime`), because it reports elapsed hold time rather than an eased value. The fill uses `transform: scaleX()` and the drop glyph reveals with `clip-path: inset(...)` — no layout properties animate.
+- An early release reverses with an exponential decay, reaching zero quickly; the success state cross-fades with `--duration-fast`/`--ease-out` and the cancel hint swaps via opacity in the same grid cell.
+- The frame loop pauses while off-screen or the tab is hidden and resumes from the stored progress; pointer capture keeps a hold stable if the pointer leaves the button.
+- Under `prefers-reduced-motion` releasing snaps the progress back to zero instantly while hold timing stays the same.
 
 ## Keyboard
 
 | Key | Behavior |
 | --- | --- |
-| Space / Enter (hold) | Start the hold while focused; keep holding until the ring completes. |
+| Space / Enter (hold) | Start the hold while focused; keep holding until progress reaches 100%. |
 | Release | Cancel before completion and reverse the progress quickly. |
-| Esc | Cancel an in-progress hold. |
+| Escape | Cancel an in-progress hold immediately. |
+| Window blur / pointer cancel | Cancel the hold so it cannot complete while the user is away. |
 
 ## Accessibility
 
-- The control is a native button with the action label; progress is announced through a polite live region ("Keep holding", "Confirmation cancelled", and the confirmed label).
-- The ring and fill are `aria-hidden`; the live region carries the state change.
-- Pointer capture keeps the hold stable if the pointer moves outside the button; window blur and pointer cancel release it.
-- The confirmed state is visible for `resetDelay` before returning to idle, so it can be perceived without a screen reader.
+- The control is a native button with the action label; while holding it sets `aria-busy="true"` and `data-state="holding"`, and a hidden `role="progressbar"` exposes `aria-valuenow` from 0 to 100 with `aria-valuemin`/`aria-valuemax`.
+- A polite live region announces `"Keep holding"` on press, `"Confirmation cancelled"` on cancel and the confirmed label on success.
+- The fill, drop glyph and icons are `aria-hidden`; state is never conveyed by color alone, and the width is stable so focus does not jump.
+- Pointer capture keeps the hold stable if the pointer moves outside the button; window blur, pointer cancel, out-of-view and Escape release it.
+- Once confirmed, `aria-busy` clears and the confirmed state is visible for `resetDelay` before returning to idle so it can be perceived without a screen reader.
 
 ## Props
 
@@ -115,6 +122,12 @@ Progress is linear in time and driven by a rAF clock, because it communicates el
 />
 
 Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Responsive
+
+- The button is 44px tall (`h-11`) with horizontal padding and fits narrow 320px layouts; the grid-stacked labels keep its width equal to the widest state.
+- Keep `label` and `confirmedLabel` short (under ~28 characters) so the resting button stays comfortable on phones; longer copy wraps within the button without shifting layout.
+- Pointer events use pointer capture so touch drags off the button cancel safely; the drop/fill visuals respect light and dark semantic tokens.
 
 ## Credits
 

@@ -1,0 +1,136 @@
+---
+title: Liquid Heart
+description: A like toggle whose heart fills with a slow two-part liquid wave on a spring, then drains when unliked.
+category: Components
+---
+
+`LiquidHeart` is a like toggle with a small physics moment: an SVG heart clipped to its own outline fills from the bottom with a slow repeating wave when pressed. The wave rides a lightly underdamped spring up into the heart, overshoots slightly, and drains back out when unliked.
+
+Everything is one small inline SVG — no images, no extra libraries, and only SVG `transform` attributes animate. The loop pauses while the button is off-screen or the browser tab is hidden, and stops completely when the heart is dry.
+
+<ComponentPreview stage="center" label="Liquid Heart" code={`"use client";
+
+import * as React from "react";
+import { LiquidHeart } from "@elloraui/ui";
+
+export function Helpful() {
+  const [liked, setLiked] = React.useState(false);
+
+  return (
+    <LiquidHeart
+      liked={liked}
+      onLikedChange={setLiked}
+      count={liked ? 129 : 128}
+      label="Like"
+    />
+  );
+}`} filename="liquid-heart-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Actions.LiquidHeartDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="liquid-heart" />
+
+## Usage
+
+```tsx
+import { LiquidHeart } from "@elloraui/ui";
+
+const [liked, setLiked] = React.useState(false);
+
+<LiquidHeart
+  liked={liked}
+  onLikedChange={setLiked}
+  count={liked ? 129 : 128}
+  label="Like"
+/>
+```
+
+Use it uncontrolled with `defaultLiked` for simple cases, or controlled with `liked` and `onLikedChange` when the server owns the count. The count is optional; omit it for an icon-only toggle. The heart inherits `currentColor`, so it stays on the monochrome accent in both themes.
+
+## Motion
+
+- The liquid body is a repeating wave path inside a `<clipPath>` of the heart outline. Its vertical rise and horizontal drift are SVG `transform` translations, so layout and paint stay contained to the glyph.
+- The fill height uses a lightly underdamped spring (`stiffness: 190`, `damping: 15`) for a soft settle; the like state also adds a small `scale(1.05)` transition on the heart using the standard duration token.
+- Under `prefers-reduced-motion` the wave stops and the heart snaps to a static filled or outlined state. The frame loop pauses off-screen and on hidden tabs and cleans up on unmount.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Enter / Space | Toggle the liked state. |
+
+The control is a native toggle button with `aria-pressed`, so it participates in normal tab order and form-style keyboard expectations.
+
+## Accessibility
+
+- Native `<button type="button">` with `aria-pressed={liked}`; the accessible name stays `"Like"` while pressed rather than swapping to an action verb.
+- When `count` is provided the label includes it, e.g. `"Like, 128 likes"`, with singular/plural handling.
+- A polite live region announces `"Liked"` and `"Like removed"`.
+- The heart glyph is `aria-hidden`; state is never communicated by color alone. Hover, focus and pressed borders keep at least 3:1 contrast with the surface.
+
+## Responsive
+
+- The button is at least 44 × 44px at every size (`h-11 min-w-11`), so it meets touch target guidance on phones.
+- Heart sizes are `sm` (20px), `md` (28px) and `lg` (36px); the count uses tabular numerals so digits do not shift the pill width.
+- The control is intentionally compact and works at 320px as an icon-only button; pair it with your own metadata text when space allows.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "liked",
+      type: "boolean",
+      description: "Controlled liked state.",
+    },
+    {
+      name: "defaultLiked",
+      type: "boolean",
+      default: "false",
+      description: "Initial liked state when uncontrolled.",
+    },
+    {
+      name: "onLikedChange",
+      type: "(liked: boolean) => void",
+      description: "Called with the next liked state when the heart toggles.",
+    },
+    {
+      name: "count",
+      type: "number",
+      description: "Optional count rendered next to the heart and included in the accessible label.",
+    },
+    {
+      name: "label",
+      type: "string",
+      default: "\"Like\"",
+      description: "Accessible action name.",
+    },
+    {
+      name: "size",
+      type: "\"sm\" | \"md\" | \"lg\"",
+      default: "\"md\"",
+      description: "Size of the heart glyph.",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      description: "Disable the toggle.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the button with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts native button attributes (`id`, `aria-*`, `data-*` and event handlers) except `children`, `type` and `onChange`.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

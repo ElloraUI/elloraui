@@ -1,11 +1,15 @@
 /**
  * Minimal raw-WebGL renderer for `DitherBackground`.
  *
- * This file is intentionally dependency-free: it compiles one full-screen
- * triangle and one fragment shader (WebGL2 first, WebGL1 as a fallback),
- * exposes the uniforms the dithered wave field needs, and owns the GL
- * resources cleanly. React and DOM concerns stay in the component.
+ * The full-screen triangle, shader compile/link, uniform lookups and resize
+ * handling live in `background-webgl.ts`; this file supplies only the
+ * ordered-dither fragment program and its typed option mapping.
  */
+
+import {
+  createFullscreenRenderer,
+  type FullscreenRenderer,
+} from "./background-webgl";
 
 export type DitherColor = readonly [number, number, number];
 
@@ -60,12 +64,6 @@ export interface DitherRenderer {
   /** Delete every GL object created by this renderer. */
   dispose(): void;
 }
-
-const VERTEX_BODY = `attribute vec2 aPosition;
-void main() {
-  gl_Position = vec4(aPosition, 0.0, 1.0);
-}
-`;
 
 const FRAGMENT_BODY = `
 uniform vec2 uResolution;
@@ -138,7 +136,7 @@ vec3 linearToSrgb(vec3 c) {
   return mix(low, high, step(vec3(0.0031308), clamped));
 }
 
-vec4 renderDither(vec2 fragCoord) {
+vec4 render(vec2 fragCoord) {
   vec2 resolution = max(uResolution, vec2(1.0));
   vec2 uv = fragCoord / resolution;
   float aspect = resolution.x / resolution.y;
@@ -213,99 +211,6 @@ vec4 renderDither(vec2 fragCoord) {
 }
 `;
 
-function vertexSource(webgl2: boolean): string {
-  return webgl2
-    ? `#version 300 es
-in vec2 aPosition;
-void main() {
-  gl_Position = vec4(aPosition, 0.0, 1.0);
-}
-`
-    : VERTEX_BODY;
-}
-
-function fragmentSource(webgl2: boolean): string {
-  const precision = webgl2
-    ? "precision highp float;"
-    : `#ifdef GL_FRAGMENT_PRECISION_HIGH
-precision highp float;
-#else
-precision mediump float;
-#endif`;
-  const output = webgl2 ? "out vec4 outColor;\n" : "";
-  const main = webgl2
-    ? "outColor = renderDither(gl_FragCoord.xy);"
-    : "gl_FragColor = renderDither(gl_FragCoord.xy);";
-  const version = webgl2 ? "#version 300 es\n" : "";
-
-  return `${version}${precision}
-${output}${FRAGMENT_BODY}
-void main() {
-  ${main}
-}
-`;
-}
-
-type GL = WebGLRenderingContext | WebGL2RenderingContext;
-
-function compileShader(
-  gl: GL,
-  type: number,
-  source: string
-): WebGLShader | null {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    gl.deleteShader(shader);
-    return null;
-  }
-
-  return shader;
-}
-
-function createProgram(gl: GL, webgl2: boolean): WebGLProgram | null {
-  const vertex = compileShader(gl, gl.VERTEX_SHADER, vertexSource(webgl2));
-  if (!vertex) return null;
-
-  const fragment = compileShader(
-    gl,
-    gl.FRAGMENT_SHADER,
-    fragmentSource(webgl2)
-  );
-  if (!fragment) {
-    gl.deleteShader(vertex);
-    return null;
-  }
-
-  const program = gl.createProgram();
-  if (!program) {
-    gl.deleteShader(vertex);
-    gl.deleteShader(fragment);
-    return null;
-  }
-
-  gl.attachShader(program, vertex);
-  gl.attachShader(program, fragment);
-  gl.linkProgram(program);
-
-  // Shaders can be detached/deleted once linked; the program keeps them.
-  gl.detachShader(program, vertex);
-  gl.detachShader(program, fragment);
-  gl.deleteShader(vertex);
-  gl.deleteShader(fragment);
-
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    gl.deleteProgram(program);
-    return null;
-  }
-
-  return program;
-}
-
 const UNIFORM_NAMES = [
   "uResolution",
   "uTime",
@@ -323,154 +228,72 @@ const UNIFORM_NAMES = [
   "uMaxIntensity",
 ] as const;
 
-type UniformName = (typeof UNIFORM_NAMES)[number];
-
-type UniformMap = Partial<Record<UniformName, WebGLUniformLocation | null>>;
-
 export function createDitherRenderer(
   canvas: HTMLCanvasElement
 ): DitherRenderer | null {
-  const attributes: WebGLContextAttributes = {
-    alpha: false,
-    antialias: false,
-    depth: false,
-    stencil: false,
-    premultipliedAlpha: false,
-    preserveDrawingBuffer: false,
-  };
-
-  let gl: GL | null = null;
-  let webgl2 = false;
-
-  try {
-    const context2d = canvas.getContext("webgl2", attributes) as
-      | WebGL2RenderingContext
-      | null;
-    if (context2d) {
-      gl = context2d;
-      webgl2 = true;
+  const fullscreen: FullscreenRenderer | null = createFullscreenRenderer(
+    canvas,
+    {
+      fragmentBody: FRAGMENT_BODY,
+      uniformNames: UNIFORM_NAMES,
     }
-  } catch {
-    gl = null;
-  }
-
-  if (!gl) {
-    try {
-      gl = canvas.getContext("webgl", attributes) as
-        | WebGLRenderingContext
-        | null;
-    } catch {
-      gl = null;
-    }
-  }
-
-  if (!gl) return null;
-
-  const context: GL = gl;
-  const program = createProgram(context, webgl2);
-  if (!program) return null;
-
-  const buffer = context.createBuffer();
-  if (!buffer) {
-    context.deleteProgram(program);
-    return null;
-  }
-
-  const attribute = context.getAttribLocation(program, "aPosition");
-  if (attribute < 0) {
-    context.deleteBuffer(buffer);
-    context.deleteProgram(program);
-    return null;
-  }
-
-  context.bindBuffer(context.ARRAY_BUFFER, buffer);
-  context.bufferData(
-    context.ARRAY_BUFFER,
-    new Float32Array([-1, -1, 3, -1, -1, 3]),
-    context.STATIC_DRAW
   );
-
-  context.disable(context.DEPTH_TEST);
-  context.disable(context.BLEND);
-  context.disable(context.CULL_FACE);
-  context.useProgram(program);
-  context.enableVertexAttribArray(attribute);
-  context.vertexAttribPointer(attribute, 2, context.FLOAT, false, 0, 0);
-
-  const uniforms: UniformMap = {};
-  for (const name of UNIFORM_NAMES) {
-    uniforms[name] = context.getUniformLocation(program, name);
-  }
+  if (!fullscreen) return null;
 
   let disposed = false;
-
-  function uniform1f(name: UniformName, value: number) {
-    const location = uniforms[name];
-    if (location) context.uniform1f(location, value);
-  }
-
-  function uniform2f(name: UniformName, x: number, y: number) {
-    const location = uniforms[name];
-    if (location) context.uniform2f(location, x, y);
-  }
-
-  function uniform3f(name: UniformName, color: DitherColor) {
-    const location = uniforms[name];
-    if (location) context.uniform3f(location, color[0], color[1], color[2]);
-  }
 
   return {
     resize(cssWidth, cssHeight, dpr, pixelSize) {
       if (disposed) return { width: 1, height: 1 };
 
       const cell = Math.max(1, pixelSize || 1);
-      const safeDpr = Math.min(Math.max(dpr || 1, 1), 2);
-      const width = Math.max(1, Math.round((cssWidth * safeDpr) / cell));
-      const height = Math.max(1, Math.round((cssHeight * safeDpr) / cell));
-
-      if (canvas.width !== width) canvas.width = width;
-      if (canvas.height !== height) canvas.height = height;
-
-      context.viewport(0, 0, width, height);
-      uniform2f("uResolution", width, height);
-      uniform1f("uPixelSize", cell);
-
-      return { width, height };
+      const size = fullscreen.resize(cssWidth, cssHeight, dpr, 1 / cell);
+      fullscreen.setUniform1f("uPixelSize", cell);
+      return size;
     },
 
     setOptions(options) {
       if (disposed) return;
 
-      uniform3f("uWaveColor", options.waveColor);
-      uniform3f("uHighlightColor", options.highlightColor);
-      uniform3f("uBackgroundColor", options.backgroundColor);
-      uniform1f("uColorNum", options.colorNum);
-      uniform1f("uPixelSize", options.pixelSize);
-      uniform1f("uWaveSpeed", options.waveSpeed);
-      uniform1f("uWaveFrequency", options.waveFrequency);
-      uniform1f("uWaveAmplitude", options.waveAmplitude);
-      uniform2f("uMouse", options.mouseX, options.mouseY);
-      uniform1f("uMouseRadius", options.mouseRadius);
-      uniform1f("uContentSafe", options.contentSafe ? 1 : 0);
-      uniform1f("uMaxIntensity", options.maxIntensity);
+      fullscreen.setUniform3f(
+        "uWaveColor",
+        options.waveColor[0],
+        options.waveColor[1],
+        options.waveColor[2]
+      );
+      fullscreen.setUniform3f(
+        "uHighlightColor",
+        options.highlightColor[0],
+        options.highlightColor[1],
+        options.highlightColor[2]
+      );
+      fullscreen.setUniform3f(
+        "uBackgroundColor",
+        options.backgroundColor[0],
+        options.backgroundColor[1],
+        options.backgroundColor[2]
+      );
+      fullscreen.setUniform1f("uColorNum", options.colorNum);
+      fullscreen.setUniform1f("uPixelSize", options.pixelSize);
+      fullscreen.setUniform1f("uWaveSpeed", options.waveSpeed);
+      fullscreen.setUniform1f("uWaveFrequency", options.waveFrequency);
+      fullscreen.setUniform1f("uWaveAmplitude", options.waveAmplitude);
+      fullscreen.setUniform2f("uMouse", options.mouseX, options.mouseY);
+      fullscreen.setUniform1f("uMouseRadius", options.mouseRadius);
+      fullscreen.setUniform1f("uContentSafe", options.contentSafe ? 1 : 0);
+      fullscreen.setUniform1f("uMaxIntensity", options.maxIntensity);
     },
 
     draw(time) {
       if (disposed) return;
-
-      uniform1f("uTime", time);
-      context.drawArrays(context.TRIANGLES, 0, 3);
+      fullscreen.setUniform1f("uTime", time);
+      fullscreen.draw();
     },
 
     dispose() {
       if (disposed) return;
       disposed = true;
-
-      if (context.isContextLost()) return;
-
-      context.disableVertexAttribArray(attribute);
-      context.deleteBuffer(buffer);
-      context.deleteProgram(program);
+      fullscreen.dispose();
     },
   };
 }

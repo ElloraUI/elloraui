@@ -1,0 +1,168 @@
+---
+title: Progressive search with SearchExpand
+description: Wire SearchExpand to a typed index, filter results as the user types, announce the count, and keep the field collapsed until someone needs it.
+updated: 2026-12-22
+order: 2
+---
+
+A search field on a marketing page or docs header is often a full input sitting in the layout, inviting a click and consuming room on every screen size. `SearchExpand` keeps the compact 11rem window and unrolls the full field with a `clip-path` transition when focused or when its hotkey is pressed. This recipe connects it to a typed index and builds a filtered results panel that behaves well with a keyboard and a screen reader.
+
+## Install
+
+```bash
+pnpm dlx @elloraui/cli add search-expand
+```
+
+`SearchExpand` has no dependency on a search library. It owns expansion, the form landmark, clear control, Escape collapse and the hotkey listener; your application owns the query and the results.
+
+## Define a small, typed index
+
+Start with a data shape your UI can filter deterministically. Keeping the index in a separate module makes it easy to replace with content generated at build time later.
+
+```ts
+// lib/search-index.ts
+export interface SearchRecord {
+  id: string;
+  title: string;
+  section: string;
+  summary: string;
+  terms: string[];
+}
+
+export const searchIndex: SearchRecord[] = [
+  {
+    id: "button",
+    title: "Button",
+    section: "Actions",
+    summary: "Variants, sizes, loading state and tactile effects.",
+    terms: ["action", "variant", "loading", "effect"],
+  },
+  {
+    id: "sliding-tabs",
+    title: "Sliding Tabs",
+    section: "Navigation",
+    summary: "A shared indicator that glides, scrubs and snaps.",
+    terms: ["tabs", "pill", "indicator", "drag"],
+  },
+  {
+    id: "dialog",
+    title: "Dialog",
+    section: "Overlays",
+    summary: "Modal focus trap, Escape dismissal and scroll lock.",
+    terms: ["modal", "focus", "overlay", "escape"],
+  },
+];
+```
+
+In a real application, generate records from your content collection so titles and summaries never drift from the pages they describe.
+
+## Connect SearchExpand
+
+Use the controlled API when the page needs the query for filtering. `onValueChange` fires on every edit; `onSubmit` fires with the trimmed query when Enter is pressed.
+
+```tsx
+"use client";
+
+import * as React from "react";
+import { SearchExpand } from "@elloraui/ui";
+import { searchIndex } from "@/lib/search-index";
+
+export function DocsSearch() {
+  const [query, setQuery] = React.useState("");
+  const normalized = query.trim().toLowerCase();
+
+  const matches = React.useMemo(() => {
+    if (!normalized) return [];
+    return searchIndex.filter((record) =>
+      [record.title, record.section, record.summary, ...record.terms].some(
+        (value) => value.toLowerCase().includes(normalized),
+      ),
+    );
+  }, [normalized]);
+
+  return (
+    <div className="w-full max-w-md">
+      <SearchExpand
+        hotkey="/"
+        value={query}
+        onValueChange={setQuery}
+        placeholder="Search components…"
+        searchLabel="Search components"
+        onSubmit={(value) => {
+          if (matches[0]) window.location.assign(`/components/${matches[0].id}`);
+        }}
+      />
+      <Results query={query} matches={matches} />
+    </div>
+  );
+}
+```
+
+`hotkey="/"` listens on the window and ignores keys typed into inputs, textareas, selects and contenteditable elements, so it will not steal a slash from another field. Pressing Escape collapses the field and blurs it; clicking outside collapses it only when the query is empty, so typed text is never lost by an accidental click.
+
+## Render results without stealing focus
+
+The results panel is a normal list below the field. Do not autofocus the first result while the user is typing: focus belongs in the search input, and arrow-key navigation between results is a separate feature you should add only alongside a proper combobox pattern. For this recipe, Tab moves from the field into the result links and Enter submits the top match.
+
+```tsx
+function Results({
+  query,
+  matches,
+}: {
+  query: string;
+  matches: SearchRecord[];
+}) {
+  if (!query.trim()) return null;
+
+  return (
+    <div className="mt-4">
+      <p role="status" aria-live="polite" className="text-xs text-muted">
+        {matches.length === 0
+          ? `No matches for “${query.trim()}”`
+          : `${matches.length} result${matches.length === 1 ? "" : "s"}`}
+      </p>
+
+      {matches.length > 0 && (
+        <ul aria-label="Search results" className="mt-2 grid gap-2">
+          {matches.map((record) => (
+            <li key={record.id}>
+              <a
+                href={`/components/${record.id}`}
+                className="block rounded-lg border border-line bg-surface px-3 py-2.5 transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+              >
+                <span className="flex items-center justify-between gap-3">
+                  <span className="text-sm font-medium text-foreground">
+                    {record.title}
+                  </span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-faint">
+                    {record.section}
+                  </span>
+                </span>
+                <span className="mt-0.5 block text-xs leading-5 text-muted">
+                  {record.summary}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+```
+
+The status line is inside the panel and uses `role="status"`, so a screen reader hears "3 results" after a pause rather than on every keystroke. The list has an accessible name and each result is a real link: middle-click, copy link and open in a new tab all work. In production, render a Next.js `<Link>` or your router's link component instead.
+
+## Keep filtering honest
+
+Three small details make the filter feel reliable:
+
+- **Normalize both sides.** Lowercase the query and trim whitespace. If your content includes accented characters, normalize them with `normalize("NFKD")` and strip combining marks on both sides.
+- **Rank before slicing.** If you cap the list at five results, rank exact title matches first, then keyword matches, then summary matches. A stable `searchScore` function makes this testable in isolation.
+- **Decide what Enter does.** Submitting a query when there are no matches should keep the field open and the user's text intact. If there is exactly one match, opening it on Enter is predictable; with several, opening the first matching result should be reflected in the visible order.
+
+## Accessibility and responsive notes
+
+`SearchExpand` renders a `<form role="search">` with an `aria-label`, an `input type="search"` named by `searchLabel`, and a clear button labelled "Clear search". The wrapped border shows a 2px focus outline around the clipped surface in both themes. The root is `w-full max-w-sm`; the collapsed window uses `min(11rem, 100%)`, so it fits a 320px viewport without overflow, and the input and clear button are 44px tall for touch.
+
+If you already have a site-wide command palette bound to ⌘K or Ctrl+K, give `SearchExpand` a different hotkey or omit `hotkey` entirely and let focus expansion do the work. Two overlapping global shortcuts are a support ticket waiting to happen.

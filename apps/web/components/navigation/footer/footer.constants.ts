@@ -7,6 +7,7 @@ export const footerSections: FooterSection[] = [
       { title: "Components", href: "/components" },
       { title: "Templates", href: "/templates" },
       { title: "Blocks", href: "/blocks" },
+      { title: "Resources", href: "/resources" },
       { title: "Roadmap", href: "/roadmap" },
       { title: "Release notes", href: "/changelog" },
     ],

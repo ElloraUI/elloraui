@@ -12,6 +12,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@elloraui/ui";
 
@@ -19,6 +20,7 @@ import { Logo } from "@/components/brand";
 import { GithubIcon } from "@/components/icons";
 import { Container } from "@/components/layout";
 import { Announcement } from "@/components/marketing/announcement/announcement";
+import { resourceHubGroups } from "@/config/resources";
 
 import { cn } from "@/lib/cn";
 
@@ -28,24 +30,6 @@ const navItems = [
   { label: "Components", href: "/components" },
   { label: "Blocks", href: "/blocks" },
   { label: "Templates", href: "/templates" },
-];
-
-const resourceItems = [
-  {
-    label: "Documentation",
-    href: "/docs",
-    description: "Guides, theming and CLI reference",
-  },
-  {
-    label: "Release notes",
-    href: "/changelog",
-    description: "What changed in each release",
-  },
-  {
-    label: "Roadmap",
-    href: "/roadmap",
-    description: "Available today and what is next",
-  },
 ];
 
 const GITHUB_URL = "https://github.com/shivamx64/elloraui";
@@ -71,10 +55,15 @@ function isActive(pathname: string, href: string): boolean {
 }
 
 function isResourceItemActive(pathname: string, href: string): boolean {
+  if (href === "/resources") {
+    return pathname === "/resources" || pathname.startsWith("/resources/");
+  }
+
   if (href === "/docs") {
     return (
       pathname.startsWith("/docs") &&
       !pathname.startsWith("/docs/components") &&
+      !pathname.startsWith("/docs/cards") &&
       !pathname.startsWith("/docs/templates") &&
       !pathname.startsWith("/docs/blocks")
     );
@@ -103,8 +92,10 @@ export function Navbar() {
 
   const isDark = mounted && resolvedTheme === "dark";
   const isMac = mounted && navigator.platform.toUpperCase().includes("MAC");
-  const resourceActive = resourceItems.some((item) =>
-    isResourceItemActive(pathname, item.href),
+  const resourceActive = resourceHubGroups.some((group) =>
+    group.links.some((link) =>
+      isResourceItemActive(pathname, link.href),
+    ),
   );
 
   useEffect(() => {
@@ -205,20 +196,37 @@ export function Navbar() {
                       />
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-64">
-                    {resourceItems.map((item) => (
-                      <DropdownMenuItem
-                        key={item.href}
-                        onSelect={() => router.push(item.href)}
-                        className="flex-col items-start gap-0.5 px-3 py-2.5"
+                  <DropdownMenuContent align="end" className="w-72">
+                    {resourceHubGroups.map((group, groupIndex) => (
+                      <div
+                        key={group.title}
+                        role="group"
+                        aria-label={group.title}
+                        className={
+                          groupIndex > 0
+                            ? "mt-1 border-t border-line pt-1"
+                            : undefined
+                        }
                       >
-                        <span className="text-[13px] font-medium">
-                          {item.label}
-                        </span>
-                        <span className="text-[11px] font-normal leading-4 text-muted">
-                          {item.description}
-                        </span>
-                      </DropdownMenuItem>
+                        <DropdownMenuLabel className="px-2.5 pb-1 pt-1.5 text-[10px] uppercase tracking-[0.14em]">
+                          {group.title}
+                        </DropdownMenuLabel>
+
+                        {group.links.map((link) => (
+                          <DropdownMenuItem
+                            key={link.href}
+                            onSelect={() => router.push(link.href)}
+                            className="flex-col items-start gap-0.5 px-2.5 py-2.5"
+                          >
+                            <span className="text-[13px] font-medium">
+                              {link.title}
+                            </span>
+                            <span className="text-[11px] font-normal leading-4 text-muted">
+                              {link.description}
+                            </span>
+                          </DropdownMenuItem>
+                        ))}
+                      </div>
                     ))}
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -334,31 +342,41 @@ export function Navbar() {
                   );
                 })}
 
-                <p className="px-3 pb-1 pt-4 text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
-                  Resources
-                </p>
+                {resourceHubGroups.map((group) => (
+                  <div
+                    key={group.title}
+                    className="mt-2 border-t border-line pt-1"
+                  >
+                    <p className="px-3 pb-1 pt-2 text-[10px] font-medium uppercase tracking-[0.16em] text-faint">
+                      {group.title}
+                    </p>
 
-                {resourceItems.map((item) => {
-                  const active = isResourceItemActive(pathname, item.href);
+                    {group.links.map((link) => {
+                      const active = isResourceItemActive(
+                        pathname,
+                        link.href,
+                      );
 
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={closeMenu}
-                      tabIndex={menuOpen ? 0 : -1}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "group flex items-center justify-between rounded-lg px-3 py-3 text-sm font-medium transition-colors",
-                        active
-                          ? "bg-soft text-foreground"
-                          : "text-muted hover:bg-soft hover:text-foreground",
-                      )}
-                    >
-                      <span>{item.label}</span>
-                    </Link>
-                  );
-                })}
+                      return (
+                        <Link
+                          key={link.href}
+                          href={link.href}
+                          onClick={closeMenu}
+                          tabIndex={menuOpen ? 0 : -1}
+                          aria-current={active ? "page" : undefined}
+                          className={cn(
+                            "group flex min-h-11 items-center justify-between rounded-lg px-3 py-3 text-sm font-medium transition-colors",
+                            active
+                              ? "bg-soft text-foreground"
+                              : "text-muted hover:bg-soft hover:text-foreground",
+                          )}
+                        >
+                          <span>{link.title}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                ))}
 
                 {/* Mobile actions */}
                 <div className="mt-4 flex items-center gap-2 border-t border-line pt-4">

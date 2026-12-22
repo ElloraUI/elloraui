@@ -128,6 +128,94 @@ function slideIntoView(
   };
 }
 
+export interface FloatingPlacementInput {
+  /** Anchor rectangle in viewport coordinates. */
+  anchor: Rect;
+  /** Floating element size. */
+  content: { width: number; height: number };
+  /** Viewport size in CSS pixels. */
+  viewport: { width: number; height: number };
+  /** Preferred placement before collision flipping. */
+  placement?: FloatingPlacement;
+  /** Gap between the anchor and the content. */
+  offset?: number;
+  /** Padding kept from the viewport edges when sliding back into view. */
+  viewportPadding?: number;
+  /** Flip to the opposite side when the preferred side is off-screen. */
+  flip?: boolean;
+}
+
+export interface FloatingPlacementResult extends FloatingResult {
+  /** Final rectangle (before rounding) in viewport coordinates. */
+  rect: Rect;
+}
+
+/**
+ * Pure placement solver: pick a side (flipping when the preferred side does
+ * not fit), clamp the result inside the viewport and apply the gap.
+ * `useFloating` and origin-aware overlays both build on this.
+ */
+export function computeFloatingPosition({
+  anchor,
+  content,
+  viewport,
+  placement = "bottom",
+  offset = 8,
+  viewportPadding = 8,
+  flip = true,
+}: FloatingPlacementInput): FloatingPlacementResult {
+  const side = sideOf(placement);
+  const parts = placement.split("-");
+  const align: Align = parts.length === 2 ? (parts[1] as Align) : "center";
+
+  let used = placement;
+  const contentRect: Rect = {
+    left: 0,
+    top: 0,
+    width: content.width,
+    height: content.height,
+  };
+  const point = anchorPoint(side, align, anchor, contentRect);
+  let rect: Rect = {
+    left: point.x,
+    top: point.y,
+    width: content.width,
+    height: content.height,
+  };
+
+  if (flip && !fits(rect, viewport, viewportPadding)) {
+    const flipped = opposite(used);
+    const altPoint = anchorPoint(sideOf(flipped), align, anchor, contentRect);
+    const altRect: Rect = {
+      left: altPoint.x,
+      top: altPoint.y,
+      width: content.width,
+      height: content.height,
+    };
+    if (fits(altRect, viewport, viewportPadding)) {
+      used = flipped;
+      rect = altRect;
+    }
+  }
+
+  if (flip) {
+    rect = slideIntoView(rect, viewport, viewportPadding);
+  }
+
+  const usedSide = sideOf(used);
+  if (usedSide === "top") rect = { ...rect, top: rect.top - offset };
+  else if (usedSide === "bottom") rect = { ...rect, top: rect.top + offset };
+  else if (usedSide === "left") rect = { ...rect, left: rect.left - offset };
+  else rect = { ...rect, left: rect.left + offset };
+
+  return {
+    left: Math.round(rect.left),
+    top: Math.round(rect.top),
+    placement: used,
+    rect,
+  };
+}
+
 /**
  * Position a fixed element relative to its anchor. Recall `result` from the
  * hook and pass its `left`/`top` to the content. Recomputes on scroll,
@@ -148,77 +236,84 @@ export function useFloating({
   const [result, setResult] = React.useState<FloatingResult | null>(null);
 
   React.useEffect(() => {
-    const anchor = anchorRef.current;
-    const content = contentRef.current;
-
-    if (!open || !anchor || !content) {
+    if (!open) {
       setResult(null);
       return;
     }
 
+    let raf: number | null = null;
+    let dispose: (() => void) | null = null;
+
     const measure = () => {
+      const anchor = anchorRef.current;
+      const content = contentRef.current;
+      if (!anchor || !content) return false;
       const anchorRect = anchor.getBoundingClientRect();
       const contentRect = content.getBoundingClientRect();
       const viewport = { width: window.innerWidth, height: window.innerHeight };
-      const { placement, offset: gap, viewportPadding: pad, flip: doFlip } = options.current;
+      const { placement, offset: gap, viewportPadding: pad, flip: doFlip } =
+        options.current;
 
-      const side = sideOf(placement);
-      const align: Align =
-        placement.split("-").length === 2
-          ? (placement.split("-")[1] as Align)
-          : "center";
-
-      let used = placement;
-      const point = anchorPoint(side, align, anchorRect, contentRect);
-      let rect: Rect = {
-        left: point.x,
-        top: point.y,
-        width: contentRect.width,
-        height: contentRect.height,
-      };
-
-      if (doFlip && !fits(rect, viewport, pad)) {
-        const flipped = opposite(used);
-        const altPoint = anchorPoint(sideOf(flipped), align, anchorRect, contentRect);
-        const altRect: Rect = {
-          left: altPoint.x,
-          top: altPoint.y,
-          width: contentRect.width,
-          height: contentRect.height,
-        };
-        if (fits(altRect, viewport, pad)) {
-          used = flipped;
-          rect = altRect;
-        }
-      }
-
-      if (doFlip) {
-        rect = slideIntoView(rect, viewport, pad);
-      }
-
-      // Apply the gap along the placement axis.
-      const usedSide = sideOf(used);
-      if (usedSide === "top") rect = { ...rect, top: rect.top - gap };
-      else if (usedSide === "bottom") rect = { ...rect, top: rect.top + gap };
-      else if (usedSide === "left") rect = { ...rect, left: rect.left - gap };
-      else rect = { ...rect, left: rect.left + gap };
+      const solved = computeFloatingPosition({
+        anchor: {
+          left: anchorRect.left,
+          top: anchorRect.top,
+          width: anchorRect.width,
+          height: anchorRect.height,
+        },
+        content: { width: contentRect.width, height: contentRect.height },
+        viewport,
+        placement,
+        offset: gap,
+        viewportPadding: pad,
+        flip: doFlip,
+      });
 
       setResult({
-        left: Math.round(rect.left),
-        top: Math.round(rect.top),
-        placement: used,
+        left: solved.left,
+        top: solved.top,
+        placement: solved.placement,
       });
+      return true;
     };
 
-    measure();
+    const connect = () => {
+      if (!measure()) return false;
+      const onMove = () => measure();
+      window.addEventListener("scroll", onMove, true);
+      window.addEventListener("resize", onMove);
+      const anchor = anchorRef.current;
+      const content = contentRef.current;
+      let observer: ResizeObserver | null = null;
+      if (typeof ResizeObserver !== "undefined") {
+        observer = new ResizeObserver(onMove);
+        if (anchor) observer.observe(anchor);
+        if (content) observer.observe(content);
+      }
+      dispose = () => {
+        window.removeEventListener("scroll", onMove, true);
+        window.removeEventListener("resize", onMove);
+        observer?.disconnect();
+      };
+      return true;
+    };
 
-    const onMove = () => measure();
-    window.addEventListener("scroll", onMove, true);
-    window.addEventListener("resize", onMove);
+    // Portal-rendered content mounts one commit after `open` flips, so retry
+    // on the next frame until both anchors exist in the DOM.
+    if (!connect()) {
+      const wait = () => {
+        if (connect()) {
+          raf = null;
+          return;
+        }
+        raf = window.requestAnimationFrame(wait);
+      };
+      raf = window.requestAnimationFrame(wait);
+    }
 
     return () => {
-      window.removeEventListener("scroll", onMove, true);
-      window.removeEventListener("resize", onMove);
+      if (raf !== null) window.cancelAnimationFrame(raf);
+      dispose?.();
     };
   }, [open, anchorRef, contentRef]);
 

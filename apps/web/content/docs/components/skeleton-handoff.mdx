@@ -1,0 +1,132 @@
+---
+title: Skeleton Handoff
+description: Cross-fades a skeleton into real content inside one stable grid cell, with inert loading state and polite announcements.
+category: Components
+---
+
+`SkeletonHandoff` swaps a loading skeleton for real content without moving the page. Both layers stay mounted in the same CSS grid cell, so the container always reserves the height of the taller layer — the content is rendered (hidden and `inert`) from the start and there is no mount-time reflow when loading completes.
+
+The default skeleton uses the shared `Skeleton` primitive: an avatar row plus configurable text lines. Pass `skeleton` to match a different content shape.
+
+<ComponentPreview stage="center" label="Skeleton Handoff" code={`"use client";
+
+import * as React from "react";
+import { Button, SkeletonHandoff } from "@elloraui/ui";
+
+export function DigestCard() {
+  const [loading, setLoading] = React.useState(false);
+
+  return (
+    <div className="flex w-full max-w-sm flex-col gap-3">
+      <SkeletonHandoff loading={loading} lines={3}>
+        <article className="rounded-xl border border-line bg-surface p-5">
+          <h3 className="text-sm font-medium">Workspace digest</h3>
+          <p className="mt-2 text-sm text-muted">
+            Three projects shipped this week. Build times are down 18%.
+          </p>
+        </article>
+      </SkeletonHandoff>
+      <Button size="sm" variant="outline" onClick={() => {
+        setLoading(true);
+        window.setTimeout(() => setLoading(false), 1400);
+      }}>
+        Refresh digest
+      </Button>
+    </div>
+  );
+}`} filename="skeleton-handoff-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.FeedbackDisplay.SkeletonHandoffDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="skeleton-handoff" />
+
+## Usage
+
+```tsx
+import { SkeletonHandoff } from "@elloraui/ui";
+
+<SkeletonHandoff loading={isLoading} lines={3}>
+  <ReleaseCard release={release} />
+</SkeletonHandoff>
+```
+
+`loading` is a controlled boolean. Keep real content mounted inside `children`; while loading, it is hidden from assistive tech and made `inert` so hidden links and buttons cannot receive pointer or keyboard focus.
+
+## Motion
+
+- The skeleton fades and lifts out (`opacity` + `translateY(-4px)`) while content fades and settles in (`opacity` + `translateY(0)`), both using `--duration-slow` and `--ease-out` tokens.
+- Only `opacity` and `transform` animate; the grid cell never changes size, so there is no layout shift or scroll jump on handoff.
+- Under `prefers-reduced-motion` all transitions are disabled and the swap is instant.
+
+## Keyboard
+
+This component does not add keyboard shortcuts. While `loading` is true, the content layer is `inert`, so tab order skips its controls; once loading becomes false they re-enter the document tab order in their normal reading position. The status message is announced through `role="status"` rather than moving focus.
+
+## Accessibility
+
+- The container exposes `aria-busy` while loading.
+- The skeleton layer is `aria-hidden="true"` and the content layer is `aria-hidden` plus `inert` while loading; on handoff the roles flip so only one layer is exposed at a time.
+- A polite live region announces `loadingLabel` (`"Loading content"`) when loading starts and `loadedLabel` (`"Content loaded"`) when content is revealed.
+- Because both layers are in the DOM, the skeleton never introduces extra announcements or focusable elements.
+
+## Responsive
+
+- The grid stack works at any width from 320px to ultrawide; the default skeleton card is fluid and wraps its header row on narrow screens.
+- Line widths are percentages of the container, so the placeholder scales with the column instead of locking to a fixed pixel height.
+- Custom `skeleton` nodes should mirror the final content's approximate height to keep the reserved cell balanced; `lines` accepts 1–5 body lines.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "loading",
+      type: "boolean",
+      description: "Show the skeleton while true; hand off to the content when false.",
+    },
+    {
+      name: "children",
+      type: "React.ReactNode",
+      description: "Real content revealed after loading finishes.",
+    },
+    {
+      name: "skeleton",
+      type: "React.ReactNode",
+      description: "Custom skeleton; defaults to a card with an avatar header and text lines.",
+    },
+    {
+      name: "lines",
+      type: "number",
+      default: "3",
+      description: "Number of body lines in the default skeleton (clamped 1–5).",
+    },
+    {
+      name: "loadingLabel",
+      type: "string",
+      default: "\"Loading content\"",
+      description: "Polite announcement when loading starts.",
+    },
+    {
+      name: "loadedLabel",
+      type: "string",
+      default: "\"Content loaded\"",
+      description: "Polite announcement when content is revealed.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root grid with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts native `div` attributes (`id`, `aria-*`, `data-*`, event handlers).
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

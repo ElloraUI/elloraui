@@ -3,8 +3,10 @@
 import * as React from "react";
 
 import { Button, type ButtonProps } from "./button";
-import { usePrefersReducedMotion } from "../lib/motion";
-import { clamp, damp } from "../lib/motion-engine";
+import { clamp } from "../lib/motion-engine";
+import { useCoarsePointer, usePrefersReducedMotion } from "../lib/motion";
+import { advanceSpring, createSpring, type SpringState } from "../lib/physics";
+import { useInViewPause } from "../lib/spatial";
 
 export interface MagneticButtonProps extends ButtonProps {
   /** How strongly the button follows the pointer (0–1). */
@@ -15,9 +17,24 @@ export interface MagneticButtonProps extends ButtonProps {
   labelStrength?: number;
 }
 
+/** Lightly underdamped position spring: follows quickly, settles with a hint of overshoot. */
+const MAGNET_SPRING = { stiffness: 260, damping: 18 };
+/** Maximum pull along each axis, in px. */
+const MAX_PULL_X = 11;
+const MAX_PULL_Y = 8;
 /**
- * MagneticButton — a Button that leans toward the pointer within a radius and
- * springs back smoothly. Disabled on touch and when reduced motion is set.
+ * The label starts from the same origin as the button (it is a child), so
+ * its own offset only needs to be the extra `labelStrength - 1` share.
+ */
+
+/**
+ * MagneticButton — a Button that leans toward the pointer within a radius
+ * and springs back to rest. Pointer events are read from `window` so the
+ * field works before the pointer reaches the button.
+ *
+ * Disabled on touch / coarse pointers and when reduced motion is requested.
+ * The animation loop pauses while the button is off-screen or the tab is
+ * hidden, and every listener and frame is cleaned up on unmount.
  */
 export const MagneticButton = React.forwardRef<
   HTMLButtonElement,
@@ -35,76 +52,103 @@ export const MagneticButton = React.forwardRef<
   ref
 ) {
   const reduced = usePrefersReducedMotion();
+  const coarse = useCoarsePointer();
   const buttonRef = React.useRef<HTMLButtonElement | null>(null);
   const labelRef = React.useRef<HTMLSpanElement | null>(null);
-  const currentRef = React.useRef({ x: 0, y: 0 });
+  const xRef = React.useRef<SpringState>(createSpring(0));
+  const yRef = React.useRef<SpringState>(createSpring(0));
   const targetRef = React.useRef({ x: 0, y: 0 });
   const rafRef = React.useRef<number | null>(null);
   const lastRef = React.useRef(0);
+  const strengthRef = React.useRef(strength);
+  const radiusRef = React.useRef(radius);
+  const labelStrengthRef = React.useRef(labelStrength);
+  strengthRef.current = strength;
+  radiusRef.current = radius;
+  labelStrengthRef.current = labelStrength;
+
+  const inView = useInViewPause(buttonRef);
+  const inactive = disabled || loading || reduced || coarse;
 
   const setButtonRef = React.useCallback(
     (node: HTMLButtonElement | null) => {
       buttonRef.current = node;
       if (typeof ref === "function") ref(node);
-      else if (ref) (ref as React.MutableRefObject<HTMLButtonElement | null>).current = node;
+      else if (ref) {
+        (ref as React.MutableRefObject<HTMLButtonElement | null>).current =
+          node;
+      }
     },
     [ref]
   );
 
-  const inactive = disabled || loading || reduced;
+  const apply = React.useCallback(() => {
+    const button = buttonRef.current;
+    if (!button) return;
+    const x = xRef.current.value;
+    const y = yRef.current.value;
+    button.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+    if (labelRef.current) {
+      const extra = labelStrengthRef.current - 1;
+      labelRef.current.style.transform = `translate3d(${(x * extra).toFixed(2)}px, ${(y * extra).toFixed(2)}px, 0)`;
+    }
+  }, []);
+
+  const stopLoop = React.useCallback(() => {
+    if (rafRef.current !== null) {
+      window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+  }, []);
+
+  const startLoop = React.useCallback(() => {
+    if (inactive || !inView) return;
+    if (rafRef.current !== null) return;
+    lastRef.current = performance.now();
+    rafRef.current = window.requestAnimationFrame(function loop(time) {
+      rafRef.current = null;
+      const dt = Math.min(Math.max((time - lastRef.current) / 1000, 0), 0.064);
+      lastRef.current = time;
+      const target = targetRef.current;
+      const movingX = advanceSpring(xRef.current, target.x, dt, MAGNET_SPRING);
+      const movingY = advanceSpring(yRef.current, target.y, dt, MAGNET_SPRING);
+      apply();
+      if (movingX || movingY) {
+        rafRef.current = window.requestAnimationFrame(loop);
+      }
+    });
+  }, [apply, inView, inactive]);
+
+  // Snap to rest whenever motion is unavailable, the pointer is coarse, the
+  // button is disabled, or it scrolls out of view / the tab is hidden.
+  React.useEffect(() => {
+    if (!inactive && inView) return;
+    stopLoop();
+    targetRef.current = { x: 0, y: 0 };
+    xRef.current.value = 0;
+    xRef.current.velocity = 0;
+    yRef.current.value = 0;
+    yRef.current.velocity = 0;
+    apply();
+  }, [inactive, inView, apply, stopLoop]);
 
   React.useEffect(() => {
-    if (inactive) return;
+    if (inactive || !inView) return;
     const button = buttonRef.current;
     if (!button) return;
 
-    const apply = () => {
-      const current = currentRef.current;
-      button.style.transform = `translate3d(${current.x.toFixed(2)}px, ${current.y.toFixed(2)}px, 0)`;
-      if (labelRef.current) {
-        labelRef.current.style.transform = `translate3d(${(current.x * (labelStrength - 1)).toFixed(2)}px, ${(current.y * (labelStrength - 1)).toFixed(2)}px, 0)`;
-      }
-    };
-
-    const loop = (time: number) => {
-      rafRef.current = null;
-      const dt = Math.min((time - lastRef.current) / 1000, 0.05);
-      lastRef.current = time;
-      const factor = damp(dt, 18);
-      const current = currentRef.current;
-      const target = targetRef.current;
-      current.x += (target.x - current.x) * factor;
-      current.y += (target.y - current.y) * factor;
-      apply();
-      if (
-        Math.abs(target.x - current.x) > 0.04 ||
-        Math.abs(target.y - current.y) > 0.04
-      ) {
-        rafRef.current = window.requestAnimationFrame(loop);
-      } else {
-        current.x = target.x;
-        current.y = target.y;
-        apply();
-      }
-    };
-
-    const startLoop = () => {
-      if (rafRef.current !== null) return;
-      lastRef.current = performance.now();
-      rafRef.current = window.requestAnimationFrame(loop);
-    };
-
     const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch" || event.pointerType === "pen") return;
+      // Mouse only: touch and pen would fight scrolling and tapping.
+      if (event.pointerType !== "mouse") return;
       const rect = button.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
       const dx = event.clientX - centerX;
       const dy = event.clientY - centerY;
-      const within =
-        Math.abs(dx) <= rect.width / 2 + radius &&
-        Math.abs(dy) <= rect.height / 2 + radius;
+      const reachX = rect.width / 2 + radiusRef.current;
+      const reachY = rect.height / 2 + radiusRef.current;
+      const within = Math.abs(dx) <= reachX && Math.abs(dy) <= reachY;
 
       if (!within) {
         targetRef.current = { x: 0, y: 0 };
@@ -113,8 +157,8 @@ export const MagneticButton = React.forwardRef<
       }
 
       targetRef.current = {
-        x: clamp(dx * strength, -11, 11),
-        y: clamp(dy * strength, -8, 8),
+        x: clamp(dx * strengthRef.current, -MAX_PULL_X, MAX_PULL_X),
+        y: clamp(dy * strengthRef.current, -MAX_PULL_Y, MAX_PULL_Y),
       };
       startLoop();
     };
@@ -127,19 +171,21 @@ export const MagneticButton = React.forwardRef<
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerdown", onPointerMove, { passive: true });
     window.addEventListener("blur", reset);
-    document.addEventListener("pointerleave", reset);
+    document.addEventListener("mouseleave", reset);
 
     return () => {
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerMove);
       window.removeEventListener("blur", reset);
-      document.removeEventListener("pointerleave", reset);
-      if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
-      rafRef.current = null;
+      document.removeEventListener("mouseleave", reset);
+      stopLoop();
+      targetRef.current = { x: 0, y: 0 };
+      xRef.current = createSpring(0);
+      yRef.current = createSpring(0);
       button.style.transform = "";
       if (labelRef.current) labelRef.current.style.transform = "";
     };
-  }, [inactive, labelStrength, radius, strength]);
+  }, [inactive, inView, startLoop, stopLoop]);
 
   return (
     <Button ref={setButtonRef} disabled={disabled} loading={loading} {...props}>

@@ -1,0 +1,98 @@
+---
+title: A semantic token architecture you can theme
+description: How ElloraUI maps surfaces, lines, text and one accent into CSS custom properties, and how to override them without breaking light or dark mode.
+updated: 2026-12-22
+order: 2
+---
+
+A design system stays coherent when components describe intent instead of color. ElloraUI never hardcodes a hex value inside a component; every surface, border, label and focus ring resolves through a semantic CSS custom property. That is what makes light mode, dark mode and brand overrides a stylesheet change rather than a component rewrite.
+
+## The layers
+
+There are three layers, and each has one job.
+
+1. **Raw tokens** hold values: `#ffffff`, `#0a0a0b`, `0.625rem`, `120ms`. They live in `packages/ui/src/styles/tokens.css` under `:root` and `.dark`.
+2. **Mapping tokens** expose those values to Tailwind through `@theme inline` in `theme.css`. This creates utilities such as `bg-surface`, `text-muted`, `border-line-strong`, `rounded-lg`, `duration-fast` and `ease-out`.
+3. **Component classes** use those utilities. A card writes `border-line bg-surface text-foreground`, never a raw value.
+
+Because the mapping is `inline`, changing a CSS variable cascades through every utility at runtime. That is why a theme switch does not remount components.
+
+## Surfaces and lines
+
+Most interfaces need only a few elevation steps. ElloraUI names them from the page upward:
+
+| Token | Light | Dark | Use for |
+| --- | --- | --- | --- |
+| `--background` | `#ffffff` | `#0a0a0b` | Page canvas |
+| `--surface` | `#ffffff` | `#101012` | Cards, panels, inputs |
+| `--raised` | `#fdfdfd` | `#131316` | Menus, popovers, lifts |
+| `--soft` | `#f5f5f6` | `#161618` | Muted fills, hover rows, code wells |
+| `--soft-strong` | `#ececed` | `#1e1e21` | Pressed or selected neutral fills |
+| `--line` | `#e9e9eb` | `#212124` | Hairline borders and separators |
+| `--line-strong` | `#d4d4d8` | `#333336` | Control borders, emphasis dividers |
+
+Keep hierarchy subtle. A page usually needs the canvas, one surface level and a hairline border. Reach for `--raised` or `--soft` only when two layers overlap. Shadows are separate tokens (`--shadow-xs` through `--shadow-xl`) and are tuned per theme, so a shadow that looks right in light mode does not disappear in dark mode.
+
+## Text and one accent
+
+Text is a three-step hierarchy: `--foreground` for primary content and headings, `--muted` for descriptions and secondary labels, and `--faint` for metadata that should recede. Avoid inventing intermediate grays; if a label feels too heavy, move it down a step rather than blending a new color.
+
+The accent is intentionally monochrome. `--accent` is near-black in light mode and near-white in dark mode, paired with `--accent-foreground` for text on top. That one pair drives primary buttons, active states, checked switches and focus emphasis. Semantic status colors are separate and used sparingly: `--success` for completed or healthy states, `--danger` with `--danger-foreground` for destructive actions and validation errors. A color is never the only carrier of meaning — destructive controls keep their verb, alerts keep their icons and copy.
+
+## Overriding tokens safely
+
+Import the package stylesheet (or the copied `components/ui/ellora/styles/index.css`) once in your global CSS, then declare overrides after it. Later declarations win, and every utility follows.
+
+```css
+/* app/globals.css */
+@import "tailwindcss";
+@import "@elloraui/ui/styles.css";
+
+:root {
+  --background: #fbfaf7;
+  --surface: #ffffff;
+  --line: #ebe7df;
+  --line-strong: #d6d0c4;
+  --foreground: #151412;
+  --muted: #5f5a52;
+  --accent: #1d4e3f;
+  --accent-foreground: #f7f6f2;
+  --radius-lg: 0.5rem;
+}
+
+.dark {
+  --background: #0c0d0c;
+  --surface: #121412;
+  --line: #242824;
+  --foreground: #f4f3ee;
+  --muted: #a3a097;
+  --accent: #a7d8c2;
+  --accent-foreground: #0c0d0c;
+}
+```
+
+Override both themes deliberately. A common mistake is overriding `--background` only in `:root` and leaving `.dark` untouched; the dark block still wins when the theme switches, so half the palette stays neutral. Adding a third theme is the same pattern: define a class such as `.theme-sand` with a complete set of variables and apply it to the root element.
+
+Do not override Tailwind's generated utilities directly. If you need a new color role, add a token in both `:root` and `.dark`, map it in `@theme inline`, and then use it by name. That keeps the next person able to find every occurrence with one search.
+
+## Radius, motion and depth tokens
+
+The same discipline covers shape and timing. Radius runs from `--radius-xs` (0.25rem) to `--radius-full`; controls use `rounded-lg` and cards `rounded-xl` by convention. Motion exposes four durations and six easings, from `--duration-fast` (120ms) to `--duration-slower` (480ms) and from `--ease-standard` to `--ease-bounce`. See the [motion tokens reference](/resources/reference/motion-tokens) for exact values.
+
+Depth tokens describe 3D perspective (`--perspective-near`, `--perspective`, `--perspective-far`) and layer offsets (`--depth-1` to `--depth-3`) used by the spatial components. If you change them, keep the ratios between near, default and far perspective; components such as `VelocityTilt` accept a numeric `perspective` prop that defaults to 900, close to the 1000px token.
+
+## Working inside the system
+
+When you compose your own components, follow the same vocabulary:
+
+```tsx
+export function Callout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="rounded-lg border border-line bg-soft px-4 py-3 text-sm leading-6 text-muted">
+      {children}
+    </div>
+  );
+}
+```
+
+Notice what is absent: no arbitrary color values, no one-off shadow, no gradient. If a new visual need appears, decide whether it belongs in a token first. When it does, document it for both themes and map it through `@theme inline`. The result is an interface that stays calm under customization and degrades gracefully when someone cranks up contrast or switches themes at midnight.

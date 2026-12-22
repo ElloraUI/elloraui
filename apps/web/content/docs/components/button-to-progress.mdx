@@ -1,0 +1,176 @@
+---
+title: Button to Progress
+description: A button that becomes its own determinate progress bar, with a stable width, percentage readout and Escape cancel.
+category: Components
+---
+
+`ButtonToProgress` starts as a normal button and turns into a determinate progress indicator while a timed job runs. The resting label, running label with live percentage, and completion message are stacked in a single grid cell, so the button keeps one stable width and never reflows mid-run.
+
+Progress is driven by a `requestAnimationFrame` loop kept in refs: the fill scales with `transform: scaleX()`, the percentage text and the hidden `role="progressbar"` meter update imperatively without re-rendering. Press Escape while a run is active to cancel it from the keyboard.
+
+<ComponentPreview stage="center" label="Button to Progress" code={`"use client";
+
+import * as React from "react";
+import { ButtonToProgress } from "@elloraui/ui";
+
+export function ExportReport() {
+  const [done, setDone] = React.useState(false);
+
+  return (
+    <ButtonToProgress
+      label="Export report"
+      progressLabel="Exporting report"
+      completeLabel="Report exported"
+      duration={2400}
+      onComplete={() => setDone(true)}
+    />
+  );
+}`} filename="button-to-progress-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Actions.ButtonToProgressDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="button-to-progress" />
+
+## Usage
+
+```tsx
+import { ButtonToProgress } from "@elloraui/ui";
+
+<ButtonToProgress
+  label="Export report"
+  progressLabel="Exporting report"
+  completeLabel="Report exported"
+  duration={2400}
+  resetDelay={1800}
+  startAnnouncement="Export started"
+  completeAnnouncement="Report exported"
+  onStart={() => analytics.track("export_started")}
+  onComplete={() => toast.success("Report exported")}
+/>
+```
+
+The component owns the timed run; call `onComplete` for follow-up work and `onCancel` when a user aborts with Escape. `variant` and `size` forward to the underlying `Button`, so it sits naturally beside existing actions.
+
+## Motion
+
+- The running fill animates with `transform: scaleX()` on a `--duration-base`-friendly surface; labels cross-fade with opacity and a tiny `translateY`, both within motion tokens.
+- The progress clock is linear in time because it reports elapsed work. The frame loop pauses while the button is off-screen or the tab is hidden and resumes from the saved fraction.
+- Under `prefers-reduced-motion` no fill or label motion plays: the running label stays put for `duration` and the completion state fades in with transitions disabled.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Enter / Space | Start a run while the button is focused. |
+| Escape | Cancel an in-progress run and reset the fill. |
+
+While running, `aria-disabled` keeps the button focusable so focus is not dropped and Escape remains reachable. Repeated activation during a run is ignored.
+
+## Accessibility
+
+- The root is a native button. It exposes `aria-busy` while running and keeps its accessible name on the active phase.
+- A visually hidden `role="progressbar"` carries `aria-valuemin`, `aria-valuemax` and an imperative `aria-valuenow` from 0 to 100.
+- A polite live region announces the configurable start and completion messages, plus `"Cancelled"` on Escape.
+- Color is never the only signal: percentage text and the completion check accompany the fill.
+
+## Responsive
+
+- Labels sit in a CSS grid so the widest state sets the width once; longer translations should shorten `progressLabel` or `completeLabel` rather than rely on truncation.
+- The control keeps Button's touch target sizes (`md` is 40px tall, `lg` is 48px) and can be stretched with `className="w-full"` on narrow screens.
+- Works in light and dark themes using only semantic surface, accent and foreground tokens.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "label",
+      type: "string",
+      description: "Resting button label.",
+    },
+    {
+      name: "progressLabel",
+      type: "string",
+      default: "label",
+      description: "Label shown while the run is in progress.",
+    },
+    {
+      name: "completeLabel",
+      type: "string",
+      default: "\"Done\"",
+      description: "Label shown briefly when the run reaches 100%.",
+    },
+    {
+      name: "duration",
+      type: "number",
+      default: "2400",
+      description: "How long a run takes, in milliseconds.",
+    },
+    {
+      name: "resetDelay",
+      type: "number",
+      default: "1600",
+      description: "How long the completed state stays visible before resetting.",
+    },
+    {
+      name: "onStart",
+      type: "() => void",
+      description: "Called when a run starts.",
+    },
+    {
+      name: "onComplete",
+      type: "() => void",
+      description: "Called when the progress reaches 100%.",
+    },
+    {
+      name: "onCancel",
+      type: "() => void",
+      description: "Called when a run is cancelled with Escape.",
+    },
+    {
+      name: "startAnnouncement",
+      type: "string",
+      default: "\"${label} started\"",
+      description: "Polite live-region message announced when a run starts.",
+    },
+    {
+      name: "completeAnnouncement",
+      type: "string",
+      default: "completeLabel",
+      description: "Polite live-region message announced on completion.",
+    },
+    {
+      name: "variant",
+      type: "Button[\"variant\"]",
+      default: "\"primary\"",
+      description: "Visual treatment forwarded to the underlying Button.",
+    },
+    {
+      name: "size",
+      type: "Button[\"size\"]",
+      default: "\"md\"",
+      description: "Size forwarded to the underlying Button.",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      description: "Prevent starting a run.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the button with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts native button attributes (`id`, `aria-*`, `data-*` and event handlers) except `children`, `loading`, `effect`, `onClick`, `variant` and `size` which are owned by the component.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

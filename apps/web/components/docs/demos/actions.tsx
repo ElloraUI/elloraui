@@ -5,8 +5,10 @@ import * as React from "react";
 import {
   AsyncButton,
   Button,
+  ButtonToProgress,
   CopyButton,
   HoldToConfirmButton,
+  LiquidHeart,
   MagneticButton,
   ReactionButton,
   ShimmerBorderButton,
@@ -25,6 +27,9 @@ import {
   Upload,
   UserPlus,
 } from "lucide-react";
+
+import { reportExportJob, usageSyncJob } from "./button-to-progress.data";
+import { heartFixture } from "./liquid-heart.data";
 
 export function MagneticButtonDemo() {
   return (
@@ -273,6 +278,54 @@ export function ReactionButtonDemo() {
       </div>
       <p className="text-xs text-faint" role="status">
         {reaction.active ? "Liked" : "Not liked"} · {reaction.count} reactions
+      </p>
+    </div>
+  );
+}
+
+export function ButtonToProgressDemo() {
+  const [result, setResult] = React.useState("");
+  return (
+    <div className="flex w-full max-w-lg flex-col items-center gap-4">
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <ButtonToProgress
+          {...reportExportJob}
+          onComplete={() => setResult("Report exported to Downloads")}
+        />
+        <ButtonToProgress
+          {...usageSyncJob}
+          variant="secondary"
+          onComplete={() => setResult("Usage synced across 3 projects")}
+        />
+      </div>
+      <p
+        className="min-h-4 text-center text-xs text-faint"
+        role="status"
+        aria-live="polite"
+      >
+        {result || "Activate a button, then press Escape while it runs to cancel."}
+      </p>
+    </div>
+  );
+}
+
+export function LiquidHeartDemo() {
+  const [liked, setLiked] = React.useState(false);
+  const count = heartFixture.baseCount + (liked ? 1 : 0);
+  return (
+    <div className="flex w-full max-w-sm flex-col items-center gap-4">
+      <div className="flex items-center gap-3">
+        <LiquidHeart
+          liked={liked}
+          onLikedChange={setLiked}
+          count={count}
+          label={heartFixture.label}
+        />
+        <span className="text-sm text-muted">{heartFixture.caption}</span>
+      </div>
+      <p className="text-center text-xs leading-5 text-faint">
+        Toggle with pointer, Space or Enter. The wave settles to a static fill
+        under reduced motion.
       </p>
     </div>
   );

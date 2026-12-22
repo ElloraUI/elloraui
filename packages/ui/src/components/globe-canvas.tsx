@@ -3,6 +3,7 @@
 import * as React from "react";
 import type * as Three from "three";
 
+import { createColorReader } from "../lib/background-theme";
 import { cn } from "../lib/cn";
 import { clamp, lerp } from "../lib/motion-engine";
 import { usePrefersReducedMotion } from "../lib/motion";
@@ -13,6 +14,13 @@ import {
 } from "../lib/spatial";
 
 import type { GlobeArc, GlobeMarker } from "./globe";
+import {
+  greatCircleAngle,
+  greatCircleArcPoint,
+  greatCircleArcPoints,
+  type GeoPoint,
+  type Vec3Tuple,
+} from "./globe-arcs-math";
 
 interface GlobeCanvasProps {
   markers: GlobeMarker[];
@@ -23,12 +31,23 @@ interface GlobeCanvasProps {
   showAtmosphere: boolean;
   onMarkerClick?: (marker: GlobeMarker) => void;
   onReadyChange: (ready: boolean) => void;
+  /** `"great-circle"` draws live network arcs with a traveling pulse. */
+  arcRenderMode?: "quadratic" | "great-circle";
+  /** Tooltip content aligned with `arcs`, revealed on arc midpoint hover. */
+  arcTooltips?: Array<{ label: string; detail?: string } | null>;
+  /** Explicit arc colour; overrides the `--globe-arc` token. */
+  arcColor?: string;
+  /** Sun direction in local globe coordinates for a date-driven terminator. */
+  sunDirection?: Vec3Tuple;
+  /** Render pulsing rings behind markers. */
+  pulseMarkers?: boolean;
 }
 
 interface WorldApi {
   setArcs: (arcs: GlobeArc[]) => void;
   setTheme: () => void;
   setShowAtmosphere: (show: boolean) => void;
+  setSunDirection: (direction?: Vec3Tuple) => void;
   setActive: (active: boolean) => void;
   markDirty: () => void;
 }
@@ -78,11 +97,13 @@ const EARTH_VERTEX = /* glsl */ `
   varying vec2 vUv;
   varying vec3 vNormal;
   varying vec3 vViewDir;
+  varying vec3 vLocalNormal;
 
   void main() {
     vUv = uv;
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
     vNormal = normalize(normalMatrix * normal);
+    vLocalNormal = normalize(normal);
     vViewDir = normalize(-mvPosition.xyz);
     gl_Position = projectionMatrix * mvPosition;
   }
@@ -93,18 +114,23 @@ const EARTH_FRAGMENT = /* glsl */ `
   uniform sampler2D uNight;
   uniform sampler2D uSpecular;
   uniform vec3 uAtmosphere;
+  uniform vec3 uSunDir;
   uniform float uAtmosphereStrength;
+  uniform float uLocalSun;
 
   varying vec2 vUv;
   varying vec3 vNormal;
   varying vec3 vViewDir;
+  varying vec3 vLocalNormal;
 
   void main() {
     vec3 normal = normalize(vNormal);
+    vec3 localNormal = normalize(vLocalNormal);
+    vec3 lightNormal = normalize(mix(normal, localNormal, uLocalSun));
     vec3 viewDir = normalize(vViewDir);
-    vec3 sunDir = normalize(vec3(-0.55, 0.42, 0.78));
+    vec3 sunDir = normalize(uSunDir);
 
-    float ndl = dot(normal, sunDir);
+    float ndl = dot(lightNormal, sunDir);
     float daylight = smoothstep(-0.16, 0.32, ndl);
 
     vec3 day = texture2D(uDay, vUv).rgb;
@@ -115,7 +141,7 @@ const EARTH_FRAGMENT = /* glsl */ `
     vec3 dayLit = day * (0.10 + 1.08 * pow(diffuse, 0.78));
 
     vec3 halfDir = normalize(sunDir + viewDir);
-    float sparkle = pow(max(dot(normal, halfDir), 0.0), 42.0);
+    float sparkle = pow(max(dot(lightNormal, halfDir), 0.0), 42.0);
     dayLit += vec3(1.0, 0.95, 0.86) * sparkle * ocean * daylight * 0.42;
 
     vec3 nightLit = night * vec3(1.0, 0.82, 0.55) * 1.15;
@@ -136,19 +162,24 @@ const EARTH_FRAGMENT = /* glsl */ `
 const CLOUD_FRAGMENT = /* glsl */ `
   uniform sampler2D uClouds;
   uniform vec3 uAtmosphere;
+  uniform vec3 uSunDir;
   uniform float uAtmosphereStrength;
+  uniform float uLocalSun;
 
   varying vec2 vUv;
   varying vec3 vNormal;
   varying vec3 vViewDir;
+  varying vec3 vLocalNormal;
 
   void main() {
     vec4 cloud = texture2D(uClouds, vUv);
     if (cloud.a < 0.01) discard;
 
     vec3 normal = normalize(vNormal);
-    vec3 sunDir = normalize(vec3(-0.55, 0.42, 0.78));
-    float ndl = dot(normal, sunDir);
+    vec3 localNormal = normalize(vLocalNormal);
+    vec3 lightNormal = normalize(mix(normal, localNormal, uLocalSun));
+    vec3 sunDir = normalize(uSunDir);
+    float ndl = dot(lightNormal, sunDir);
     float daylight = smoothstep(-0.22, 0.38, ndl);
 
     vec3 warm = vec3(1.0, 0.985, 0.96);
@@ -160,6 +191,44 @@ const CLOUD_FRAGMENT = /* glsl */ `
 
     float alpha = cloud.a * mix(0.1, 0.82, daylight);
     gl_FragColor = vec4(cloud.rgb * tint, alpha);
+    #include <colorspace_fragment>
+  }
+`;
+
+const ARC_PULSE_VERTEX = /* glsl */ `
+  attribute float aProgress;
+  attribute float aPhase;
+  varying float vProgress;
+  varying float vPhase;
+
+  void main() {
+    vProgress = aProgress;
+    vPhase = aPhase;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const ARC_PULSE_FRAGMENT = /* glsl */ `
+  uniform vec3 uColor;
+  uniform vec3 uPulseColor;
+  uniform float uTime;
+  uniform float uOpacity;
+
+  varying float vProgress;
+  varying float vPhase;
+
+  void main() {
+    float travel = fract(uTime * 0.15 + vPhase);
+    float distanceToPulse = abs(vProgress - travel);
+    distanceToPulse = min(distanceToPulse, 1.0 - distanceToPulse);
+    float pulse = 1.0 - smoothstep(0.0, 0.11, distanceToPulse);
+    float envelope =
+      smoothstep(0.0, 0.08, vProgress) *
+      (1.0 - smoothstep(0.92, 1.0, vProgress));
+    float glow = pulse * envelope;
+    float alpha = clamp(0.24 + glow * 0.9, 0.0, 1.0) * uOpacity;
+    vec3 color = mix(uColor, uPulseColor, glow);
+    gl_FragColor = vec4(color, alpha);
     #include <colorspace_fragment>
   }
 `;
@@ -232,10 +301,16 @@ export function GlobeCanvas({
   showAtmosphere,
   onMarkerClick,
   onReadyChange,
+  arcRenderMode = "quadratic",
+  arcTooltips,
+  arcColor,
+  sunDirection,
+  pulseMarkers = false,
 }: GlobeCanvasProps) {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
   const markerElsRef = React.useRef<Array<HTMLElement | null>>([]);
+  const arcTooltipElsRef = React.useRef<Array<HTMLElement | null>>([]);
   const worldRef = React.useRef<WorldApi | null>(null);
   const physicsRef = React.useRef<InteractionState>({
     rotationX: clamp(initialFocus.lat * DEG2RAD, -MAX_TILT, MAX_TILT),
@@ -269,6 +344,9 @@ export function GlobeCanvas({
   const markerDirtyRef = React.useRef(true);
   const onReadyChangeRef = React.useRef(onReadyChange);
   const activeRef = React.useRef(active);
+  const arcRenderModeRef = React.useRef(arcRenderMode);
+  const arcColorRef = React.useRef(arcColor);
+  const sunDirRef = React.useRef(sunDirection);
 
   /* Latest-value refs so the WebGL world is never rebuilt for prop changes. */
   React.useEffect(() => {
@@ -284,6 +362,7 @@ export function GlobeCanvas({
 
   React.useEffect(() => {
     arcsRef.current = arcs;
+    arcTooltipElsRef.current.length = arcs.length;
     worldRef.current?.setArcs(arcs);
     worldRef.current?.markDirty();
   }, [arcs]);
@@ -292,6 +371,23 @@ export function GlobeCanvas({
     speedRef.current = autoRotateSpeed;
     worldRef.current?.markDirty();
   }, [autoRotateSpeed]);
+
+  React.useEffect(() => {
+    sunDirRef.current = sunDirection;
+    worldRef.current?.setSunDirection(sunDirection);
+  }, [sunDirection]);
+
+  React.useEffect(() => {
+    arcColorRef.current = arcColor;
+    worldRef.current?.setTheme();
+  }, [arcColor]);
+
+  React.useEffect(() => {
+    if (arcRenderModeRef.current === arcRenderMode) return;
+    arcRenderModeRef.current = arcRenderMode;
+    worldRef.current?.setArcs(arcsRef.current);
+    worldRef.current?.markDirty();
+  }, [arcRenderMode]);
 
   React.useEffect(() => {
     reducedRef.current = reducedMotion;
@@ -329,6 +425,7 @@ export function GlobeCanvas({
     let running = false;
     let rafId = 0;
     let lastFrame = 0;
+    let pulseTime = 0;
     let width = 0;
     let height = 0;
     let three: typeof import("three") | null = null;
@@ -342,6 +439,7 @@ export function GlobeCanvas({
     let haloMesh: Three.Mesh | null = null;
     let arcGroup: Three.Group | null = null;
     let arcMaterial: Three.LineBasicMaterial | null = null;
+    let arcPulseMaterial: Three.ShaderMaterial | null = null;
     let earthMaterial: Three.ShaderMaterial | null = null;
     let cloudMaterial: Three.ShaderMaterial | null = null;
     let haloMaterial: Three.ShaderMaterial | null = null;
@@ -353,10 +451,36 @@ export function GlobeCanvas({
     const curvePoints = 40;
 
     let markerVectors: Three.Vector3[] = [];
+    let arcMidVectors: Array<Vec3Tuple | null> = [];
     let scratchWorld: Three.Vector3 | null = null;
     let scratchNormal: Three.Vector3 | null = null;
     let scratchToCam: Three.Vector3 | null = null;
     let scratchNdc: Three.Vector3 | null = null;
+
+    const ensureScratch = () => {
+      const T = three;
+      if (!T) return null;
+      scratchWorld ??= new T.Vector3();
+      scratchNormal ??= new T.Vector3();
+      scratchToCam ??= new T.Vector3();
+      scratchNdc ??= new T.Vector3();
+      return {
+        world: scratchWorld,
+        normal: scratchNormal,
+        toCam: scratchToCam,
+        ndc: scratchNdc,
+      };
+    };
+
+    const setOverlayVisible = (element: HTMLElement, visible: boolean) => {
+      const wasVisible = element.dataset.visible === "true";
+      if (visible === wasVisible) return;
+      element.dataset.visible = String(visible);
+      element.style.opacity = visible ? "1" : "0";
+      element.style.pointerEvents = visible ? "auto" : "none";
+      element.tabIndex = visible ? 0 : -1;
+      element.setAttribute("aria-hidden", visible ? "false" : "true");
+    };
 
     const physics = physicsRef.current;
     physics.rotationX = clamp(initialFocus.lat * DEG2RAD, -MAX_TILT, MAX_TILT);
@@ -408,48 +532,74 @@ export function GlobeCanvas({
         markerDirtyRef.current = false;
       }
 
-      scratchWorld ??= new T.Vector3();
-      scratchNormal ??= new T.Vector3();
-      scratchToCam ??= new T.Vector3();
-      scratchNdc ??= new T.Vector3();
+      const scratch = ensureScratch();
+      if (!scratch) return;
 
       for (let index = 0; index < markerVectors.length; index += 1) {
         const element = elements[index];
         if (!element) continue;
 
-        scratchWorld
+        scratch.world
           .copy(markerVectors[index])
           .applyMatrix4(globeGroup.matrixWorld);
-        scratchNormal.copy(scratchWorld).normalize();
-        scratchToCam.copy(camera.position).sub(scratchWorld).normalize();
+        scratch.normal.copy(scratch.world).normalize();
+        scratch.toCam.copy(camera.position).sub(scratch.world).normalize();
 
-        const facing = scratchNormal.dot(scratchToCam);
+        const facing = scratch.normal.dot(scratch.toCam);
         const visible = facing > 0.1;
-        const ndc = scratchNdc.copy(scratchWorld).project(camera);
+        const ndc = scratch.ndc.copy(scratch.world).project(camera);
         const x = (ndc.x * 0.5 + 0.5) * width;
         const y = (-ndc.y * 0.5 + 0.5) * height;
 
         element.style.transform = `translate3d(${Math.round(x - MARKER_OFFSET)}px, ${Math.round(y - MARKER_OFFSET)}px, 0)`;
-
-        const wasVisible = element.dataset.visible === "true";
-        if (visible !== wasVisible) {
-          element.dataset.visible = String(visible);
-          element.style.opacity = visible ? "1" : "0";
-          element.style.pointerEvents = visible ? "auto" : "none";
-          element.tabIndex = visible ? 0 : -1;
-          element.setAttribute("aria-hidden", visible ? "false" : "true");
-        }
+        setOverlayVisible(element, visible);
       }
     };
 
-    const renderFrame = () => {
+    const updateArcTooltips = () => {
+      if (!three || !globeGroup || !camera) return;
+      const elements = arcTooltipElsRef.current;
+      if (elements.length === 0) return;
+      const scratch = ensureScratch();
+      if (!scratch) return;
+
+      for (let index = 0; index < elements.length; index += 1) {
+        const element = elements[index];
+        if (!element) continue;
+        const midpoint = arcMidVectors[index];
+        if (!midpoint) {
+          setOverlayVisible(element, false);
+          continue;
+        }
+
+        scratch.world
+          .set(midpoint[0], midpoint[1], midpoint[2])
+          .applyMatrix4(globeGroup.matrixWorld);
+        scratch.normal.copy(scratch.world).normalize();
+        scratch.toCam.copy(camera.position).sub(scratch.world).normalize();
+
+        const facing = scratch.normal.dot(scratch.toCam);
+        const visible = facing > 0.08;
+        const ndc = scratch.ndc.copy(scratch.world).project(camera);
+        const x = (ndc.x * 0.5 + 0.5) * width;
+        const y = (-ndc.y * 0.5 + 0.5) * height;
+
+        element.style.transform = `translate3d(${Math.round(x - MARKER_OFFSET)}px, ${Math.round(y - MARKER_OFFSET)}px, 0)`;
+        setOverlayVisible(element, visible);
+      }
+    };
+
+    const renderFrame = (syncDom = true) => {
       if (!renderer || !scene || !camera || !globeGroup) return;
       globeGroup.rotation.y = physics.rotationY;
       globeGroup.rotation.x = physics.rotationX;
       globeGroup.updateMatrixWorld(true);
       camera.updateMatrixWorld();
       renderer.render(scene, camera);
-      updateMarkers();
+      if (syncDom) {
+        updateMarkers();
+        updateArcTooltips();
+      }
     };
 
     const frame = (now: number) => {
@@ -459,7 +609,7 @@ export function GlobeCanvas({
       const dt = clamp((now - lastFrame) / 1000, 0.001, 0.05);
       lastFrame = now;
 
-      let changed = physics.dirty;
+      let moved = physics.dirty;
 
       if (!physics.dragging) {
         if (
@@ -476,7 +626,7 @@ export function GlobeCanvas({
           const friction = Math.exp(-dt * 2.7);
           physics.velocityY *= friction;
           physics.velocityX *= friction;
-          changed = true;
+          moved = true;
         } else {
           physics.velocityX = 0;
           physics.velocityY = 0;
@@ -496,15 +646,26 @@ export function GlobeCanvas({
           const delta = (speed * DEG2RAD) * physics.autoBlend * dt;
           physics.rotationY += delta;
           if (cloudMesh) cloudMesh.rotation.y += delta * 0.35;
-          changed = true;
+          moved = true;
         } else {
           physics.autoBlend = 0;
         }
       }
 
-      if (changed) {
+      const pulses =
+        arcRenderModeRef.current === "great-circle" &&
+        arcsRef.current.length > 0 &&
+        !reducedRef.current;
+      if (pulses) {
+        pulseTime += dt;
+        if (arcPulseMaterial) {
+          arcPulseMaterial.uniforms.uTime.value = pulseTime;
+        }
+      }
+
+      if (moved || pulses) {
         physics.dirty = false;
-        renderFrame();
+        renderFrame(moved);
       }
 
       // Stop ticking once no automatic motion remains. Interactions and prop
@@ -516,7 +677,7 @@ export function GlobeCanvas({
         (Math.abs(physics.velocityX) > 0.001 ||
           Math.abs(physics.velocityY) > 0.001);
 
-      if (!hasInertia && (!wantsAuto || held)) {
+      if (!hasInertia && ((!wantsAuto || held) && !pulses)) {
         stopLoop();
       }
     };
@@ -575,6 +736,7 @@ export function GlobeCanvas({
       physics.pointerId = null;
       worldRef.current = null;
       markerVectors = [];
+      arcMidVectors = [];
       scratchWorld = null;
       scratchNormal = null;
       scratchToCam = null;
@@ -586,6 +748,7 @@ export function GlobeCanvas({
       haloMesh = null;
       arcGroup = null;
       arcMaterial = null;
+      arcPulseMaterial = null;
       earthMaterial = null;
       cloudMaterial = null;
       haloMaterial = null;
@@ -686,6 +849,10 @@ export function GlobeCanvas({
             uSpecular: { value: specularMap },
             uAtmosphere: { value: new T.Color("#93b8f5") },
             uAtmosphereStrength: { value: showAtmosphere ? 1 : 0 },
+            uSunDir: {
+              value: new T.Vector3(-0.55, 0.42, 0.78).normalize(),
+            },
+            uLocalSun: { value: 0 },
           },
         });
         materials.push(earthMaterial);
@@ -704,6 +871,10 @@ export function GlobeCanvas({
             uClouds: { value: cloudMap },
             uAtmosphere: { value: new T.Color("#93b8f5") },
             uAtmosphereStrength: { value: showAtmosphere ? 1 : 0 },
+            uSunDir: {
+              value: new T.Vector3(-0.55, 0.42, 0.78).normalize(),
+            },
+            uLocalSun: { value: 0 },
           },
         });
         materials.push(cloudMaterial);
@@ -749,30 +920,58 @@ export function GlobeCanvas({
         });
         materials.push(arcMaterial);
 
-        const buildArcs = (nextArcs: GlobeArc[]) => {
-          if (!arcGroup || !arcMaterial) return;
-          arcGroup.children.forEach((child) => {
-            (child as Three.Line).geometry?.dispose();
-          });
-          arcGroup.clear();
-          if (nextArcs.length === 0) return;
+        arcPulseMaterial = new T.ShaderMaterial({
+          vertexShader: ARC_PULSE_VERTEX,
+          fragmentShader: ARC_PULSE_FRAGMENT,
+          transparent: true,
+          depthWrite: false,
+          blending: T.AdditiveBlending,
+          uniforms: {
+            uColor: { value: new T.Color("#bfdbfe") },
+            uPulseColor: { value: new T.Color("#f8fbff") },
+            uTime: { value: 0 },
+            uOpacity: { value: 1 },
+          },
+        });
+        materials.push(arcPulseMaterial);
 
+        const buildMarkerMap = () => {
           const markerMap = new Map<string, [number, number]>();
           for (const marker of markersRef.current) {
             if (marker.id) markerMap.set(marker.id, [marker.lat, marker.lng]);
             markerMap.set(marker.label, [marker.lat, marker.lng]);
           }
+          return markerMap;
+        };
 
-          const resolve = (endpoint: string | [number, number]) => {
-            if (typeof endpoint === "string") {
-              return markerMap.get(endpoint) ?? null;
-            }
-            return endpoint;
-          };
+        const resolveEndpoint = (
+          endpoint: string | [number, number],
+          markerMap: Map<string, [number, number]>
+        ): [number, number] | null =>
+          typeof endpoint === "string"
+            ? markerMap.get(endpoint) ?? null
+            : endpoint;
+
+        const clearArcGroup = () => {
+          if (!arcGroup) return;
+          arcGroup.children.forEach((child) => {
+            (
+              child as Three.Line | Three.LineSegments
+            ).geometry?.dispose();
+          });
+          arcGroup.clear();
+        };
+
+        const buildQuadraticArcs = (nextArcs: GlobeArc[]) => {
+          if (!arcGroup || !arcMaterial) return;
+          clearArcGroup();
+          arcMidVectors = [];
+          if (nextArcs.length === 0) return;
+          const markerMap = buildMarkerMap();
 
           for (const arc of nextArcs) {
-            const from = resolve(arc.from);
-            const to = resolve(arc.to);
+            const from = resolveEndpoint(arc.from, markerMap);
+            const to = resolveEndpoint(arc.to, markerMap);
             if (!from || !to) continue;
 
             const a = latLngToVector(T, from[0], from[1]);
@@ -808,25 +1007,148 @@ export function GlobeCanvas({
           }
         };
 
+        const buildGreatCircleArcs = (nextArcs: GlobeArc[]) => {
+          if (!arcGroup || !arcPulseMaterial) return;
+          clearArcGroup();
+          arcMidVectors = [];
+          if (nextArcs.length === 0) return;
+
+          const markerMap = buildMarkerMap();
+          const positions: number[] = [];
+          const progress: number[] = [];
+          const phases: number[] = [];
+          const segments = 48;
+          const lift = 0.09;
+
+          nextArcs.forEach((arc, arcIndex) => {
+            const from = resolveEndpoint(arc.from, markerMap);
+            const to = resolveEndpoint(arc.to, markerMap);
+            if (!from || !to) return;
+
+            const fromPoint: GeoPoint = { lat: from[0], lng: from[1] };
+            const toPoint: GeoPoint = { lat: to[0], lng: to[1] };
+            const angle = greatCircleAngle(fromPoint, toPoint);
+            if (!Number.isFinite(angle) || angle < 0.02) return;
+
+            const points = greatCircleArcPoints(
+              fromPoint,
+              toPoint,
+              segments,
+              lift
+            );
+            arcMidVectors[arcIndex] = greatCircleArcPoint(
+              fromPoint,
+              toPoint,
+              0.5,
+              lift
+            );
+            const phase = (arcIndex * 0.37) % 1;
+
+            for (let index = 0; index < points.length - 1; index += 1) {
+              const start = points[index];
+              const end = points[index + 1];
+              positions.push(
+                start[0],
+                start[1],
+                start[2],
+                end[0],
+                end[1],
+                end[2]
+              );
+              progress.push(index / segments, (index + 1) / segments);
+              phases.push(phase, phase);
+            }
+          });
+
+          if (positions.length === 0) return;
+
+          const geometry = new T.BufferGeometry();
+          geometry.setAttribute(
+            "position",
+            new T.Float32BufferAttribute(positions, 3)
+          );
+          geometry.setAttribute(
+            "aProgress",
+            new T.Float32BufferAttribute(progress, 1)
+          );
+          geometry.setAttribute(
+            "aPhase",
+            new T.Float32BufferAttribute(phases, 1)
+          );
+          const lines = new T.LineSegments(geometry, arcPulseMaterial);
+          lines.renderOrder = 2;
+          lines.frustumCulled = false;
+          arcGroup.add(lines);
+        };
+
+        const buildArcs = (nextArcs: GlobeArc[]) => {
+          if (arcRenderModeRef.current === "great-circle") {
+            buildGreatCircleArcs(nextArcs);
+          } else {
+            buildQuadraticArcs(nextArcs);
+          }
+        };
+
         const setTheme = () => {
           if (
             !earthMaterial ||
             !cloudMaterial ||
             !haloMaterial ||
-            !arcMaterial
+            !arcMaterial ||
+            !arcPulseMaterial
           ) {
             return;
           }
           const atmosphere = new T.Color(
             readCssVariable("--globe-atmosphere", "#93b8f5")
           );
-          const arcColor = new T.Color(
-            readCssVariable("--globe-arc", "#bfdbfe")
-          );
+          const reader = createColorReader(container);
+          let arcColor = new T.Color("#bfdbfe");
+          try {
+            const rawArc =
+              arcColorRef.current?.trim() || "var(--globe-arc, #bfdbfe)";
+            const resolved = reader.read(rawArc);
+            if (resolved) {
+              arcColor = new T.Color().setRGB(
+                resolved[0] / 255,
+                resolved[1] / 255,
+                resolved[2] / 255,
+                T.SRGBColorSpace
+              );
+            }
+          } catch {
+            arcColor = new T.Color("#bfdbfe");
+          } finally {
+            reader.dispose();
+          }
+          const pulseColor = arcColor
+            .clone()
+            .lerp(new T.Color("#ffffff"), 0.62);
+
           earthMaterial.uniforms.uAtmosphere.value.copy(atmosphere);
           cloudMaterial.uniforms.uAtmosphere.value.copy(atmosphere);
           haloMaterial.uniforms.uColor.value.copy(atmosphere);
           arcMaterial.color.copy(arcColor);
+          arcPulseMaterial.uniforms.uColor.value.copy(arcColor);
+          arcPulseMaterial.uniforms.uPulseColor.value.copy(pulseColor);
+          markDirty();
+        };
+
+        const setSunDirection = (direction?: Vec3Tuple) => {
+          if (!earthMaterial || !cloudMaterial) return;
+          for (const material of [earthMaterial, cloudMaterial]) {
+            if (direction) {
+              material.uniforms.uSunDir.value
+                .set(direction[0], direction[1], direction[2])
+                .normalize();
+              material.uniforms.uLocalSun.value = 1;
+            } else {
+              material.uniforms.uSunDir.value
+                .set(-0.55, 0.42, 0.78)
+                .normalize();
+              material.uniforms.uLocalSun.value = 0;
+            }
+          }
           markDirty();
         };
 
@@ -848,6 +1170,7 @@ export function GlobeCanvas({
           setArcs: buildArcs,
           setTheme,
           setShowAtmosphere,
+          setSunDirection,
           setActive: (nextActive) => {
             if (nextActive) {
               if (physics.ready) startLoop();
@@ -871,6 +1194,9 @@ export function GlobeCanvas({
           markerElsRef.current.forEach((element) => {
             if (element) hideMarker(element);
           });
+          arcTooltipElsRef.current.forEach((element) => {
+            if (element) hideMarker(element);
+          });
           setReady(false);
           onReadyChangeRef.current(false);
         };
@@ -878,6 +1204,7 @@ export function GlobeCanvas({
 
         buildArcs(arcsRef.current);
         setTheme();
+        setSunDirection(sunDirRef.current);
         setShowAtmosphere(showAtmosphere);
 
         physics.ready = true;
@@ -1051,7 +1378,10 @@ export function GlobeCanvas({
                 aria-hidden="true"
                 className="relative flex h-2.5 w-2.5 items-center justify-center rounded-full bg-[var(--globe-marker)] shadow-[0_0_0_3px_color-mix(in_srgb,var(--globe-marker)_24%,transparent)] transition-transform duration-200 group-hover:scale-125 group-focus-visible:scale-125 motion-reduce:transition-none"
               >
-                <span className="absolute h-1 w-1 rounded-full bg-[var(--globe-ocean)]" />
+                {pulseMarkers ? (
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--globe-arc)] opacity-50 [animation-duration:2.8s] motion-reduce:animate-none" />
+                ) : null}
+                <span className="relative h-1 w-1 rounded-full bg-[var(--globe-ocean)]" />
               </span>
               <span className="pointer-events-none absolute left-[calc(100%-2px)] top-1/2 -translate-y-1/2 whitespace-nowrap rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--surface)] px-2 py-0.5 text-[11px] font-medium leading-4 tracking-[-0.01em] text-[var(--foreground)] shadow-sm">
                 {marker.label}
@@ -1122,6 +1452,56 @@ export function GlobeCanvas({
               {...sharedProps}
             >
               {content}
+            </button>
+          );
+        })}
+
+        {arcTooltips?.map((tip, index) => {
+          if (!tip) return null;
+          const label = tip.detail ? `${tip.label}, ${tip.detail}` : tip.label;
+
+          return (
+            <button
+              key={`arc-${tip.label}-${index}`}
+              ref={(node) => {
+                arcTooltipElsRef.current[index] = node;
+              }}
+              type="button"
+              aria-label={label}
+              aria-hidden="true"
+              data-visible="false"
+              tabIndex={-1}
+              className="group absolute left-0 top-0 flex h-5 w-5 cursor-help items-center justify-center rounded-full opacity-0 outline-none transition-opacity duration-200 focus-visible:ring-2 focus-visible:ring-[var(--globe-arc)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] motion-reduce:transition-none"
+              style={{
+                opacity: 0,
+                pointerEvents: "none",
+                willChange: "transform",
+              }}
+              onPointerDown={(event) => {
+                event.stopPropagation();
+              }}
+              onPointerEnter={() => {
+                hoverHoldRef.current = true;
+              }}
+              onPointerLeave={() => {
+                hoverHoldRef.current = false;
+                worldRef.current?.markDirty();
+              }}
+            >
+              <span
+                aria-hidden="true"
+                className="h-1 w-1 rounded-full bg-[var(--globe-arc)] opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+              />
+              <span className="pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 z-20 block w-max max-w-[220px] -translate-x-1/2 translate-y-1 rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--surface)] px-2.5 py-2 text-left opacity-0 shadow-md transition-[opacity,transform] duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none">
+                <span className="block text-[11px] font-medium leading-4 text-[var(--foreground)]">
+                  {tip.label}
+                </span>
+                {tip.detail ? (
+                  <span className="mt-0.5 block text-[11px] leading-4 text-[var(--muted)]">
+                    {tip.detail}
+                  </span>
+                ) : null}
+              </span>
             </button>
           );
         })}

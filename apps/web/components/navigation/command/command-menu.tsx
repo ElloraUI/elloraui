@@ -5,6 +5,8 @@ import { ArrowUpRight, CornerDownLeft, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type RefObject } from "react";
 
+import { resourceCategories, resourceHubGroups } from "@/config/resources";
+import { resourcesMeta } from "@/content.generated/resources-meta";
 import { getComponentGroups, isNew, searchScore } from "@/lib/catalog";
 
 import { cn } from "@/lib/cn";
@@ -65,18 +67,27 @@ const pageEntries: SearchEntry[] = [
     group: "Pages",
     keywords: "sections patterns composed authentication settings stats search",
   },
-  {
-    title: "Release notes",
-    href: "/changelog",
-    group: "Pages",
-    keywords: "changelog versions releases",
-  },
-  {
-    title: "Roadmap",
-    href: "/roadmap",
-    group: "Pages",
-    keywords: "status planned in progress available release",
-  },
+];
+
+const resourceCategoryNouns = new Map<string, string>(
+  resourceCategories.map((category) => [category.id, category.noun]),
+);
+
+const resourceEntries: SearchEntry[] = [
+  ...resourceHubGroups.flatMap((group) =>
+    group.links.map((link) => ({
+      title: link.title,
+      href: link.href,
+      group: group.title,
+      keywords: `${link.description} resources library product`,
+    })),
+  ),
+  ...resourcesMeta.map((resource) => ({
+    title: resource.title,
+    href: resource.url,
+    group: resourceCategoryNouns.get(resource.category) ?? "Resource",
+    keywords: `${resource.category} ${resource.description}`,
+  })),
 ];
 
 const groupHeadingClasses =
@@ -273,6 +284,32 @@ export function CommandMenu({
 
           <Command.Group heading="Docs" className={groupHeadingClasses}>
             {pageEntries.map((entry) => (
+              <Command.Item
+                key={entry.href}
+                value={entry.title}
+                keywords={[entry.group, entry.keywords ?? ""]}
+                onSelect={() => navigate(entry.href)}
+                className={itemClasses}
+              >
+                <span className="min-w-0">
+                  <span className="block font-medium text-foreground">
+                    {entry.title}
+                  </span>
+                  <span className="mt-0.5 block text-xs text-muted">
+                    {entry.group}
+                  </span>
+                </span>
+
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="h-4 w-4 shrink-0 text-line-strong"
+                />
+              </Command.Item>
+            ))}
+          </Command.Group>
+
+          <Command.Group heading="Resources" className={groupHeadingClasses}>
+            {resourceEntries.map((entry) => (
               <Command.Item
                 key={entry.href}
                 value={entry.title}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton-handoff",
+  "type": "registry:ui",
+  "title": "Skeleton Handoff",
+  "description": "Cross-fades a skeleton into real content inside one stable grid cell, with inert loading state and polite announcements.",
+  "category": "Feedback",
+  "dependencies": [
+    "class-variance-authority",
+    "clsx",
+    "tailwind-merge"
+  ],
+  "registryDependencies": [
+    "motion-tokens",
+    "skeleton"
+  ],
+  "files": [
+    {
+      "path": "components/ui/skeleton-handoff.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\nimport { Skeleton } from \"./skeleton\";\nimport { cn } from \"./ellora/lib/cn\";\n\nexport interface SkeletonHandoffProps\n  extends React.HTMLAttributes<HTMLDivElement> {\n  /** Show the skeleton while `true`; hand off to the content when `false`. */\n  loading: boolean;\n  /** Real content revealed after loading finishes. */\n  children: React.ReactNode;\n  /** Custom skeleton; defaults to a card with an avatar header and text lines. */\n  skeleton?: React.ReactNode;\n  /** Number of body lines in the default skeleton. */\n  lines?: number;\n  /** Polite announcement when loading starts. */\n  loadingLabel?: string;\n  /** Polite announcement when content is revealed. */\n  loadedLabel?: string;\n}\n\n/**\n * SkeletonHandoff — swaps a skeleton placeholder for real content without a\n * layout jump.\n *\n * Both layers stay mounted in the same CSS grid cell, so the container\n * always reserves the taller of the two and never reflows on handoff. Only\n * opacity and a small `translateY` animate; the hidden layer is removed from\n * assistive tech (and made `inert` while loading), the container reports\n * `aria-busy`, and a polite live region announces the transition. Motion is\n * collapsed under `prefers-reduced-motion`.\n */\nexport const SkeletonHandoff = React.forwardRef<\n  HTMLDivElement,\n  SkeletonHandoffProps\n>(function SkeletonHandoff(\n  {\n    loading,\n    children,\n    skeleton,\n    lines = 3,\n    loadingLabel = \"Loading content\",\n    loadedLabel = \"Content loaded\",\n    className,\n    ...props\n  },\n  ref\n) {\n  const [announcement, setAnnouncement] = React.useState(\"\");\n  const wasLoadingRef = React.useRef(loading);\n\n  React.useEffect(() => {\n    if (wasLoadingRef.current === loading) return;\n    wasLoadingRef.current = loading;\n    setAnnouncement(loading ? loadingLabel : loadedLabel);\n  }, [loading, loadingLabel, loadedLabel]);\n\n  const lineWidths = [\"w-full\", \"w-11/12\", \"w-4/5\", \"w-2/3\", \"w-1/2\"];\n\n  const defaultSkeleton = (\n    <div className=\"grid gap-3 rounded-xl border border-line bg-surface p-5\">\n      <div className=\"flex items-center gap-3\">\n        <Skeleton shape=\"circle\" className=\"size-9 shrink-0\" />\n        <div className=\"grid flex-1 gap-2\">\n          <Skeleton shape=\"text\" className=\"w-1/3\" />\n          <Skeleton shape=\"text\" className=\"w-1/5\" />\n        </div>\n      </div>\n      {Array.from({ length: Math.max(1, Math.min(lines, 5)) }).map(\n        (_, index) => (\n          <Skeleton\n            key={index}\n            shape=\"text\"\n            className={lineWidths[index % lineWidths.length]}\n          />\n        )\n      )}\n    </div>\n  );\n\n  return (\n    <div\n      ref={ref}\n      aria-busy={loading || undefined}\n      data-state={loading ? \"loading\" : \"ready\"}\n      className={cn(\"grid\", className)}\n      {...props}\n    >\n      <div\n        aria-hidden=\"true\"\n        className={cn(\n          \"col-start-1 row-start-1 transition-[opacity,transform] duration-slow ease-out motion-reduce:transition-none\",\n          loading\n            ? \"translate-y-0 opacity-100\"\n            : \"pointer-events-none -translate-y-1 opacity-0\"\n        )}\n      >\n        {skeleton ?? defaultSkeleton}\n      </div>\n      <div\n        aria-hidden={loading || undefined}\n        inert={loading || undefined}\n        className={cn(\n          \"col-start-1 row-start-1 transition-[opacity,transform] duration-slow ease-out motion-reduce:transition-none\",\n          loading\n            ? \"pointer-events-none translate-y-1 select-none opacity-0\"\n            : \"translate-y-0 opacity-100\"\n        )}\n      >\n        {children}\n      </div>\n      <span role=\"status\" aria-live=\"polite\" className=\"sr-only\">\n        {announcement}\n      </span>\n    </div>\n  );\n});\n"
+    },
+    {
+      "path": "components/ui/skeleton.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from \"react\";\n\nimport { cva, type VariantProps } from \"./ellora/lib/variants\";\nimport { cn } from \"./ellora/lib/cn\";\n\n/**\n * Skeleton — a loading placeholder that flashes local contrast until real\n * content swaps in. Combine with `className` for exact dimensions.\n */\n\nconst skeletonVariants = cva(\"animate-pulse bg-soft-strong\", {\n  variants: {\n    shape: {\n      rect: \"rounded-md\",\n      rounded: \"rounded-lg\",\n      circle: \"rounded-full\",\n      text: \"h-3 rounded-sm\",\n    },\n  },\n  defaultVariants: {\n    shape: \"rect\",\n  },\n});\n\nexport interface SkeletonProps\n  extends React.HTMLAttributes<HTMLDivElement>,\n    VariantProps<typeof skeletonVariants> {\n  /** Element to render. Defaults to `div`. */\n  as?: React.ElementType;\n}\n\nexport function Skeleton({\n  as: Comp = \"div\",\n  className,\n  shape,\n  style,\n  ...props\n}: SkeletonProps) {\n  return (\n    <Comp\n      aria-hidden=\"true\"\n      className={cn(skeletonVariants({ shape }), className)}\n      style={style}\n      {...props}\n    />\n  );\n}\n\nexport { skeletonVariants };"
+    },
+    {
+      "path": "components/ui/ellora/lib/cn.ts",
+      "type": "registry:lib",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/**\n * Merge class names with `clsx`, then resolve Tailwind conflicts with\n * `twMerge`. This is the single entry point every primitive uses.\n */\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}"
+    },
+    {
+      "path": "components/ui/ellora/lib/variants.ts",
+      "type": "registry:lib",
+      "content": "/**\n * Variant system — thin, typed layer over `class-variance-authority`.\n *\n * Every styleable primitive exports a `*Variants` record so consumers can\n * reference the class set directly (e.g. in a registry, or for `asChild`\n * rendering), plus the component itself which accepts the matching props.\n */\n\nexport { cva, type VariantProps } from \"class-variance-authority\";\n\nimport { clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/** Merge pre-composed variant class strings, last one wins on conflicts. */\nexport function mergeVariantClasses(\n  ...classNames: Array<string | undefined | null>\n): string {\n  return twMerge(clsx(classNames));\n}\n\n/**\n * Boolean-less variant guard used by a11y helpers — collapses \"true\"/\"false\"\n * props into a class only when the flag is set.\n */\nexport function when(condition: unknown, className: string): string {\n  return condition ? className : \"\";\n}"
+    }
+  ]
+}

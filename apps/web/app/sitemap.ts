@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 
+import { resourceCategories } from "@/config/resources";
 import { components } from "@/config/registry";
 import { siteConfig } from "@/config/site";
+import { resourcesMeta } from "@/content.generated/resources-meta";
 import { getPages } from "@/lib/source";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -39,6 +41,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${siteConfig.url}/resources`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${siteConfig.url}/changelog`,
       lastModified: now,
       changeFrequency: "monthly",
@@ -70,5 +78,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  return [...marketingRoutes, ...docsRoutes, ...componentRoutes];
+  const resourceRoutes: MetadataRoute.Sitemap = [
+    ...resourceCategories.map((category) => ({
+      url: `${siteConfig.url}${category.href}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
+    ...resourcesMeta.map((resource) => ({
+      url: `${siteConfig.url}${resource.url}`,
+      lastModified: new Date(resource.updated),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
+
+  return [
+    ...marketingRoutes,
+    ...resourceRoutes,
+    ...docsRoutes,
+    ...componentRoutes,
+  ];
 }

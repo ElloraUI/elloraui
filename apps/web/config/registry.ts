@@ -108,7 +108,7 @@ export const components: ComponentEntry[] = [
     slug: "switch",
     name: "Switch",
     description:
-      "A binary toggle. Screen-reader friendly with a smooth thumb motion.",
+      "A binary toggle with press squash, travel stretch and a lightly sprung thumb. Screen-reader friendly.",
     category: "Forms",
     tier: "free",
     keywords: ["toggle", "boolean", "checkbox", "on", "off"],
@@ -714,7 +714,7 @@ export const components: ComponentEntry[] = [
     slug: "sliding-tabs",
     name: "Sliding Tabs",
     description:
-      "A tablist with a shared underline or pill indicator that follows hover and settles back to the active tab.",
+      "A tablist with one shared indicator that follows hover, scrubs with drag, stretches with velocity and snaps to a tab.",
     category: "Navigation",
     tier: "free",
     addedIn: "0.3.0",
@@ -786,7 +786,7 @@ export const components: ComponentEntry[] = [
     slug: "magnetic-button",
     name: "Magnetic Button",
     description:
-      "A Button that leans toward the pointer within a radius and springs back, with a slightly stronger inner label.",
+      "A Button that leans toward the pointer within a radius, springs back with overshoot and disables itself on touch or reduced motion.",
     category: "Actions",
     tier: "free",
     addedIn: "0.3.0",
@@ -810,7 +810,7 @@ export const components: ComponentEntry[] = [
     slug: "hold-to-confirm-button",
     name: "Hold to Confirm Button",
     description:
-      "Press and hold on pointer or keyboard to confirm a destructive action, with linear progress, fast reverse and success state.",
+      "Press and hold on pointer or keyboard to confirm a destructive action, with progressbar semantics, stable width and fast reverse.",
     category: "Actions",
     tier: "free",
     addedIn: "0.3.0",
@@ -949,6 +949,78 @@ export const components: ComponentEntry[] = [
     keywords: ["layers", "stack", "exploded", "isometric", "depth", "orbit", "3d"],
     href: "/components/exploded-layers",
     command: "pnpm dlx @elloraui/cli add exploded-layers",
+  },
+  {
+    slug: "button-to-progress",
+    name: "Button to Progress",
+    description:
+      "A button that becomes its own determinate progress bar, with a stable width, percentage readout and Escape cancel.",
+    category: "Actions",
+    tier: "free",
+    keywords: ["button", "progress", "loading", "export", "cancel", "actions"],
+    href: "/components/button-to-progress",
+    command: "pnpm dlx @elloraui/cli add button-to-progress",
+    addedIn: "Unreleased",
+  },
+  {
+    slug: "liquid-heart",
+    name: "Liquid Heart",
+    description:
+      "A like toggle whose heart fills with a slow two-part liquid wave on a spring, then drains when unliked.",
+    category: "Actions",
+    tier: "free",
+    keywords: ["heart", "like", "favorite", "toggle", "liquid", "actions"],
+    href: "/components/liquid-heart",
+    command: "pnpm dlx @elloraui/cli add liquid-heart",
+    addedIn: "Unreleased",
+  },
+  {
+    slug: "origin-aware-menu",
+    name: "Origin-Aware Menu",
+    description:
+      "A dropdown menu that scales out of the exact trigger point, flips to stay in view and returns focus when dismissed.",
+    category: "Navigation",
+    tier: "free",
+    keywords: ["menu", "dropdown", "popover", "origin", "actions", "navigation"],
+    href: "/components/origin-aware-menu",
+    command: "pnpm dlx @elloraui/cli add origin-aware-menu",
+    addedIn: "Unreleased",
+  },
+  {
+    slug: "search-expand",
+    name: "Search Expand",
+    description:
+      "A compact search field that unrolls its full width with clip-path on focus, with hotkey, clear and Escape collapse.",
+    category: "Navigation",
+    tier: "free",
+    keywords: ["search", "input", "expand", "hotkey", "filter", "navigation"],
+    href: "/components/search-expand",
+    command: "pnpm dlx @elloraui/cli add search-expand",
+    addedIn: "Unreleased",
+  },
+  {
+    slug: "velocity-tilt",
+    name: "Velocity Tilt",
+    description:
+      "A card that leans with smoothed pointer velocity and springs upright when the pointer stops or leaves.",
+    category: "Cards",
+    tier: "free",
+    keywords: ["tilt", "velocity", "pointer", "card", "spring", "3d"],
+    href: "/components/velocity-tilt",
+    command: "pnpm dlx @elloraui/cli add velocity-tilt",
+    addedIn: "Unreleased",
+  },
+  {
+    slug: "skeleton-handoff",
+    name: "Skeleton Handoff",
+    description:
+      "Cross-fades a skeleton into real content inside one stable grid cell, with inert loading state and polite announcements.",
+    category: "Feedback",
+    tier: "free",
+    keywords: ["skeleton", "loading", "placeholder", "handoff", "transition", "feedback"],
+    href: "/components/skeleton-handoff",
+    command: "pnpm dlx @elloraui/cli add skeleton-handoff",
+    addedIn: "Unreleased",
   },
 ];
 

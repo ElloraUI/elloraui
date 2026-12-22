@@ -1,0 +1,56 @@
+---
+title: Component accessibility matrix
+description: Roles, keyboard behavior, announcements and focus contracts for the interactive patterns in ElloraUI, in one reference table.
+updated: 2026-12-22
+order: 3
+---
+
+Every interactive component in ElloraUI is tested for at least one keyboard path and exposes its state through native or ARIA semantics. This matrix collects those contracts in one place so you can pick the right primitive and know what you need to provide around it. If a component is not listed here, check its component page under [Components](/components) for the full props and keyboard table.
+
+## How to read the matrix
+
+- **Semantics** describes the role and the attributes that carry state. Those attributes are what assistive technology reads when a user lands on the control.
+- **Keyboard** lists the keys the component handles itself. Standard Tab order and native button activation apply unless noted.
+- **Announcements and focus** covers live regions, `aria-busy`, focus movement and focus return.
+
+## The matrix
+
+| Component | Semantics | Keyboard | Announcements and focus |
+| --- | --- | --- | --- |
+| `Button` | Native `button`; `aria-busy` while `loading`; disabled buttons leave tab order | Tab, Enter, Space | Loading state is visual and exposed; no live region is added automatically |
+| `Switch` | `button[role="switch"]` with `aria-checked` and `data-state` | Tab, Space and Enter toggle | Keep focus on the switch; pass `aria-label` or `aria-labelledby` |
+| `Checkbox` | Native `input[type="checkbox"]` with optional `indeterminate` | Tab, Space toggle | Use a wrapping `<label>` or `aria-label`; standard form semantics |
+| `SlidingTabs` | `role="tablist"`, `role="tab"`, `aria-selected`, roving `tabindex` | Arrows wrap, Home/End jump, Enter/Space activate; pointer drag scrubs and snaps | Indicator and tab icons are `aria-hidden`; active tab stays in tab order |
+| `OriginAwareMenu` | Trigger button with `aria-haspopup="menu"` and `aria-expanded`; panel `role="menu"`; items `role="menuitem"` | Enter/Space/Arrow open; arrows move; Home/End jump; Enter/Space select; Escape closes | Selecting or pressing Escape closes the menu and returns focus to the trigger; disabled items are skipped |
+| `DropdownMenu` | Same menu primitives as above; `DropdownMenuContent` supports `originAware` | Arrow Down/Up open from trigger; arrows, Home/End, Enter/Space, Escape | Portal content gets roving focus and focus returns on close |
+| `SearchExpand` | `form[role="search"]` with labelled `input[type="search"]`; clear button has explicit name | Hotkey focuses; Enter submits; Escape collapses and blurs; clear button restores focus to the field | Typed query survives outside clicks; collapsed/expanded state exposed through `data-state` |
+| `HoldToConfirmButton` | Native button; `aria-busy` and `data-state` while holding; hidden `role="progressbar"` with `aria-valuenow` 0–100 | Hold Space/Enter to confirm; release or Escape cancels; window blur cancels | Polite live region announces hold start, cancellation and confirmation; width stays stable |
+| `ButtonToProgress` | Native button with `aria-busy` and `aria-disabled` while running; hidden `role="progressbar"` | Enter/Space starts; Escape cancels an active run; repeated activation ignored | Polite status announces start, completion and cancellation; button stays focusable while running |
+| `AsyncButton` | Native button with `aria-busy` while pending | Enter/Space triggers the async handler when idle | Polite status announces result; button locks during loading and resets after `resetDelay` |
+| `LiquidHeart` | Native toggle button with `aria-pressed`; count included in accessible name | Tab, Space and Enter toggle | Polite status announces "Liked" or "Like removed"; glyph is `aria-hidden` |
+| `SkeletonHandoff` | Container `aria-busy` while loading; skeleton layer `aria-hidden`; content layer hidden and `inert` while loading | No custom shortcuts; inert content is skipped in tab order until ready | Polite status announces loading and loaded labels; handoff does not move focus |
+| `Dialog` | `role="dialog"` with `aria-modal="true"`, `aria-labelledby` and `aria-describedby` | Escape closes; Tab stays trapped inside; focus moves to content on open | Background scroll is locked; closing restores focus to the trigger |
+| `Toast` | Notification element with `aria-live` (`assertive` for errors, `polite` otherwise) | Dismiss button is keyboard reachable when present | Place toasts inside `ToastViewport`; announcements rely on the live region |
+
+## Patterns to preserve when composing
+
+**Visible labels beat hidden ones.** Components with strict naming requirements render accessible names from your text or props, but a visible label that matches the accessible name is easier for everyone. For `Switch`, point `aria-labelledby` at the visible heading and `aria-describedby` at its hint. For `Input` and `Select`, use `Label` with matching `htmlFor` and `id`.
+
+**Roving focus belongs to composites.** Tabs, menus and similar lists expose one tab stop and move between items with arrow keys. Do not put `tabIndex={0}` on every item or intercept arrow keys on the surrounding page. When you write custom items inside a menu, reuse the shared `DropdownMenuItem` and leave its keyboard handling intact.
+
+**Escape cancels the active gesture, not the page.** `HoldToConfirmButton`, `ButtonToProgress` and `SearchExpand` react to Escape while active and stop propagation where appropriate so a surrounding dialog does not also close unexpectedly. Test nested layers: search inside a dialog, menu inside a drawer.
+
+**Live regions describe outcomes once.** Announcements are polite unless a failure blocks progress. Keep a single status region mounted for the lifetime of the view instead of mounting a new one on every change; screen readers differ in how they pick up newly inserted live regions.
+
+## Touch, motion and visual rules
+
+- Newer interactive primitives such as `Switch`, `SlidingTabs`, `HoldToConfirmButton`, `SearchExpand`, `LiquidHeart` and menu items keep hit areas around 44px. `Button` and `Input` default to 40px and 44px respectively; for touch-first layouts use `Button size="lg"` (48px) or add padding to reach 44px.
+- Pointer-only affordances such as magnetic pull, hover previews, velocity tilt and drag scrubbing are disabled on coarse pointers or paired with keyboard equivalents.
+- Under `prefers-reduced-motion`, movement snaps to its end state while timing-based controls such as `HoldToConfirmButton` keep their required duration. Reduced motion never removes information needed to understand state.
+- Focus rings use a visible 2px outline in both light and dark themes. Semantic colors are never the only signal: danger actions keep their verb, alerts keep an icon and text, checked switches change both position and ARIA state.
+
+## What your application still owns
+
+ElloraUI provides the control-level behavior; your page owns the surrounding context. Give landmarks (`main`, `nav`, `header`) one per page and label navigation regions. Ensure every view has a single logical `h1`, keep heading levels in order and maintain a visible focus target matching your route changes. When a form submits, associate errors with the fields they describe and move focus to the first invalid field. When a route loads new content, update the document title and announce the new heading if the navigation was client-side.
+
+Use the component pages for exact prop tables and live examples, the [accessibility checklist](/resources/guides/accessible-interactions) for a manual review pass, and the unit tests in `packages/ui/test` as examples of how keyboard paths are asserted in continuous integration.

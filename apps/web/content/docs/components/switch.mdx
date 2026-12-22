@@ -1,12 +1,18 @@
 ---
 title: Switch
-description: A binary toggle, screen-reader friendly with a smooth thumb motion.
+description: A binary toggle with press squash, travel stretch and a lightly sprung thumb. Screen-reader friendly.
 category: Components
 ---
 
 A binary toggle for settings — dark mode, notifications, autoplay. Built as
 a real button with the `switch` ARIA role, so it announces state and responds
 to `Enter`/`Space` natively.
+
+This is the **ToggleSquash** upgrade: the thumb has a little mass. Pressing
+squashes it against its trailing edge, travel stretches it in proportion to
+velocity, and a lightly underdamped spring settles it with a soft overshoot.
+Only `transform` animates, so the layout never moves and the track color
+transitions cleanly.
 
 <ComponentPreview stage="center" label="Switch" code={`"use client";
 
@@ -73,6 +79,20 @@ export function DarkMode() {
 ```
 
 
+## Motion
+
+- The thumb position uses a spring (`stiffness: 420`, `damping: 26`) with a small overshoot for a tactile settle; travel is measured with a `ResizeObserver` so custom font sizes and sizes stay aligned.
+- Pressing anchors the squash to the pressed side of the thumb (`transform-origin` follows the press origin); releasing lets a softer squash spring (`stiffness: 300`, `damping: 15`) rebound.
+- Velocity stretches the thumb along travel, capped at 30%, then the stretch relaxes back to `1`. Only `transform` is written, in a rAF loop kept in refs that pauses off-screen and on hidden tabs.
+- Under `prefers-reduced-motion` the thumb jumps straight to its target position with no squash, stretch or spring.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Tab | Focus the switch; the focus ring is an inset-outline style with 2px contrast. |
+| Space / Enter | Toggle the checked state. |
+
 ## Examples
 
 Each example pairs a live preview with copyable source.
@@ -124,10 +144,16 @@ export function Notifications() {
 
 ## Accessibility
 
-- The switch renders `role="switch"` and is keyboard-operable (Enter/Space).
-- Always pass an accessible name via `aria-label` (or visible text child) —
-  the thumb alone has no meaning for screen readers.
-- The checked state is conveyed to AT in addition to the visual thumb.
+- The switch renders `role="switch"` with `aria-checked` and `data-state="checked" | "unchecked"`, and is keyboard-operable with Space and Enter.
+- The thumb is `aria-hidden` and decorative; state is never conveyed by color alone.
+- Always pass an accessible name via `aria-label` (or `aria-labelledby`) — the thumb alone has no meaning for screen readers.
+- Disabled switches have `disabled` and reduced contrast, and cannot be focused or toggled.
+
+## Responsive
+
+- `sm`, `md` and `lg` tracks are 36×20px, 44×24px and 52×28px; the `lg` size meets 44px touch guidance when wrapped in your own row, and a hit-area `::before` extends the clickable region unless `className` overrides it.
+- The control works from 320px up; align it with a label in a flex row and let long labels wrap rather than shrinking the switch.
+- Light and dark themes use only semantic `line-strong`, `soft`, `accent` and `background` tokens.
 
 ## Props
 
@@ -159,6 +185,16 @@ export function Notifications() {
       name: "aria-label",
       type: "string",
       description: "Accessible name, required when no visible text.",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      description: "Disable interaction and dim the track.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the switch with `cn`.",
     },
   ]}
 />

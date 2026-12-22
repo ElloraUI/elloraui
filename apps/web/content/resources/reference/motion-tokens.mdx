@@ -1,0 +1,122 @@
+---
+title: Motion tokens and physics helpers
+description: The exact CSS variables, keyframe utilities and JavaScript helpers ElloraUI uses for timing, springs, velocity and reduced-motion behavior.
+updated: 2026-12-22
+order: 1
+---
+
+Motion in ElloraUI is defined once in tokens, then reused by CSS utilities and JavaScript helpers. This page is the lookup table: the variables available in the copied stylesheet, the `@elloraui/ui` exports for rAF-driven components, and the reduced-motion contract every component follows.
+
+## CSS duration tokens
+
+Defined in `styles/tokens.css` and mapped to Tailwind v4 utilities in `styles/theme.css`:
+
+| Variable | Value | Tailwind utility | Typical use |
+| --- | --- | --- | --- |
+| `--duration-fast` | `120ms` | `duration-fast` | Hover, focus and color feedback |
+| `--duration-base` | `200ms` | `duration-base` | Menus, small enter/exit transitions |
+| `--duration-slow` | `320ms` | `duration-slow` | Shared indicators, clip reveals, cross-fades |
+| `--duration-slower` | `480ms` | `duration-slower` | Page-level entrances and large reveals |
+
+## CSS easing tokens
+
+| Variable | Value | Tailwind utility |
+| --- | --- | --- |
+| `--ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | `ease-standard` |
+| `--ease-in` | `cubic-bezier(0.4, 0, 1, 1)` | `ease-in` |
+| `--ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` | `ease-out` |
+| `--ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` | `ease-in-out` |
+| `--ease-spring-soft` | `cubic-bezier(0.22, 1, 0.36, 1)` fallback; a `linear()` spring approximation applies under `@supports (transition-timing-function: linear(0, 1))` | `ease-spring-soft` |
+| `--ease-bounce` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | `ease-bounce` |
+
+Treat `--ease-spring-soft` as a soft settle, not a toy. For real overshoot, use the spring helpers below so the motion can be interrupted and paused without leaving CSS transitions half-finished.
+
+## Animation utilities
+
+`styles/animations.css` ships keyframes and utility classes, all using transform or opacity:
+
+| Class | Timing | What it does |
+| --- | --- | --- |
+| `animate-fade-in` | `--duration-slow`, `ease` | Opacity only |
+| `animate-fade-up` | `--duration-slower`, `--ease-out` | Fade in while rising 16px |
+| `animate-fade-down` | `--duration-slow`, `--ease-out` | Fade in while descending 16px |
+| `animate-scale-in` | `--duration-base`, `--ease-out` | Fade and scale from 0.96 to 1 |
+| `animate-slide-in-right` | `--duration-slow`, `--ease-out` | 16px horizontal entrance |
+| `animate-slide-up` | `--duration-slower`, `--ease-standard` | Bottom sheet entrance (100%) |
+| `animate-slide-in-left` | `--duration-slower`, `--ease-standard` | Left drawer entrance |
+| `animate-slide-in-right-full` | `--duration-slower`, `--ease-standard` | Right sheet entrance |
+| `animate-spin` | `0.8s linear infinite` | Spinner rotation |
+| `animate-progress-indeterminate` | `--duration-slower` infinite | Indeterminate progress sweep |
+| `pulse-dot` | `2.4s ease-in-out infinite` | Status dot pulse |
+| `caret-blink` | `1.1s steps(1) infinite` | Text caret blink |
+
+Under `prefers-reduced-motion: reduce`, the entrance and progress utilities in this table are set to `animation: none`. `animate-spin` keeps rotating because it is a loading indicator, not decoration.
+
+## JavaScript motion constants
+
+`@elloraui/ui` exports a `motion` object mirroring the token scale in milliseconds and cubic-bezier tuples:
+
+```ts
+import { motion } from "@elloraui/ui";
+
+motion.duration.fast; // 120
+motion.duration.base; // 200
+motion.duration.slow; // 320
+motion.duration.slower; // 480
+motion.ease.out; // [0.22, 1, 0.36, 1]
+motion.ease.springSoft; // [0.34, 1.18, 0.64, 1]
+```
+
+Durations and the standard, in, out and in-out easings match the CSS tokens. `motion.ease.springSoft` is a JavaScript-only overshoot tuple used by interactive pointer feedback, while `--ease-spring-soft` is a soft settle that upgrades to a `linear()` spring in CSS where supported. Use the CSS variables when motion is declarative and `motion` when you need a number in a Web Animations or rAF call.
+
+## Hooks and DOM helpers
+
+| Export | Signature | Behavior |
+| --- | --- | --- |
+| `usePrefersReducedMotion()` | `() => boolean` | Hydration-safe subscription to `(prefers-reduced-motion: reduce)`; defaults to `false` on the server |
+| `prefersReducedMotion()` | `() => boolean` | Synchronous snapshot for event handlers |
+| `safeDuration(ms)` | `(ms: number) => number` | Returns `0` under reduced motion, otherwise `ms` |
+| `useMediaQuery(query, fallback?)` | `(query: string, fallback = false) => boolean` | SSR-safe subscription to any media query |
+| `useCoarsePointer()` | `() => boolean` | True when `(hover: none)` or `(pointer: coarse)` matches |
+| `useInViewPause(ref, options?)` | `(ref, { rootMargin = "160px", threshold = 0.01 }?) => boolean` | True only while the element is near the viewport and the tab is visible; use it to gate rAF loops |
+
+## Pure physics helpers
+
+These functions do not touch React or the DOM, so they are safe inside rAF loops on refs and easy to unit test.
+
+| Export | Purpose | Defaults / notes |
+| --- | --- | --- |
+| `createSpring(value?)` | Create `{ value, velocity }` state at rest | Initial value defaults to `0` |
+| `advanceSpring(state, target, dt, options?)` | Integrate a damped spring in 1/240s substeps; mutates `state` | `stiffness = 220`, `damping = 2 * sqrt(stiffness * mass)`, `mass = 1`. `dt` is clamped to 0–64ms. Returns `false` once snapped to rest |
+| `createVelocityTracker(initial?)` | Create a smoothed velocity tracker | Initial value `0` |
+| `pushVelocitySample(tracker, value, timeMs, tau?)` | Feed one pointer sample; returns smoothed velocity in units/second | `tau = 0.045` seconds; gaps over 120ms decay instead of spiking |
+| `resetVelocityTracker(tracker, value?, timeMs?)` | Forget the previous sample and zero velocity | Keeps the last value unless provided |
+| `decayVelocity(velocity, dt, tau?)` | Exponential velocity decay | `tau = 0.11` seconds |
+| `progressAtTime(now, start, duration)` | Clamped linear progress 0–1 | Returns `1` when duration is 0 or negative |
+| `snapToNearest(offset, points, velocity?, lookahead?)` | Index of the nearest snap point, projecting release velocity forward | `lookahead = 0.12` seconds; below 1 unit/s uses raw offset |
+| `velocityToTilt(velocity, maxTilt, referenceVelocity?)` | Symmetric, clamped tilt angle in degrees | `referenceVelocity = 900` px/s |
+| `clampStagger(stepMs)` | Clamp a stagger step to the 0–40ms band | Non-finite input returns `0` |
+| `staggerDelayMs(index, stepMs, maxStaggered?)` | Delay for an item in reading order | Capped at 8 staggered items by default |
+| `computeTransformOrigin(anchor, floating, padding?)` | Local origin point so a floating surface grows from its anchor | Origin kept at least 10px inside the surface |
+| `originToCss(origin)` | Format an origin for CSS `transform-origin` | One decimal place, e.g. `"80.0px 8.0px"` |
+
+Minimal loop shape:
+
+```tsx
+const spring = React.useRef(createSpring(0));
+const raf = React.useRef<number | null>(null);
+let last = performance.now();
+
+const tick = (time: number) => {
+  const dt = Math.min((time - last) / 1000, 0.064);
+  last = time;
+  const moving = advanceSpring(spring.current, target, dt, {
+    stiffness: 260,
+    damping: 22,
+  });
+  element.style.transform = `translateX(${spring.current.value}px)`;
+  raf.current = moving ? requestAnimationFrame(tick) : null;
+};
+```
+
+Always cancel `raf.current` on cleanup, gate the loop with `useInViewPause`, and write the final target directly when `usePrefersReducedMotion()` is true. The [motion guide](/resources/guides/motion-with-restraint) walks through a complete component using this pattern.

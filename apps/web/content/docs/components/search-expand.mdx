@@ -1,0 +1,158 @@
+---
+title: Search Expand
+description: A compact search field that unrolls its full width with clip-path on focus, with hotkey, clear and Escape collapse.
+category: Components
+---
+
+`SearchExpand` keeps a search box compact until it is needed. Focusing the field — or pressing its optional page-level `hotkey` — unrolls the full width of the field with an animated `clip-path`, revealing the trailing slot for a clear button or shortcut hint. Because the surface is clipped rather than resized, the surrounding layout never reflows.
+
+The input is always a real search box in the accessibility tree. Escape collapses and blurs it, and clicking outside collapses it only when the query is empty so typed text is never hidden.
+
+<ComponentPreview stage="center" label="Search Expand" code={`"use client";
+
+import * as React from "react";
+import { SearchExpand } from "@elloraui/ui";
+
+export function DocsSearch() {
+  const [query, setQuery] = React.useState("");
+
+  return (
+    <div className="w-full max-w-sm">
+      <SearchExpand
+        hotkey="/"
+        value={query}
+        onValueChange={setQuery}
+        onSubmit={(value) => setLastQuery(value)}
+        placeholder="Search docs…"
+        searchLabel="Search documentation"
+      />
+    </div>
+  );
+}`} filename="search-expand-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Navigation.SearchExpandDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="search-expand" />
+
+## Usage
+
+```tsx
+import { SearchExpand } from "@elloraui/ui";
+
+<SearchExpand
+  hotkey="/"
+  placeholder="Search docs…"
+  searchLabel="Search documentation"
+  onValueChange={setQuery}
+  onSubmit={(value) => router.push(`/search?q=${encodeURIComponent(value)}`)}
+/>
+```
+
+The root sits inside a form with `role="search"`, so pressing Enter submits the current query through `onSubmit` with leading and trailing whitespace removed.
+
+## Motion
+
+- Expansion animates `clip-path: inset(...)` from an 11rem window to the full field width using `--duration-slow` and `--ease-spring-soft`; no width, padding or layout properties are animated.
+- The clear button and shortcut hint mount only when expanded, with color transitions using `--duration-fast`.
+- Under `prefers-reduced-motion` the clip-path switches instantly and all transitions are disabled.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Tab | Focus the field, which expands it and reveals the trailing slot. |
+| Hotkey (e.g. `/`) | Open and focus the field from anywhere unless focus is in an editable field. |
+| Enter | Submit the trimmed query through `onSubmit`. |
+| Escape | Collapse the field and blur it. |
+
+The clear button is reachable with the normal tab order once the field is expanded and a query exists.
+
+## Accessibility
+
+- The input is `type="search"` with `aria-label` from `searchLabel`; the wrapping form is a labelled `role="search"` landmark.
+- The focused surface draws a 2px `--foreground` focus outline around the clipped shape, visible in both light and dark themes.
+- The icon is `aria-hidden`, the clear button has an explicit `"Clear search"` label, and the shortcut hint is hidden from assistive tech.
+- The hotkey listener ignores `input`, `textarea`, `select`, contenteditable targets and modifier combinations so it never hijacks typing.
+
+## Responsive
+
+- The root is `w-full max-w-sm` and the collapsed window uses `min(11rem, 100%)`, so it fits narrow 320px viewports without overflow.
+- The field and clear button are 44px tall / wide for touch targets, and controls remain usable with touch or keyboard.
+- While collapsed the input text still exists in the field; use short placeholders that remain legible within the 11rem preview.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "value",
+      type: "string",
+      description: "Controlled input value.",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      default: "\"\"",
+      description: "Initial input value when uncontrolled.",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "Called with the next value on every edit.",
+    },
+    {
+      name: "onSubmit",
+      type: "(value: string) => void",
+      description: "Called with the trimmed query when submitted with Enter.",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      default: "\"Search\"",
+      description: "Placeholder shown inside the field.",
+    },
+    {
+      name: "searchLabel",
+      type: "string",
+      default: "\"Search\"",
+      description: "Accessible name for the search box and landmark.",
+    },
+    {
+      name: "hotkey",
+      type: "string",
+      description: "Single-key shortcut that opens and focuses the field, e.g. `\"/\"`.",
+    },
+    {
+      name: "expandOnFocus",
+      type: "boolean",
+      default: "true",
+      description: "Whether focusing the field expands it.",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      description: "Called when the field expands or collapses.",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      description: "Disable the field and its shortcut.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts native `div` attributes except `children`, `defaultValue`, `onChange` and `onSubmit`.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

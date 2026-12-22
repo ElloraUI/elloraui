@@ -1,0 +1,145 @@
+---
+title: A safer destructive-action flow
+description: Combine Dialog with HoldToConfirmButton to make irreversible actions deliberate, announce progress and cancellation, and recover cleanly from failures.
+updated: 2026-12-22
+order: 3
+---
+
+Deleting a workspace is the kind of action where a fast click is the enemy. A confirmation modal helps, but a second "Delete" button is still one reflex away. Requiring a deliberate press-and-hold raises the cost of an accidental confirmation without adding friction to everyday work, and it is far easier to operate with a keyboard than a drag-to-confirm slider.
+
+This recipe pairs `Dialog` for context with `HoldToConfirmButton` for the commitment, then handles asynchronous removal, errors and focus restoration.
+
+## Install the components
+
+```bash
+pnpm dlx @elloraui/cli add dialog hold-to-confirm-button button
+```
+
+## Put the explanation in the dialog
+
+The dialog's job is to slow the decision down enough to read. State the object being deleted, what will happen to related data, and whether the action can be undone. Use a title and description so the dialog announces both when focus enters.
+
+```tsx
+"use client";
+
+import * as React from "react";
+import {
+  Button,
+  Dialog,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  HoldToConfirmButton,
+} from "@elloraui/ui";
+
+export function DeleteWorkspace({
+  workspaceName,
+  onDeleted,
+}: {
+  workspaceName: string;
+  onDeleted: () => void;
+}) {
+  const [open, setOpen] = React.useState(false);
+  const [deleting, setDeleting] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
+
+  async function handleConfirm() {
+    if (!open || deleting) return;
+    setDeleting(true);
+    setError(null);
+    try {
+      await deleteWorkspace(workspaceName);
+      setOpen(false);
+      onDeleted();
+    } catch {
+      setError("The workspace could not be deleted. Nothing was changed.");
+    } finally {
+      setDeleting(false);
+    }
+  }
+
+  return (
+    <>
+      <Button variant="outline" onClick={() => setOpen(true)}>
+        Delete workspace
+      </Button>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete {workspaceName}?</DialogTitle>
+            <DialogDescription>
+              All projects, deployments and audit logs in this workspace will be
+              permanently removed. Team members will lose access immediately.
+            </DialogDescription>
+          </DialogHeader>
+
+          <DialogBody>
+            <p className="text-sm leading-6 text-muted">
+              Hold the button below for one and a half seconds to confirm. You
+              can release early or press Escape to cancel.
+            </p>
+            {error && (
+              <p role="alert" className="mt-3 text-sm text-danger">
+                {error}
+              </p>
+            )}
+          </DialogBody>
+
+          <DialogFooter>
+            <Button
+              variant="ghost"
+              onClick={() => setOpen(false)}
+              disabled={deleting}
+            >
+              Keep workspace
+            </Button>
+            <HoldToConfirmButton
+              label="Hold to delete workspace"
+              confirmedLabel="Workspace deleted"
+              duration={1500}
+              disabled={deleting}
+              onConfirm={handleConfirm}
+            />
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
+```
+
+## Why the hold works
+
+`HoldToConfirmButton` fills linearly for the full `duration` while pressed with a pointer, Space or Enter. Releasing early reverses the fill quickly and announces "Confirmation cancelled"; Escape also cancels an in-progress hold. While holding, the button sets `aria-busy` and updates a hidden `role="progressbar"` meter from 0 to 100, and a polite live region says "Keep holding to confirm" when the press begins.
+
+Two implementation details make it feel stable inside a modal:
+
+- The resting label and cancel hint share a single CSS grid cell, so the button's width never changes mid-hold. The dialog footer does not jump.
+- Pointer capture keeps the hold alive if the pointer drifts a few pixels outside the button, while window blur and pointer cancellation release it so a hold cannot complete while the user is away.
+
+The hold triggers `onConfirm` once it reaches 100%. It does not await the returned promise itself; it shows its success state for `resetDelay` and lets your action own error handling. That is why the recipe disables the button with `deleting` until the request settles, and why a failure closes over into a `role="alert"` message rather than pretending the deletion succeeded.
+
+## Handle failures without losing context
+
+If the request fails, keep the dialog open and leave the workspace intact. The alert paragraph announces the failure assertively, and the user can try again with another hold or dismiss the dialog. Because `error` is rendered inside the dialog body, it is within the focus trap and reachable by screen-reader browse mode.
+
+Clearing `error` at the start of each attempt prevents stale messages from lingering under the button. If you need a retry-specific label, pass a dynamic `confirmedLabel` that reflects the pending state — for example, "Deleting…" while `deleting` is true — or keep it simple and let the dialog close on success.
+
+## Choose the right progress control
+
+HoldToConfirmButton is a confirmation gate, not an async progress bar. Once a deletion is confirmed, there are two common follow-up shapes:
+
+- **Unknown duration:** wrap the request in `AsyncButton` (idle to loading to success or error), or keep the dialog open with a `Spinner` and disabled actions while your promise resolves.
+- **Known duration:** a client-side export or sync that reports deterministic progress can use `ButtonToProgress`, which renders the fill, a live percentage and an Escape cancel affordance while the run is in progress.
+
+Mixing the two roles in one button makes the confirmation timing ambiguous. Keep the hold as the gate and hand off to the appropriate async representation after it completes.
+
+## Restore focus and clean up
+
+`Dialog` traps focus while open, locks page scroll and restores focus to the element that opened it when it closes. Avoid unmounting the trigger while the request is in flight; here the trigger stays on the page and only the dialog content disappears. If deleting the workspace navigates away, allow the route change to move focus to the new page heading.
+
+Finally, test both paths with a keyboard: open the dialog with Enter, press and release Space early to see cancellation, then hold Space to confirm. Verify in your screen reader that the start, cancel and completion messages are announced once, and that focus returns to "Delete workspace" after choosing "Keep workspace".

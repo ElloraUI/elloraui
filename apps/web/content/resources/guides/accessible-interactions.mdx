@@ -1,0 +1,78 @@
+---
+title: An accessibility checklist for interactive components
+description: A practical review pass for names, keyboard reach, focus return, announcements and reduced motion — written against the patterns used across ElloraUI.
+updated: 2026-12-22
+order: 1
+---
+
+Accessibility is not a layer you add after a component looks finished. It is a set of contracts about what an interface promises: that every control can be found, named, operated without a pointer, understood when it changes, and stopped when it moves. This guide walks through those contracts in the order they fail most often.
+
+## Start with the accessible name
+
+Every interactive element needs a name that is exposed to assistive technology. Visible labels are the easiest and strongest option: a `<label>` tied to an input with `htmlFor`, or a `<button>` whose text content names the action. Icon-only buttons need an explicit label, and the icon itself should be hidden so it is not announced twice.
+
+```tsx
+import { Button } from "@elloraui/ui";
+import { Trash2 } from "lucide-react";
+
+<Button variant="ghost" size="icon" aria-label="Delete draft">
+  <Trash2 aria-hidden="true" className="size-4" />
+</Button>
+```
+
+For toggles, keep the name stable and expose state with `aria-pressed` or `aria-checked`. A button that changes its label from "Mute" to "Unmute" reads as a new control; a button named "Mute" with `aria-pressed="true"` reads as the same control in a new state. ElloraUI's `LiquidHeart` follows this rule: the name stays "Like" and the count is appended for context.
+
+## Keyboard parity is the baseline
+
+If a pointer can do it, the keyboard can do it. Tab moves through the document in reading order. Enter and Space activate buttons and toggles. Arrow keys move inside composite widgets such as tabs and menus. Escape closes the topmost layer.
+
+| Pattern | Keys to verify |
+| --- | --- |
+| Button, `MagneticButton`, `ButtonToProgress` | Tab, Enter, Space, Escape cancels a running export |
+| `Switch` | Tab, Space and Enter toggle; state updates immediately |
+| `SlidingTabs` | Arrow keys wrap, Home and End jump, only the active tab is in the tab order |
+| `OriginAwareMenu`, `DropdownMenu` | Enter or Arrow Down opens, arrows move, Enter selects, Escape returns focus |
+| `HoldToConfirmButton` | Hold Space or Enter to confirm, release or Escape to cancel |
+| `Dialog` | Focus moves inside, Tab stays trapped, Escape closes and restores the trigger |
+
+Composite widgets use roving tabindex: one item has `tabIndex={0}`, siblings have `tabIndex={-1}`, and arrow keys move both focus and the active tab stop. That keeps a 12-item menu from adding 12 stops to the page. Native elements such as `Button`, `Input`, `Select` and `Dialog`'s underlying button should stay native wherever possible; a styled `<div>` has to reimplement all of this and rarely does.
+
+## Move focus deliberately
+
+Opening a dialog or menu moves focus into it; closing it puts focus back where the user left it. Never move focus on hover, on scroll, or every time a live region updates. When a layer is removed from the DOM, its trigger must still exist and be focusable.
+
+Focus must also remain visible. ElloraUI components share focus-ring helpers built on `outline` rather than `box-shadow`, so the ring is never clipped by `overflow: hidden`. If you add custom interactive markup, keep `:focus-visible` visible in both themes rather than removing the outline globally.
+
+## Announce state changes, not decoration
+
+Use the right ARIA attribute before reaching for a live region. `aria-expanded` covers disclosure controls, `aria-selected` covers tabs, `aria-busy` covers loading regions, and `aria-current` marks the current navigation link. These attributes are read on demand when a user reaches the element, so they do not interrupt.
+
+Live regions are for changes that happen while the user is looking somewhere else. Progress completion, copy confirmation and "hold cancelled" messages are good candidates. Polite announcements wait for a pause; reserve assertive announcements for errors that block progress.
+
+```tsx
+import { announce } from "@elloraui/ui";
+
+function handleCopy() {
+  navigator.clipboard.writeText("pnpm dlx @elloraui/cli add button");
+  announce("Install command copied");
+}
+```
+
+`ButtonToProgress`, `HoldToConfirmButton`, `LiquidHeart` and `SkeletonHandoff` each include a visually hidden `role="status"` region. That region is part of the component, not an afterthought in every consumer's page.
+
+## Treat touch and motion as first-class constraints
+
+Targets should be at least 44 × 44 CSS pixels on touch screens. Dense toolbars can keep a small visual size and extend the hit area with a pseudo-element or padding. Components such as `SlidingTabs`, `HoldToConfirmButton` and `MagneticButton` account for this; `MagneticButton` also disables magnetic movement on coarse pointers so the target never slides away from a finger.
+
+Motion must never be the only signal. Progress bars carry a value and a label, toggles change shape and attribute, and loading skeletons announce when content is ready. Under `prefers-reduced-motion`, ElloraUI components either render the end state immediately or shorten movement to an instant swap. Always check that the reduced-motion path still conveys completion, failure and cancellation.
+
+## A review pass you can repeat
+
+1. Tab through the page from top to bottom. Can you reach every action, see where focus is, and leave every overlay?
+2. Activate each control with Enter and Space. Do toggles and tabs update their ARIA state?
+3. Open and close every overlay. Does focus return to the trigger?
+4. Turn on a screen reader and trigger asynchronous states. Are start, completion and cancellation announced once?
+5. Enable reduced motion and zoom to 200%. Does anything disappear, overlap or become unreadable?
+6. Test at 320px width with touch emulation enabled. Are targets at least 44px and is hover-only behavior optional?
+
+Pair this manual pass with keyboard-path tests. The ElloraUI test suite drives components with `@testing-library/user-event` for exactly this reason: Enter, Space, arrows, Home, End and Escape are cheap to assert and expensive to forget.

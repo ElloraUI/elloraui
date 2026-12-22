@@ -1,0 +1,158 @@
+---
+title: Build an accessible settings form
+description: Compose Input, Label, Select, Switch, Checkbox and Button into a settings panel with real labels, inline hints, validation and a save status that screen readers announce.
+updated: 2026-12-22
+order: 1
+---
+
+Settings screens look simple and hide most of the accessibility work. Every control needs a programmatic label, hints and errors have to be attached to the field they describe, toggles must expose state, and saving needs a status the user can perceive without staring at the button. This recipe builds a small workspace settings form from native-friendly ElloraUI primitives.
+
+## Install the pieces
+
+```bash
+pnpm dlx @elloraui/cli add input label select switch checkbox button
+```
+
+The components copy into `components/ui` so imports resolve from your own tree rather than the package if you prefer the copy-and-own path. The example below imports from `@elloraui/ui` for brevity.
+
+## Structure the state
+
+Keep a draft object and the last saved snapshot side by side. The form is dirty when they differ, and the Save button only enables in that state. This avoids a second boolean flag that can drift out of sync.
+
+```tsx
+"use client";
+
+import * as React from "react";
+import {
+  Button,
+  Checkbox,
+  Input,
+  Label,
+  Select,
+  Switch,
+} from "@elloraui/ui";
+
+interface Settings {
+  displayName: string;
+  timezone: string;
+  weeklyDigest: boolean;
+  productUpdates: boolean;
+}
+
+const saved: Settings = {
+  displayName: "Mira Chen",
+  timezone: "utc",
+  weeklyDigest: true,
+  productUpdates: false,
+};
+```
+
+In a real page, load `saved` from your data source and pass it in as a prop. The important part is that every control edits the same draft object.
+
+## Label every control, then attach the hint
+
+Visible labels should be wired with `htmlFor` and `id`. Hints use `aria-describedby`; when a field becomes invalid, add `aria-invalid` and point `aria-describedby` at the error text as well. `Input` and `Select` accept an `invalid` prop that sets `aria-invalid` for you.
+
+`Switch` renders a `<button role="switch">`, so a native `<label for>` cannot associate with it. Give the visible heading an id and use `aria-labelledby`, plus `aria-describedby` for the supporting sentence.
+
+```tsx
+<div className="grid gap-2">
+  <Label htmlFor="display-name">Display name</Label>
+  <Input
+    id="display-name"
+    value={draft.displayName}
+    onChange={(event) =>
+      setDraft({ ...draft, displayName: event.target.value })
+    }
+    invalid={nameError !== null}
+    aria-describedby={nameError ? "display-name-error" : "display-name-hint"}
+  />
+  {nameError ? (
+    <p id="display-name-error" className="text-xs text-danger">
+      {nameError}
+    </p>
+  ) : (
+    <p id="display-name-hint" className="text-xs text-muted">
+      Shown on shared reports and comments.
+    </p>
+  )}
+</div>
+```
+
+Repeat the pattern for the timezone select. Native `<select>` elements are intentional here: they keep platform keyboard behavior, form semantics and the mobile picker.
+
+## Switches need visible names too
+
+A settings row usually has a title and a description on the left, with the switch on the right. Wrap the row in a flex container, align the switch to the top of the text block, and let the title be the accessible name.
+
+```tsx
+<div className="flex items-start justify-between gap-6 py-4">
+  <div>
+    <p id="weekly-digest-label" className="text-sm font-medium text-foreground">
+      Weekly digest
+    </p>
+    <p id="weekly-digest-hint" className="mt-1 text-sm text-muted">
+      A Monday summary of deployments and open incidents.
+    </p>
+  </div>
+  <Switch
+    checked={draft.weeklyDigest}
+    onCheckedChange={(weeklyDigest) => setDraft({ ...draft, weeklyDigest })}
+    aria-labelledby="weekly-digest-label"
+    aria-describedby="weekly-digest-hint"
+  />
+</div>
+```
+
+The switch's `onCheckedChange` receives the next boolean directly, so the handler stays a one-liner. Keep the row itself clickable only if you make it a real label or button; otherwise a click on the row that intersects the switch hit area is enough.
+
+Use `Checkbox` when the choice is part of a group or a consent statement. It is a native input, so `checked` and `onChange` follow DOM conventions.
+
+```tsx
+<label className="flex items-start gap-3 text-sm text-muted">
+  <Checkbox
+    checked={draft.productUpdates}
+    onChange={(event) =>
+      setDraft({ ...draft, productUpdates: event.target.checked })
+    }
+    className="mt-0.5"
+  />
+  <span>Send occasional product updates. You can unsubscribe at any time.</span>
+</label>
+```
+
+## Validate on submit, not on every keystroke
+
+Show a name error only after a failed submit, then clear it as soon as the value becomes valid. Aggressive per-keystroke errors punish slow typists and make screen readers re-announce the same message.
+
+Submitting should:
+
+1. Validate the draft and focus the first invalid field if there is one.
+2. Disable the button while the request is in flight, using `loading` and a `loadingLabel` on `Button`.
+3. Announce completion in a polite status region that stays mounted.
+
+```tsx
+const [status, setStatus] = React.useState("");
+const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
+
+async function onSubmit(event: React.FormEvent) {
+  event.preventDefault();
+  const trimmed = draft.displayName.trim();
+  if (trimmed.length < 2) {
+    setStatus("");
+    document.getElementById("display-name")?.focus();
+    return;
+  }
+  setStatus("Saving settings…");
+  await saveSettings({ ...draft, displayName: trimmed });
+  setStatus("Settings saved");
+}
+```
+
+Render `<span role="status" aria-live="polite" className="sr-only">{status}</span>` (or a visible caption) supervised by your form. The changing text is announced once, without moving focus away from the Save button.
+
+## Responsive and theme details
+
+Stack labels and controls on narrow screens and keep the save action full-width below 480px. Inputs and selects are 44px tall at their default size; for touch-first layouts choose `Button size="lg"` (48px) or extend the hit area of smaller actions, and give icon-only actions `min-h-11 min-w-11` hit areas. Use only semantic tokens (`bg-surface`, `border-line`, `text-muted`, `text-danger`) so the panel follows light and dark themes without a second stylesheet.
+
+Finally, test the form with a keyboard only: Tab through the fields, verify the described-by hint is announced, submit an empty name, and confirm that save status reaches a screen reader without trapping focus.

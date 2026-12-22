@@ -1,0 +1,96 @@
+---
+title: Velocity Tilt
+description: A card that leans with smoothed pointer velocity and springs upright when the pointer stops or leaves.
+category: Components
+---
+
+`VelocityTilt` is a card surface that reacts to how fast the pointer is moving across it, not where it is hovering. Slow passes barely lean; a quick flick tilts the card fully in the direction of travel, and stopping or leaving the card lets a spring settle it upright with a small overshoot.
+
+Pointer samples are smoothed into a velocity estimate, then decayed when motion pauses, so jitter and tiny hand adjustments do not wobble the surface. The tilt is driven by a `requestAnimationFrame` loop kept in refs, writes a single `transform` (perspective plus `rotateX`/`rotateY`), and pauses while off-screen or the tab is hidden.
+
+<ComponentPreview stage="center" label="Velocity Tilt" code={`"use client";\n\nimport { VelocityTilt } from "@elloraui/ui";\n\nexport function ReleaseCard() {\n  return (\n    <VelocityTilt className="w-full max-w-sm">\n      <p className="text-xs font-mono text-faint">v0.3.0</p>\n      <h3 className="mt-1.5 text-base font-medium">Navigation and spatial motion</h3>\n      <p className="mt-1.5 text-sm text-muted">\n        Flick across the card to lean it.\n      </p>\n    </VelocityTilt>\n  );\n}`} filename="velocity-tilt-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Cards.VelocityTiltDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="velocity-tilt" />
+
+## Usage
+
+```tsx
+import { VelocityTilt } from "@elloraui/ui";
+
+<VelocityTilt className="w-full max-w-sm" maxTilt={10} perspective={900}>
+  <ReleaseCard release={release} />
+</VelocityTilt>
+```
+
+`VelocityTilt` renders a bordered surface with the same radius, border and padding language as `Card`; children render inside it. For a position-based hover tilt where the angle follows where the pointer sits, use `TiltCard` or `TiltCard3D` instead.
+
+## Motion
+
+- The target angle is derived from smoothed pointer velocity (`px/s`), scaled by `referenceVelocity` and capped at `maxTilt` (vertical motion uses 72% of the limit).
+- Two springs (`stiffness: 260`, `damping: 22`) approach the target with a slight overshoot; when movement stops, velocity decays exponentially over roughly 150ms before the spring returns upright.
+- Only `transform` animates, on a GPU-friendly `perspective(...) rotateX(...) rotateY(...)` chain.
+- Disabled on coarse pointers and under `prefers-reduced-motion`; the loop pauses off-screen and on hidden tabs, and all listeners/frames are cleaned up on unmount.
+
+## Keyboard
+
+This is a visual wrapper and adds no keyboard shortcuts. Content inside the card keeps its normal focus order and behavior; since the surface never moves in layout, focus rings stay aligned. Tilt is never required to understand or operate the card.
+
+## Accessibility
+
+- Tilt is decorative and purely pointer-velocity driven; every action and fact in the card remains usable without it.
+- The wrapper does not add roles or intercept pointer or keyboard activation; interactive children receive clicks as usual.
+- Under reduced motion or on touch devices the transform is never applied, keeping motion-sensitive users and small screens steady.
+
+## Responsive
+
+- The card is fluid and fits any column from 320px to ultrawide; padding uses the shared spacing scale.
+- On phones and tablets the motion is disabled automatically so tap targets do not move under a finger or induce motion during scroll.
+- Content stays selectable while tilt is active; text and links are never transformed into a separate hit layer.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "maxTilt",
+      type: "number",
+      default: "10",
+      description: "Maximum tilt angle in degrees.",
+    },
+    {
+      name: "perspective",
+      type: "number",
+      default: "900",
+      description: "CSS perspective distance in pixels; lower values exaggerate the tilt.",
+    },
+    {
+      name: "referenceVelocity",
+      type: "number",
+      default: "900",
+      description: "Pointer speed in px/s that maps to the full `maxTilt`.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the card with `cn`.",
+    },
+    {
+      name: "children",
+      type: "React.ReactNode",
+      description: "Card content.",
+    },
+  ]}
+/>
+
+Also accepts native `div` attributes (`id`, `aria-*`, `data-*`, event handlers and `ref`).
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

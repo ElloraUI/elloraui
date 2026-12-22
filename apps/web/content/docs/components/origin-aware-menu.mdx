@@ -1,0 +1,174 @@
+---
+title: Origin-Aware Menu
+description: A dropdown menu that scales out of the exact trigger point, flips to stay in view and returns focus when dismissed.
+category: Components
+---
+
+`OriginAwareMenu` wraps the shared `DropdownMenu` primitives with an origin-aware entrance. When it opens, the resolved floating rectangle and the trigger rectangle are compared to compute a `transform-origin` inside the menu surface, so the panel appears to grow out of the exact point on the trigger you pressed.
+
+The menu flips to the opposite side when the preferred placement does not fit, slides back inside the viewport padding, and returns focus to the trigger when dismissed. Arrow keys, Home/End, Enter/Space selection, Escape and click-outside all come from the same accessible menu base used by the rest of the library.
+
+<ComponentPreview stage="center" label="Origin-Aware Menu" code={`"use client";
+
+import * as React from "react";
+import { OriginAwareMenu } from "@elloraui/ui";
+
+export function ProjectMenu() {
+  return (
+    <OriginAwareMenu
+      trigger="Project actions"
+      menuLabel="Project actions"
+      align="start"
+      items={[
+        { id: "duplicate", label: "Duplicate project", shortcut: "⌘D" },
+        { id: "invite", label: "Invite teammate", shortcut: "⌘I" },
+        { id: "archive", label: "Archive project" },
+        { id: "delete", label: "Delete project", danger: true, separatorBefore: true },
+      ]}
+    />
+  );
+}`} filename="origin-aware-menu-demo.tsx">
+
+{/* prettier-ignore */}
+<demos.Navigation.OriginAwareMenuDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="origin-aware-menu" />
+
+## Usage
+
+```tsx
+import { Copy, Trash2 } from "lucide-react";
+import { OriginAwareMenu } from "@elloraui/ui";
+
+<OriginAwareMenu
+  trigger="Project actions"
+  menuLabel="Project actions"
+  align="start"
+  items={[
+    {
+      id: "duplicate",
+      label: "Duplicate project",
+      icon: <Copy />,
+      shortcut: "⌘D",
+      onSelect: duplicateProject,
+    },
+    { id: "archive", label: "Archive project", onSelect: archiveProject },
+    {
+      id: "delete",
+      label: "Delete project",
+      icon: <Trash2 />,
+      danger: true,
+      separatorBefore: true,
+      onSelect: deleteProject,
+    },
+  ]}
+/>
+```
+
+The component composes the shared dropdown primitives instead of reimplementing menu behavior. If you need a fully custom trigger or content layout, use `DropdownMenu` directly and pass `originAware` to `DropdownMenuContent`.
+
+## Motion
+
+- The surface scales from `0.96` to `1` with opacity, anchored at a computed `transform-origin` clamped at least 10px inside the menu edges.
+- The origin is recalculated whenever the placement flips or the menu opens; the transform and opacity use `--duration-base` and `--ease-out` tokens.
+- Under `prefers-reduced-motion` the shared overlay keyframes collapse to an instant state, and the chevron rotation transition is disabled.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Enter / Space | Open the menu from the trigger; choose the focused item inside. |
+| Arrow Down / Arrow Up | Open the menu from the trigger, or move between enabled items. |
+| Home / End | Jump to the first or last enabled item. |
+| Escape | Close the menu and return focus to the trigger. |
+
+Disabled items are removed from roving focus and skipped by arrow navigation.
+
+## Accessibility
+
+- The trigger is a native button with `aria-haspopup="menu"` and `aria-expanded`; the floating surface is `role="menu"` with the `menuLabel` accessible name.
+- Items are `role="menuitem"` buttons with a single roving `tabindex`, `focus-visible` rings and `data-roving-active` state.
+- Selecting an item with Enter/Space invokes its `onSelect` callback, closes the menu and returns focus to the trigger; pressing outside also closes without trapping focus.
+- Destructive items use the semantic `danger` token and keep the danger name text, not color alone.
+
+## Responsive
+
+- The menu uses collision flipping and viewport padding so it never clips on 320px screens; long item labels truncate inside a `min-w-56` surface.
+- Shortcut hints are decorative `<kbd>` labels that stay aligned on the trailing edge and wrap under long labels without pushing the menu wider than its contents.
+- The trigger is 44px tall with a matching minimum width for touch, and the menu is keyboard-operable without relying on hover.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "trigger",
+      type: "React.ReactNode",
+      description: "Trigger content (plain text or an inline icon + label).",
+    },
+    {
+      name: "items",
+      type: "OriginAwareMenuItem[]",
+      description: "Actions to render in the menu: `{ id, label, icon?, shortcut?, danger?, disabled?, separatorBefore?, onSelect? }`.",
+    },
+    {
+      name: "menuLabel",
+      type: "string",
+      default: "\"Actions\"",
+      description: "Accessible name for the menu surface.",
+    },
+    {
+      name: "align",
+      type: "\"start\" | \"center\" | \"end\"",
+      default: "\"start\"",
+      description: "Horizontal alignment against the trigger.",
+    },
+    {
+      name: "placement",
+      type: "FloatingPlacement",
+      description: "Explicit placement; overrides `align` when provided.",
+    },
+    {
+      name: "offset",
+      type: "number",
+      default: "8",
+      description: "Gap between trigger and menu, in pixels.",
+    },
+    {
+      name: "open",
+      type: "boolean",
+      description: "Controlled open state.",
+    },
+    {
+      name: "defaultOpen",
+      type: "boolean",
+      default: "false",
+      description: "Initial open state when uncontrolled.",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      description: "Called when the menu opens or closes.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Classes merged onto the trigger button with `cn`.",
+    },
+    {
+      name: "contentClassName",
+      type: "string",
+      description: "Classes merged onto the floating menu surface.",
+    },
+  ]}
+/>
+
+`OriginAwareMenuItem` fields: `id` (required key), `label` (required), `icon`, `shortcut`, `danger`, `disabled`, `separatorBefore` and `onSelect`.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

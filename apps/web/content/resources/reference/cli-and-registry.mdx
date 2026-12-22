@@ -1,0 +1,155 @@
+---
+title: CLI and registry reference
+description: Commands, flags, file layout, manifest behavior and the JSON payload format behind the ElloraUI copy-and-own registry.
+updated: 2026-12-22
+order: 2
+---
+
+The ElloraUI CLI copies component source into your repository. There is no runtime package requirement, no hidden provider and no build plugin: after a file is written, it is ordinary TypeScript in your tree. This page is the complete reference for the executable, the files it manages and the registry payload that feeds it.
+
+## Running the CLI
+
+Use it without installing:
+
+```bash
+pnpm dlx @elloraui/cli add button
+```
+
+Or install it as a development dependency and call the `ellora` binary:
+
+```bash
+pnpm add -D @elloraui/cli
+pnpm exec ellora add button
+```
+
+The CLI requires Node.js 18.18 or newer. Copied components target React 19 and Tailwind CSS v4, matching the published `@elloraui/ui` package.
+
+## Commands
+
+| Command | Behavior |
+| --- | --- |
+| `ellora add <name...>` | Copy one or more registry components into the project |
+| `ellora add --all` | Copy every component in the registry |
+| `ellora list` | Print available components and which ones are installed |
+| `ellora remove <name...>` | Remove installed files that you have not edited |
+| `ellora --help` | Print usage and option summary |
+| `ellora --version` | Print the CLI version |
+
+## Flags
+
+| Flag | Applies to | Effect |
+| --- | --- | --- |
+| `--all` | `add` | Install every component in the registry |
+| `--overwrite` | `add` | Replace existing component files without skipping them |
+| `--force` | `remove` | Delete files even if their hashes show local edits |
+| `--cwd <dir>` | all | Run against another project directory |
+| `--dir <path>` | `add`, `remove` | Write components somewhere other than `components/ui` |
+| `--registry <path>` | `add`, `list` | Use a local registry directory or remote base URL |
+| `--no-install` | `add` | Write files but skip installing missing npm packages |
+| `--yes`, `-y` | all | Accepted for scripted invocations; prompts are already non-interactive |
+
+The CLI detects the nearest `package.json` from the working directory, writes source files, installs missing npm dependencies with the detected package manager (unless `--no-install` is passed), and records every file in `.ellora/manifest.json`.
+
+## Installed file layout
+
+A typical install of `button-to-progress` produces:
+
+```text
+components/ui/button-to-progress.tsx
+components/ui/button.tsx
+components/ui/spinner.tsx
+components/ui/ellora/lib/a11y.ts
+components/ui/ellora/lib/cn.ts
+components/ui/ellora/lib/focus-ring.ts
+components/ui/ellora/lib/motion.ts
+components/ui/ellora/lib/spatial.ts
+components/ui/ellora/lib/variants.ts
+components/ui/ellora/styles/index.css
+.ellora/manifest.json
+```
+
+Component files land in `components/ui` (or `--dir`). Shared helpers, hooks, physics utilities and tokens land under `components/ui/ellora/`. Imports inside copied components are rewritten to relative paths, so you can move the tree or alias it without editing module specifiers. Import copied components from your own tree:
+
+```tsx
+import { ButtonToProgress } from "@/components/ui/button-to-progress";
+```
+
+Import the token stylesheet once in your global CSS. The CLI never overwrites an existing stylesheet, since it may contain your theme overrides:
+
+```css
+@import "../components/ui/ellora/styles/index.css";
+```
+
+## Manifest and removal semantics
+
+`.ellora/manifest.json` stores a version, an install timestamp per component and a map of installed file paths to SHA-256 hashes. `remove` compares current file hashes with the manifest:
+
+- Unmodified files are deleted.
+- Files whose hash differs are kept unless `--force` is passed.
+- Files still referenced by another installed component are never deleted.
+
+There is intentionally no `update` command. Copied source belongs to you; re-running `add` skips files that already exist, and `--overwrite` discards local edits explicitly. To pull a newer version of one component, run `ellora add <name> --overwrite` and merge the diff in version control.
+
+## Registry JSON format
+
+The registry is bundled inside the CLI package for offline installs and mirrored on the website under `/r`. A registry directory contains `registry.json` plus one item file per component, for example `/r/button-to-progress.json`. The index:
+
+```json
+{
+  "name": "elloraui",
+  "version": "0.3.0",
+  "homepage": "https://elloraui.com",
+  "styles": "styles",
+  "items": [
+    {
+      "name": "button-to-progress",
+      "type": "registry:ui",
+      "title": "Button to Progress",
+      "category": "Actions",
+      "dependencies": ["class-variance-authority", "clsx", "lucide-react", "tailwind-merge"],
+      "registryDependencies": ["button", "motion-tokens", "spinner"],
+      "files": ["components/ui/button-to-progress.tsx", "..."]
+    }
+  ]
+}
+```
+
+Each item follows the shadcn registry item shape:
+
+```json
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "Switch",
+  "description": "A binary toggle with press squash...",
+  "category": "Forms",
+  "dependencies": ["class-variance-authority", "clsx", "tailwind-merge"],
+  "registryDependencies": ["motion-tokens"],
+  "files": [
+    {
+      "path": "components/ui/switch.tsx",
+      "type": "registry:ui",
+      "content": "..."
+    }
+  ]
+}
+```
+
+Field notes:
+
+- `dependencies` lists npm packages imported by the bundled files. The CLI installs missing ones automatically.
+- `registryDependencies` names related registry items — internal components, `motion-tokens` for physics-driven components, or `styles`. Item payloads are already self-contained: every local helper a component imports is bundled in its `files` array, so installing one component never fetches its dependency graph at runtime.
+- `files[].type` is `registry:ui` for component sources, `registry:lib` for helpers under `components/ui/ellora` and `registry:style` for stylesheet files.
+- The special `styles` item holds the seven stylesheet files (`tokens.css`, `theme.css`, `typography.css`, `animations.css`, `button-effects.css`, `utilities.css`, `index.css`).
+
+## Custom registries and manual installation
+
+Point the CLI at another registry directory or base URL:
+
+```bash
+ellora add button --registry ./public/r
+ellora add button --registry https://example.com/r
+```
+
+The path must contain `registry.json` and the item JSON files. To install manually instead, download the item payload from `https://elloraui.com/r/<slug>.json`, copy each `files[].path` into the matching location in your project with the provided `content`, install entries from `dependencies`, and copy the seven stylesheet files from the `styles` item (starting with `components/ui/ellora/styles/index.css`) if you are not already using the package stylesheet. The [CLI guide](/docs/getting-started/cli) shows the shorter command workflow, and each component page includes its install command and registry slug.

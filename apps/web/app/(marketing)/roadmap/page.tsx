@@ -5,12 +5,30 @@ import { ArrowUpRight } from "lucide-react";
 
 import { Container } from "@/components/layout";
 import { Footer, Navbar } from "@/components/navigation";
+import { ResourcesHero, ResourcesNav } from "@/components/resources";
+import { JsonLd } from "@/components/seo/json-ld";
+import { blocks } from "@/config/blocks";
+import { componentCategories, components } from "@/config/registry";
+import { siteConfig } from "@/config/site";
+import { resourcesMeta } from "@/content.generated/resources-meta";
+import { latestRelease } from "@/lib/catalog";
+import { formatIsoDate } from "@/lib/date";
+import { breadcrumbJsonLd, buildPageMetadata, webPageJsonLd } from "@/lib/seo";
+import { getPages } from "@/lib/source";
 
-export const metadata: Metadata = {
+const description =
+  "What is available in ElloraUI today, what is in progress and what is planned next. Counts are derived from the registry, documentation and resource library.";
+
+export const metadata: Metadata = buildPageMetadata({
   title: "Roadmap",
-  description:
-    "What is available in ElloraUI today, what is in progress and what is planned next.",
-};
+  description,
+  path: "/roadmap",
+  keywords: [
+    "ElloraUI roadmap",
+    "React component library roadmap",
+    "ElloraUI upcoming components",
+  ],
+});
 
 interface RoadmapItem {
   title: string;
@@ -18,112 +36,127 @@ interface RoadmapItem {
   meta?: string;
 }
 
-const columns: {
+function buildColumns(): {
   status: string;
   tone: "available" | "progress" | "planned";
   summary: string;
   items: RoadmapItem[];
-}[] = [
-  {
-    status: "Available",
-    tone: "available",
-    summary: "Shipped and usable today.",
-    items: [
-      {
-        title: "Component registry",
-        description:
-          "78 free components across 11 categories with typed props, variants and accessible interaction patterns.",
-        meta: "78 components",
-      },
-      {
-        title: "Documentation",
-        description:
-          "Installation, usage, variants, props and accessibility notes for every component.",
-        meta: "88 pages",
-      },
-      {
-        title: "Copy-and-own CLI",
-        description:
-          "Resolve a component and its shared helpers from the registry, then write real source into your repo.",
-        meta: "@elloraui/cli",
-      },
-      {
-        title: "Search and theming",
-        description:
-          "Command-menu search across components and guides, plus light and dark themes with CSS tokens.",
-        meta: "⌘K",
-      },
-      {
-        title: "Template and block previews",
-        description:
-          "Live interface previews assembled from the same components you can install.",
-        meta: "Preview",
-      },
-      {
-        title: "Block source",
-        description:
-          "Copyable block compositions for the hero, authentication, settings and search patterns shown on the Blocks page.",
-        meta: "8 blocks",
-      },
-      {
-        title: "npm package 0.3.0",
-        description:
-          "ESM and CommonJS builds, TypeScript declarations and a Tailwind v4 stylesheet for teams that prefer a dependency.",
-        meta: "@elloraui/ui",
-      },
-      {
-        title: "Component test suite",
-        description:
-          "Interaction and accessibility tests across the component library, plus end-to-end CLI tests.",
-        meta: "Vitest + node:test",
-      },
-    ],
-  },
-  {
-    status: "In progress",
-    tone: "progress",
-    summary: "Being built and validated now.",
-    items: [
-      {
-        title: "Template source",
-        description:
-          "Distribution of the dashboard, authentication and settings templates through the registry.",
-        meta: "Next",
-      },
-    ],
-  },
-  {
-    status: "Planned",
-    tone: "planned",
-    summary: "Researched, not yet started.",
-    items: [
-      {
-        title: "More form primitives",
-        description:
-          "Combobox, date picker and command menu — the gaps that appear in real forms.",
-        meta: "Components",
-      },
-      {
-        title: "Figma library",
-        description:
-          "The same tokens and components mirrored in a Figma source file.",
-        meta: "Design",
-      },
-      {
-        title: "Additional templates",
-        description:
-          "Billing, onboarding and documentation layouts, built from the registry.",
-        meta: "Templates",
-      },
-      {
-        title: "Community examples",
-        description:
-          "A curated collection of interfaces built with ElloraUI by other teams.",
-        meta: "Community",
-      },
-    ],
-  },
-];
+}[] {
+  const docPageCount = getPages().length;
+
+  return [
+    {
+      status: "Available",
+      tone: "available",
+      summary: "Shipped and usable today.",
+      items: [
+        {
+          title: "Component registry",
+          description: `${components.length} free components across ${componentCategories.length} categories with typed props, variants and accessible interaction patterns.`,
+          meta: `${components.length} components`,
+        },
+        {
+          title: "Documentation",
+          description:
+            "Installation, usage, variants, props and accessibility notes for every component.",
+          meta: `${docPageCount} pages`,
+        },
+        {
+          title: "Resources library",
+          description:
+            "Guides, recipes and reference covering accessibility, token architecture, motion, the CLI and component keyboard contracts.",
+          meta: `${resourcesMeta.length} articles`,
+        },
+        {
+          title: "Copy-and-own CLI",
+          description:
+            "Resolve a component and its shared helpers from the registry, then write real source into your repo.",
+          meta: "@elloraui/cli",
+        },
+        {
+          title: "Search and theming",
+          description:
+            "Command-menu search across components, docs and resources, plus light and dark themes with CSS tokens.",
+          meta: "⌘K",
+        },
+        {
+          title: "Template and block previews",
+          description:
+            "Live interface previews assembled from the same components you can install.",
+          meta: "Preview",
+        },
+        {
+          title: "Block source",
+          description:
+            "Copyable block compositions for the hero, authentication, settings and search patterns shown on the Blocks page.",
+          meta: `${blocks.length} blocks`,
+        },
+        {
+          title: `npm package ${latestRelease}`,
+          description:
+            "ESM and CommonJS builds, TypeScript declarations and a Tailwind v4 stylesheet for teams that prefer a dependency.",
+          meta: "@elloraui/ui",
+        },
+        {
+          title: "Component test suite",
+          description:
+            "Interaction and accessibility tests across the component library, plus end-to-end CLI tests.",
+          meta: "Vitest + node:test",
+        },
+      ],
+    },
+    {
+      status: "In progress",
+      tone: "progress",
+      summary: "Being built and validated now.",
+      items: [
+        {
+          title: "New component release",
+          description:
+            "Six new components and four physics upgrades are in the working tree and going through release validation.",
+          meta: "Unreleased",
+        },
+        {
+          title: "Template source",
+          description:
+            "Distribution of the dashboard, authentication and settings templates through the registry.",
+          meta: "Next",
+        },
+      ],
+    },
+    {
+      status: "Planned",
+      tone: "planned",
+      summary: "Researched, not yet started.",
+      items: [
+        {
+          title: "More form primitives",
+          description:
+            "Combobox, date picker and command menu — the gaps that appear in real forms.",
+          meta: "Components",
+        },
+        {
+          title: "Figma library",
+          description:
+            "The same tokens and components mirrored in a Figma source file.",
+          meta: "Design",
+        },
+        {
+          title: "Additional templates",
+          description:
+            "Billing, onboarding and documentation layouts, built from the registry.",
+          meta: "Templates",
+        },
+        {
+          title: "Community examples",
+          description:
+            "A curated collection of interfaces built with ElloraUI by other teams.",
+          meta: "Community",
+        },
+      ],
+    },
+  ];
+}
 
 const toneClasses = {
   available: "bg-success",
@@ -132,46 +165,69 @@ const toneClasses = {
 } as const;
 
 export default function RoadmapPage() {
+  const columns = buildColumns();
+  const latestUpdate = resourcesMeta
+    .map((resource) => resource.updated)
+    .filter(Boolean)
+    .sort()
+    .at(-1);
+
+  const pageSchema = webPageJsonLd({
+    name: "ElloraUI roadmap",
+    description,
+    path: "/roadmap",
+    modifiedTime: latestUpdate,
+  });
+
+  const breadcrumb = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Roadmap", path: "/roadmap" },
+  ]);
+
   return (
     <>
+      <JsonLd data={pageSchema} id="roadmap-jsonld" />
+      <JsonLd data={breadcrumb} id="roadmap-breadcrumb-jsonld" />
+
       <Navbar />
-      <main>
-        <section className="border-b border-line">
-          <Container size="xl">
-            <div className="py-20 lg:py-28">
-              <p className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-faint">
-                <span className="h-px w-8 bg-line-strong" />
-                Roadmap
-              </p>
+      <ResourcesNav />
 
-              <h1 className="mt-6 max-w-2xl text-balance text-display-hero font-medium tracking-[-0.05em] text-foreground">
-                What exists. What&apos;s next.{" "}
-                <span className="italic">No theater.</span>
-              </h1>
-
-              <p className="mt-6 max-w-xl text-lg leading-[1.75] text-muted">
-                A public accounting of the work. Available means you can use it
-                today; in progress means it is being built and tested; planned
-                means it is on the list, not on the shelf.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-5 text-sm text-muted">
-                <span className="font-mono text-[11px] text-faint">
-                  Updated December 2026
+      <main id="main-content" tabIndex={-1} className="outline-none">
+        <ResourcesHero
+          eyebrow="Roadmap"
+          size="hero"
+          title={
+            <>
+              What exists. What&apos;s next.{" "}
+              <span className="italic">No theater.</span>
+            </>
+          }
+          description="A public accounting of the work. Available means you can use it today; in progress means it is being built and tested; planned means it is on the list, not on the shelf."
+          meta={
+            <>
+              {latestUpdate && (
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-faint">
+                  Updated{" "}
+                  <time dateTime={latestUpdate}>
+                    {formatIsoDate(latestUpdate)}
+                  </time>
                 </span>
-                <Link
-                  href="https://github.com/shivamx64/elloraui/issues"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group inline-flex items-center gap-1.5 font-medium text-foreground"
-                >
-                  Request a component
-                  <ArrowUpRight className="size-3.5 text-faint transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </Link>
-              </div>
-            </div>
-          </Container>
-        </section>
+              )}
+              <Link
+                href={`${siteConfig.links.github}/issues`}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex min-h-11 items-center gap-1.5 font-medium text-foreground lg:min-h-8"
+              >
+                Request a component
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="size-3.5 text-faint transition-transform duration-base ease-out motion-reduce:transition-none motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+                />
+              </Link>
+            </>
+          }
+        />
 
         <Container size="xl" className="py-16 lg:py-20">
           <div className="grid gap-12 lg:grid-cols-3 lg:gap-10">

@@ -1,0 +1,109 @@
+---
+title: Motion with restraint
+description: A working approach to physical, token-driven motion: what to animate, how springs settle, when to pause, and how to make reduced motion feel finished rather than broken.
+updated: 2026-12-22
+order: 3
+---
+
+Motion in an interface has one job: help someone understand what just happened. A menu grows from the control that opened it, a toggle's thumb carries a little mass, a confirmation fills at a readable pace. The moment movement becomes decoration, it costs attention and frame budget for no information. ElloraUI's motion rules exist to keep that trade honest.
+
+## Animate the cheap, legible properties
+
+Stick to `transform`, `opacity` and, where it tells the story, `clip-path`. These composite without forcing layout or paint on every frame. Animating `width`, `height`, `top` or `box-shadow` causes a reflow or repaint each tick and is the most common reason a polished prototype feels worse on a mid-range phone than on a laptop.
+
+`SearchExpand` is a good example: its collapsed and expanded states are the same box, revealed with an animated `clip-path: inset(...)`. Nothing around it reflows. `ButtonToProgress` keeps every label state stacked in one grid cell and scales the fill with `scaleX()`, so the button width never changes mid-run.
+
+## Use the token scale
+
+CSS durations and easings are tokens, not magic numbers. Tailwind exposes them directly as `duration-fast`, `duration-base`, `duration-slow`, `duration-slower`, and `ease-standard`, `ease-out`, `ease-in-out`, `ease-spring-soft`, `ease-bounce`.
+
+| Token | Value | Typical use |
+| --- | --- | --- |
+| `--duration-fast` | 120ms | Color and border feedback |
+| `--duration-base` | 200ms | Small enter/exit transitions |
+| `--duration-slow` | 320ms | Shared indicators, clip reveals |
+| `--duration-slower` | 480ms | Page-level entrances |
+| `--ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` | Elements arriving |
+| `--ease-spring-soft` | `cubic-bezier(0.22, 1, 0.36, 1)`, or a `linear()` spring where supported | Soft settle for indicators |
+
+Duration should scale with distance and size: a color change at 120ms reads as immediate, while a 320ms glide across four tabs reads as connected. Keep interaction feedback under 200ms wherever possible; users notice delay before they notice speed.
+
+## When CSS is enough, and when to use a spring
+
+CSS transitions cover hover states, fades, reveals and anything that starts from and ends at a known state. Use them first. Reach for a small spring or rAF loop when motion must respond to continuous input — pointer velocity, drag position, an interrupted gesture, or a progress clock that must pause and resume accurately.
+
+ElloraUI ships pure helpers for those cases in `@elloraui/ui`:
+
+- `createSpring(value)` and `advanceSpring(state, target, dt, options)` integrate a damped spring in fixed substeps. They return `false` at rest so a loop can stop itself.
+- `createVelocityTracker()`, `pushVelocitySample()` and `decayVelocity()` smooth pointer samples and decay them when movement pauses.
+- `snapToNearest(offset, points, velocity, lookaheadSeconds)` projects a release flick forward before choosing the nearest point.
+- `progressAtTime(now, start, duration)` reports clamped linear progress for timed holds or exports.
+- `useInViewPause(ref)` combines IntersectionObserver with `document.visibilityState` so loops stop off-screen and in background tabs.
+
+A minimal spring loop keeps all mutable state in refs, so it never re-renders React on each frame:
+
+```tsx
+import * as React from "react";
+import {
+  advanceSpring,
+  createSpring,
+  useInViewPause,
+  usePrefersReducedMotion,
+} from "@elloraui/ui";
+
+function useSpringValue(target: number, active = true) {
+  const reduced = usePrefersReducedMotion();
+  const ref = React.useRef<HTMLDivElement | null>(null);
+  const inView = useInViewPause(ref);
+  const spring = React.useRef(createSpring(0));
+  const raf = React.useRef<number | null>(null);
+  const last = React.useRef(0);
+
+  React.useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+
+    if (reduced) {
+      spring.current.value = target;
+      spring.current.velocity = 0;
+      node.style.transform = `translateX(${target}px)`;
+      return;
+    }
+
+    if (!active || !inView) return;
+
+    const tick = (time: number) => {
+      const dt = Math.min(Math.max((time - last.current) / 1000, 0), 0.064);
+      last.current = time;
+      const moving = advanceSpring(spring.current, target, dt, {
+        stiffness: 260,
+        damping: 22,
+      });
+      node.style.transform = `translateX(${spring.current.value.toFixed(2)}px)`;
+      raf.current = moving ? requestAnimationFrame(tick) : null;
+    };
+
+    last.current = performance.now();
+    raf.current = requestAnimationFrame(tick);
+    return () => {
+      if (raf.current !== null) cancelAnimationFrame(raf.current);
+    };
+  }, [active, inView, reduced, target]);
+
+  return ref;
+}
+```
+
+The important details are the frame-time clamp (a background tab can hand you a multi-second delta), the cleanup on every effect exit, and the reduced-motion branch that writes the final value once.
+
+## Pause, clean up and respect pointers
+
+Anything that ticks continuously must pause when it cannot be seen. `useInViewPause` handles both off-screen elements and hidden tabs; every physics-driven component in ElloraUI — `Switch`, `SlidingTabs`, `MagneticButton`, `VelocityTilt`, `LiquidHeart`, `ButtonToProgress`, `HoldToConfirmButton` — subscribes to it. Cancel animation frames, observers and listeners in the effect cleanup. A leaked rAF loop outlives the component and shows up as battery drain, not an error.
+
+Pointer effects should also be pointer-aware. `useCoarsePointer()` returns true on phones and tablets whose primary input cannot hover. `MagneticButton`, `VelocityTilt` and pointer hover previews in `SlidingTabs` are disabled there: a target that leans away from a finger or a card that tilts during a scroll gesture is a usability bug, not a delight.
+
+## Make reduced motion finished
+
+`usePrefersReducedMotion()` is hydration-safe and reactive. When it returns true, do not simply delete the transition and leave the control broken; jump straight to the final visual state and keep the informative feedback. `HoldToConfirmButton` still requires the full hold duration under reduced motion, but its fill updates as a plain progress indication and releasing snaps back to zero. `SkeletonHandoff` swaps instantly while still announcing completion, and `OriginAwareMenu` opens without its scale animation.
+
+The test is simple: with reduced motion enabled, can a user still tell what opened, what completed and what was cancelled? If yes, the motion was supporting the interface. If something important disappears, it was carrying meaning it should not have been carrying alone.

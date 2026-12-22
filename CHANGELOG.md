@@ -3,6 +3,54 @@
 All notable changes to the ElloraUI repository are recorded here. Package
 changelogs live next to each package.
 
+## [Unreleased]
+
+### Added
+
+- **Button to Progress** (`button-to-progress`): a button that becomes its own
+  determinate progress bar with a stable-width grid stack, imperative
+  percentage readout, `role="progressbar"` meter, Escape cancel and
+  off-screen/hidden-tab pause.
+- **Origin-Aware Menu** (`origin-aware-menu`): a dropdown menu built on the
+  shared dropdown primitives that scales from a computed trigger-relative
+  `transform-origin`, flips to stay in view and returns focus on close.
+- **Search Expand** (`search-expand`): a compact search field that unrolls
+  with a `clip-path` transition on focus or hotkey, with clear button,
+  Escape collapse and outside-click handling that preserves typed text.
+- **Velocity Tilt** (`velocity-tilt`): a card that leans with smoothed pointer
+  velocity and settles upright on a spring; disabled on coarse pointers and
+  under reduced motion.
+- **Liquid Heart** (`liquid-heart`): a like toggle whose SVG heart fills with
+  a two-part liquid wave on a spring, with count-aware labelling and a polite
+  live region.
+- **Skeleton Handoff** (`skeleton-handoff`): cross-fades a skeleton into real
+  content inside one stable grid cell, keeping the loading content `inert`
+  and announcing the handoff.
+- Shared motion helpers (`createSpring`, `advanceSpring`,
+  `createVelocityTracker`, `pushVelocitySample`, `decayVelocity`,
+  `progressAtTime`, `snapToNearest`, `velocityToTilt`, `computeTransformOrigin`,
+  `originToCss`) and a pure `computeFloatingPosition` helper behind
+  `useFloating`, plus `useMediaQuery` and `useCoarsePointer`.
+
+### Changed
+
+- **Switch** (`switch`) — ToggleSquash upgrade: press squash, travel stretch
+  and a lightly underdamped spring thumb driven by rAF in refs. The public
+  API is unchanged.
+- **Sliding Tabs** (`sliding-tabs`) — TapPillGlide upgrade: spring-driven
+  indicator, mouse-only hover preview, drag scrubbing with velocity snapping
+  for the pill variant, optional tab icons, 44px targets, edge fade mask and
+  reduced-motion/off-screen handling. Existing props remain compatible.
+- **Magnetic Button** (`magnetic-button`) — spring overshoot, mouse-only
+  filtering, blur/leave reset, off-screen pause and coarse-pointer handling.
+- **Hold to Confirm Button** (`hold-to-confirm-button`) — `aria-busy`,
+  hidden `role="progressbar"` meter, grid-stacked stable-width cancel hint,
+  clip-path drop glyph, Escape cancel, off-screen cancel and guarded
+  vibration. Existing props remain compatible.
+- **Dropdown Menu** (`dropdown-menu`) — origin-aware content option,
+  keyboard-open trigger, forwardRef trigger, working Enter/Space selection
+  in roving focus and focus return on close.
+
 ## [0.3.0] - 2026-12-21
 
 ### Added

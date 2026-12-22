@@ -1,10 +1,12 @@
 ---
 title: Sliding Tabs
-description: A tablist with a shared underline or pill indicator that follows hover and settles back to the active tab.
+description: A tablist with one shared indicator that follows hover, scrubs with drag, stretches with velocity and snaps to a tab.
 category: Components
 ---
 
-One measured indicator serves the whole list. It follows the pointer with a short delay and returns to the selected tab when the pointer leaves, so the control feels connected without turning every hover into a state change. Keyboard selection uses the roving-focus tabs pattern.
+One measured indicator serves the whole list. This is the **TapPillGlide** upgrade: a single spring-driven indicator glides between tabs, previews hovered tabs on mouse-only pointers, and — in the pill variant — can be dragged horizontally to scrub. It stretches with pointer velocity and snaps to the nearest tab (with a flick's momentum) on release.
+
+Tabs accept an optional decorative icon and keep 44px touch targets. Keyboard selection uses the roving-focus tabs pattern with automatic activation.
 
 <ComponentPreview stage="center" label="Sliding Tabs" code={`"use client";
 
@@ -56,11 +58,14 @@ import { SlidingTabs } from "@elloraui/ui";
 />
 ```
 
-Use `variant="underline"` for page-level sections and `variant="pill"` for a compact segmented control. The component renders only the tablist; pair it with your own panels and keep the selected `value` in sync.
+Use `variant="underline"` for page-level sections and `variant="pill"` for a compact segmented control. Each item may include a decorative `icon`. The component renders only the tablist; pair it with your own panels and keep the selected `value` in sync.
 
 ## Motion
 
-The indicator moves with `--duration-slow` (320ms) and `--ease-spring-soft`, giving it a slight lead-and-follow settle. Hover updates are throttled through a 110ms return timer; color changes use 120ms `--ease-out`. Reduced motion removes the transition and moves the indicator instantly.
+- The indicator position and width run on rAF springs (`stiffness: 360`, `damping: 32`); dragging adds a softer stretch spring (`stiffness: 220`, `damping: 22`) capped at ±16% width, anchored at the leading edge so it stretches away from motion.
+- Hover previews on fine pointers only (mouse), with throttled return to the active tab. Press-drag past a 6px threshold captures the pointer to scrub; releasing with velocity snaps to the nearest tab, letting a flick jump ahead.
+- A subtle edge fade (CSS mask) appears when tabs overflow horizontally and updates on scroll and resize.
+- The frame loop pauses off-screen and on hidden tabs, cleans up listeners and frames on unmount, and switches to instant indicator updates under `prefers-reduced-motion`.
 
 ## Keyboard
 
@@ -71,6 +76,7 @@ The indicator moves with `--duration-slow` (320ms) and `--ease-spring-soft`, giv
 | Home / End | Select and focus the first or last tab. |
 | Tab | Leave the tablist and move to the next focusable element. |
 | Enter / Space | Activate the focused tab. |
+| Pointer drag | Press and drag across tabs to scrub, then release to snap; a click that follows a drag is ignored. |
 
 ## Accessibility
 
@@ -78,6 +84,9 @@ The indicator moves with `--duration-slow` (320ms) and `--ease-spring-soft`, giv
 - Roving tabindex keeps only the active tab in the tab order; arrow keys move focus and selection together.
 - Give the list an `aria-label` that describes the group, and give each panel a matching accessible name in your own markup.
 - The shared indicator is `aria-hidden`; it duplicates the selected state visually.
+- Icons are wrapped in an `aria-hidden` span, so labels stay the accessible name.
+- Tabs are at least 44px tall with a 44px minimum width, so they meet touch target guidance on phones; underline tabs expose the focus ring inset so it is never clipped by overflow.
+- Off-screen/hidden tabs stop animating; reduced motion skips spring movement entirely.
 
 ## Props
 
@@ -86,7 +95,7 @@ The indicator moves with `--duration-slow` (320ms) and `--ease-spring-soft`, giv
     {
       name: "items",
       type: "SlidingTabItem[]",
-      description: "Tabs to render, each with a value and label.",
+      description: "Tabs to render, each with `{ value, label, icon? }`; `icon` is decorative.",
     },
     {
       name: "value",
@@ -119,6 +128,12 @@ The indicator moves with `--duration-slow` (320ms) and `--ease-spring-soft`, giv
 />
 
 Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Responsive
+
+- The tablist scrolls horizontally inside its own container when items exceed the width; use `className="max-w-full"` on a wrapping parent rather than shrinking labels below readability.
+- On narrow screens (320px+) keep 2–4 short labels per group; the mask fade hints at more tabs without adding a scrollbar.
+- Sizes and spring distances are measured in pixels from the DOM, so tabs re-measure after font loads, orientation changes and resizes via `ResizeObserver`.
 
 ## Credits
 

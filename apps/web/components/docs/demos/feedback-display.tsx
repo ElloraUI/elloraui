@@ -15,11 +15,14 @@ import {
   Progress,
   Separator,
   Skeleton,
+  SkeletonHandoff,
   Spinner,
   Toast,
 } from "@elloraui/ui";
 
 import { Info, TriangleAlert } from "lucide-react";
+
+import { workspaceDigest } from "./skeleton-handoff.data";
 
 function Row(props: React.HTMLAttributes<HTMLDivElement>) {
   return (
@@ -348,6 +351,66 @@ export function ToastDemo() {
         title={messages[variant].title}
         description={messages[variant].description}
       />
+    </div>
+  );
+}
+
+export function SkeletonHandoffDemo() {
+  const [loading, setLoading] = React.useState(false);
+  const timerRef = React.useRef<number | null>(null);
+
+  React.useEffect(
+    () => () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    },
+    []
+  );
+
+  const refresh = () => {
+    setLoading(true);
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => {
+      setLoading(false);
+      timerRef.current = null;
+    }, 1400);
+  };
+
+  return (
+    <div className="flex w-full max-w-sm flex-col gap-3">
+      <SkeletonHandoff loading={loading} className="w-full" lines={3}>
+        <article className="rounded-xl border border-line bg-surface p-5">
+          <h3 className="text-sm font-medium tracking-tight text-foreground">
+            {workspaceDigest.title}
+          </h3>
+          <p className="mt-1 text-xs text-faint">{workspaceDigest.meta}</p>
+          <p className="mt-3 text-sm leading-6 text-muted">
+            {workspaceDigest.summary}
+          </p>
+          <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-line pt-4">
+            {workspaceDigest.metrics.map((metric) => (
+              <div key={metric.label}>
+                <dt className="text-xs text-faint">{metric.label}</dt>
+                <dd className="mt-0.5 font-mono text-sm tabular-nums text-foreground">
+                  {metric.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+      </SkeletonHandoff>
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-xs leading-5 text-faint">
+          Both layers share one grid cell, so nothing jumps on handoff.
+        </p>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={refresh}
+          disabled={loading}
+        >
+          {loading ? "Refreshing…" : "Refresh digest"}
+        </Button>
+      </div>
     </div>
   );
 }

@@ -6,6 +6,7 @@ import {
   AsyncButton,
   BottomTabBar,
   Button,
+  ButtonToProgress,
   CopyButton,
   Dock,
   DynamicIslandNav,
@@ -13,15 +14,20 @@ import {
   FloatingNavbar,
   FullscreenMenu,
   HoldToConfirmButton,
+  LiquidHeart,
   MagneticButton,
   NotchNavbar,
+  OriginAwareMenu,
   ReactionButton,
+  SearchExpand,
   ShimmerBorderButton,
+  SkeletonHandoff,
   SlideToConfirm,
   SlidingTabs,
   SpeedDialFab,
   SplitButton,
   TocScrollSpy,
+  VelocityTilt,
 } from "@elloraui/ui";
 
 import {
@@ -382,6 +388,87 @@ export const partThreePreviews: Record<string, () => React.ReactElement> = {
       </div>
       <p className="text-[11px] text-faint">
         Odometer digits and a self-cleaning particle burst.
+      </p>
+    </Center>
+  ),
+  "button-to-progress": () => (
+    <Center>
+      <ButtonToProgress label="Export report" size="sm" duration={3000} />
+      <p className="text-[11px] text-faint">
+        One grid cell holds every phase; the fill scales, nothing reflows.
+      </p>
+    </Center>
+  ),
+  "liquid-heart": () => (
+    <Center>
+      <div className="flex items-center gap-3">
+        <LiquidHeart defaultLiked count={128} />
+        <span className="text-xs text-muted">Helpful release notes</span>
+      </div>
+      <p className="text-[11px] text-faint">
+        A two-part wave on a spring inside an SVG heart clip.
+      </p>
+    </Center>
+  ),
+  "origin-aware-menu": () => (
+    <Center>
+      <OriginAwareMenu
+        trigger="Project actions"
+        align="start"
+        items={[
+          { id: "duplicate", label: "Duplicate project" },
+          { id: "archive", label: "Archive project" },
+        ]}
+      />
+      <p className="text-[11px] text-faint">
+        Scales from the trigger point and flips to stay in view.
+      </p>
+    </Center>
+  ),
+  "search-expand": () => (
+    <Center>
+      <div className="w-full max-w-[260px]">
+        <SearchExpand placeholder="Search docs…" searchLabel="Preview search" />
+      </div>
+      <p className="text-[11px] text-faint">
+        Unrolls with clip-path; Escape folds it back.
+      </p>
+    </Center>
+  ),
+  "velocity-tilt": () => (
+    <Center>
+      <VelocityTilt className="w-full max-w-[240px] p-4">
+        <p className="text-[11px] font-mono uppercase tracking-[0.08em] text-faint">
+          v0.3.0
+        </p>
+        <p className="mt-1.5 text-sm font-medium text-foreground">
+          Navigation and spatial motion
+        </p>
+        <p className="mt-1 text-[11px] leading-4 text-muted">
+          28 components added, no breaking changes.
+        </p>
+      </VelocityTilt>
+      <p className="text-[11px] text-faint">
+        Smoothed pointer velocity tilts the card on a spring.
+      </p>
+    </Center>
+  ),
+  "skeleton-handoff": () => (
+    <Center>
+      <div className="w-full max-w-[240px]">
+        <SkeletonHandoff loading={false} lines={2}>
+          <div className="rounded-xl border border-line bg-surface p-4">
+            <p className="text-sm font-medium text-foreground">
+              Workspace digest
+            </p>
+            <p className="mt-1 text-[11px] leading-4 text-muted">
+              24 deploys · 1m 42s median build
+            </p>
+          </div>
+        </SkeletonHandoff>
+      </div>
+      <p className="text-[11px] text-faint">
+        Skeleton and content share one grid cell.
       </p>
     </Center>
   ),

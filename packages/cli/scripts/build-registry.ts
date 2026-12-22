@@ -188,6 +188,8 @@ for (const component of components) {
     "floating-navbar": ["sliding-tabs", "motion-tokens"],
     "notch-navbar": ["sliding-tabs", "motion-tokens"],
     "dynamic-island-nav": ["sliding-tabs", "motion-tokens"],
+    "switch": ["motion-tokens"],
+    "dropdown-menu": ["motion-tokens"],
     "sliding-tabs": ["motion-tokens"],
     "dock": ["motion-tokens"],
     "bottom-tab-bar": ["sliding-tabs", "motion-tokens"],
@@ -203,6 +205,12 @@ for (const component of components) {
     "split-button": ["motion-tokens"],
     "speed-dial-fab": ["motion-tokens"],
     "reaction-button": ["motion-tokens"],
+    "button-to-progress": ["motion-tokens"],
+    "origin-aware-menu": ["motion-tokens"],
+    "search-expand": ["motion-tokens"],
+    "velocity-tilt": ["motion-tokens"],
+    "liquid-heart": ["motion-tokens"],
+    "skeleton-handoff": ["motion-tokens"],
   };
 
   for (const dependency of extraRegistryDependencies[component.slug] ?? []) {

@@ -1,10 +1,12 @@
 ---
 title: Magnetic Button
-description: A Button that leans toward the pointer within a radius and springs back, with a slightly stronger inner label.
+description: A Button that leans toward the pointer within a radius, springs back with overshoot and disables itself on touch or reduced motion.
 category: Components
 ---
 
-A restrained pointer affordance for high-emphasis actions. Within a small radius the button follows the cursor by a few pixels, while the label travels slightly farther to create depth. Outside the radius, or on touch and reduced motion, it behaves like an ordinary button.
+A restrained pointer affordance for high-emphasis actions. Within a small radius the button follows the cursor by a few pixels on a spring, overshoots gently as it returns, while the label travels slightly farther to create depth. Outside the radius, or on touch and reduced motion, it behaves like an ordinary button.
+
+Movement is mouse-only: coarse pointers, disabled/loading states and `prefers-reduced-motion` skip the effect, and the rAF loop pauses while off-screen or the tab is hidden.
 
 <ComponentPreview stage="center" label="Magnetic Button" code={`"use client";
 
@@ -48,7 +50,10 @@ All `Button` props are forwarded, including `variant`, `size`, `loading`, `disab
 
 ## Motion
 
-A rAF loop eases the button toward the pointer with an 18ms damp and clamps the offset to 11px horizontally and 8px vertically. The label uses a 1.45 multiplier for depth. Reduced motion, touch pointers and disabled/loading states skip the effect entirely.
+- Offset and label follow use a spring solver (`stiffness: 260`, `damping: 20`) that approaches the pointer target with a small overshoot when returning to rest.
+- The rAF loop lives in refs, clamps travel to the configured radius and pauses off-screen and on hidden tabs; it cleans up frames and listeners on unmount.
+- `pointerleave`, window `blur` and a mouse `pointerType` check release the magnet back to rest — touch and pen pointers are ignored.
+- Under `prefers-reduced-motion` or on coarse pointers the transform is never applied and the label stays centered.
 
 ## Keyboard
 
@@ -63,6 +68,8 @@ A rAF loop eases the button toward the pointer with an 18ms damp and clamps the 
 - Pointer movement is decorative and never changes the accessible name or focus target.
 - On touch and with `prefers-reduced-motion`, the magnetic transform is disabled and the label does not move.
 - Disabled and loading states cannot be magnetized.
+- The visual label is the accessible name; the magnetic offset only changes `transform`, never DOM order or focusability.
+- Focus rings and hit areas move with the button's transform, so focus stays visually attached to the control.
 
 ## Props
 
@@ -95,6 +102,12 @@ A rAF loop eases the button toward the pointer with an 18ms damp and clamps the 
 />
 
 Also accepts the standard attributes for its root element, including `id`, `aria-*` and event handlers.
+
+## Responsive
+
+- Disabled automatically on touch/coarse pointers, so taps are never displaced and 44px touch targets remain stable.
+- The button keeps `Button`'s size scale (`md` is 40px, `lg` is 48px) and fits a wrapping action row from 320px upward; let labels wrap instead of clipping.
+- Transform values are in pixels relative to the pointer, so behavior is identical at any viewport width or zoom level.
 
 ## Credits
 
