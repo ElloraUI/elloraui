@@ -1,0 +1,178 @@
+---
+title: Text Morph
+description: Animates text changes with in-house grapheme diffing so surviving characters glide to their new positions while additions and removals fade in place.
+category: Components
+---
+
+`TextMorph` changes one string into another without swapping the whole label. It segments text into grapheme clusters with `Intl.Segmenter` (falling back when unavailable), diffs the next string against the current one with an in-house longest-common-subsequence pass, and keeps a stable identity for every character that survives. Surviving glyphs glide, added glyphs fade and lift in, removed glyphs fade out and the container width eases to fit the new text.
+
+The full string is always present for assistive technology while the animated glyph spans are hidden. Announcements are opt-in so decorative status labels do not spam a screen reader.
+
+<ComponentPreview
+  stage="center"
+  label="Text Morph"
+  code={`"use client";
+
+import * as React from "react";
+import { Button, TextMorph } from "@elloraui/ui";
+
+const phrases = [
+  "Drafting release notes",
+  "Running the visual regression suite",
+  "Waiting for the production window",
+  "Live for 2,481 workspaces",
+];
+
+export function RolloutStatus() {
+  const [index, setIndex] = React.useState(0);
+
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <TextMorph
+        as="p"
+        text={phrases[index]}
+        announce
+        className="text-xl font-medium text-foreground"
+      />
+      <Button
+        size="sm"
+        variant="outline"
+        onClick={() => setIndex((value) => (value + 1) % phrases.length)}
+      >
+        Next status
+      </Button>
+    </div>
+  );
+}`}
+  filename="text-morph-demo.tsx"
+>
+
+{/* prettier-ignore */}
+<demos.FeedbackDisplay.TextMorphDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="text-morph" />
+
+The registry item bundles the component, its in-house diff helper
+(`ellora/lib/text-morph.ts`) and `ellora/lib/motion-transitions.tsx`. It
+declares `motion` as an npm dependency and depends on the internal
+`motion-tokens` item. Manual copies need `pnpm add motion`; in a package
+install, Motion is an optional peer of `@elloraui/ui` and must be installed
+when using Motion-powered components.
+
+## Usage
+
+```tsx
+import { TextMorph } from "@elloraui/ui";
+
+<TextMorph
+  as="p"
+  text={status}
+  announce
+  className="text-xl font-medium text-foreground"
+/>
+```
+
+`text` is controlled: whenever it changes, `TextMorph` diffs the new string
+against the previous render. Use `as` to match the surrounding document
+structure (`span` by default, or a heading, paragraph, etc.). `stagger`
+controls the delay between newly added characters in milliseconds (default
+12ms, clamped to 0–40ms and capped across long additions), and `announce`
+turns on a polite live region for the full string.
+
+## Motion
+
+- Grapheme identity is stable across renders: characters that survive an edit
+  keep their key and glide with `layout="position"` using the shared character
+  spring (`stiffness 420`, `damping 38`, `mass 0.7`). Added characters use a
+  short opacity/translate initial state (`textMorphLift`), removed characters
+  exit with the shared exit duration and easing, and the visual container
+  eases its width with layout.
+- All durations, easings and spring constants come from
+  `ellora/lib/motion-transitions.tsx`, mapped from the CSS motion tokens.
+  Characters are grouped into words so line wrapping stays natural and spaces
+  and newlines can reflow without breaking glyph alignment.
+- The component renders with `LazyMotion features={domLayout} strict` and the
+  `m` primitive, so only layout features ship with this component. Motion's
+  `MotionConfig reducedMotion="user"` plus `usePrefersReducedMotion` give an
+  explicit non-motion path: layout animations are disabled and text swaps
+  instantly, with the same accessible full string and optional announcement.
+- Multiline strings wrap at word boundaries; `align-top` and inline-block
+  glyphs keep lines stable. Right-to-left text follows the document direction
+  because glyphs remain in normal inline flow while only their positions
+  animate.
+
+## Keyboard
+
+`TextMorph` is not interactive and adds no keyboard shortcuts. The demo uses
+ordinary buttons to change `text`; the same updates can come from a form,
+a route change or a server response. Focus stays wherever the user placed it
+and is never moved by the text swap.
+
+## Accessibility
+
+- The root exposes the complete string through a visually hidden text node;
+  the animated glyph spans are `aria-hidden="true"`, so a screen reader reads
+  one coherent string rather than a stream of characters.
+- `announce` is `false` by default. Turn it on for infrequent, meaningful
+  changes; leave it off for rapidly changing or decorative labels to avoid
+  repeated announcements.
+- Changes are visual only: text color inherits the surrounding tokens and
+  remains readable in light and dark themes. Under reduced motion the
+  character glide and stagger are skipped.
+
+## Responsive
+
+- The root is `inline-block max-w-full`; glyph spans are `whitespace-pre`
+  inside nowrap word groups while the visual container uses
+  `whitespace-pre-wrap`, so long sentences wrap at 320px without clipping.
+- Width eases between short and long phrases while the surrounding layout
+  keeps its own column width, avoiding horizontal jumps in headers and cards.
+- The animated ring uses only inline glyph transforms and opacity, so it
+  scales cleanly across 320px, 375px, 768px, 1024px, 1440px and 1920px.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "text",
+      type: "string",
+      required: true,
+      description: "The text to display. Changes are diffed by grapheme and animated in place.",
+    },
+    {
+      name: "as",
+      type: "React.ElementType",
+      default: "\"span\"",
+      description: "Element type for the root.",
+    },
+    {
+      name: "stagger",
+      type: "number",
+      default: "12",
+      description: "Delay in milliseconds between newly added characters (clamped 0–40).",
+    },
+    {
+      name: "announce",
+      type: "boolean",
+      default: "false",
+      description: "Announce text changes through a polite live region. Leave false for decorative or rapidly changing labels.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root with `cn`.",
+    },
+  ]}
+/>
+
+Also accepts native attributes for the chosen element (`id`, `aria-*`, `data-*`
+and event handlers) except `children`.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

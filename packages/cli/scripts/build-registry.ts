@@ -211,6 +211,10 @@ for (const component of components) {
     "velocity-tilt": ["motion-tokens"],
     "liquid-heart": ["motion-tokens"],
     "skeleton-handoff": ["motion-tokens"],
+    "morphing-dialog": ["motion-tokens"],
+    "text-morph": ["motion-tokens"],
+    "morphing-panel": ["motion-tokens"],
+    "toast-stack": ["motion-tokens"],
   };
 
   for (const dependency of extraRegistryDependencies[component.slug] ?? []) {

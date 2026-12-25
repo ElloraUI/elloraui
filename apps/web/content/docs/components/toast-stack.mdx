@@ -1,0 +1,323 @@
+---
+title: Toast Stack
+description: An imperative toast API with a mounted notification region, stacked fan/collapse motion, swipe dismissal, pause-safe timers and promise morphing.
+category: Components
+---
+
+`ToastStack` is the mounted region for the imperative `toast()` API (also
+exported as `<Toaster />`). Toasts are queued outside React in a small store,
+so any event handler, router loader or promise callback can call `toast()`
+without prop drilling or a provider. The region renders each corner group as a
+compact pile that fans out on hover or focus, supports velocity-aware swipe
+dismissal, pauses auto-dismiss timers while the user is reading, and morphs a
+single toast from loading to success or error with `toast.promise()`.
+
+<ComponentPreview
+  stage="center"
+  label="Toast Stack"
+  code={`"use client";
+
+import { Button, Toaster, toast } from "@elloraui/ui";
+
+export function PublishActions() {
+  return (
+    <>
+      <Button
+        onClick={() =>
+          toast.success("Filters saved", {
+            description: "This view will be waiting next time you open Activity.",
+          })
+        }
+      >
+        Save filters
+      </Button>
+      <Toaster position="bottom-right" />
+    </>
+  );
+}`}
+  filename="toast-stack-demo.tsx"
+>
+
+{/* prettier-ignore */}
+<demos.FeedbackDisplay.ToastStackDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="toast-stack" />
+
+The registry item bundles `toast-stack.tsx`, `ellora/lib/toast-store.ts` and
+`ellora/lib/motion-transitions.tsx`; it declares `motion` as an npm dependency
+and depends on the internal `motion-tokens` item. Manual copies need
+`pnpm add motion`. In a package install, `motion` is an optional peer of
+`@elloraui/ui` and is required when you use Motion-powered components.
+
+## Usage
+
+```tsx
+"use client";
+
+import { Toaster, toast } from "@elloraui/ui";
+
+export function App() {
+  return (
+    <>
+      <button
+        onClick={() =>
+          toast.success("Filters saved", {
+            description: "This view will be waiting next time you open Activity.",
+          })
+        }
+      >
+        Save filters
+      </button>
+
+      <button
+        onClick={() => {
+          const handle = toast.loading("Publishing release 2.4.0");
+          publish().then(
+            () => handle.update({ title: "Release 2.4.0 is live", variant: "success" }),
+            () => handle.update({ title: "Release publish failed", variant: "error" }),
+          );
+        }}
+      >
+        Publish
+      </button>
+
+      <Toaster position="bottom-right" />
+    </>
+  );
+}
+```
+
+Mount exactly one `<ToastStack />` (or `<Toaster />`, an alias) near the app
+root. Call `toast(...)`, `toast.success`, `toast.error`, `toast.info`,
+`toast.warning`, `toast.loading` or `toast.message`. Passing an existing `id`
+updates that toast in place and resets its timer, so repeated events dedupe
+instead of piling up. `toast.promise(promise, { loading, success, error })`
+uses one toast id for the whole lifecycle, swaps content after settling and
+starts the auto-dismiss timer from the resolved state. `toast.dismiss(id)`
+dismisses one toast (or all when called without an id), and `toast.update(id,
+options)` returns an updated handle or `null` once the toast has left.
+
+<PropsTable
+  props={[
+    {
+      name: "toast(options?)",
+      type: "ToastHandle",
+      description: "Show a toast; passing an existing id updates it in place. A string is shorthand for `{ title }`.",
+    },
+    {
+      name: "toast.success / error / info / warning / message",
+      type: "(title: React.ReactNode, options?) => ToastHandle",
+      description: "Convenience helpers that set the matching variant and title.",
+    },
+    {
+      name: "toast.loading",
+      type: "(title: React.ReactNode, options?) => ToastHandle",
+      description: "Loading variant with no auto-dismiss until updated or dismissed.",
+    },
+    {
+      name: "toast.promise",
+      type: "(promise, messages) => Promise<T>",
+      description: "One toast morphs from loading to success or error as the promise settles; returns the original promise.",
+    },
+    {
+      name: "toast.dismiss",
+      type: "(id?: string, reason?) => void",
+      description: "Dismiss one toast by id, or every toast when the id is omitted.",
+    },
+    {
+      name: "toast.update",
+      type: "(id: string, options: ToastOptions) => ToastHandle | null",
+      description: "Update an active toast by id; returns null if it is no longer active.",
+    },
+  ]}
+/>
+
+### ToastStack props
+
+<PropsTable
+  props={[
+    {
+      name: "position",
+      type: "\"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"",
+      default: "\"bottom-right\"",
+      description: "Default viewport corner for toasts without a per-toast position.",
+    },
+    {
+      name: "maxVisible",
+      type: "number",
+      default: "3",
+      description: "Visible cards before extra toasts wait in a FIFO queue.",
+    },
+    {
+      name: "label",
+      type: "string",
+      default: "\"Notifications\"",
+      description: "Accessible name for the notification region.",
+    },
+    {
+      name: "hotkey",
+      type: "string | null",
+      default: "\"Alt+T\"",
+      description: "Global shortcut that focuses the newest toast; null disables it.",
+    },
+    {
+      name: "closeButtonLabel",
+      type: "string",
+      default: "\"Dismiss notification\"",
+      description: "Accessible label for each toast's close button.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the fixed region wrapper with `cn`.",
+    },
+  ]}
+/>
+
+`Toaster` is a direct alias of `ToastStack`. The root also accepts native
+`div` attributes except `children`, `role` and `aria-label`.
+
+### ToastOptions
+
+<PropsTable
+  props={[
+    {
+      name: "id",
+      type: "string",
+      description: "Stable id. Reusing an existing id updates that toast in place (dedupe).",
+    },
+    {
+      name: "title",
+      type: "React.ReactNode",
+      description: "Headline.",
+    },
+    {
+      name: "description",
+      type: "React.ReactNode",
+      description: "Optional supporting text.",
+    },
+    {
+      name: "variant",
+      type: "\"info\" | \"success\" | \"warning\" | \"error\" | \"loading\" | \"neutral\"",
+      default: "\"info\"",
+      description: "Visual tone and icon.",
+    },
+    {
+      name: "duration",
+      type: "number",
+      default: "4500",
+      description: "Auto-dismiss delay in milliseconds. 0, negative or Infinity keeps the toast until dismissed.",
+    },
+    {
+      name: "position",
+      type: "ToastPosition",
+      description: "Override the mounted region's position prop for this toast.",
+    },
+    {
+      name: "action",
+      type: "{ label: string; onClick?: () => void | Promise<void> }",
+      description: "Primary action button; the toast dismisses after the handler settles.",
+    },
+    {
+      name: "cancel",
+      type: "{ label: string; onClick?: () => void | Promise<void> }",
+      description: "Secondary button; runs its handler and dismisses the toast.",
+    },
+    {
+      name: "dismissible",
+      type: "boolean",
+      default: "true",
+      description: "Show the close button.",
+    },
+    {
+      name: "icon",
+      type: "React.ReactNode",
+      description: "Replace the variant icon.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Extra classes for this toast card.",
+    },
+    {
+      name: "onDismiss",
+      type: "(reason: ToastDismissReason) => void",
+      description: "Called whenever the toast leaves the stack.",
+    },
+    {
+      name: "onAutoClose",
+      type: "() => void",
+      description: "Called when the toast dismisses itself after its timer expires.",
+    },
+  ]}
+/>
+
+`ToastHandle` exposes `id`, `update(options)` and `dismiss(reason?)`.
+
+## Motion
+
+- Stacked cards collapse into a compact pile with scale and vertical offsets
+  (`toastCollapsedStep`, `toastStackScaleStep`) and fan out to measured heights
+  plus `toastExpandedGap` on hover or focus, animated by the shared `stack`
+  spring (`stiffness 380`, `damping 32`, `mass 0.8`). Stack height is animated
+  as a numeric value from measured card heights.
+- Toast cards drag horizontally with Motion drag controls; distance
+  (`toastSwipeDistance`) and velocity (`toastSwipeVelocity`) thresholds decide
+  dismissal, and short slow drags snap back with the `snapBack` spring. All
+  gesture constants and transitions live in
+  `ellora/lib/motion-transitions.tsx`; no component carries timing magic
+  numbers.
+- Content and variant changes cross-fade inside the same card, giving
+  `toast.promise()` its loading → success/error morph without remounting.
+- `ToastStack` uses `LazyMotion features={domMax} strict` and `m` for layout
+  and drag, with `MotionConfig reducedMotion="user"`. Under reduced motion
+  stack offsets, drag snap-backs and content swaps collapse to the shared
+  `instant` transition and apply immediately while timers, roles, swipe
+  thresholds and keyboard access stay the same.
+- Timers pause on hover, focus within the stack, an open pile and while the tab
+  is hidden or the card is being dragged, then resume from the remaining time.
+  Queueing, dedupe and remaining-time math live in the framework-agnostic
+  `toast-store.ts` module and are unit-tested with an injectable clock.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Alt+T | Focus the newest visible toast (configurable via `hotkey`, `null` disables; skipped while typing in an editable field). |
+| Escape | Dismiss the toast containing focus and move focus to the next toast, or the region wrapper when none remain. |
+| Tab / Shift+Tab | Move to a focused toast's action, cancel and close buttons. |
+| Enter / Space | Activate the focused action, cancel or close button. |
+
+## Accessibility
+
+- The region is a labelled `role="region"` with `aria-keyshortcuts` matching
+  the configured hotkey and a `tabIndex={-1}` fallback target for focus.
+- Each toast is `role="status"` with `aria-live="polite"` by default; the
+  error variant uses `role="alert"` and `aria-live="assertive"`. Cards are
+  `aria-atomic="true"` so updated promise content is read as one message.
+- Variant icons are `aria-hidden` and state is conveyed by title text and icon
+  shape, not color alone. Action, cancel and close controls are native buttons
+  with at least 44px height/target area and visible focus-visible rings.
+- Hover/focus pauses timers so keyboard and switch users have time to read and
+  act. Focus returns to a sensible remaining toast when one is dismissed with
+  Escape.
+
+## Responsive
+
+- Under the `sm` breakpoint each corner group is `calc(100vw - 2rem)` wide,
+  giving 16px margins on phones; from `sm` upward it becomes a 24rem column.
+- Positions respect safe-area insets on their anchored edges —
+  `max(1rem, env(safe-area-inset-top/bottom))` for every group and
+  `env(safe-area-inset-left/right)` when anchored to a side — while centered
+  groups keep 16px side margins.
+- Cards use `touch-pan-y select-none` so vertical page scroll still works while
+  horizontal swipes dismiss. Action rows wrap on narrow screens and the layout
+  was verified from 320px to 1920px.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

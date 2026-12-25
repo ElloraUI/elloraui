@@ -4,6 +4,7 @@ import * as React from "react";
 
 import {
   AsyncButton,
+  Badge,
   BottomTabBar,
   Button,
   ButtonToProgress,
@@ -14,8 +15,14 @@ import {
   FloatingNavbar,
   FullscreenMenu,
   HoldToConfirmButton,
+  Input,
   LiquidHeart,
   MagneticButton,
+  MorphingDialog,
+  MorphingDialogHero,
+  MorphingDialogMeta,
+  MorphingDialogTitle,
+  MorphingPanel,
   NotchNavbar,
   OriginAwareMenu,
   ReactionButton,
@@ -26,8 +33,12 @@ import {
   SlidingTabs,
   SpeedDialFab,
   SplitButton,
+  TextMorph,
+  ToastStack,
   TocScrollSpy,
   VelocityTilt,
+  toast,
+  type MorphingPanelView,
 } from "@elloraui/ui";
 
 import {
@@ -45,6 +56,11 @@ import {
   Settings,
   User,
 } from "lucide-react";
+
+import { releaseDetail } from "@/components/docs/demos/morphing-dialog.data";
+import { dnsRecords } from "@/components/docs/demos/morphing-panel.data";
+import { releasePhrases } from "@/components/docs/demos/text-morph.data";
+import { toastMessages } from "@/components/docs/demos/toast-stack.data";
 
 function Center({
   children,
@@ -105,6 +121,200 @@ function ContainedNav({ children }: { children: React.ReactNode }) {
     <div className="pointer-events-none absolute inset-0 overflow-hidden [transform:translateZ(0)]">
       {children}
     </div>
+  );
+}
+
+
+function MorphingDialogCatalogPreview() {
+  return (
+    <Center>
+      <div className="w-full max-w-[236px]">
+        <MorphingDialog
+          triggerClassName="rounded-xl"
+          trigger={
+            <article className="rounded-[var(--radius-xl)] border border-line bg-surface p-3.5 text-left">
+              <div className="flex items-center justify-between gap-2">
+                <MorphingDialogMeta className="font-mono text-[10px] uppercase tracking-[0.08em]">
+                  {releaseDetail.eyebrow}
+                </MorphingDialogMeta>
+                <Badge variant="soft" className="text-[10px]">
+                  {releaseDetail.status}
+                </Badge>
+              </div>
+              <MorphingDialogTitle className="mt-1.5 text-[13px] leading-5">
+                {releaseDetail.title}
+              </MorphingDialogTitle>
+              <p className="mt-1 line-clamp-2 text-[11px] leading-4 text-muted">
+                {releaseDetail.summary}
+              </p>
+              <MorphingDialogHero className="mt-2.5 rounded-lg border border-line bg-soft p-2">
+                <div className="flex items-center justify-between text-[10px] text-faint">
+                  <span className="font-mono">{releaseDetail.version}</span>
+                  <span>{releaseDetail.timings[0].value} build</span>
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="mt-1.5 flex h-1.5 overflow-hidden rounded-full bg-surface"
+                >
+                  <span className="w-[64%] bg-foreground/80" />
+                  <span className="w-[24%] bg-foreground/40" />
+                  <span className="w-[12%] bg-foreground/20" />
+                </div>
+              </MorphingDialogHero>
+            </article>
+          }
+        >
+          <div className="p-4 pt-12">
+            <MorphingDialogTitle>{releaseDetail.title}</MorphingDialogTitle>
+          </div>
+        </MorphingDialog>
+      </div>
+      <p className="text-[11px] text-faint">
+        Card and modal share one layout id.
+      </p>
+    </Center>
+  );
+}
+
+function TextMorphCatalogPreview() {
+  const [index, setIndex] = React.useState(0);
+
+  React.useEffect(() => {
+    const timer = window.setInterval(() => {
+      setIndex((current) => (current + 1) % releasePhrases.length);
+    }, 2600);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const phrase = releasePhrases[index] ?? releasePhrases[0];
+
+  return (
+    <Center>
+      <div className="flex w-full max-w-[250px] flex-col items-center gap-2 text-center">
+        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
+          Rollout status
+        </span>
+        <div className="flex min-h-[52px] items-center justify-center">
+          <TextMorph
+            as="p"
+            text={phrase.text}
+            className="text-[17px] font-medium leading-6 tracking-[-0.02em] text-foreground"
+          />
+        </div>
+        <span className="text-[11px] text-faint">
+          Surviving characters glide in place.
+        </span>
+      </div>
+    </Center>
+  );
+}
+
+function MorphingPanelCatalogPreview() {
+  const [step, setStep] = React.useState<"domain" | "dns">("domain");
+
+  React.useEffect(() => {
+    const timer = window.setInterval(() => {
+      setStep((current) => (current === "domain" ? "dns" : "domain"));
+    }, 2800);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const views: MorphingPanelView[] = [
+    {
+      id: "domain",
+      title: "Connect a domain",
+      content: (
+        <div className="w-[186px] max-w-full space-y-2">
+          <p className="text-[11px] leading-4 text-muted">
+            Enter the domain you want to serve.
+          </p>
+          <Input
+            aria-label="Domain preview"
+            defaultValue="acme.com"
+            readOnly
+            tabIndex={-1}
+            className="h-9 text-xs"
+          />
+          <Button
+            tabIndex={-1}
+            className="pointer-events-none h-9 w-full text-xs"
+          >
+            Continue
+          </Button>
+        </div>
+      ),
+    },
+    {
+      id: "dns",
+      title: "Add DNS records",
+      content: (
+        <div className="w-[216px] max-w-full space-y-2">
+          {dnsRecords.map((record) => (
+            <div
+              key={record.id}
+              className="flex items-center justify-between gap-2 rounded-lg border border-line bg-background px-2.5 py-2"
+            >
+              <div className="min-w-0">
+                <p className="font-mono text-[10px] text-faint">
+                  {record.type} · {record.host}
+                </p>
+                <p className="truncate font-mono text-[11px] text-foreground">
+                  {record.value}
+                </p>
+              </div>
+              <CopyButton
+                variant="icon"
+                value={record.value}
+                label={`Copy ${record.type} record`}
+                tabIndex={-1}
+                className="pointer-events-none size-8 shrink-0"
+              />
+            </div>
+          ))}
+        </div>
+      ),
+    },
+  ];
+
+  return (
+    <Center>
+      <div className="w-[244px] max-w-full">
+        <MorphingPanel view={step} views={views} headingLevel={4} />
+      </div>
+      <p className="text-[11px] text-faint">
+        Width and height ease to each measured view.
+      </p>
+    </Center>
+  );
+}
+
+function ToastStackCatalogPreview() {
+  React.useEffect(() => {
+    const handle = toast({
+      id: "catalog-toast-preview",
+      title: toastMessages.saved.title,
+      description: toastMessages.saved.description,
+      duration: 0,
+    });
+    return () => handle.dismiss("manual");
+  }, []);
+
+  return (
+    <Center>
+      <div className="flex flex-col items-center gap-2 text-center">
+        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
+          Notifications
+        </span>
+        <p className="max-w-[214px] text-[13px] leading-5 text-muted">
+          Stacked cards fan out on hover and dismiss with a swipe.
+        </p>
+      </div>
+      <ToastStack
+        position="bottom-right"
+        hotkey={null}
+        className="[&_[data-slot=toast-position]]:w-[19rem]"
+      />
+    </Center>
   );
 }
 
@@ -472,4 +682,9 @@ export const partThreePreviews: Record<string, () => React.ReactElement> = {
       </p>
     </Center>
   ),
+  "morphing-dialog": () => <MorphingDialogCatalogPreview />,
+  "text-morph": () => <TextMorphCatalogPreview />,
+  "morphing-panel": () => <MorphingPanelCatalogPreview />,
+  "toast-stack": () => <ToastStackCatalogPreview />,
 };
+

@@ -137,7 +137,7 @@ export function Navbar() {
     <>
       <Announcement />
 
-      <header className="sticky top-0 z-50 w-full border-b border-line bg-background/90 shadow-[0_1px_3px_rgba(0,0,0,0.025)] backdrop-blur-2xl">
+      <header className="sticky top-0 z-sticky w-full border-b border-line bg-background/90 shadow-[0_1px_3px_rgba(0,0,0,0.025)] backdrop-blur-2xl">
         <Container size="xl">
           <div className="flex h-[48px] items-center justify-between gap-4">
             {/* Brand */}

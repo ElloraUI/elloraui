@@ -13,5 +13,5 @@ export default defineConfig({
   splitting: false,
   sourcemap: true,
   treeshake: true,
-  external: ["react", "react-dom"],
+  external: ["react", "react-dom", "motion", "motion/react"],
 });

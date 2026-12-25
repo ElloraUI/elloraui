@@ -81,6 +81,7 @@ export * from "./components/table";
 export * from "./components/tabs";
 export * from "./components/textarea";
 export * from "./components/toast";
+export * from "./components/toast-stack";
 export * from "./components/tooltip";
 
 /* --- Navigation & Actions ----------------------------------------------- */
@@ -103,6 +104,9 @@ export * from "./components/search-expand";
 export * from "./components/shimmer-border-button";
 export * from "./components/skeleton-handoff";
 export * from "./components/slide-to-confirm";
+export * from "./components/morphing-dialog";
+export * from "./components/morphing-panel";
+export * from "./components/text-morph";
 export * from "./components/sliding-tabs";
 export * from "./components/speed-dial-fab";
 export * from "./components/split-button";

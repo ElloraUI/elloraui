@@ -1,0 +1,238 @@
+---
+title: Morphing Dialog
+description: A trigger card that expands into a modal through a shared-element layout animation, then folds back to the card when it closes.
+category: Components
+---
+
+`MorphingDialog` turns a card into its own detail modal. The trigger surface and the modal share a Motion `layoutId`; the title, metadata row, description and hero block travel between them as the container expands. The remaining body fades in only after the container settles, and closing reverses the morph without locking out a reopen mid-flight.
+
+It behaves like a real modal underneath the motion: focus is trapped and restored to the trigger, Escape and scrim clicks close it, body scroll is locked with scrollbar compensation, and long content scrolls inside the dialog. On small screens it becomes a bottom sheet with a drag handle and velocity-aware drag-to-dismiss.
+
+<ComponentPreview
+  stage="center"
+  label="Morphing Dialog"
+  code={`"use client";
+
+import {
+  Badge,
+  MorphingDialog,
+  MorphingDialogDescription,
+  MorphingDialogHero,
+  MorphingDialogMeta,
+  MorphingDialogTitle,
+} from "@elloraui/ui";
+
+export function ReleaseCard() {
+  return (
+    <MorphingDialog
+      closeLabel="Close release details"
+      trigger={
+        <article className="rounded-2xl border border-line bg-surface p-5 text-left">
+          <MorphingDialogMeta>Release 2.4.0</MorphingDialogMeta>
+          <MorphingDialogTitle className="mt-2">
+            Billing that waits its turn
+          </MorphingDialogTitle>
+          <MorphingDialogHero className="mt-4 rounded-xl border border-line bg-soft p-4">
+            Build 1m 42s · Test 38s · Rollout 14s
+          </MorphingDialogHero>
+        </article>
+      }
+    >
+      <div className="p-5 pt-16 sm:p-7 sm:pt-14">
+        <MorphingDialogMeta>Release 2.4.0 · v2.4.0</MorphingDialogMeta>
+        <MorphingDialogTitle className="mt-2">
+          Billing that waits its turn
+        </MorphingDialogTitle>
+        <MorphingDialogDescription className="mt-3">
+          Invoices queue behind the billing window and retries reuse the
+          original idempotency key.
+        </MorphingDialogDescription>
+        <MorphingDialogHero className="mt-5 rounded-xl border border-line bg-soft p-4">
+          Build 1m 42s · Test 38s · Rollout 14s
+        </MorphingDialogHero>
+        <Badge variant="soft" className="mt-5">Deployed</Badge>
+      </div>
+    </MorphingDialog>
+  );
+}`}
+  filename="morphing-dialog-demo.tsx"
+>
+
+{/* prettier-ignore */}
+<demos.Overlays.MorphingDialogReleaseDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="morphing-dialog" />
+
+The registry item bundles the component and its local helpers, including
+`ellora/lib/motion-transitions.tsx`. It declares `motion` as an npm dependency
+and depends on the internal `motion-tokens` item. If you copy files manually,
+run `pnpm add motion` first — `@elloraui/ui` lists Motion as an optional peer,
+so package installs need it alongside the package when you use Motion-powered
+components.
+
+## Usage
+
+```tsx
+import {
+  MorphingDialog,
+  MorphingDialogDescription,
+  MorphingDialogHero,
+  MorphingDialogMeta,
+  MorphingDialogTitle,
+} from "@elloraui/ui";
+
+<MorphingDialog
+  trigger={
+    <article className="rounded-2xl border border-line bg-surface p-5">
+      <MorphingDialogMeta>Release 2.4.0</MorphingDialogMeta>
+      <MorphingDialogTitle>Billing that waits its turn</MorphingDialogTitle>
+    </article>
+  }
+>
+  <MorphingDialogMeta>Release 2.4.0 · v2.4.0</MorphingDialogMeta>
+  <MorphingDialogTitle>Billing that waits its turn</MorphingDialogTitle>
+  <MorphingDialogDescription>
+    Rollout finished in 2m 34s with no failed health checks.
+  </MorphingDialogDescription>
+  <MorphingDialogHero>Deploy timeline</MorphingDialogHero>
+</MorphingDialog>
+```
+
+Render `<MorphingDialogTitle>` in both the trigger and the modal so the
+heading can travel; the modal copy registers `aria-labelledby`. The same
+pattern applies to `<MorphingDialogDescription>`, `<MorphingDialogMeta>` and
+`<MorphingDialogHero>`. Use controlled `open` and `onOpenChange` when the
+release detail can also be opened from a URL or shortcut.
+
+## Motion
+
+- The trigger and modal surface share a `useId`-namespaced `layoutId`; the
+  title, description, metadata and hero carry their own shared layout ids.
+  Motion's `layout` handles the surface while `layout="position"` keeps text
+  from stretching as it travels.
+- Durations, easing curves and springs come from the shared
+  `ellora/lib/motion-transitions.tsx` module, which mirrors the CSS motion
+  tokens. The container uses a lightly damped layout spring (`stiffness 380`,
+  `damping 36`, `mass 0.85`), the scrim uses `--duration-base` with the
+  standard ease, and the body reveals with `--duration-slow` and the out ease
+  after the container has settled.
+- Radius and shadow are written as inline styles on the shared surface so
+  they stay stable while the layout box is projected.
+- Each component wraps its tree in `LazyMotion features={domMax} strict` and
+  `MotionConfig reducedMotion="user"`, using the `m` component so only the
+  layout and drag feature bundles used here are loaded. Reduced motion
+  disables shared layout transitions and snaps open/close to the final state
+  while keeping focus, labels, scroll lock and dismissal fully functional.
+- Closing runs the reverse morph through `AnimatePresence`; reopening while
+  the exit is in flight interrupts it from the current position.
+
+## Keyboard
+
+| Key | Behavior |
+| --- | --- |
+| Enter / Space | Open the dialog from the focused trigger. |
+| Tab / Shift+Tab | Move focus inside the dialog, wrapping at both ends. |
+| Escape | Close the dialog and return focus to the trigger. |
+| Pointer / touch | Click the scrim to close (when `closeOnScrimClick` is true); drag the mobile handle down to dismiss. |
+
+## Accessibility
+
+- The trigger is exposed as a button with `aria-haspopup="dialog"` and
+  `aria-expanded`; while the modal is open the trigger is `inert` and
+  `aria-hidden` so it cannot be reached behind the dialog.
+- The surface uses `role="dialog"` and `aria-modal="true"`. It is labelled by
+  the modal title and described by the modal description when those parts are
+  rendered.
+- Focus moves to the close button on open, cycles inside the surface, and
+  returns to the trigger on close. The close button is a 44px target with the
+  configurable `closeLabel`.
+- Body scroll is locked while open and the scrollbar width is compensated so
+  the page does not jump. The lock releases as soon as the dialog closes.
+- The scrim uses a modest foreground tint (`bg-foreground/35`) rather than a
+  heavy blur; dialog content keeps the regular surface tokens in light and
+  dark themes. Under `prefers-reduced-motion` the content appears
+  immediately and the dialog remains fully operable.
+
+## Responsive
+
+- On phones the dialog docks to the bottom as a sheet with a 44px drag handle,
+  maximum height `calc(100dvh - 1rem)` and internal scrolling for long release
+  notes. The title starts below the close button so neither overlaps.
+- From the `sm` breakpoint it centers with `max-w-2xl` and a maximum height of
+  `min(85dvh, 46rem)`.
+- The layout was checked from 320px through 1920px; the trigger card stays
+  fluid and the modal body stacks its metadata and changes on narrow screens.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "trigger",
+      type: "React.ReactNode",
+      required: true,
+      description: "Card content rendered inside the shared-element trigger button.",
+    },
+    {
+      name: "children",
+      type: "React.ReactNode",
+      required: true,
+      description: "Full dialog content revealed after the trigger expands.",
+    },
+    {
+      name: "open",
+      type: "boolean",
+      description: "Controlled open state.",
+    },
+    {
+      name: "defaultOpen",
+      type: "boolean",
+      default: "false",
+      description: "Initial open state when uncontrolled.",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      description: "Called when the dialog requests an open state change.",
+    },
+    {
+      name: "closeOnScrimClick",
+      type: "boolean",
+      default: "true",
+      description: "Close when the scrim is clicked.",
+    },
+    {
+      name: "closeLabel",
+      type: "string",
+      default: "\"Close dialog\"",
+      description: "Accessible label for the built-in close button.",
+    },
+    {
+      name: "triggerClassName",
+      type: "string",
+      description: "Additional classes merged onto the trigger wrapper with `cn`.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the dialog surface with `cn`.",
+    },
+  ]}
+/>
+
+### Parts
+
+`MorphingDialogTitle` forwards a ref to an `h2` by default and accepts `as`
+(`"h1" | "h2" | "h3" | "h4"`), `className` and heading attributes.
+`MorphingDialogDescription` renders a paragraph, `MorphingDialogMeta` renders
+a metadata row and `MorphingDialogHero` renders the media/details block; all
+three accept `className`, `style` and native element attributes (with Motion
+conflicting drag/animation handlers omitted).
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

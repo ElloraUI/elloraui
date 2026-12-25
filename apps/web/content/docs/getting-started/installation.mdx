@@ -12,6 +12,8 @@ need to mix them.
 - React 19
 - Tailwind CSS v4
 - TypeScript 5 or newer (recommended)
+- `motion` when using Motion-powered components (`MorphingDialog`, `TextMorph`,
+  `MorphingPanel`, `ToastStack`)
 
 ## Option A — install the package
 
@@ -34,7 +36,14 @@ import { Button, Input } from "@elloraui/ui";
 ```
 
 The package ships ESM and CommonJS builds, TypeScript declarations and a
-single stylesheet. It has no provider and no runtime wrapper.
+single stylesheet. It has no provider and no runtime wrapper. Motion-powered
+components (`MorphingDialog`, `TextMorph`, `MorphingPanel`, `ToastStack`) use
+`motion` as an optional peer dependency — install it alongside the package
+when you use them:
+
+```bash
+pnpm add motion
+```
 
 <Callout type="info">
 
@@ -63,7 +72,8 @@ components/ui/ellora/styles/index.css
 ```
 
 It also installs any missing npm dependencies (`clsx`, `tailwind-merge`,
-`class-variance-authority`) unless you pass `--no-install`.
+`class-variance-authority`, and `motion` for Motion-powered components)
+unless you pass `--no-install`.
 
 Import the token stylesheet once in your global CSS. Adjust the relative path
 if your global stylesheet lives somewhere else:
@@ -94,8 +104,9 @@ Blocks are composed sections, written to `components/ui/blocks`.
 pnpm dlx @elloraui/cli add hero-arch
 ```
 
-Hero blocks may declare `framer-motion` and `lucide-react`; the CLI installs
-them when they are missing.
+Motion-powered components declare `motion`; hero blocks may declare
+`framer-motion` and `lucide-react`. The CLI installs them when they are
+missing.
 
 ## Add everything
 

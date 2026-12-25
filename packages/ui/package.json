@@ -68,15 +68,21 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.23.0",
-    "motion": "^15.0.1",
     "tailwind-merge": "^3.6.0",
     "three": "^0.187.0"
   },
   "peerDependencies": {
+    "motion": "^15.0.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
+  "peerDependenciesMeta": {
+    "motion": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "motion": "^15.0.1",
     "@eslint/js": "^9",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.0",

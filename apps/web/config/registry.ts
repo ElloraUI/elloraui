@@ -1022,6 +1022,54 @@ export const components: ComponentEntry[] = [
     command: "pnpm dlx @elloraui/cli add skeleton-handoff",
     addedIn: "Unreleased",
   },
+  {
+    slug: "morphing-dialog",
+    name: "Morphing Dialog",
+    description:
+      "A trigger card that expands into a modal through shared layout animation, with inner title, meta and hero parts travelling along.",
+    category: "Overlays",
+    tier: "free",
+    keywords: ["dialog", "modal", "morph", "layout", "shared element", "focus", "overlays"],
+    href: "/components/morphing-dialog",
+    command: "pnpm dlx @elloraui/cli add morphing-dialog",
+    addedIn: "Unreleased",
+  },
+  {
+    slug: "text-morph",
+    name: "Text Morph",
+    description:
+      "Animates text changes with in-house grapheme diffing so surviving characters glide to their new positions while additions and removals fade in place.",
+    category: "Data Display",
+    tier: "free",
+    keywords: ["text", "morph", "letters", "grapheme", "diff", "layout", "data display"],
+    href: "/components/text-morph",
+    command: "pnpm dlx @elloraui/cli add text-morph",
+    addedIn: "Unreleased",
+  },
+  {
+    slug: "morphing-panel",
+    name: "Morphing Panel",
+    description:
+      "One measured container that morphs width and height between multi-step views, sliding direction-aware content and moving focus to the incoming heading.",
+    category: "Layout",
+    tier: "free",
+    keywords: ["panel", "morph", "resize", "step", "wizard", "layout", "focus"],
+    href: "/components/morphing-panel",
+    command: "pnpm dlx @elloraui/cli add morphing-panel",
+    addedIn: "Unreleased",
+  },
+  {
+    slug: "toast-stack",
+    name: "Toast Stack",
+    description:
+      "An imperative toast API with a mounted notification region, stacked fan/collapse motion, swipe dismissal, pause-safe timers and promise morphing.",
+    category: "Feedback",
+    tier: "free",
+    keywords: ["toast", "notification", "stack", "promise", "swipe", "feedback", "queue"],
+    href: "/components/toast-stack",
+    command: "pnpm dlx @elloraui/cli add toast-stack",
+    addedIn: "Unreleased",
+  },
 ];
 
 export function getComponents(): ComponentEntry[] {

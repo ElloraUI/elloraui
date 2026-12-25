@@ -7,6 +7,22 @@ changelogs live next to each package.
 
 ### Added
 
+- **Morphing Dialog** (`morphing-dialog`): a trigger card that expands into a
+  modal through a shared-element `layoutId` with title/meta/description/hero
+  parts travelling, focus trap and restore, Escape/scrim dismissal, scrollbar-
+  compensating scroll lock, mobile bottom-sheet drag dismissal and
+  reduced-motion fallbacks.
+- **Text Morph** (`text-morph`): grapheme-level text transitions with in-house
+  LCS diffing, stable character identities, shared layout animation, staggered
+  additions, width easing, multiline wrapping and opt-in polite announcements.
+- **Morphing Panel** (`morphing-panel`): one measured container that animates
+  numeric width and height between multi-step views via `ResizeObserver`,
+  direction-aware outgoing/incoming layers, heading focus handoff and a polite
+  live announcement.
+- **Toast Stack** (`toast-stack`): imperative `toast()` API plus `<ToastStack />`
+  / `<Toaster />` with queueing, dedupe/update by id, pause-safe timers,
+  `toast.promise()` morphing, stacked fan/collapse motion, swipe dismissal,
+  six safe-area-aware positions, keyboard focus shortcut and Escape dismissal.
 - **Button to Progress** (`button-to-progress`): a button that becomes its own
   determinate progress bar with a stable-width grid stack, imperative
   percentage readout, `role="progressbar"` meter, Escape cancel and

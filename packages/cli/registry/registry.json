@@ -2,7 +2,7 @@
   "name": "elloraui",
   "version": "0.3.0",
   "homepage": "https://elloraui.com",
-  "generatedAt": "2026-12-22T13:29:56.153Z",
+  "generatedAt": "2026-12-25T12:54:46.142Z",
   "styles": "styles",
   "items": [
     {
@@ -1903,6 +1903,101 @@
         "components/ui/skeleton.tsx",
         "components/ui/ellora/lib/cn.ts",
         "components/ui/ellora/lib/variants.ts"
+      ]
+    },
+    {
+      "name": "morphing-dialog",
+      "type": "registry:ui",
+      "title": "Morphing Dialog",
+      "description": "A trigger card that expands into a modal through shared layout animation, with inner title, meta and hero parts travelling along.",
+      "category": "Overlays",
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
+      "files": [
+        "components/ui/morphing-dialog.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/morphing-dialog.ts",
+        "components/ui/ellora/lib/motion-transitions.tsx",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/overlay.tsx"
+      ]
+    },
+    {
+      "name": "text-morph",
+      "type": "registry:ui",
+      "title": "Text Morph",
+      "description": "Animates text changes with in-house grapheme diffing so surviving characters glide to their new positions while additions and removals fade in place.",
+      "category": "Data Display",
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
+      "files": [
+        "components/ui/text-morph.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/motion-transitions.tsx",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/physics.ts",
+        "components/ui/ellora/lib/text-morph.ts"
+      ]
+    },
+    {
+      "name": "morphing-panel",
+      "type": "registry:ui",
+      "title": "Morphing Panel",
+      "description": "One measured container that morphs width and height between multi-step views, sliding direction-aware content and moving focus to the incoming heading.",
+      "category": "Layout",
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
+      "files": [
+        "components/ui/morphing-panel.tsx",
+        "components/ui/ellora/lib/a11y.ts",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/morphing-panel.ts",
+        "components/ui/ellora/lib/motion-transitions.tsx",
+        "components/ui/ellora/lib/motion.ts"
+      ]
+    },
+    {
+      "name": "toast-stack",
+      "type": "registry:ui",
+      "title": "Toast Stack",
+      "description": "An imperative toast API with a mounted notification region, stacked fan/collapse motion, swipe dismissal, pause-safe timers and promise morphing.",
+      "category": "Feedback",
+      "dependencies": [
+        "clsx",
+        "motion",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "motion-tokens"
+      ],
+      "files": [
+        "components/ui/toast-stack.tsx",
+        "components/ui/ellora/lib/cn.ts",
+        "components/ui/ellora/lib/focus-ring.ts",
+        "components/ui/ellora/lib/motion-transitions.tsx",
+        "components/ui/ellora/lib/motion.ts",
+        "components/ui/ellora/lib/toast-store.ts"
       ]
     },
     {

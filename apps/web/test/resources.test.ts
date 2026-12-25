@@ -302,9 +302,13 @@ describe("release notes mapping", () => {
       [
         "button-to-progress",
         "liquid-heart",
+        "morphing-dialog",
+        "morphing-panel",
         "origin-aware-menu",
         "search-expand",
         "skeleton-handoff",
+        "text-morph",
+        "toast-stack",
         "velocity-tilt",
       ].sort()
     );

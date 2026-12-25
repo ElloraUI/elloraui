@@ -1,0 +1,226 @@
+---
+title: Morphing Panel
+description: One measured container that morphs width and height between multi-step views, sliding directional content and moving focus to the incoming heading.
+category: Components
+---
+
+`MorphingPanel` swaps a sequence of views inside one stable container. It measures the incoming view with `ResizeObserver`, animates the container to numeric pixel width and height (never `height: auto`) and slides the outgoing view away while the incoming view enters from the opposite edge. Direction is inferred from the order of `views` or can be overridden with `direction`.
+
+Views are real content, not screenshots: keep forms, buttons and validation inside each `MorphingPanelView`. When the active `view` changes, focus moves to the incoming heading and a polite live region announces the new title.
+
+<ComponentPreview
+  stage="center"
+  label="Morphing Panel"
+  code={`"use client";
+
+import * as React from "react";
+import { Button, MorphingPanel, type MorphingPanelView } from "@elloraui/ui";
+
+export function ConnectDomain() {
+  const [view, setView] = React.useState("domain");
+
+  const views: MorphingPanelView[] = [
+    {
+      id: "domain",
+      title: "Connect a domain",
+      content: (
+        <div className="space-y-3">
+          <p className="text-sm text-muted">Add the domain you want to serve.</p>
+          <Button className="min-h-11 w-full" onClick={() => setView("dns")}>
+            Continue
+          </Button>
+        </div>
+      ),
+    },
+    {
+      id: "dns",
+      title: "Add DNS records",
+      content: (
+        <div className="space-y-3">
+          <p className="text-sm text-muted">Point your apex record at the edge.</p>
+          <Button className="min-h-11 w-full" onClick={() => setView("domain")}>
+            Back
+          </Button>
+        </div>
+      ),
+    },
+  ];
+
+  return (
+    <MorphingPanel
+      view={view}
+      views={views}
+      onViewChange={(next) => console.log(next)}
+    />
+  );
+}`}
+  filename="morphing-panel-demo.tsx"
+>
+
+{/* prettier-ignore */}
+<demos.Layout.MorphingPanelDemo />
+
+</ComponentPreview>
+
+## Installation
+
+<Install slug="morphing-panel" />
+
+The registry item bundles the component, `ellora/lib/morphing-panel.ts` and
+`ellora/lib/motion-transitions.tsx`. It declares `motion` as an npm dependency
+and depends on the internal `motion-tokens` item. If you install the package
+instead, add `motion` beside `@elloraui/ui` (`pnpm add motion`) — Motion is an
+optional peer dependency.
+
+## Usage
+
+```tsx
+import { MorphingPanel, type MorphingPanelView } from "@elloraui/ui";
+
+const views: MorphingPanelView[] = [
+  {
+    id: "domain",
+    title: "Connect a domain",
+    content: <DomainForm onContinue={() => setView("dns")} />,
+  },
+  {
+    id: "dns",
+    title: "Add DNS records",
+    content: <DnsRecords onBack={() => setView("domain")} />,
+  },
+];
+
+<MorphingPanel
+  view={view}
+  views={views}
+  headingLevel={3}
+  onViewChange={(next, detail) => {
+    console.log(next, detail.previousView, detail.direction);
+  }}
+/>
+```
+
+The demo wires a full “Connect a domain” flow: domain validation, copyable
+DNS records, a simulated verification progress step and a connected summary,
+with working back and next transitions throughout.
+
+## Motion
+
+- Each view layer is measured with `ResizeObserver` and `getBoundingClientRect`
+  (plus offset fallbacks). The container animates to numeric `width` and
+  `height` using the shared `panelSize` spring (`stiffness 300`, `damping 32`,
+  `mass 0.9`) — it never animates `height: auto`. A root resize triggers a
+  fresh measurement so width changes stay fluid.
+- The outgoing and incoming layers animate opacity plus a fixed-direction
+  `x` translation (`panelSlideDistance`) using the base duration and standard
+  ease from `ellora/lib/motion-transitions.tsx`. `AnimatePresence` keeps both
+  layers mounted during the handoff; layers are absolutely positioned once a
+  numeric size is known so the container stays stable.
+- `MorphingPanel` uses `LazyMotion features={domAnimation} strict` and the
+  `m` primitive. Under reduced motion the size and slide transitions collapse
+  to the shared `instant` transition and only the content changes; the
+  observer and DOM measurement still work.
+
+## Keyboard
+
+| Interaction | Behavior |
+| --- | --- |
+| Tab | Move through inputs and buttons inside the active view. |
+| Enter | Submits the current form in the demo (for example, validating the domain). |
+| Back / Next buttons | Move to the previous or next view in the flow; `MorphingPanel` moves focus to the incoming view heading. |
+| Programmatic focus | Headings receive `tabIndex={-1}` so they can take focus without entering the tab order. |
+
+## Accessibility
+
+- Each view is a `<section>` labelled by its heading id; `headingLevel`
+  controls the heading element (`h3` by default, configurable 2–6).
+- Changing `view` focuses the incoming heading, announces its title through a
+  polite `role="status"` live region, and calls `onViewChange(view, { previousView, direction })`.
+- The incoming heading has a visible focus-visible underline, not a hidden
+  focus ring. Active view content remains in the normal reading order.
+- The size spring is disabled under `prefers-reduced-motion`; content and
+  labels are always present in the DOM and readable at every stage.
+
+## Responsive
+
+- The root is `max-w-full` and view layers clamp to the measured root width,
+  so content never forces horizontal page scroll from 320px to 1920px.
+- Width and height are re-measured when the root or active layer resizes
+  (fonts, validation text, wrapping) via the `ResizeObserver`, keeping the
+  container in sync at every breakpoint.
+- Keep content width fluid in consumer views; the demo uses responsive widths
+  and stacks DNS record details for narrow screens.
+
+## Props
+
+<PropsTable
+  props={[
+    {
+      name: "view",
+      type: "string",
+      required: true,
+      description: "Id of the active view.",
+    },
+    {
+      name: "views",
+      type: "MorphingPanelView[]",
+      required: true,
+      description: "Ordered list of views. Order also determines inferred direction.",
+    },
+    {
+      name: "direction",
+      type: "\"forward\" | \"backward\"",
+      description: "Override the inferred direction, e.g. after a non-linear jump.",
+    },
+    {
+      name: "onViewChange",
+      type: "(view: string, detail: MorphingPanelChangeDetail) => void",
+      description: "Called after the active view changes, with the previous view and resolved direction.",
+    },
+    {
+      name: "headingLevel",
+      type: "2 | 3 | 4 | 5 | 6",
+      default: "3",
+      description: "Heading level for each view title.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional classes merged onto the root with `cn`.",
+    },
+  ]}
+/>
+
+### `MorphingPanelView`
+
+<PropsTable
+  props={[
+    {
+      name: "id",
+      type: "string",
+      required: true,
+      description: "Stable id matched against the panel's `view` prop.",
+    },
+    {
+      name: "title",
+      type: "string",
+      required: true,
+      description: "Heading rendered at the top of the view and focused when the view changes.",
+    },
+    {
+      name: "content",
+      type: "React.ReactNode",
+      required: true,
+      description: "View body. Keep width fluid so the panel can measure its content.",
+    },
+  ]}
+/>
+
+`MorphingPanelChangeDetail` contains `previousView: string` and
+`direction: "forward" | "backward"`. The root also accepts native `div`
+attributes (`id`, `aria-*`, `data-*`, event handlers) except `children` and
+`onChange`.
+
+## Credits
+
+Built and maintained by the ElloraUI team. API conventions follow the accessible patterns established by Radix UI and shadcn/ui.

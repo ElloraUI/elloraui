@@ -25,6 +25,11 @@ import {
   Input,
   Textarea,
   Badge,
+  MorphingDialog,
+  MorphingDialogDescription,
+  MorphingDialogHero,
+  MorphingDialogMeta,
+  MorphingDialogTitle,
 } from "@elloraui/ui";
 
 import {
@@ -36,8 +41,12 @@ import {
   Sun,
   CreditCard,
   Bell,
+  Check,
+  Clock,
 } from "lucide-react";
 import Link from "next/link";
+
+import { releaseDetail } from "./morphing-dialog.data";
 
 export function DialogBasic() {
   const [open, setOpen] = React.useState(false);
@@ -323,5 +332,141 @@ export function OverlayCloseButtons() {
         </DialogContent>
       </Dialog>
     </>
+  );
+}
+
+function ReleaseTimeline() {
+  return (
+    <div className="space-y-2.5">
+      <div className="flex items-center justify-between gap-2 text-[11px] text-faint">
+        <span className="font-mono">{releaseDetail.version}</span>
+        <span>{releaseDetail.published}</span>
+      </div>
+      <div
+        aria-hidden="true"
+        className="flex h-2 overflow-hidden rounded-full bg-surface/80"
+      >
+        <span className="w-[64%] bg-foreground/80" />
+        <span className="w-[24%] bg-foreground/40" />
+        <span className="w-[12%] bg-foreground/20" />
+      </div>
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted">
+        {releaseDetail.timings.map((timing) => (
+          <span key={timing.label}>
+            {timing.label}{" "}
+            <span className="font-mono tabular-nums text-foreground">
+              {timing.value}
+            </span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function MorphingDialogReleaseDemo() {
+  return (
+    <div className="flex w-full max-w-sm flex-col items-center gap-3">
+      <MorphingDialog
+        closeLabel="Close release details"
+        triggerClassName="rounded-2xl"
+        trigger={
+          <article className="overflow-hidden rounded-[var(--radius-xl)] border border-line bg-surface p-4 text-left sm:p-5">
+            <div className="flex items-center justify-between gap-3">
+              <MorphingDialogMeta className="font-mono uppercase tracking-[0.08em]">
+                {releaseDetail.eyebrow}
+              </MorphingDialogMeta>
+              <Badge variant="soft">{releaseDetail.status}</Badge>
+            </div>
+            <MorphingDialogTitle className="mt-2">
+              {releaseDetail.title}
+            </MorphingDialogTitle>
+            <p className="mt-1.5 line-clamp-2 text-sm leading-6 text-muted">
+              {releaseDetail.summary}
+            </p>
+            <MorphingDialogHero className="mt-4 rounded-xl border border-line bg-soft p-3.5">
+              <ReleaseTimeline />
+            </MorphingDialogHero>
+            <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3 text-xs text-faint">
+              <span>3 changes · 2 approvals</span>
+              <span className="inline-flex items-center gap-1 font-medium text-foreground">
+                Open release{" "}
+                <ArrowRight className="size-3.5" aria-hidden="true" />
+              </span>
+            </div>
+          </article>
+        }
+      >
+        <div className="p-5 pt-16 sm:p-7 sm:pt-14">
+          <MorphingDialogMeta className="font-mono uppercase tracking-[0.08em]">
+            {releaseDetail.eyebrow} · {releaseDetail.version}
+          </MorphingDialogMeta>
+          <MorphingDialogTitle className="mt-2">
+            {releaseDetail.title}
+          </MorphingDialogTitle>
+          <MorphingDialogDescription className="mt-3">
+            {releaseDetail.summary}
+          </MorphingDialogDescription>
+          <MorphingDialogHero className="mt-5 rounded-xl border border-line bg-soft p-4">
+            <ReleaseTimeline />
+          </MorphingDialogHero>
+
+          <dl className="mt-5 grid gap-2 sm:grid-cols-3">
+            {releaseDetail.checks.map((check) => (
+              <div
+                key={check.label}
+                className="rounded-lg border border-line bg-background p-3"
+              >
+                <dt className="text-[11px] uppercase tracking-[0.08em] text-faint">
+                  {check.label}
+                </dt>
+                <dd className="mt-1 flex items-center gap-1.5 text-sm font-medium text-foreground">
+                  <Check
+                    className="size-3.5 shrink-0 text-success"
+                    aria-hidden="true"
+                  />
+                  {check.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-6">
+            <h3 className="text-xs font-medium uppercase tracking-[0.1em] text-faint">
+              Changes
+            </h3>
+            <ul className="mt-3 divide-y divide-line border-y border-line">
+              {releaseDetail.changes.map((change) => (
+                <li key={change.id} className="flex items-start gap-3 py-3">
+                  <span className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-line bg-soft text-muted">
+                    <Clock className="size-3.5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-medium text-foreground">
+                      {change.title}
+                    </p>
+                    <p className="mt-0.5 text-xs leading-5 text-muted">
+                      {change.detail}
+                    </p>
+                    <p className="mt-1 font-mono text-[11px] text-faint">
+                      {change.commit} · {change.duration}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p className="mt-5 text-xs leading-5 text-faint">
+            Press Escape or click the scrim to close. On touch screens, drag the
+            handle at the top down to dismiss.
+          </p>
+        </div>
+      </MorphingDialog>
+      <p className="text-center text-xs leading-5 text-faint">
+        Open the card to watch its title, metadata and timeline travel into the
+        dialog.
+      </p>
+    </div>
   );
 }

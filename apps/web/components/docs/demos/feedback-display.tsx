@@ -15,14 +15,27 @@ import {
   Progress,
   Separator,
   Skeleton,
+  Label,
+  Select,
   SkeletonHandoff,
   Spinner,
+  TextMorph,
   Toast,
+  ToastStack,
+  toast,
+  type ToastPosition,
 } from "@elloraui/ui";
 
-import { Info, TriangleAlert } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Info,
+  TriangleAlert,
+} from "lucide-react";
 
 import { workspaceDigest } from "./skeleton-handoff.data";
+import { releasePhrases, textMorphCopy } from "./text-morph.data";
+import { toastMessages, toastPositions } from "./toast-stack.data";
 
 function Row(props: React.HTMLAttributes<HTMLDivElement>) {
   return (
@@ -411,6 +424,190 @@ export function SkeletonHandoffDemo() {
           {loading ? "Refreshing…" : "Refresh digest"}
         </Button>
       </div>
+    </div>
+  );
+}
+
+
+export function TextMorphDemo() {
+  const [index, setIndex] = React.useState(0);
+  const phrase = releasePhrases[index] ?? releasePhrases[0];
+
+  const move = (step: number) => {
+    setIndex(
+      (current) =>
+        (current + step + releasePhrases.length) % releasePhrases.length
+    );
+  };
+
+  return (
+    <div className="flex w-full max-w-sm flex-col items-center gap-5 rounded-2xl border border-line bg-surface p-5 text-center sm:p-6">
+      <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-faint">
+        <span className="size-1.5 rounded-full bg-foreground/50" aria-hidden="true" />
+        {textMorphCopy.eyebrow}
+      </div>
+
+      <div className="flex min-h-[4.5rem] w-full items-center justify-center">
+        <TextMorph
+          as="p"
+          text={phrase.text}
+          announce
+          className="text-balance text-xl font-medium leading-8 tracking-[-0.02em] text-foreground sm:text-2xl"
+        />
+      </div>
+
+      <div className="flex w-full items-center justify-between gap-3">
+        <Button
+          size="sm"
+          variant="outline"
+          className="min-h-11 min-w-11 px-2.5"
+          onClick={() => move(-1)}
+          aria-label="Previous status"
+        >
+          <ChevronLeft className="size-4" aria-hidden="true" />
+        </Button>
+        <div className="flex flex-col items-center gap-1">
+          <span className="text-xs font-medium text-foreground">
+            {phrase.label}
+          </span>
+          <span className="font-mono text-[11px] tabular-nums text-faint">
+            {index + 1} / {releasePhrases.length}
+          </span>
+        </div>
+        <Button
+          size="sm"
+          variant="outline"
+          className="min-h-11 px-3"
+          onClick={() => move(1)}
+        >
+          Next status
+          <ChevronRight className="size-4" aria-hidden="true" />
+        </Button>
+      </div>
+
+      <p className="max-w-xs text-xs leading-5 text-faint">
+        {textMorphCopy.helper}
+      </p>
+    </div>
+  );
+}
+
+export function ToastStackDemo() {
+  const [position, setPosition] = React.useState<ToastPosition>("bottom-right");
+  const timersRef = React.useRef<Set<number>>(new Set());
+
+  React.useEffect(
+    () => () => {
+      for (const timer of timersRef.current) window.clearTimeout(timer);
+      timersRef.current.clear();
+    },
+    []
+  );
+
+  const publish = () => {
+    const pending = new Promise<string>((resolve) => {
+      const timer = window.setTimeout(() => {
+        timersRef.current.delete(timer);
+        resolve("2.4.0");
+      }, 1800);
+      timersRef.current.add(timer);
+    });
+
+    void toast.promise(pending, {
+      loading: toastMessages.publish.loading,
+      success: toastMessages.publish.success,
+      error: toastMessages.publish.error,
+    });
+  };
+
+  return (
+    <div className="flex w-full max-w-md flex-col gap-3">
+      <div className="rounded-2xl border border-line bg-surface p-5">
+        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-faint">
+          Notifications
+        </p>
+
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Button
+            size="sm"
+            variant="outline"
+            className="min-h-11"
+            onClick={() =>
+              toast.success(toastMessages.saved.title, {
+                description: toastMessages.saved.description,
+              })
+            }
+          >
+            Saved view
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            className="min-h-11"
+            onClick={() =>
+              toast({
+                title: toastMessages.deleted.title,
+                description: toastMessages.deleted.description,
+                duration: 6000,
+                action: {
+                  label: "Undo",
+                  onClick: () => {
+                    toast.success(toastMessages.restored.title, {
+                      description: toastMessages.restored.description,
+                    });
+                  },
+                },
+              })
+            }
+          >
+            Delete draft
+          </Button>
+          <Button size="sm" className="min-h-11" onClick={publish}>
+            Publish release
+          </Button>
+        </div>
+
+        <div className="mt-4 flex max-w-[14rem] flex-col gap-1.5">
+          <Label
+            htmlFor="toast-demo-position"
+            className="text-xs text-muted"
+          >
+            Notification corner
+          </Label>
+          <Select
+            id="toast-demo-position"
+            value={position}
+            onChange={(event) =>
+              setPosition(event.target.value as ToastPosition)
+            }
+            className="h-11"
+          >
+            {toastPositions.map((item) => (
+              <option key={item.value} value={item.value}>
+                {item.label}
+              </option>
+            ))}
+          </Select>
+        </div>
+
+        <p className="mt-4 text-xs leading-5 text-faint">
+          Hover a toast to hold its timer. Press{" "}
+          <kbd className="rounded border border-line bg-soft px-1 font-mono text-[10px] text-muted">
+            Alt
+          </kbd>{" "}
+          +{" "}
+          <kbd className="rounded border border-line bg-soft px-1 font-mono text-[10px] text-muted">
+            T
+          </kbd>{" "}
+          to focus the newest toast, then Escape to dismiss it.
+        </p>
+      </div>
+
+      <p className="text-center text-xs leading-5 text-faint">
+        The newest three stay visible; extra toasts wait in a FIFO queue.
+      </p>
+
+      <ToastStack position={position} />
     </div>
   );
 }

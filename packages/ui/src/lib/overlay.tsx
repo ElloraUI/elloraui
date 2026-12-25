@@ -38,11 +38,28 @@ export function useScrollLock(open: boolean): void {
       return;
     }
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const body = document.body;
+    const previousOverflow = body.style.overflow;
+    const previousPaddingRight = body.style.paddingRight;
+    const viewportWidth = window.innerWidth;
+    const clientWidth = document.documentElement.clientWidth;
+    const scrollbarWidth = viewportWidth - clientWidth;
+
+    body.style.overflow = "hidden";
+
+    // Compensate for the removed scrollbar so the page does not shift sideways.
+    // Guard against jsdom (clientWidth 0) and overlay scrollbars (width 0).
+    if (scrollbarWidth > 0 && scrollbarWidth <= 48) {
+      const computedPadding = Number.parseFloat(
+        window.getComputedStyle(body).paddingRight
+      );
+      const basePadding = Number.isFinite(computedPadding) ? computedPadding : 0;
+      body.style.paddingRight = `${basePadding + scrollbarWidth}px`;
+    }
 
     return () => {
-      document.body.style.overflow = previousOverflow;
+      body.style.overflow = previousOverflow;
+      body.style.paddingRight = previousPaddingRight;
     };
   }, [open]);
 }
@@ -123,12 +140,18 @@ export function useFocusTrap(
         container.querySelectorAll<HTMLElement>(
           'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
         )
-      ).filter(
-        (node) =>
-          !isAriaDisabled(node.getAttribute("aria-disabled")) &&
-          node.getClientRects().length > 0 &&
-          getComputedStyle(node).visibility !== "hidden"
-      );
+      ).filter((node) => {
+        if (isAriaDisabled(node.getAttribute("aria-disabled"))) return false;
+        const style = getComputedStyle(node);
+        if (style.display === "none" || style.visibility === "hidden") {
+          return false;
+        }
+        // Browsers report layout boxes; jsdom reports none at all. When the
+        // document has no layout viewport, fall back to computed styles so
+        // keyboard tests can still exercise the trap.
+        if (node.getClientRects().length > 0) return true;
+        return document.documentElement.clientWidth === 0;
+      });
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
